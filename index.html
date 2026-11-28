@@ -4569,7 +4569,19 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
     cv.width = W; cv.height = H;
   }
 
+  /* Dedo = "planeta": la malla se hunde y se curva hacia él (pozo de gravedad) y vuelve suave al soltar */
+  var dedo = { x: 0, y: 0, tx: 0, ty: 0, g: 0, on: false, t: 0 };
+  function pozo(x, y) {
+    if (dedo.g < 0.01) return null;
+    var dx = dedo.x - x, dy = dedo.y - y, Rr = Math.min(W, H) * 0.32, d2 = dx * dx + dy * dy;
+    var k = dedo.g * Math.exp(-d2 / (Rr * Rr));
+    if (k < 0.003) return null;
+    return [dx * 0.38 * k, dy * 0.38 * k + Rr * 0.22 * k, k];
+  }
   function cuadro(t) {
+    dedo.x += (dedo.tx - dedo.x) * 0.25; dedo.y += (dedo.ty - dedo.y) * 0.25;
+    var vivo = dedo.on || (performance.now() - dedo.t < 900);
+    dedo.g += ((vivo ? 1 : 0) - dedo.g) * (vivo ? 0.12 : 0.05);
     var p = PAL[modo()] || PAL.dorado, claro = root.getAttribute('data-tema') === 'claro';
     var A = claro ? 0.55 : 1;                 /* en modo día, más tenue */
     cx.clearRect(0, 0, W, H);
@@ -4600,8 +4612,9 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
         var yv = Math.sin(xw * 0.5 + s * 0.7 + z * 0.22) * 0.34 + Math.sin(xw * 0.19 - s * 0.45 + z * 0.31) * 0.46 + Math.cos(xw * 0.9 + z * 0.15 + s * 1.2) * 0.07;
         yv *= resp;
         var px = cxm + xw * f / z, py = horiz + (camH - yv) * f / z;
+        var w = pozo(px, py); if (w) { px += w[0]; py += w[1]; }
         if (py > H + 4) continue;
-        var lum = Math.max(0, Math.min(1, (yv + 0.7) / 1.5));
+        var lum = Math.max(0, Math.min(1, (yv + 0.7) / 1.5 + (w ? w[2] * 0.6 : 0)));
         var a = (0.10 + 0.55 * brillo) * (0.25 + 0.75 * lum) * A;
         cx.fillStyle = rgba(lum > 0.74 ? p.s : p.o, Math.min(0.75, a));
         cx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
@@ -4616,7 +4629,8 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
       for (var xx = 0; xx <= W; xx += 5 * ES) {
         var nx = xx / W, env = 0.35 + 0.65 * Math.sin(Math.PI * nx);
         var yy = base - (Math.sin(nx * 5 + fase) * 0.6 + Math.sin(nx * 11 - fase * 1.4) * 0.25) * amp * env;
-        if (xx) cx.lineTo(xx, yy); else cx.moveTo(xx, yy);
+        var wl = pozo(xx, yy), lx = xx; if (wl) { lx += wl[0]; yy += wl[1]; }
+        if (xx) cx.lineTo(lx, yy); else cx.moveTo(lx, yy);
       }
       cx.strokeStyle = rgba(k === 0 ? p.s : p.o, (k === 0 ? 0.30 : 0.15) * A);
       cx.lineWidth = (k === 0 ? 1.5 : 1) * ES;
@@ -4630,6 +4644,12 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
       var gr = cx.createLinearGradient(0, q[1] - bh, 0, q[1]);
       gr.addColorStop(0, rgba(p.s, 0)); gr.addColorStop(1, rgba(p.s, 0.35 * A * ph));
       cx.fillStyle = gr; cx.fillRect(q[0], q[1] - bh, 1.2 * ES, bh);
+    }
+    /* Halo del "planeta": anillo dorado tenue con centro oscuro, como luz curvada */
+    if (dedo.g > 0.02) {
+      var hr = Math.min(W, H) * 0.09, hg = cx.createRadialGradient(dedo.x, dedo.y, hr * 0.35, dedo.x, dedo.y, hr * 1.6);
+      hg.addColorStop(0, rgba(p.s, 0)); hg.addColorStop(0.45, rgba(p.s, 0.20 * dedo.g * A)); hg.addColorStop(1, rgba(p.o, 0));
+      cx.fillStyle = hg; cx.beginPath(); cx.arc(dedo.x, dedo.y, hr * 1.6, 0, 6.2832); cx.fill();
     }
     cx.globalCompositeOperation = 'source-over';
   }
@@ -4655,6 +4675,15 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
     arrancar();
   };
   window.fondoModo = modo;
+  /* Escucha pasiva: nunca bloquea el scroll ni los toques */
+  function mover(x, y) { dedo.tx = x * ES; dedo.ty = y * ES; dedo.t = performance.now(); if (dedo.g < 0.02) { dedo.x = dedo.tx; dedo.y = dedo.ty; } }
+  var op = { passive: true };
+  window.addEventListener('pointerdown', function (e) { dedo.on = true; mover(e.clientX, e.clientY); }, op);
+  window.addEventListener('pointermove', function (e) { if (dedo.on || e.pointerType === 'mouse') mover(e.clientX, e.clientY); }, op);
+  window.addEventListener('touchmove', function (e) { var q = e.touches && e.touches[0]; if (q) { dedo.on = true; mover(q.clientX, q.clientY); } }, op);
+  function soltar() { dedo.on = false; dedo.t = performance.now(); }
+  window.addEventListener('pointerup', soltar, op); window.addEventListener('pointercancel', soltar, op);
+  window.addEventListener('touchend', soltar, op); window.addEventListener('touchcancel', soltar, op);
   document.addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-fondo]') : null;
     if (b) ponerFondo(b.getAttribute('data-fondo'));
