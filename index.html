@@ -164,6 +164,7 @@ textarea.red{border-color:var(--dn)}
 .mi-2>div,.mi-3>div{text-align:center;min-width:0}.mi-2 span,.mi-3 span{display:block;font-size:12px;color:var(--mut);font-weight:700}
 .mi-2 b{display:block;font-size:20px;font-weight:900;margin-top:4px}.mi-2 small{display:block;font-size:10.5px;color:var(--mut2,var(--mut));margin-top:2px}
 .mi-gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}.mi-gh>b{font-size:15px}
+.mi-uf{display:flex;justify-content:center;margin-top:14px}.mi-uf .seg{margin-top:0}.mi-uf .seg button{flex:none;white-space:nowrap;padding:5px 16px;min-height:30px;font-size:12.5px}
 .mi-3{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
 .mi-3>div+div{border-left:1px solid var(--line)}.mi-3 b{display:block;font-size:17px;font-weight:900;margin-top:4px}
 #intro{position:fixed;top:-160px;bottom:-160px;left:-20px;right:-20px;z-index:9999;background:#080808;display:grid;place-items:center;overflow:hidden;transition:opacity .4s ease,transform .4s ease}
@@ -1508,6 +1509,13 @@ function ojoBtn() {
   return '<button class="ojo" data-ojo aria-label="' + (OCULTO ? 'Mostrar montos' : 'Ocultar montos') + '" aria-pressed="' + OCULTO + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (OCULTO ? ce : ab) + '</svg></button>';
 }
 document.addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('[data-miuf]') : null; if (!b) return;
+  ev.preventDefault(); S.miUF = b.getAttribute('data-miuf') === '1';
+  try { localStorage.setItem('cartera_miuf', S.miUF ? '1' : '0'); } catch (e) {}
+  if (S.miUF && !IND.ufH) indUfHist();
+  var y0 = window.scrollY; render(); window.scrollTo(0, y0);
+});
+document.addEventListener('click', function (ev) {
   var b = ev.target.closest ? ev.target.closest('[data-ojo]') : null; if (!b) return;
   ev.preventDefault(); OCULTO = !OCULTO;
   try { localStorage.setItem('cartera_oculto', OCULTO ? '1' : '0'); } catch (e) {}
@@ -1521,7 +1529,7 @@ function htmlMisInv(k) {
   (S.rotaciones || []).forEach(function (r) { if (String(r.fecha).slice(0, 4) === y) rotA += num(r.monto); });
   var ganado = k.gp + divA + rotA, saldo = k.valor + num(S.cfg.caja);
   var h = '<div class="w mi"><div class="lbl" style="text-align:center">Mis inversiones</div>' + ojoBtn() +
-    '<div class="mi-saldo num">' + clp(saldo) + '</div><div class="mi-sub">Saldo total (acciones + caja)</div>' +
+    '<div class="mi-saldo num">' + clp(saldo) + '</div><div class="mi-sub">Saldo total (acciones + caja)' + (S.miUF && ufEn(hoy) > 0 ? ' · ' + (OCULTO ? 'UF \u2022\u2022\u2022' : 'UF ' + indNum(saldo / ufEn(hoy), 2)) : '') + '</div>' +
     '<div class="mi-2"><div><span>Invertido (costo)</span><b class="num">' + clp(k.costo) + '</b></div>' +
     '<div><span>Ganado este año</span><b class="num ' + (ganado >= 0 ? 'up' : 'dn') + '">' + clpS(ganado) + '</b><small>precio + dividendos + ventas</small></div></div>';
   if (T) {
@@ -1530,6 +1538,8 @@ function htmlMisInv(k) {
     else if (per === '12m') { base = (+y - 1) + hoy.slice(4); tit = 'Últimos 12 meses'; }
     else { base = y + '-01-01'; tit = 'Año ' + y; }
     var R = retDesde(T, base), xs = T.fechas.slice(R.b), vs = T.idx.slice(R.b).map(function (v) { return (v / T.idx[R.b] - 1) * 100; });
+    var real = S.miUF && ufEn(xs[0]) > 0;
+    if (real) { var u0 = ufEn(xs[0]); vs = vs.map(function (v, j) { var u = ufEn(xs[j]); return u > 0 ? ((1 + v / 100) / (u / u0) - 1) * 100 : v; }); }
     h += '<div class="mi-gh"><b>Evolución de rentabilidad</b><div class="tk-dd dd-mi"><span>' + tit + '</span><select data-miper aria-label="Período">' +
       [['mes', 'Este mes'], ['anio', 'Este año'], ['12m', 'Últimos 12 meses']].map(function (o) { return '<option value="' + o[0] + '"' + (per === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>' +
       svgRent(xs, vs);
@@ -1538,11 +1548,15 @@ function htmlMisInv(k) {
     function finMes(f) { var d = CALC.fecha(f); d.setDate(0); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
     var fin = T.fechas[T.fechas.length - 1];
     var iM = rentInvertido(finMes(hoy.slice(0, 8) + '01'), fin), iA = rentInvertido((+y - 1) + '-12-31', fin), i12 = rentInvertido((+y - 1) + fin.slice(4), fin);
-    function cel(t, r, tw) { return '<div><span>' + t + '</span><b class="num ' + (r >= 0 ? 'up' : 'dn') + '">' + (r >= 0 ? '▲ ' : '▼ ') + fmtPct(Math.abs(r)) + '</b><small style="display:block;font-size:10.5px;color:var(--mut2);margin-top:2px">TWR ' + pp(tw) + '</small></div>'; }
-    h += '<div class="mi-3">' + cel(MESES_L[mesN], iM ? iM.r : rM, rM) + cel(y, iA ? iA.r : rA, rA) + cel('Últimos 12 meses', i12 ? i12.r : r12, r12) + '</div>';
-    h += '<p class="expl" style="margin-top:6px;text-align:center">Rentabilidad sobre lo invertido, comparable con Banchile' + (iA ? ' · Ganado en ' + y + ': ' + clpS(iA.gan) : '') + '</p>';
+    function cel(t, r, tw, fa) {
+      var sub = 'TWR ' + pp(tw);
+      if (real) { var ua = ufEn(fa), uz = ufEn(fin); if (ua > 0 && uz > 0) { var inf = (uz / ua - 1) * 100; r = ((1 + r / 100) / (1 + inf / 100) - 1) * 100; sub = 'UF ' + pp(inf); } }
+      return '<div><span>' + t + '</span><b class="num ' + (r >= 0 ? 'up' : 'dn') + '">' + (r >= 0 ? '▲ ' : '▼ ') + fmtPct(Math.abs(r)) + '</b><small style="display:block;font-size:10.5px;color:var(--mut2);margin-top:2px">' + sub + '</small></div>'; }
+    h += '<div class="mi-uf"><div class="seg" role="group" aria-label="Pesos o UF"><button type="button" data-miuf="0" class="' + (S.miUF ? '' : 'on') + '">Pesos</button><button type="button" data-miuf="1" class="' + (S.miUF ? 'on' : '') + '">Real (UF)</button></div></div>';
+    h += '<div class="mi-3">' + cel(MESES_L[mesN], iM ? iM.r : rM, rM, finMes(hoy.slice(0, 8) + '01')) + cel(y, iA ? iA.r : rA, rA, (+y - 1) + '-12-31') + cel('Últimos 12 meses', i12 ? i12.r : r12, r12, (+y - 1) + fin.slice(4)) + '</div>';
+    h += '<p class="expl" style="margin-top:6px;text-align:center">' + (real ? 'Rentabilidad real: descontada la inflación (lo que subió la UF)' : 'Rentabilidad sobre lo invertido, comparable con Banchile' + (iA ? ' · Ganado en ' + y + ': ' + clpS(iA.gan) : '')) + '</p>';
   }
-  h += '<div style="margin-top:10px">' + htmlNota('Rentabilidad ponderada por tiempo', 'Cómo se calcula', '<p>Cifra grande: rentabilidad sobre lo invertido (Dietz modificado). Es la ganancia en pesos (precio + dividendos + ventas, menos comisiones) dividida por la plata promedio que tuviste invertida en el período. Se compara con la cartola de Banchile.</p><p>Cifra chica (TWR): rentabilidad ponderada por tiempo. Le da el mismo peso a cada día, aunque hubiera poca plata invertida, como en enero de 2026, antes del crédito.</p><p>Puede diferir de Banchile porque Banchile no descuenta comisiones y también mide la caja.</p>' + (avisoHistTxt() ? '<p>' + avisoHistTxt() + '</p>' : '')) + '</div></div>';
+  h += '<div style="margin-top:10px">' + htmlNota('Rentabilidad ponderada por tiempo', 'Cómo se calcula', '<p>Cifra grande: rentabilidad sobre lo invertido (Dietz modificado). Es la ganancia en pesos (precio + dividendos + ventas, menos comisiones) dividida por la plata promedio que tuviste invertida en el período. Se compara con la cartola de Banchile.</p><p>Cifra chica (TWR): rentabilidad ponderada por tiempo. Le da el mismo peso a cada día, aunque hubiera poca plata invertida, como en enero de 2026, antes del crédito.</p><p>Puede diferir de Banchile porque Banchile no descuenta comisiones y también mide la caja.</p><p><b>Real (UF):</b> la rentabilidad se divide por lo que subió la UF en el mismo período: (1 + rentabilidad) ÷ (1 + variación UF) − 1. Así ves si le ganaste a la inflación. UF oficial del Banco Central (mindicador.cl).</p>' + (avisoHistTxt() ? '<p>' + avisoHistTxt() + '</p>' : '')) + '</div></div>';
   return h;
 }
 /* ============================================================
@@ -4182,6 +4196,29 @@ var IND_MER = [
   { id: 'cobre', y: 'HG=F', n: 'Cobre', u: 'US$/lb', usd: 1, mas: 1 }, { id: 'bitcoin', y: 'BTC-USD', n: 'Bitcoin', usd: 1, mas: 1 }
 ];
 var IND = { of: {}, me: {}, ts: 0, chk: 0, chkMas: 0, enCurso: false, prev: {}, fallas: 0, act: '' };
+/* Historia de la UF (2 años) para la rentabilidad real. */
+function ufEn(f) {
+  var H = IND.ufH; f = String(f || '').slice(0, 10);
+  if (!H || !H.t || !H.t.length || !f) return 0;
+  var lo = 0, hi = H.t.length - 1;
+  if (f < H.t[0]) return 0;
+  while (lo < hi) { var m = (lo + hi + 1) >> 1; if (H.t[m] <= f) lo = m; else hi = m - 1; }
+  return H.c[lo];
+}
+function indUfHist() {
+  if (IND.ufPid) return; IND.ufPid = true;
+  var y = new Date().getFullYear();
+  function anio(a) {
+    var u = 'https://mindicador.cl/api/uf/' + a;
+    return getJSON(u, 9000).catch(function () { return getJSON(PROXIES[0](u), 9000); }).then(function (d) { return d.serie || []; }, function () { return []; });
+  }
+  Promise.all([anio(y - 1), anio(y)]).then(function (rs) {
+    var m = {}; rs[0].concat(rs[1]).forEach(function (x) { if (x.valor > 0) m[String(x.fecha).slice(0, 10)] = x.valor; });
+    var t = Object.keys(m).sort();
+    if (t.length > 30) { IND.ufH = { t: t, c: t.map(function (k) { return m[k]; }) }; if (S.miUF) { var y0 = window.scrollY; render(); window.scrollTo(0, y0); } }
+    IND.ufPid = false;
+  });
+}
 function indDivisasAbiertas() {
   var d = new Date(), w = d.getUTCDay(), h = d.getUTCHours();
   return !(w === 6 || (w === 0 && h < 22) || (w === 5 && h >= 22));
@@ -4204,6 +4241,8 @@ function yahooSimbolo(sym) {
 function indCargar() {
   getJSON(IND_URL + '?t=' + Date.now(), 8000).catch(function () { return null; }).then(function (j) {
     if (j && j.oficial) IND.of = j.oficial;
+    if (j && j.ufHist && j.ufHist.t && j.ufHist.t.length > 30) { var nueva = !IND.ufH; IND.ufH = j.ufHist; if (nueva && S.miUF) { var y0 = window.scrollY; render(); window.scrollTo(0, y0); } }
+    else if (S.miUF) indUfHist();
     if (j && j.mercado) for (var k in j.mercado) if (!IND.me[k] || !IND.me[k].vivo) IND.me[k] = j.mercado[k];
     if (j && j.actualizado) IND.act = j.actualizado;
     var uf = IND.of.uf, hoy = new Date(Date.now() - 4 * 3600000).toISOString().slice(0, 10);
@@ -4302,6 +4341,7 @@ function htmlInd() { return '<div class="w ind" id="ind">' + htmlIndIn(false) + 
 var estatico = document.getElementById('estatico');
 if (estatico && estatico.parentNode) estatico.parentNode.removeChild(estatico);
 cargar();
+try { S.miUF = localStorage.getItem('cartera_miuf') === '1'; } catch (e) {}
 if (avanzarCredito() || S.migrado) guardar();
 render();
 if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias(); setTimeout(vivoTick, 1500); vivoProgramar(); indCargar(); setTimeout(function () { indTick(true); }, 2500); indProgramar(); }
