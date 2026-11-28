@@ -116,6 +116,18 @@ rep("    S.estudio = d.estudio || [];\n", "    S.estudio = d.estudio || [];\n   
 rep("confirm('Restaurar los datos maestros al 26/11/2026? Se pierde lo editado.')", "confirm('¿Borrar toda tu cartera de este teléfono?')")
 rep("      S.rotaciones = clon(MAESTRO.rotaciones); S.decisiones = [];\n", "      S.rotaciones = []; S.decisiones = []; S.dividendos = []; S.operaciones = []; S.hist = {}; S.cartolaDiff = []; S.cartolaMsg = '';\n")
 
+# 11) Independiente de la cuenta del dueño: en el APK todo se pide directo desde el teléfono
+rep("    for (i = 0; i < tks.length; i++) if (viejo || !q[tks[i]]) pedir.push(tks[i]);",
+    "    for (i = 0; i < tks.length; i++) if (!q[tks[i]] || (tks[i].charAt(0) !== '^' && (viejo || window.Capacitor))) pedir.push(tks[i]);")
+rep("  if (tk === '^IPSA') return Promise.reject(new Error('IPSA viene de precios.json'));",
+    "  if (tk === '^IPSA' && !window.Capacitor) return Promise.reject(new Error('IPSA viene de precios.json'));")
+rep("    NOT.items = j.items || []; NOT.usdclp = num(j.usdclp);", "    NOT.items = (j.items || []).concat(NOT.dir || []); NOT.usdclp = num(j.usdclp);")
+rep("    calcCache = null; render();\n  }, function () { NOT.estado = 'No pude cargar las noticias ahora. Reintenta más tarde.'; if (S.tab === 'noticias') render(); });",
+    "    calcCache = null; render(); noticiasDirectas();\n  }, function () { NOT.estado = ''; noticiasDirectas(); if (S.tab === 'noticias') render(); });")
+rep("'. Se revisa la CMF y la prensa cada 2 horas.'", "'. Hechos CMF y prensa; las noticias de tus acciones se buscan al abrir la app.'")
+rep("  h = htmlAgregar() + h;", "  h = htmlAgregar() + htmlPegar() + h;")
+rep("comparable con Banchile", "comparable con tu cartola")
+
 EXTRA = (AQUI / 'extra.js').read_text(encoding='utf-8')
 rep("\ncargar();\n", "\n" + EXTRA + "\ncargar();\nif (String(S.cfg.hoy) < hoyLocal()) S.cfg.hoy = hoyLocal();\n")
 
