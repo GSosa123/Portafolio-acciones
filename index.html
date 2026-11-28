@@ -530,6 +530,13 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .est-f input,.est-f select{width:100%;min-width:0;box-sizing:border-box}
 .est-f label{font-size:11px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;gap:4px}
 .est-f select{min-height:46px;padding:0 10px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--tx);font-size:15px;font-weight:700;-webkit-appearance:none;appearance:none}
+/* Fondo vivo: lienzo fijo detrás de todo; tarjetas levemente translúcidas para que se intuya */
+body{position:relative;z-index:0}
+#fondoVivo{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 35%,#000 85%,rgba(0,0,0,.6));mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 35%,#000 85%,rgba(0,0,0,.6))}
+.card,.pos,.cell,.item{background:rgba(19,19,19,.70)}
+.w{background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(180deg,rgba(22,22,22,.66),rgba(16,16,16,.74))}
+:root[data-tema="claro"] .card,:root[data-tema="claro"] .pos,:root[data-tema="claro"] .cell,:root[data-tema="claro"] .item{background:rgba(255,253,248,.86)}
+:root[data-tema="claro"] .w{background:linear-gradient(180deg,rgba(255,253,248,.86),rgba(251,246,236,.9));background-image:none}
 </style>
 <script>
 /* Si hay una versión nueva publicada, la app se recarga sola (evita la caché del iPhone). */
@@ -3665,6 +3672,9 @@ function renderAjustes() {
     ['limPerdida', 'Límite pérdida cartera $', 'number'], ['limVaR', 'Límite VaR mensual $', 'number'],
     ['limDD', 'Límite caída desde máximo %', 'number'], ['ltvMax', 'Máx deuda / cartera %', 'number']
   ];
+  var fm = window.fondoModo ? fondoModo() : 'dorado';
+  h += '<div class="sec"><div class="lbl">Fondo animado</div><div class="seg">' +
+    [['dorado', 'Dorado'], ['azul', 'Azul'], ['apagado', 'Apagado']].map(function (o) { return '<button type="button" data-fondo="' + o[0] + '"' + (fm === o[0] ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div></div>';
   h += '<div class="sec"><div class="lbl">Parámetros financieros</div><div class="fr">';
   for (i = 0; i < campos.length; i++) {
     h += '<label>' + campos[i][1] + '<input type="' + campos[i][2] + '" step="any" inputmode="decimal" data-k="cfg.' + campos[i][0] + '" value="' + esc(cfg[campos[i][0]]) + '"></label>';
@@ -4508,6 +4518,154 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
   });
 })();
 
+</script>
+<canvas id="fondoVivo" aria-hidden="true"></canvas>
+<script>
+/* Fondo vivo: onda de partículas y gráficos difuminados que "respiran" suave (estilo panel financiero).
+   Dibujado en código, a baja resolución y máx. 30 cuadros/s. Se pausa fuera de pantalla y queda quieto con "reducir movimiento". */
+(function () {
+  var cv = document.getElementById('fondoVivo'); if (!cv || !cv.getContext) return;
+  var cx = cv.getContext('2d'), root = document.documentElement;
+  var mqQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var PAL = {
+    dorado: { o: [233, 185, 73], s: [255, 222, 150], c: [140, 104, 40], k: 1 },
+    azul:   { o: [64, 160, 255], s: [150, 215, 255], c: [30, 80, 150], k: 1 }
+  };
+  function modo() { try { return localStorage.getItem('cartera_fondo') || 'dorado'; } catch (e) { return 'dorado'; } }
+  var W = 0, H = 0, ES = 1, strip = null, raf = 0, t0 = 0, last = 0, corre = false;
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')'; }
+
+  /* Franja de velas + línea de precio, pre-dibujada a baja resolución (se ve difuminada al escalar). */
+  function hacerStrip(p) {
+    var sw = 900, sh = 160, q = document.createElement('canvas'); q.width = sw; q.height = sh;
+    var g = q.getContext('2d'), v = 90, i, seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var pts = [];
+    for (i = 0; i < 90; i++) {
+      var o = v, c = v + (rnd() - 0.47) * 14; if (i > 80) c += ((pts[0] ? pts[0].o : 90) - c) * 0.25; /* empalma con el inicio */
+      var hi = Math.max(o, c) + rnd() * 8, lo = Math.min(o, c) - rnd() * 8;
+      pts.push({ o: o, c: c, hi: hi, lo: lo }); v = Math.max(30, Math.min(140, c));
+    }
+    var step = sw / pts.length;
+    g.lineCap = 'round';
+    for (i = 0; i < pts.length; i++) {
+      var x = i * step + step / 2, d = pts[i];
+      g.strokeStyle = rgba(p.o, 0.55); g.lineWidth = 1;
+      g.beginPath(); g.moveTo(x, sh - d.hi); g.lineTo(x, sh - d.lo); g.stroke();
+      g.fillStyle = rgba(d.c >= d.o ? p.s : p.c, d.c >= d.o ? 0.55 : 0.75);
+      var y1 = sh - Math.max(d.o, d.c), hh = Math.max(2, Math.abs(d.c - d.o));
+      g.fillRect(x - step * 0.3, y1, step * 0.6, hh);
+    }
+    g.strokeStyle = rgba(p.s, 0.7); g.lineWidth = 1.5; g.beginPath();
+    for (i = 0; i < pts.length; i++) { var xx = i * step + step / 2, yy = sh - (pts[i].c + 18); if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); }
+    g.stroke();
+    return q;
+  }
+
+  function medir() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ES = dpr > 1 ? 0.75 : 1; /* resolución reducida: más suave y liviano */
+    W = Math.round(window.innerWidth * ES); H = Math.round(window.innerHeight * ES);
+    cv.width = W; cv.height = H;
+  }
+
+  function cuadro(t) {
+    var p = PAL[modo()] || PAL.dorado, claro = root.getAttribute('data-tema') === 'claro';
+    var A = claro ? 0.55 : 1;                 /* en modo día, más tenue */
+    cx.clearRect(0, 0, W, H);
+    cx.globalCompositeOperation = claro ? 'source-over' : 'lighter';
+    var s = t / 1000;
+    /* "Respiración" tipo Siri: amplitud que pulsa suave y nunca se detiene */
+    var resp = 0.72 + 0.18 * Math.sin(s * 1.15) + 0.10 * Math.sin(s * 2.7 + 1.3);
+
+    /* 1) Velas lejanas, difuminadas, deslizándose lento */
+    if (strip) {
+      var sh = H * 0.22, sw = sh * (strip.width / strip.height), off = (s * 6 * ES) % sw, y0 = H * 0.16;
+      cx.globalAlpha = 0.22 * A;
+      for (var x = -off; x < W; x += sw) cx.drawImage(strip, x, y0, sw, sh);
+      cx.globalAlpha = 0.08 * A;
+      for (x = -((s * 11 * ES) % (sw * 1.6)); x < W; x += sw * 1.6) cx.drawImage(strip, x, y0 + sh * 0.25, sw * 1.6, sh * 1.3);
+      cx.globalAlpha = 1;
+    }
+
+    /* 2) Superficie de partículas en perspectiva real (suelo ondulado que se pierde en el horizonte) */
+    var horiz = H * 0.40, f = Math.max(W, H * 0.6) * 0.75, cxm = W / 2, camH = 1.35, DX = 0.12;
+    var cimas = [];
+    for (var z = 14; z >= 0.9; z -= (z > 4 ? 0.26 : 0.16)) {
+      var lejos = (z - 0.9) / 13.1, near = 1 - lejos, brillo = 0.35 + 0.65 * Math.exp(-Math.pow((z - 5.5) / 4.5, 2));
+      var xmax = (W / 2) * z / f + DX, i0 = Math.floor(-xmax / DX), i1 = Math.ceil(xmax / DX);
+      var sz = Math.max(0.9, 3.2 / z) * ES;
+      for (var c = i0; c <= i1; c++) {
+        var xw = c * DX;
+        var yv = Math.sin(xw * 0.5 + s * 0.7 + z * 0.22) * 0.34 + Math.sin(xw * 0.19 - s * 0.45 + z * 0.31) * 0.46 + Math.cos(xw * 0.9 + z * 0.15 + s * 1.2) * 0.07;
+        yv *= resp;
+        var px = cxm + xw * f / z, py = horiz + (camH - yv) * f / z;
+        if (py > H + 4) continue;
+        var lum = Math.max(0, Math.min(1, (yv + 0.7) / 1.5));
+        var a = (0.10 + 0.55 * brillo) * (0.25 + 0.75 * lum) * A;
+        cx.fillStyle = rgba(lum > 0.74 ? p.s : p.o, Math.min(0.75, a));
+        cx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
+        if (lum > 0.85 && ((c * 7 + Math.round(z * 10) * 3) % 23 === 0) && z > 3) cimas.push([px, py, z, c + z]);
+      }
+    }
+
+    /* 3) Líneas de onda brillantes que vibran (la "voz"), sobre el horizonte */
+    for (var k = 0; k < 3; k++) {
+      cx.beginPath();
+      var amp = H * (0.03 + k * 0.012) * resp, fase = s * (0.9 + k * 0.35) + k * 2.1, base = horiz + H * (0.07 + k * 0.035);
+      for (var xx = 0; xx <= W; xx += 5 * ES) {
+        var nx = xx / W, env = 0.35 + 0.65 * Math.sin(Math.PI * nx);
+        var yy = base - (Math.sin(nx * 5 + fase) * 0.6 + Math.sin(nx * 11 - fase * 1.4) * 0.25) * amp * env;
+        if (xx) cx.lineTo(xx, yy); else cx.moveTo(xx, yy);
+      }
+      cx.strokeStyle = rgba(k === 0 ? p.s : p.o, (k === 0 ? 0.30 : 0.15) * A);
+      cx.lineWidth = (k === 0 ? 1.5 : 1) * ES;
+      cx.stroke();
+    }
+
+    /* 4) Barras de luz finas que nacen de las cimas de la onda y laten */
+    for (var b = 0; b < cimas.length && b < 18; b++) {
+      var q = cimas[b], ph = 0.5 + 0.5 * Math.sin(s * 1.3 + q[3]);
+      var bh = (H * 0.5 / q[2]) * (0.4 + 0.6 * ph);
+      var gr = cx.createLinearGradient(0, q[1] - bh, 0, q[1]);
+      gr.addColorStop(0, rgba(p.s, 0)); gr.addColorStop(1, rgba(p.s, 0.35 * A * ph));
+      cx.fillStyle = gr; cx.fillRect(q[0], q[1] - bh, 1.2 * ES, bh);
+    }
+    cx.globalCompositeOperation = 'source-over';
+  }
+
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    if (now - last < 33) return;  /* ~30 cuadros/s */
+    last = now; cuadro(now - t0);
+  }
+  function quieto() { return mqQ && mqQ.matches; }
+  function arrancar() {
+    cancelAnimationFrame(raf); raf = 0; corre = false;
+    var m = modo(); cv.style.display = m === 'apagado' ? 'none' : '';
+    if (m === 'apagado') return;
+    strip = hacerStrip(PAL[m] || PAL.dorado);
+    if (quieto() || document.visibilityState === 'hidden') { cuadro(4000); return; }
+    corre = true; raf = requestAnimationFrame(loop);
+  }
+  window.ponerFondo = function (m) {
+    try { localStorage.setItem('cartera_fondo', m); } catch (e) {}
+    var bs = document.querySelectorAll('[data-fondo]');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-fondo') === m);
+    arrancar();
+  };
+  window.fondoModo = modo;
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-fondo]') : null;
+    if (b) ponerFondo(b.getAttribute('data-fondo'));
+  });
+  var rt = 0;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { medir(); arrancar(); }, 150); });
+  document.addEventListener('visibilitychange', arrancar);
+  if (mqQ) { if (mqQ.addEventListener) mqQ.addEventListener('change', arrancar); else if (mqQ.addListener) mqQ.addListener(arrancar); }
+  if (window.MutationObserver) new MutationObserver(function () { if (!corre) arrancar(); }).observe(root, { attributes: true, attributeFilter: ['data-tema'] });
+  t0 = performance.now(); medir(); arrancar();
+})();
 </script>
 </body>
 </html>
