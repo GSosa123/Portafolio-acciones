@@ -1,0 +1,54 @@
+name: APK para amigos
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["amigos/**", "index.html", ".github/workflows/apk-amigos.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: amigos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Versión limpia (sin datos personales)
+        run: python3 build.py
+      - name: Dependencias
+        run: |
+          npm install --no-audit --no-fund
+          cp node_modules/pdfjs-dist/build/pdf.min.js node_modules/pdfjs-dist/build/pdf.worker.min.js www/
+      - name: Proyecto Android
+        run: |
+          npx cap add android
+          npx @capacitor/assets generate --android --iconBackgroundColor '#080808' --iconBackgroundColorDark '#080808' --splashBackgroundColor '#080808' --splashBackgroundColorDark '#080808'
+          npx cap sync android
+      - name: Compilar APK
+        run: |
+          cd android
+          ./gradlew assembleDebug --no-daemon -q
+          cp app/build/outputs/apk/debug/app-debug.apk ../MiCartera.apk
+          ls -la ../MiCartera.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MiCartera-apk
+          path: amigos/MiCartera.apk
+      - name: Guardar APK en la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add -f MiCartera.apk
+          git commit -m "APK para amigos (${GITHUB_SHA::7})" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}
