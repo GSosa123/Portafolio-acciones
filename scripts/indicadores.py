@@ -83,15 +83,27 @@ def main():
             if c in previo.get("mercado", {}):
                 me[c] = previo["mercado"][c]
         time.sleep(0.5)
+    uh = previo.get("ufHist")
+    try:  # historia de la UF (año anterior y actual) para la rentabilidad real
+        a = datetime.now(timezone.utc).year
+        m = {}
+        for y in (a - 1, a):
+            m.update(dict(serie("https://mindicador.cl/api/uf", str(y))))
+            time.sleep(0.5)
+        if len(m) > 30:
+            t = sorted(m)
+            uh = {"t": t, "c": [m[k] for k in t]}
+    except Exception as e:  # noqa: BLE001
+        err.append(f"ufHist: {e}")
     if not of and not me:
         print("Sin datos:", *err, sep="\n", file=sys.stderr)
         return 1
-    if of == previo.get("oficial") and me == previo.get("mercado"):
+    if of == previo.get("oficial") and me == previo.get("mercado") and uh == previo.get("ufHist"):
         print("Sin cambios.")
         return 0
     ruta.write_text(json.dumps({
         "actualizado": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "oficial": of, "mercado": me,
+        "oficial": of, "mercado": me, "ufHist": uh,
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(of)} oficiales, {len(me)} de mercado.", *err, sep="\n")
     return 0
