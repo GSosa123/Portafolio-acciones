@@ -507,6 +507,18 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 :root[data-tema="claro"] #barra{background:rgba(248,250,252,.92)}
 :root[data-tema="claro"] #barra button.on{color:var(--brand)}
 @media(min-width:900px){#barra{left:50%;right:auto;transform:translateX(-50%);width:520px;bottom:14px;border:1px solid var(--line);border-radius:22px;padding:6px}}
+/* Barra flotante de vidrio líquido: cápsula con burbuja que se desliza a la pestaña activa (--i) */
+#barra{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));padding:6px;border-radius:32px;border:1px solid rgba(255,255,255,.13);background:rgba(16,22,32,.82);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);box-shadow:0 14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 16px color-mix(in srgb,var(--acc) 6%,transparent)}
+#barra::before{content:'';position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);transform:translateX(calc(var(--i,0)*100%));border-radius:26px;background:linear-gradient(180deg,color-mix(in srgb,var(--brand2) 30%,transparent),color-mix(in srgb,var(--acc) 10%,transparent));border:1px solid color-mix(in srgb,var(--brand2) 38%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--acc) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .5s cubic-bezier(.3,1.35,.5,1);pointer-events:none}
+#barra button{position:relative;z-index:1;min-height:54px;color:rgba(235,237,239,.55);-webkit-tap-highlight-color:transparent}
+#barra button svg *{stroke-width:1.6}
+#barra button.on{color:#eef4ff;text-shadow:0 0 10px color-mix(in srgb,var(--brand2) 60%,transparent)}
+:root[data-tema="claro"] #barra{background:rgba(250,251,253,.84);border-color:rgba(25,35,47,.10);box-shadow:0 12px 30px rgba(36,48,64,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+:root[data-tema="claro"] #barra button{color:rgba(22,24,27,.5)}
+:root[data-tema="claro"] #barra button.on{color:var(--brand);text-shadow:none}
+:root[data-tema="claro"] #barra::before{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 16%,transparent),color-mix(in srgb,var(--brand) 6%,transparent));border-color:color-mix(in srgb,var(--brand) 28%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--brand) 18%,transparent),inset 0 1px 0 rgba(255,255,255,.8)}
+@media(min-width:900px){#barra{left:50%;right:auto;width:520px;bottom:14px;border-radius:32px}}
+@media(prefers-reduced-motion:reduce){#barra::before{transition:none}}
 
 .emp{border-left:6px solid var(--tc)!important;margin-top:14px;padding-top:0!important;overflow:hidden}
 .emp-hd{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 -16px 4px -16px;padding:14px 16px;background:color-mix(in srgb,var(--tc) 20%,transparent);border-bottom:1px solid color-mix(in srgb,var(--tc) 45%,transparent)}
@@ -3774,6 +3786,7 @@ function render() {
     bb += '<button type="button" class="' + (sx === sc ? 'on' : '') + '" data-tab="' + (SECC_ULT[sx.id] || sx.tabs[0]) + '">' + sx.ic + '<span>' + sx.label + '</span></button>';
   }
   document.getElementById('barra').innerHTML = bb;
+  (function () { var bs = document.querySelectorAll('#barra button'); for (var j = 0; j < bs.length; j++) if (bs[j].classList.contains('on')) document.getElementById('barra').style.setProperty('--i', j); })();
   var gr = document.getElementById('bGear'); if (gr) gr.classList.toggle('on', sc.id === 'ajustes');
   for (i = 0; i < TABS.length; i++) {
     document.getElementById('p-' + TABS[i].id).className = 'pane' + (S.tab === TABS[i].id ? ' on' : '');
