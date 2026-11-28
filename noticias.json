@@ -1,7 +1,27 @@
 {
- "actualizado": "2026-11-28 00:17",
+ "actualizado": "2026-11-28 15:53",
  "usdclp": 1029.6,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "Publimicro",
+   "tipo": "Noticia",
+   "fecha": "2026-11-28",
+   "titulo": "Quiñenco aumenta sus ganancias a $580 mil millones impulsado por Banco de Chile y Enex - Publimicro",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUWExNDB3YU94Ui1vOE5TVm1aQi0tUTBibHVCMV85UExqSjZPZEk0R2trT1RiVk51dlQzQlFBT0hNTHR5WkpaNzV0U2V3WmtVb0NCSGgyLUc4ODBBRDBBZ3o5YmM0ZHRqZ2JlaF9aMG51U0RCSk1GWF9zMEZFQ3dWeEV0R1VERkQwSmRnME81VnhtU2pIaTBLM04tcEVmYlhKZVFDMVVBd05VVTlm?oc=5",
+   "importante": true,
+   "id": "CHILE|Publimicro|quiñencoaumentasusgananciasa580milmillonesimpulsadoporbancodechileyenexpublimicr"
+  },
+  {
+   "ticker": "SCHWAGER",
+   "fuente": "ADN Radio",
+   "tipo": "Noticia",
+   "fecha": "2026-11-28",
+   "titulo": "Partidos del fútbol chileno hoy 28 de noviembre: ¿qué duelos se juegan y dónde ver en vivo, por TV y online? - ADN Radio",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMWZQY045bmpiZTNqXzg1cFFacWxYU01ydTJFMl9STHJNSVY2U3ZMb2NEVFIyX1NLVVZMcWdEWXpGdzZIeXl5RlpxMjY3bmo0TWFLQVZ6YVBhS2MtU0hUVzlCbm1kMWtIdmFwMjhWdEc3RWZYZVJBU0ZLcU9NSml3VndfV2l2NjZNc0xKQ1ZlSXdaMXdOenVzUnB5WWZRZGx6T1gyaWx3RThXOVZJME5HMDFGd2s4T0JGbXM3a1lDTFl5OVlnYzNDNG14ZDNMTFltaXRzQjlMc9IB6wFBVV95cUxQZVFKemdfdzRzT1VFLVZHeHpWdWI0cFRia3ZPUVBPamlNMDR5aGhhUlRTSlVOcVZDXzRuMXZrdUpPU1E5MTAydGVfWXhDRkx6ODRuS25Fb3dGMHVWM2s2d3RxdDF2TlQycXdRMExmQ0J2dzNHUFA2QkcwYlJjSnVhMWFfZGc0TmdFMFZNLTk2YXVGR0JxRTBMRVBPclR0Z3V6NWxhOW5VRDdrWmU1M05VSDV6OTM1RjlXejhMLXNJZElaZkNEUTZjbkFVcXBnempxY3BNV2h4U1lfN3hTVmtjWDJRUkdlQ200QnVr?oc=5",
+   "importante": false,
+   "id": "SCHWAGER|ADN Radio|partidosdelfútbolchilenohoy28denoviembrequéduelossejueganydóndeverenvivoportvyon"
+  },
   {
    "ticker": "COLBUN",
    "fuente": "Sabes.cl",
@@ -303,6 +323,16 @@
    "id": "LTM|Aviacionline|conociendoelinteriordelosembraerdelatamairlinesaviacionline"
   },
   {
+   "ticker": "SCHWAGER",
+   "fuente": "Primera B Chile",
+   "tipo": "Noticia",
+   "fecha": "2026-11-26",
+   "titulo": "Programación: así se jugará la fecha 14 de las liguillas de la Segunda División - Primera B Chile",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNc0RvOGJxd3dxU3FHNm4tLUN6MzhoM1hqWFY0eDFveHY0MUxBS2toVm5PZ0hRUzR3dVZkWHVWaExjUGdpWEg0SnJyLXVmRHluUVoyeE5xMDhoWm90NzVCdFBMX0F1QnJNNkZmekVSdGxGWm8wTlJlZ0hLN0hTVjNIRlZlRUR0NmttdVFROGtEM2ZlaWZsYXNmblJ2a1Z5Nm9zNUJFTXdlWQ?oc=5",
+   "importante": false,
+   "id": "SCHWAGER|Primera B Chile|programaciónasísejugarálafecha14delasliguillasdelasegundadivisiónprimerabchile"
+  },
+  {
    "ticker": "ANDINA-B",
    "fuente": "CMF",
    "tipo": "Hecho esencial",
@@ -439,6 +469,16 @@
    "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQZ2tjSG9Ld0s3eW5mTmcwNjFuTEFUSW0xdllNTmljZl9ucEhYZEFBRjAzV2FQcUt1akNjdExUcjZkVUZyNnpidmk3ZE1yTG1CenM1ZHJMMkp1MHJKN3NJeS03UXE5bGt5eHZjNThDOGNBRjQ3QWlNNTFBa2xqWFkwczBldTNzbUV5b2tWWG0xY1M1VzBib2M2d0NsRTZYT1pscEM1ZC1qUXRwOVk1T19yZElqSDUtbWdGQ3I1b1ZNU3JQaW9OdEpNMjZQTlNpOU9HWXpBN1gwQ2o4UXh4S1RoLUMtWU9KMjRLLTlLNVNHWUZNLTNyS1d2cWVxRFZ1OWk5eVo2Y25IMVIxYk9OVjZqNUw1UWRTU29EX084MWZHRFZqR2c?oc=5",
    "importante": false,
    "id": "LTM|Aviacionline|latamairlinespresentalatripulacióndesuhistóricoprimervueloconunembraeraviacionli"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "FinteChile",
+   "tipo": "Noticia",
+   "fecha": "2026-11-25",
+   "titulo": "Koywe: cómo la fintech chilena se mete en el negocio donde los bancos mueven la plata del mundo - FinteChile",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNeHI0Q09wZ0RNV28xZ3hiZzdDSTBiejFIZVN1S0VETFh5YnotYW5qQkIySmQ1UWpXc1FzSkRXNFFYbk5WRlJ6Yk43TWJkNjBlVTBEeXhrLUJxNFBTOTZseGNta3BFZEJyX0VabktLQlY2Ry1nUFB2QnFQSGFkcndjRHFwV2lvSkZlbVdrQ05SUXlnSFRHUHRHeHFwYmx0WHNBd1RLT0NScGUwTUdDWFVMZnVoT2ZIMjdYVU92NkZCdUtFUElpYU5Bd1hB?oc=5",
+   "importante": false,
+   "id": "CHILE|FinteChile|koywecómolafintechchilenasemeteenelnegociodondelosbancosmuevenlaplatadelmundofin"
   },
   {
    "ticker": "ANDINA-B",
@@ -649,6 +689,26 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMUwtSGxnYjZBNVFvM1VnNTRTT2lFT3ZfQW5jVWljRlJ5ZFRjWkdVTll2Wm53bE11V0tRdWR3TkhEckY0SXA1WHJpc1RzWXFrV2xHUlZJOVNMcUN6M25WQUliX3ctaHAyaW4waUN5bWhUbm9yNmtPZVg4OXc1SS1TZkFPUzE3WXljcm0tby13WHFUN09QWXJIWjJoUUd6TkJhSVdHNTNSYmFmRVRsTDRDMHR4MFRRZDN4bUNsOXQ3RThLZTQ?oc=5",
    "importante": false,
    "id": "CHILE|DUPLOS.CL|faithnomoreabresupreventaenchilepreciosydescuentobancarioduploscl"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Revista Electricidad",
+   "tipo": "Noticia",
+   "fecha": "2026-11-23",
+   "titulo": "Colbún firma contratos para abastecer con energía renovable a Grupo Falabella y Mallplaza - Revista Electricidad",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWnB1amxGZm5yNExLM0N3TzUtQy1PQ2F3LWtCWkd5Q216cEtaa0NTZVlFY0I5U1RGSGpoSXZwRVlFbXhzZkpod2RhLXU3ZUpMTVFrVjJ1Q3V1bU5iTzZIZlpMa2R2OEkzbmpjQi05VmtoRHdOcmJGODIyeTl0NW5Vd05KSmN3elRnSlRsVWhXY1VEbkd3emlWRHhuZlhlN3lLZFVMQW1oUklRNF93SnE4R3ROazA2Zw?oc=5",
+   "importante": true,
+   "id": "COLBUN|Revista Electricidad|colbúnfirmacontratosparaabastecerconenergíarenovableagrupofalabellaymallplazarev"
+  },
+  {
+   "ticker": "SCHWAGER",
+   "fuente": "TVN",
+   "tipo": "Noticia",
+   "fecha": "2026-11-23",
+   "titulo": "\"Desvinculado de sus funciones\": sorpresivo despido a dos fechas del término del Campeonato Nacional - TVN",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQllUTml5QlR0R2xVWVdWYl8yZHhzQkQzejZzNE1wOXRUSVNyM3JVVjNld1p0b29HSHBBeWIyRmdBR2dacVNLeFFmaGVWRkhLcWZMakotMEk2a3hDdUVyMUNrS1lFLWdFV1NCVW5UOWVjWXZ0Q3BCOEtuajNCdzdVNnJXUFhoOWtCTUcybnRrbWViQU1xNnBQNVRodzlwaS1ackViYWhWQWtsOHBURmhtNFhqZjY1end4dDJ3d1RWc0NSM0NPM1HSAcsBQVVfeXFMT0lxOU9wZzBoY1AxSnVUX3FlV0VDN3hUdlZVM3VDTHNQT0JxXzBnRlFNQkFLMXc2b1NvZWtqWGdrUXpRSWZPQm9nYV9ROGxzeGtJWDgxejd4b29aWENvaUJ4bG10ZkR6Y0ttWWNWODFxRnN6RVlFMXJoN3cwQXhqVkFLeDFjbEFiRzB6X0gyak5sam5OMDVTdXE0eGFvdnkwOTlQcC1uYmZqeEh0SzZDLXVnbmxvbU9iSXFFNHRpbnlwcS1GRmxqUXU0RTg?oc=5",
+   "importante": false,
+   "id": "SCHWAGER|TVN|desvinculadodesusfuncionessorpresivodespidoadosfechasdeltérminodelcampeonatonaci"
   },
   {
    "ticker": "COLBUN",
