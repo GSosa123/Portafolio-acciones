@@ -4573,10 +4573,10 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
   var dedo = { x: 0, y: 0, tx: 0, ty: 0, g: 0, on: false, t: 0 };
   function pozo(x, y) {
     if (dedo.g < 0.01) return null;
-    var dx = dedo.x - x, dy = dedo.y - y, Rr = Math.min(W, H) * 0.32, d2 = dx * dx + dy * dy;
+    var dx = dedo.x - x, dy = dedo.y - y, Rr = Math.min(W, H) * 0.45, d2 = dx * dx + dy * dy;
     var k = dedo.g * Math.exp(-d2 / (Rr * Rr));
     if (k < 0.003) return null;
-    return [dx * 0.38 * k, dy * 0.38 * k + Rr * 0.22 * k, k];
+    return [dx * 0.55 * k, dy * 0.55 * k + Rr * 0.45 * k, k];
   }
   function cuadro(t) {
     dedo.x += (dedo.tx - dedo.x) * 0.25; dedo.y += (dedo.ty - dedo.y) * 0.25;
@@ -4614,7 +4614,7 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
         var px = cxm + xw * f / z, py = horiz + (camH - yv) * f / z;
         var w = pozo(px, py); if (w) { px += w[0]; py += w[1]; }
         if (py > H + 4) continue;
-        var lum = Math.max(0, Math.min(1, (yv + 0.7) / 1.5 + (w ? w[2] * 0.6 : 0)));
+        var lum = Math.max(0, Math.min(1, (yv + 0.7) / 1.5 + (w ? w[2] * 1.1 : 0)));
         var a = (0.10 + 0.55 * brillo) * (0.25 + 0.75 * lum) * A;
         cx.fillStyle = rgba(lum > 0.74 ? p.s : p.o, Math.min(0.75, a));
         cx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
@@ -4647,8 +4647,8 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
     }
     /* Halo del "planeta": anillo dorado tenue con centro oscuro, como luz curvada */
     if (dedo.g > 0.02) {
-      var hr = Math.min(W, H) * 0.09, hg = cx.createRadialGradient(dedo.x, dedo.y, hr * 0.35, dedo.x, dedo.y, hr * 1.6);
-      hg.addColorStop(0, rgba(p.s, 0)); hg.addColorStop(0.45, rgba(p.s, 0.20 * dedo.g * A)); hg.addColorStop(1, rgba(p.o, 0));
+      var hr = Math.min(W, H) * 0.13, hg = cx.createRadialGradient(dedo.x, dedo.y, hr * 0.35, dedo.x, dedo.y, hr * 1.6);
+      hg.addColorStop(0, rgba(p.s, 0)); hg.addColorStop(0.45, rgba(p.s, 0.38 * dedo.g * A)); hg.addColorStop(1, rgba(p.o, 0));
       cx.fillStyle = hg; cx.beginPath(); cx.arc(dedo.x, dedo.y, hr * 1.6, 0, 6.2832); cx.fill();
     }
     cx.globalCompositeOperation = 'source-over';
