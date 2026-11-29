@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28 21:32",
+ "actualizado": "2026-11-29 05:43",
  "usdclp": 1029.6,
  "items": [
   {
@@ -183,6 +183,16 @@
    "id": "CHILE|La Tercera|quiñencodelgrupoluksicanotaalzaensusgananciasantepositivoaportedesufilialdecombu"
   },
   {
+   "ticker": "COLBUN",
+   "fuente": "Andes on line",
+   "tipo": "Noticia",
+   "fecha": "2026-11-27",
+   "titulo": "Dirigentes sociales de camino internacional fortalecen su liderazgo comunitario - Andes on line",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOeUxHWVFwWUNlRGktSHN2S0ZjUmlpY081NDE2dnA2QXo3RnExQVNNQ3RuRi1pcktoYnZSeERBcHFxY3lpSmU2TXhmb1BhaVZUVjVXbm11YUhiaE9iTi1SVnJLVElLUTlOVmhnQkJZY0VKbmx2d2VLRTJSd29OUHZmMEREd1Y4b0NvVk9wQ0dtZFZjNXRNOXM1d0IzV2dHUHBFeGZlanN3LXJsWU1nOWZLZHFpMmxYNWlQOVJYVXdXazdjVnc?oc=5",
+   "importante": false,
+   "id": "COLBUN|Andes on line|dirigentessocialesdecaminointernacionalfortalecensuliderazgocomunitarioandesonli"
+  },
+  {
    "ticker": "ANDINA-B",
    "fuente": "Diario Estrategia",
    "tipo": "Noticia",
@@ -353,6 +363,16 @@
    "id": "LTM|Aviación al Día|latamairlinesbrasilanunciaseisnuevasrutasyalcanzaráunrécordde73destinosenelpaísa"
   },
   {
+   "ticker": "COLBUN",
+   "fuente": "Reporte Minero",
+   "tipo": "Noticia",
+   "fecha": "2026-11-26",
+   "titulo": "Aguas Pacífico inaugura planta desalinizadora Aurora para minería y energía en Valparaíso - Reporte Minero",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNTHRhM09pM2F5VTNOLUhwTE52eUZkWmd0NVBrVUFMLWFPQzI1aV9RbnNCM1hSNUFwaEx5MlhXY0UxZy04Q2RaTXExOVc2emFrSGZySnNaVnEtNVM0TmdVcmtIZXdJcm92dmNxUWpNQUxkblpERFRGSEltOEZNUW1Ncm9tLXRMLTZYbjVqMnlqaWZUWFV6LXRXZ1ZwRXk3QjhoVFBfLW9iUk9jUUJYZVJSckZ2NlA5WDFYbFI1Tl9SNEdFLWdz?oc=5",
+   "importante": false,
+   "id": "COLBUN|Reporte Minero|aguaspacíficoinauguraplantadesalinizadoraauroraparamineríayenergíaenvalparaísore"
+  },
+  {
    "ticker": "ANDINA-B",
    "fuente": "CMF",
    "tipo": "Hecho esencial",
@@ -499,6 +519,16 @@
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNeHI0Q09wZ0RNV28xZ3hiZzdDSTBiejFIZVN1S0VETFh5YnotYW5qQkIySmQ1UWpXc1FzSkRXNFFYbk5WRlJ6Yk43TWJkNjBlVTBEeXhrLUJxNFBTOTZseGNta3BFZEJyX0VabktLQlY2Ry1nUFB2QnFQSGFkcndjRHFwV2lvSkZlbVdrQ05SUXlnSFRHUHRHeHFwYmx0WHNBd1RLT0NScGUwTUdDWFVMZnVoT2ZIMjdYVU92NkZCdUtFUElpYU5Bd1hB?oc=5",
    "importante": false,
    "id": "CHILE|FinteChile|koywecómolafintechchilenasemeteenelnegociodondelosbancosmuevenlaplatadelmundofin"
+  },
+  {
+   "ticker": "SCHWAGER",
+   "fuente": "CNN Chile",
+   "tipo": "Noticia",
+   "fecha": "2026-11-25",
+   "titulo": "Schwager multiplica por 8,5 sus ingresos desde 2015 y mantiene contratos mineros hasta 2032 - CNN Chile",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxORTJTRFJjR1o2UmlTdTNjMkhWcTZqdFZ4TlJmbXhkSDJraDdmMXllZ2N5UzQ3UmlKa0hzbzRWUFk2RDBvc3BuTzNZU3FFT1hhNGdSY1JId3MybndtTWcxRGt2VVo3TGlTdTVkblkzRnZtc3R1Yjd4bEN0QUNkdVNLeVplOFQ5WnJuS1I4SnJuZHpCV09LVXlUTnNUWjg3Vy1TTUZrQ0FTS2VkQk0wLW05TC1mOTE3NU0wTjlQTUlabWFFRWh0Njlz?oc=5",
+   "importante": true,
+   "id": "SCHWAGER|CNN Chile|schwagermultiplicapor85susingresosdesde2015ymantienecontratosmineroshasta2032cnn"
   },
   {
    "ticker": "ANDINA-B",
