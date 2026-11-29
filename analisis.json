@@ -162,24 +162,10 @@
  },
  "eventos": [
   {
-   "fecha": "2026-12-12",
-   "ticker": "COLBUN",
-   "tipo": "Dividendo",
-   "txt": "COLBUN: posible dividendo provisorio (pagó 13-dic-24 y 12-dic-25)",
-   "estimado": true
-  },
-  {
    "fecha": "2026-12-22",
    "ticker": "LTM",
    "tipo": "Dividendo",
    "txt": "LTM: posible dividendo provisorio (pagó en dic-25)",
-   "estimado": true
-  },
-  {
-   "fecha": "2026-12-18",
-   "ticker": "ANDINA-B",
-   "tipo": "Dividendo",
-   "txt": "ANDINA-B: posible dividendo provisorio (pagó 18-dic-25)",
    "estimado": true
   },
   {
