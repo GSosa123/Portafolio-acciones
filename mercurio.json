@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28 03:38",
+ "actualizado": "2026-11-29 03:18",
  "items": [
   {
    "fecha": "2026-11-27",
@@ -100,6 +100,38 @@
    "recomendacion": false
   },
   {
+   "fecha": "2026-11-27",
+   "titulo": "Desempleo en Chile vuelve a los dos dígitos y alcanza el 10% en agosto-octubre",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/27/1074614/desempleo-chile-vuelve-dos-digitos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-27",
+   "titulo": "China impulsa su mayor alza bursátil desde 2024 tras inusual compromiso de apoyo a mediodía",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/27/1074619/china-mayor-alza-bursatil-2024.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-27",
+   "titulo": "Luiz Carlos Trabuco, el banquero que Lula eligió para calmar a los mercados",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/27/1074615/banquero-lula-eligio-calmar-mercados.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-27",
+   "titulo": "Codelco pierde a su gerente comercial, que se va a Trafigura, en un nuevo cambio en la administración",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/27/1074617/codelco-pierde-gerente-comercial.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
    "fecha": "2026-11-26",
    "titulo": "Por qué Credicorp Capital ahora llama a vender la acción de CAP",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/26/1074604/credicorp-estima-perdidas-cap.aspx",
@@ -113,6 +145,18 @@
   },
   {
    "fecha": "2026-11-26",
+   "titulo": "Comprar la caída o apostar a que siga: el dilema en torno a CAP",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/26/1074572/el-dilema-frente-a-cap.aspx",
+   "tickers": [
+    "CAP"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "",
+   "postura": "Comprar / sube"
+  },
+  {
+   "fecha": "2026-11-26",
    "titulo": "El peso chileno como moneda de financiamiento: la operación que ha ayudado a disparar el dólar",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/26/1074594/peso-chileno-moneda-financiamiento-dolar.aspx",
    "tickers": [],
@@ -123,6 +167,14 @@
    "fecha": "2026-11-26",
    "titulo": "Las alertas no frenaron a las AFP: su riesgo en swaps casi se triplicó tras la primera advertencia del regulador",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/26/1074592/alertas-no-frenaron-afp-cfa.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-26",
+   "titulo": "Los US$94.000 millones detrás del optimismo de Morgan Stanley con la bolsa chilena",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/26/1074583/optimismo-morgan-bolsa-us94000-millones.aspx",
    "tickers": [],
    "mia": false,
    "recomendacion": false
@@ -257,6 +309,28 @@
   },
   {
    "fecha": "2026-11-24",
+   "titulo": "Goldman Sachs cambia precio objetivo de Cencosud",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/24/1074463/goldman-sachs-cambia-precio-cencosud.aspx",
+   "tickers": [
+    "CENCOSUD"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "Goldman Sachs",
+   "postura": "Cambio de visión"
+  },
+  {
+   "fecha": "2026-11-24",
+   "titulo": "Goldman Sachs cambia precio objetivo de Hapag-Lloyd",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/24/1074452/goldman-sachs-cambia-precio-hapaglloyd.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "Goldman Sachs",
+   "postura": "Cambio de visión"
+  },
+  {
+   "fecha": "2026-11-24",
    "titulo": "Las cinco claves de Vapores: un dividendo de 4% hoy y una incógnita desde 2027",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/24/1074483/nueva-perspectiva-para-vapores-hapaglloyd.aspx",
    "tickers": [
@@ -376,6 +450,30 @@
    "recomendacion": false
   },
   {
+   "fecha": "2026-11-20",
+   "titulo": "Renta4 recorta precio objetivo de SQM",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/20/1074334/renta4-cambia-precio-objetivo-sqm.aspx",
+   "tickers": [
+    "SQM-B"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "Renta4",
+   "postura": "Vender / baja"
+  },
+  {
+   "fecha": "2026-11-20",
+   "titulo": "HSBC cambia precio objetivo de CCU",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/20/1074332/hsbc-cambia-precio-objetivo-ccu.aspx",
+   "tickers": [
+    "CCU"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "HSBC",
+   "postura": "Cambio de visión"
+  },
+  {
    "fecha": "2026-11-19",
    "titulo": "Por qué comprar dólares sobre $1.000 puede salir caro",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074299/apuesta-extranjeros-peso-dolar-1000.aspx",
@@ -490,6 +588,14 @@
    "recomendacion": false
   },
   {
+   "fecha": "2026-11-19",
+   "titulo": "JPMorgan ajusta precios objetivo de los malls del IPSA",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074307/jpmorgan-cambia-precios-malls-ipsa.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
    "fecha": "2026-11-18",
    "titulo": "La recompensa que LATAM Airlines se aseguró si alcanza el grado de inversión",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/18/1074257/latam-airlines-refuerza-colchon-financiero.aspx",
@@ -498,6 +604,18 @@
    ],
    "mia": true,
    "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-17",
+   "titulo": "Goldman Sachs cambia precio objetivo de Falabella",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/17/1074174/goldman-sachs-cambia-precio-falabella.aspx",
+   "tickers": [
+    "FALABELLA"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "Goldman Sachs",
+   "postura": "Cambio de visión"
   },
   {
    "fecha": "2026-11-16",
