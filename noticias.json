@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29 05:43",
+ "actualizado": "2026-11-29 16:12",
  "usdclp": 1029.6,
  "items": [
   {
@@ -193,6 +193,16 @@
    "id": "COLBUN|Andes on line|dirigentessocialesdecaminointernacionalfortalecensuliderazgocomunitarioandesonli"
   },
   {
+   "ticker": "LTM",
+   "fuente": "volavi",
+   "tipo": "Noticia",
+   "fecha": "2026-11-27",
+   "titulo": "Tráfico internacional de LATAM Airlines creció 12,7% en octubre - volavi",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZmVOams3T2l3NlNpVDVPNXBzalQ4Q1FwT0hheThDVUtFOEI2REpUSkgwRDM0UWJJcWVnYklnUEozb1RHU0VwcWF4NXRSaVZoRHNvanBWVW1ndTlNd0lIRjJYNDZvWXpsaVhkSlMtYVZlbDc0VXowRTBZU3ZLaHpJMFFkLUh4UdIBjgFBVV95cUxPUG1sRlNyVlFIdE82NDlyaXhUakF4a2NFX0VBMFhmWDRyT3JSOFBya2Q2M29GUUdOajh4OThoclppRVd1di1tOEo5WlVnUm9pb3ItRjJ0b1RuSWx3N3RoN1l6UzZoLUg4cWx5VWNiVHh0LU9hdE5fX3BxUE43UlZTNTFLMmV0d2pfNW5lVTln?oc=5",
+   "importante": false,
+   "id": "LTM|volavi|tráficointernacionaldelatamairlinescreció127enoctubrevolavi"
+  },
+  {
    "ticker": "ANDINA-B",
    "fuente": "Diario Estrategia",
    "tipo": "Noticia",
@@ -373,6 +383,26 @@
    "id": "COLBUN|Reporte Minero|aguaspacíficoinauguraplantadesalinizadoraauroraparamineríayenergíaenvalparaísore"
   },
   {
+   "ticker": "CHILE",
+   "fuente": "- CIPER Chile",
+   "tipo": "Noticia",
+   "fecha": "2026-11-26",
+   "titulo": "Tesorería va a la justicia para forzar a hija de Pinochet a pagar impuestos a la herencia; TC despeja postergación de los SLEP, y senadora Campillai se querella contra exalto mando de Carabineros - - CIPER Chile",
+   "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxOelBrUDZTTUxPOGlZYjhDRVZxaEVuQTRROUdWY0VaM3I3bEFuR2ZXTUNfS09fTnphN3dkbHVhakNuSjJmZEZFWGtoWHNBYjBQZTFSSURHY0pjUm9sWTY5V2xaWkwyRVpZYmhzQjZJbDRrV1FiRVlDYTBOSnRmSmxPelRzRElKaHlKSVRFRDBucXRVZU5pREl3V1N0aXRRNy1ySkZOUmZzeVd0eHU4RV9xXzZPMDJ1LTNYTy1RcnJtTUQ0bkZadTBZdFk4Vjh0RjBqWFVLbU5GbjdBVTZ0Sk9CNzhTNXJDNjRiNTc1QTlmck8yc1Rkd0FnMjR0WEdIX0tBaXBUYjZDZlU2WGN5MWNIaURpdVRpczBFbEdqSW5nVlhxWnlFYVdsVXJGSVZZWlJlU2VYZnExTWRwZlBKaDdMYW9BZXY?oc=5",
+   "importante": false,
+   "id": "CHILE|- CIPER Chile|tesoreríavaalajusticiaparaforzarahijadepinochetapagarimpuestosalaherenciatcdespe"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "PressLatam",
+   "tipo": "Noticia",
+   "fecha": "2026-11-26",
+   "titulo": "26 emprendedoras de Taltal se gradúan de programa que busca fortalecer sus negocios y abrir nuevas oportunidades - PressLatam",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQTjE3MVBob1FsVlNhUHlSeEZ5c3FiWkVWbnQxQkRjcG1fVkxteC1sQ3ludGdPcjF3X2owclFWTVc5ejBtV3dNZktucEpYUUxKXzJHUHVXUnloMEV0ZjcwdnZEN2FOSy1lN3RhYnQ2Zk1lenYtUm0wNDZsN3MwZmhJM1dKSjVHZUFQWklRRDRKOWVPWHdIbkZ6ZFpKY2RHZW9jc2ZZQVA3NDdRckx0NXYta055Qm9Xa0R4NlA1enVLZUVjNFVzVEp3ckJOUWNhamg1NDFySDJ1bWR5czTSAdsBQVVfeXFMUE4xNzFQaG9RbFZTYVB5UnhGeXNxYlpFVm50MUJEY3BtX1ZMbXgtbEN5bnRnT3Ixd19qMHJRVk1XOXowbVd3TWZLbnBKWFFMSl8yR1B1V1J5aDBFdGY3MHZ2RDdhTkstZTd0YWJ0NmZNZXp2LVJtMDQ2bDdzMGZoSTNXSko1R2VBUFpJUUQ0SjllT1h3SG5GemRaSmNkR2VvY3NmWUFQNzQ3UXJMdDV2LWtOeUJvV2tEeDZQNXp1S2VFYzRVc1RKd3JCTlFjYWpoNTQxckgydW1keXM0?oc=5",
+   "importante": false,
+   "id": "COLBUN|PressLatam|26emprendedorasdetaltalsegradúandeprogramaquebuscafortalecersusnegociosyabrirnue"
+  },
+  {
    "ticker": "ANDINA-B",
    "fuente": "CMF",
    "tipo": "Hecho esencial",
@@ -531,6 +561,16 @@
    "id": "SCHWAGER|CNN Chile|schwagermultiplicapor85susingresosdesde2015ymantienecontratosmineroshasta2032cnn"
   },
   {
+   "ticker": "COLBUN",
+   "fuente": "www.cne.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-11-25",
+   "titulo": "CNE participa en instancia de diálogo sobre gobernanza y desarrollo del sector eléctrico - www.cne.cl",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPdFdBMmxlT0VEMWZrU1llWlZickF5NzBLbHBoV2N3RkE4VENYWFdzTEhsSkxOYUkybHZXVW9XTmp5MUtOYXZmdklXRW5fcWttZEhGLUE5SU1yUF9HN1dzNVdzUXdwMEVrX3czR2RmM0JzTVF0clpIWkhfbzd6RnpJak1aTC1Ec3ZuZUliTF9NbDJDN3pxVVZYLVcwUjI2NVp3bFVxWC14aDZ5Q243dWd6MnJ2Rlh6alcxeVRwd29BTlRZbmVhX3hBYjNlaXBQRUdETm44RXJjNV9lLVBDa2c?oc=5",
+   "importante": false,
+   "id": "COLBUN|www.cne.cl|cneparticipaeninstanciadediálogosobregobernanzaydesarrollodelsectoreléctricowwwc"
+  },
+  {
    "ticker": "ANDINA-B",
    "fuente": "Godoy Cruz - Municipalidad",
    "tipo": "Noticia",
@@ -629,6 +669,16 @@
    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNZkxMVzR6QWRMLTZZOVFQeHlmYXV5dmw0LTRTbm9QZnFKa1pCRmZVVEdQMHFwUy1kYXE0WHNjTEt6b1gwX2lSc0VPTmQyTk1Qcjg0Rm9iUk1zUzZzZXptd01ieGl0QWtpY1NrMVprTWlYa3F4RWQ2c2pQUFdhYk1OZHk2UDU2dW5mVTdodm8xUlh0UUhjU2xqLUxqRjRsR2tyeFl0WXduZUg0YUJjelNXbUVDc1JsWlBFZ05SbTZuZ0F2TXY5bXFTZ09fTGFadnphZVNrS2wxVzVGc2xLXzRSSTBuOEJBZ2RMUVlmZjNVUlhJNDd6RzE2UENtYkVQNWs?oc=5",
    "importante": false,
    "id": "CHILE|BioBioChile|ampliooperativopolicialensantiagoporpresenciadepersonaseneltechodeunbancobiobioc"
+  },
+  {
+   "ticker": "SCHWAGER",
+   "fuente": "La Pelota es Mía",
+   "tipo": "Noticia",
+   "fecha": "2026-11-24",
+   "titulo": "Octogonal del Biobío confirma su sexta edición la que se disputará en febrero de 2027 - La Pelota es Mía",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOaUZEbjdSZHdJVWx4ZjV0MkV4T1h4M0VJUnhWUDdvdFl3emIwSTQ0c2oxMHJlSzhER2t6NTg5UktGeE14X2NqWVVBeWFTbldBeXVBeWpNMXNianE3QkZaM0FBXzRDMGVIVDZ2UzRjVUJDZHozdWpnX1BldXVUNzRQejNKLXJBY0NjRGNGWnhVeTZRSTRrUXZ0NHNDUVA0aEZzMTNRaEdyUXZ0eWJXYkx5Zg?oc=5",
+   "importante": false,
+   "id": "SCHWAGER|La Pelota es Mía|octogonaldelbiobíoconfirmasusextaediciónlaquesedisputaráenfebrerode2027lapelotae"
   },
   {
    "ticker": "COLBUN",
