@@ -270,7 +270,7 @@ svg[data-sc]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webki
 .ih-mm{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:2px}.ih-mm b{color:var(--txt);font-weight:800}
 .ih-l{max-height:30vh;overflow:auto;margin-top:10px;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
 .ih-r{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
-.ih-r span{color:var(--mut)}.ih-r b{font-weight:800;text-align:right}.ih-r b small{font-size:11.5px;font-weight:700;margin-left:8px;display:inline-block;min-width:62px}
+.ih-r>span{color:var(--mut)}.ih-r b{font-weight:800;text-align:right}.ih-r b small{font-size:11.5px;font-weight:700;margin-left:8px;display:inline-block;min-width:62px}
 .ih-ft{margin-top:8px;display:flex;justify-content:flex-end}
 .ih-nt{display:none;font-size:12.5px;line-height:1.45;color:var(--mut);margin-top:6px}.ih-nt.ab{display:block}.ih-nt p{margin:0 0 6px}
 .ind-mas{margin-top:8px}
@@ -4482,7 +4482,7 @@ function abrirIndHist(id) {
   var nota = '<p>' + (id === 'utm' ? 'Valor oficial mensual de la UTM' : id === 'uf' ? 'Valor oficial diario de la UF' : 'Valor oficial diario (' + (id === 'dolar' ? 'dólar observado' : 'euro') + ') publicado por el Banco Central; distinto al precio de mercado de la tarjeta, que cambia minuto a minuto') + '. Fuente: Banco Central de Chile vía mindicador.cl.</p>' +
     (con ? '<p>' + con + '</p>' : '') +
     (S0.fut ? '<p>La UF ya está publicada hasta el ' + indEtq(S0.fut.f) + ': $' + indNum(S0.fut.v, 2) + '.</p>' : '') +
-    (cfg.mes ? '' : '<p>Solo días hábiles para dólar y euro; la UF tiene valor todos los días.</p>');
+    (id === 'uf' ? '<p>La UF tiene un valor para cada día, incluidos fines de semana.</p>' : cfg.mes ? '' : '<p>Solo días hábiles: fines de semana y feriados no hay valor oficial.</p>');
   var d = document.createElement('div');
   d.id = 'esfSel'; d.className = 'esfsel';
   d.innerHTML = '<div class="esfsel-fondo"></div><div class="esfsel-hoja" role="dialog" aria-label="Histórico ' + cfg.n + '"><div class="esfsel-asa"></div>' +
