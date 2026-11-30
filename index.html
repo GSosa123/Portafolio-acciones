@@ -1420,19 +1420,22 @@ function metricas() {
   var H = S.hist || {}, ip = H['^IPSA'];
   if (!ip || !ip.t || ip.t.length < 30) return null;
   var pos = S.posiciones, mapas = [], i, j;
-  var inicio = '9999';
+  /* inicioR = primera compra que sigue en cartera (ventana para riesgo: Sharpe, volatilidad, beta, caída).
+     inicio = primera compra de la historia (comparación vs IPSA): así no se dejan fuera las compras de 2025. */
+  var inicioR = '9999';
   for (i = 0; i < pos.length; i++) {
     var h = H[pos[i].ticker], m = {};
     if (h) for (j = 0; j < h.t.length; j++) m[h.t[j]] = h.c[j];
     mapas.push(m);
-    if (h && String(pos[i].desde) < inicio) inicio = String(pos[i].desde);
+    if (h && String(pos[i].desde) < inicioR) inicioR = String(pos[i].desde);
   }
+  var E = motorCartera(false), inicio = inicioR;
+  if (E) (S.operaciones || []).forEach(function (o) { if (String(o.f) < inicio) inicio = String(o.f); });
   var fechas = ip.t.filter(function (f) { return f >= inicio; });
   if (fechas.length < 20) return null;
   var ipm = {};
   for (j = 0; j < ip.t.length; j++) ipm[ip.t[j]] = ip.c[j];
   var ult = pos.map(function () { return 0; });
-  var E = motorCartera(false);
   var idx = [100], ipx = [100], rs = [], ri = [], ip0 = ipm[fechas[0]];
   for (i = 0; i < pos.length; i++) if (mapas[i][fechas[0]]) ult[i] = mapas[i][fechas[0]];
   for (j = 1; j < fechas.length; j++) {
@@ -1447,10 +1450,13 @@ function metricas() {
     idx.push(idx[idx.length - 1] * (1 + r));
     ipx.push(ipm[f1] / ip0 * 100);
   }
-  /* Para volatilidad, VaR, beta y Sharpe se usan solo los días con precios reales (sin tramos rellenados). */
-  var malos = S.histMalos || {}, rs2 = [], ri2 = [];
-  for (j = 0; j < rs.length; j++) if (!malos[fechas[j + 1]]) { rs2.push(rs[j]); ri2.push(ri[j]); }
-  if (rs2.length >= 60) { rs = rs2; ri = ri2; }
+  /* Riesgo: solo desde inicioR (antes la cartera era chica y las comisiones fijas pesan como si fueran caídas)
+     y solo días con precios reales (sin tramos rellenados). */
+  var j0 = 0;
+  while (j0 < fechas.length - 1 && fechas[j0] < inicioR) j0++;
+  var malos = S.histMalos || {}, rs2 = [], ri2 = [], rsR = rs.slice(j0), riR = ri.slice(j0);
+  for (j = j0; j < rs.length; j++) if (!malos[fechas[j + 1]]) { rs2.push(rs[j]); ri2.push(ri[j]); }
+  if (rs2.length >= 60) { rs = rs2; ri = ri2; } else { rs = rsR; ri = riR; }
   var n = rs.length, mu = 0, muI = 0;
   for (j = 0; j < n; j++) { mu += rs[j]; muI += ri[j]; }
   mu /= n; muI /= n;
@@ -1458,20 +1464,21 @@ function metricas() {
   for (j = 0; j < n; j++) { v += (rs[j] - mu) * (rs[j] - mu); vI += (ri[j] - muI) * (ri[j] - muI); cov += (rs[j] - mu) * (ri[j] - muI); }
   v /= (n - 1); vI /= (n - 1); cov /= (n - 1);
   var retTot = idx[idx.length - 1] - 100, retI = ipx[ipx.length - 1] - 100;
-  var anios = (idx.length - 1) / 252;
-  var retAn = (Math.pow(idx[idx.length - 1] / 100, 1 / anios) - 1) * 100;
-  var retAnI = (Math.pow(ipx[ipx.length - 1] / 100, 1 / anios) - 1) * 100;
+  var idxR = idx.slice(j0), ipxR = ipx.slice(j0), anios = (idxR.length - 1) / 252;
+  var retAn = (Math.pow(idxR[idxR.length - 1] / idxR[0], 1 / anios) - 1) * 100;
+  var retAnI = (Math.pow(ipxR[ipxR.length - 1] / ipxR[0], 1 / anios) - 1) * 100;
   var vol = Math.sqrt(v) * Math.sqrt(252) * 100, volI = Math.sqrt(vI) * Math.sqrt(252) * 100;
-  var pico = 100, mdd = 0;
-  for (j = 0; j < idx.length; j++) { if (idx[j] > pico) pico = idx[j]; var dd = (idx[j] / pico - 1) * 100; if (dd < mdd) mdd = dd; }
-  var actualDD = (idx[idx.length - 1] / pico - 1) * 100;
+  var pico = idxR[0], mdd = 0;
+  for (j = 0; j < idxR.length; j++) { if (idxR[j] > pico) pico = idxR[j]; var dd = (idxR[j] / pico - 1) * 100; if (dd < mdd) mdd = dd; }
+  var actualDD = (idxR[idxR.length - 1] / pico - 1) * 100;
   var rfD = S.cfg.rf / 100 / 252, dn = 0, te = 0;
   for (j = 0; j < n; j++) { var x = Math.min(rs[j] - rfD, 0); dn += x * x; te += Math.pow((rs[j] - ri[j]) - (mu - muI), 2); }
   var dnAn = Math.sqrt(dn / n) * Math.sqrt(252) * 100, teAn = Math.sqrt(te / (n - 1)) * Math.sqrt(252) * 100;
   var betaR = vI ? cov / vI : 0, sdM = Math.sqrt(v) * Math.sqrt(21) * 100, muM = mu * 21 * 100;
   return {
     fechas: fechas, idx: idx, ipx: ipx, dias: n, retTot: retTot, retI: retI, alfa: retTot - retI,
-    retAn: retAn, retAnI: retAnI, vol: vol, volI: volI,
+    inicioR: fechas[j0], retTotR: idx[idx.length - 1] / idx[j0] * 100 - 100, retIR: ipx[ipx.length - 1] / ipx[j0] * 100 - 100,
+    mw: mwIpsa(fechas), retAn: retAn, retAnI: retAnI, vol: vol, volI: volI,
     sharpe: vol ? (retAn - S.cfg.rf) / vol : 0, sharpeI: volI ? (retAnI - S.cfg.rf) / volI : 0,
     beta: betaR, corr: (v && vI) ? cov / Math.sqrt(v * vI) : 0, mdd: mdd, ddHoy: actualDD,
     sortino: dnAn ? (retAn - S.cfg.rf) / dnAn : 0, treynor: betaR ? (retAn - S.cfg.rf) / betaR : 0,
@@ -1479,6 +1486,33 @@ function metricas() {
     te: teAn, ir: teAn ? (retAn - retAnI) / teAn : 0,
     varM: Math.max(0, 1.645 * sdM - muM), cvarM: Math.max(0, 2.0627 * sdM - muM)
   };
+}
+/* Rentabilidad ponderada por montos (Dietz modificado), solo precio, contra el IPSA con los MISMOS flujos:
+   cada compra "compra IPSA" ese día y cada venta "vende IPSA" por el mismo monto. Responde: ¿mi plata real
+   rindió más que si la hubiera puesto en el índice en las mismas fechas? */
+function mwIpsa(F) {
+  var H = S.hist || {}, ip = H['^IPSA'];
+  if (!ip || !F || F.length < 2) return null;
+  var ops = opsCartera(), a = F[0], z = F[F.length - 1], ipm = {}, j;
+  for (j = 0; j < ip.t.length; j++) ipm[ip.t[j]] = ip.c[j];
+  function ipEn(f) { var v = 0; for (var x = 0; x < ip.t.length && ip.t[x] <= f; x++) v = ip.c[x]; return v; }
+  function px(tk, f) {
+    var h = H[tk];
+    if (h && h.t && h.t.length > 5) { var v = h.c[0]; for (var x = 0; x < h.t.length && h.t[x] <= f; x++) v = h.c[x]; return v; }
+    var pts = ops.filter(function (o) { return o.tk === tk && o.q && o.f <= f; });
+    return pts.length ? Math.abs(pts[pts.length - 1].m / pts[pts.length - 1].q) : 0;
+  }
+  var t1 = CALC.fecha(z), D = (t1 - CALC.fecha(a)) / 864e5, q = {}, net = 0, wf = 0, u = 0, t;
+  ops.forEach(function (o) {
+    if (o.f > z) return;
+    q[o.tk] = (q[o.tk] || 0) + o.q; net -= o.m;
+    wf -= o.m * Math.max(0, (t1 - CALC.fecha(o.f)) / 864e5) / D;
+    var pi = ipEn(o.f); if (pi > 0) u -= o.m / pi;
+  });
+  var v1 = 0; for (t in q) if (q[t] > 0.5) v1 += q[t] * px(t, z);
+  var vi = u * ipm[z];
+  if (!(wf > 0) || !(vi > 0)) return null;
+  return { v: v1, vi: vi, gan: v1 - net, ganI: vi - net, r: (v1 - net) / wf * 100, rI: (vi - net) / wf * 100, dif: v1 - vi };
 }
 
 /* ============================================================
@@ -1498,7 +1532,7 @@ function semaforo(k, m) {
     fmtPP(k.anualizado - cfg.wacc), k.anualizado >= cfg.wacc ? 'ok' : (k.anualizado >= cfg.wacc - 3 ? 'md' : 'ko'));
   if (m) {
     add('ipsa', 'Le ganas al mercado chileno',
-      'En el mismo período tu cartera hizo ' + pp(m.retTot) + ' y el mercado chileno ' + pp(m.retI) + '.',
+      'Desde tu primera compra (' + fFecha(m.fechas[0]) + ') tu cartera hizo ' + pp(m.retTot) + ' y el IPSA ' + pp(m.retI) + (m.mw ? '. Con tu plata real: ' + pp(m.mw.r) + ' vs ' + pp(m.mw.rI) : '') + '.',
       fmtPP(m.alfa), m.alfa >= 0 ? 'ok' : (m.alfa > -3 ? 'md' : 'ko'));
     add('sharpe', 'Te pagan bien por el riesgo (Sharpe)',
       'Sobre 1 es muy bueno, 0,5 a 1 aceptable, bajo 0,5 débil. Mercado: ' + fmtDec(m.sharpeI, 2) + '.',
@@ -2978,15 +3012,24 @@ function renderDash(k) {
   // Cartera vs IPSA
   if (m) {
     var Tq = serieTWR(), r9 = Tq ? retDesde(Tq, String(S.cfg.hoy).slice(0, 4) + '-01-01').r : null;
+    var MW = m.mw, nIni = htmlNota('Desde tu primera compra', 'Desde cuándo se compara',
+      '<p>La comparación parte el <b>' + fFecha(m.fechas[0]) + '</b>, tu primera compra registrada en las cartolas de Banchile, e incluye todas las acciones que tuviste (también las que ya vendiste), cada una en sus fechas reales.</p>' +
+      '<p><b>Línea de tu cartera:</b> rentabilidad ponderada por tiempo (TWR), con comisiones y solo precio. Es la forma estándar de comparar con un índice: mide cuánto rindió cada peso, sin importar cuánto pusiste y cuándo.</p>' +
+      (MW ? '<p><b>Con tu plata real:</b> es la rentabilidad ponderada por montos (Dietz modificado). Se compara con el IPSA haciendo las mismas compras y ventas en las mismas fechas. Hoy tus acciones valen ' + clp(MW.v) + '; la misma plata en el IPSA valdría ' + clp(MW.vi) + '.</p>' : '') +
+      '<p>Las dos cifras pueden no coincidir: en 2025 la cartera era chica y la comisión fija (~$5.600 por compra) pesaba mucho, justo cuando el IPSA subía fuerte. La mayor parte de tu plata entró en febrero de 2026.</p>');
     h += '<div class="flip s8" data-flip><div class="flip-in"><div class="w flip-f"><h3>Tu cartera vs. IPSA <small>base 100 · desde ' + fFecha(m.fechas[0]) + '</small></h3>' + svgLinea(m) +
       '<div class="leg"><span><i style="background:' + '#5f97e0' + '"></i>Tu cartera ' + pp(m.retTot) + '</span><span><i style="background:#6596d7"></i>IPSA ' + pp(m.retI) + '</span>' +
       '<span class="chip ' + (m.alfa >= 0 ? 'up' : 'dn') + '">' + (m.alfa >= 0 ? 'Le ganas por ' : 'Pierdes por ') + fmtDec(Math.abs(m.alfa), 2) + ' pp</span></div>' +
+      (MW ? '<div class="leg"><span>Con tu plata real ' + pp(MW.r) + ' vs IPSA ' + pp(MW.rI) + '</span><span class="chip ' + (MW.dif >= 0 ? 'up' : 'dn') + '">' + clpS(MW.dif) + '</span></div>' : '') +
+      '<div class="leg">' + nIni + '</div>' +
       '<div class="flip-hint">↻</div></div>' +
       '<div class="w flip-b"><h3>¿De dónde sale esto?</h3><ul class="flip-l">' +
       '<li><b>Ventaja:</b> ' + pp(m.retTot) + ' − (' + pp(m.retI) + ') = ' + fmtDec(m.alfa, 2) + ' pp.</li>' +
-      '<li><b>Tu cartera (' + pp(m.retTot) + '):</b> precio de cierre de cada día de tus ' + S.posiciones.length + ' acciones actuales, cada una desde que la compraste y con las acciones que tienes hoy. Solo precio: sin dividendos, sin ventas cerradas y sin comisiones.</li>' +
+      '<li><b>Tu cartera (' + pp(m.retTot) + '):</b> rentabilidad ponderada por tiempo (TWR) de todas tus operaciones desde la primera compra, incluidas las acciones ya vendidas, con comisiones. Solo precio: sin dividendos, para comparar parejo con el índice.</li>' +
       '<li><b>IPSA (' + pp(m.retI) + '):</b> S&amp;P IPSA, cierre oficial de cada día de la Bolsa de Santiago (fuente findic.cl, revisado contra la prensa). Es un índice de precio: no suma dividendos, igual que tu cartera acá.</li>' +
-      '<li><b>Desde ' + fFecha(m.fechas[0]) + ':</b> el día de tu primera compra que sigue en cartera.</li>' +
+      '<li><b>Desde ' + fFecha(m.fechas[0]) + ':</b> tu primera compra según las cartolas.</li>' +
+      '<li><b>Desde ' + fFecha(m.inicioR) + ':</b> tu cartera ' + pp(m.retTotR) + ' vs IPSA ' + pp(m.retIR) + '.</li>' +
+      (MW ? '<li><b>Con tu plata real (' + pp(MW.r) + '):</b> ponderada por montos, solo precio. Las mismas compras y ventas hechas en el IPSA darían ' + pp(MW.rI) + '. Diferencia hoy: ' + clpS(MW.dif) + '.</li>' : '') +
       (r9 != null ? '<li><b>¿Por qué Inicio dice ' + fmtPct(r9) + ' en ' + String(S.cfg.hoy).slice(0, 4) + '?</b> Allá se suman dividendos y ventas cerradas y se parte del precio real de compra con comisión. Acá es solo precio, para comparar parejo con el índice.</li>' : '') +
       '</ul><div class="flip-hint">↻</div></div></div></div>';
     ini();
