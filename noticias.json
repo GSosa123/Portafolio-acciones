@@ -1,7 +1,27 @@
 {
- "actualizado": "2026-11-29 23:41",
+ "actualizado": "2026-11-30 06:50",
  "usdclp": 1029.6,
  "items": [
+  {
+   "ticker": "COLBUN",
+   "fuente": "La Tercera",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Entel convocó el primer encuentro de finanzas sostenibles - La Tercera",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVDV4dTBWNzJNMTBuUF9fQUxxRGxYXzFPYmY1bFhjWllRUnBFRkpEWS1GUGJ3YzBtYWNtdGJ2LVRnME84NjRNRTJuUElmN1JNd2ItM1pjaHJrREk1MGpCVnRqR0hTc3dnVVFHZ3JpWi1xZHlBNWJ6Y3JMYmVQZ21qMWZYd0J5ZEJqNFd6eDAwRVNzcV9KLWc3SDl6WHZtN2l3eVBj0gHEAUFVX3lxTE1nNVJiLTB3NzAwRTJWM0NkZVFrUTN4ZXJscklaQi1YLThnNm1NbnRuNEV2V2k3ZTVpUlBwNXJ4V1lXc0JXUTFESXZkcjlYaFhYN2lxQk9va19JdTR1dy00MmdVVUdFVFpYMlJJSXFZNVhfWFhlYmpOVzhNTXlhcWcyZVd5YzhkaE1ZTURJNXBlQ2NZcFJ4dlc3Q0p4QnB5cTdzNXp3SWxVdzkzRHE2YV9GS3IxSXNDbmRaWGZMa0pkT2tBY0c?oc=5",
+   "importante": false,
+   "id": "COLBUN|La Tercera|entelconvocóelprimerencuentrodefinanzassostenibleslatercera"
+  },
+  {
+   "ticker": "SCHWAGER",
+   "fuente": "Diario Concepción",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Renato Ramos: “Al final daba gusto ver jugar a este equipo” - Diario Concepción",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQmtJZncxVXBxVVk4RVpWbzRBdElnOW0yVWoteVFydDlRVXZHMG5LaUJDMGdRdG1iYnhzNl8takZsSjNzOVNud3R3R0JTc2xoaWxYM2MzdVl6TmNReC1oMC1OUkd5X2JYQXVtR3pQcFNBY0NxLVJnRFRyS19VMlZiWW5xa3N1TDY3TUFRMGUxdzc2WjAzTXVMdnBqV0VGWEloZk51S0NweXYzSkowNk5icE5WZ9IBuwFBVV95cUxNREZoZmpPQkw5X09EOHA5aUNmT2J1cWxTazZJV0tTUGk5dHlWTTJTWnVhWkRCR2ppeGdEQ1VnQzEwXy02VlJyalFsU25vbERpaUxHQTIwTF9scUJ1MmdlOTFCUkxtSzZFWkpGV2NYZFYzMzZVcVlKYWFxTWlxbkVhZ2NVcUNPNzBzZHhrRV9uejBWXzV0Vk1wNUZUcURrZEwxSWc5U3piUVJ5VXZ0ZHpxOGpJbG1xZ2gzaVdN?oc=5",
+   "importante": false,
+   "id": "SCHWAGER|Diario Concepción|renatoramosalfinaldabagustoverjugaraesteequipodiarioconcepción"
+  },
   {
    "ticker": "LTM",
    "fuente": "Diario Sustentable",
