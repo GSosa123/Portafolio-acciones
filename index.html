@@ -273,6 +273,8 @@ svg[data-sc]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webki
 .ih-r>span{color:var(--mut)}.ih-r b{font-weight:800;text-align:right}.ih-r b small{font-size:11.5px;font-weight:700;margin-left:8px;display:inline-block;min-width:62px}
 .ih-ft{margin-top:8px;display:flex;justify-content:flex-end}
 .ih-nt{display:none;font-size:12.5px;line-height:1.45;color:var(--mut);margin-top:6px}.ih-nt.ab{display:block}.ih-nt p{margin:0 0 6px}
+.rel-t{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.rel-t:active{transform:scale(.97);background:var(--line)}
 .ind-mas{margin-top:8px}
 .ind-mas>summary{list-style:none;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand2);padding:8px 0 4px;display:flex;align-items:center;gap:6px}
 .ind-mas>summary::-webkit-details-marker{display:none}
@@ -2242,23 +2244,23 @@ function htmlEeff(tk) {
    obj = múltiplos objetivo del sector (supuestos explícitos, editables aquí). */
 var VAL_FX = 970; // CLP por US$ implícito en los balances de Colbún (patrimonio y deuda en US$ vs. en pesos), nov-2026
 var VAL = {
-  'CHILE': { tipo: 'banco', fecha: 'utilidad 12m a jun-26 · patrimonio sep-26', acc: 101017, util: 1217646, pat: 5824295, dps: 9.998, roe: 0.209, g: 0.04,
+  'CHILE': { ctr: 'StockAnalysis: P/U 14,80x · Bolsa/Libro 3,04x (dato posiblemente desactualizado).', tipo: 'banco', fecha: 'utilidad 12m a jun-26 · patrimonio sep-26', acc: 101017, util: 1217646, pat: 5824295, dps: 9.998, roe: 0.209, g: 0.04,
     obj: { pu: 11.5 }, hist: 'Últimos 5 años: P/U ~10,5–12x y P/VL ~1,9–2,1x.',
     notas: 'Banco: se valora por su capacidad de generar retorno sobre el patrimonio (ROE) y por dividendos, no por EBITDA.',
     fuentes: [['Investing.com ratios', 'https://www.investing.com/equities/banco-de-chile-(sn)-ratios'], ['MarketScreener', 'https://www.marketscreener.com/quote/stock/BANCO-DE-CHILE-6492973/valuation-dividend/'], ['KoalaGains (históricos)', 'https://koalagains.com/stocks/NYSE/BCH/fair-value']] },
-  'ANDINA-B': { tipo: 'empresa', fecha: 'LTM a sep-26', acc: 946.57, util: 297477, pat: 1377528, ebitda: 685292, dn: 856900, dps: 208.45, g: 0.04,
+  'ANDINA-B': { ctr: 'StockAnalysis (13-nov, precio $4.799): P/U 15,27x (a precio de hoy equivale a ~14,7x) · libro por acción $1.455,28.', tipo: 'empresa', fecha: 'LTM a sep-26', acc: 946.57, util: 297477, pat: 1377528, ebitda: 685292, dn: 856900, dps: 208.45, g: 0.04,
     obj: { ev: 8, pu: 15 }, hist: 'Pares embotelladores de Latinoamérica transan ~8x EV/EBITDA y ~15x P/U. Consenso 2026: P/U 14,8x, dividendo 4,7%.',
     notas: 'Dividendo: pagos de 2026 (may $112,20 + ago $56,10 + oct $40,15 = $208,45 por acción). Precio de la serie B aplicado a todas las acciones (A+B).',
     fuentes: [['Infobae 3T26', 'https://www.infobae.com/america/agencias/2026/10/28/embotelladora-andina-gana-1794-millones-de-euros-hasta-septiembre-un-171-mas/'], ['MarketScreener', 'https://www.marketscreener.com/quote/stock/EMBOTELLADORA-ANDINA-S-A-15789405/finances/']] },
-  'COLBUN': { tipo: 'empresa', fecha: 'LTM a sep-26 (US$ × ' + 970 + ')', acc: 17536.6, util: 160310, pat: 3282868, ebitda: 631179, dn: 1494091, dps: 4.93, g: 0.03,
+  'COLBUN': { ctr: 'StockAnalysis (10-nov, precio $154): P/U 16,85x · Bolsa/Libro 0,82x · libro $187,71. El Mercurio Inversiones: Bolsa/Libro 0,82x · libro ajustado $188,56 · P/U 18,05x (usa otra utilidad de 12 meses).', tipo: 'empresa', fecha: 'LTM a sep-26 (US$ × ' + 970 + ')', acc: 17536.6, util: 160310, pat: 3282868, ebitda: 631179, dn: 1494091, dps: 4.93, g: 0.03,
     obj: { ev: 7.5, pu: 13 }, hist: 'Eléctricas chilenas transan ~7–8x EV/EBITDA. Consenso: P/U a 12 meses 11,6x. BCI precio objetivo $170; Credicorp rebajó a Mantener.',
     notas: 'Viene un beneficio tributario único de ~US$140 MM (Ley 21.850) que no se incluye por no ser recurrente.',
     fuentes: [['Colbún 3T26', 'https://www.colbun.cl/docs/default-source/resultados-trimestrales-2026/earnings-report-3q26.pdf'], ['StockAnalysis', 'https://stockanalysis.com/quote/snse/COLBUN/statistics']] },
-  'LTM': { tipo: 'empresa', fecha: 'LTM a sep-26 (US$ × 970)', acc: 573619, util: 1476728, pat: 2158735, ebitda: 4124731, dn: 6174535, dps: 0.215, g: 0.03,
+  'LTM': { ctr: 'StockAnalysis (ADR en dólares, 13-nov): P/U 8,55x · Bolsa/Libro 6,13x. Difiere por usar otra utilidad de 12 meses y el precio del ADR.', tipo: 'empresa', fecha: 'LTM a sep-26 (US$ × 970)', acc: 573619, util: 1476728, pat: 2158735, ebitda: 4124731, dn: 6174535, dps: 0.215, g: 0.03,
     obj: { ev: 5.5, pu: 9 }, hist: 'Aerolíneas transan barato por su ciclo: ~5–6x EV/EBITDA y ~8–10x P/U. Guía 2026: EBITDA US$3.900–4.050 MM (rebajada por combustible).',
     notas: 'Deuda neta incluye arriendos de aviones (US$6.366 MM). Utilidad 12 meses estimada desde 9M26 (US$1.142 MM).',
     fuentes: [['LATAM 3T26', 'https://www.sec.gov/Archives/edgar/data/1047716/000104771626000108/results-eng3q2026.htm']] },
-  'SCHWAGER': { tipo: 'empresa', fecha: 'LTM a sep-26 (2025 + 9M26 − 9M25)', acc: 26479.12, util: 5950, pat: 30850, ebitda: 17206, dn: 20412, dps: 0.09, g: 0.03,
+  'SCHWAGER': { ctr: 'StockAnalysis (22-oct, precio $4,75): P/U 21,66x (a precio de hoy equivale a ~20,9x).', tipo: 'empresa', fecha: 'LTM a sep-26 (2025 + 9M26 − 9M25)', acc: 26479.12, util: 5950, pat: 30850, ebitda: 17206, dn: 20412, dps: 0.09, g: 0.03,
     obj: { ev: 6, pu: 12 }, hist: 'Servicios mineros pequeños y poco líquidos: ~6x EV/EBITDA y ~12x P/U.',
     notas: 'Desde la fusión de mayo-2026 tiene 26.479 millones de acciones (Diario Oficial). Crece fuerte (EBITDA a septiembre +50%), lo que puede justificar algo más de múltiplo.',
     fuentes: [['Guía Minera 9M26', 'https://www.guiaminera.cl/schwager-multiplico-por-mas-de-8-veces-sus-ingresos-en-once-anos-y-tiene-contratos-mineros-comprometidos-hasta-2032/'], ['Diario Oficial (acciones)', 'https://www.portalchile.org/diario-oficial/2026/05/16/schwager-s-a-96-766-600-9-2811832'], ['Reporte Minero 1S26', 'https://www.reporteminero.cl/noticia/noticias/2026/08/schwager-crece-58-porciento-ebitda-mineria-primer-semestre-2026'], ['StockAnalysis', 'https://stockanalysis.com/quote/snse/SCHWAGER/market-cap/']] }
@@ -2329,9 +2331,43 @@ function htmlMiradas(tk, precio) {
   }
   return h + '</div>';
 }
+/* ---------- Relaciones (múltiplos de bolsa): toca cada una para ver cómo se calcula ---------- */
+function htmlRelaciones(D, precio, tk) {
+  if (!D || !(precio > 0) || !(D.acc > 0)) return '';
+  var mc = precio * D.acc, eps = D.util / D.acc, vl = D.pat / D.acc, h = '', ref = D.obj && D.obj.pu;
+  function mm(v) { return '$' + miles(Math.round(v)) + ' millones'; }
+  var acc = (D.acc >= 1000 ? miles(Math.round(D.acc)) : fmtDec(D.acc, 2)) + ' millones de acciones';
+  var pie = '<p style="font-size:12px;color:var(--mut)">Cifras ' + esc(D.fecha || '') + '. Precio de hoy ' + fmtP(precio) + '.' + (D.ctr ? '<br>Contraste: ' + esc(D.ctr) : '') + '</p>';
+  function t(k, v, sub, titulo, cuerpo) {
+    var id = 'n' + (++NOTA_N); NOTAS[id] = { t: titulo, h: cuerpo + pie };
+    return '<button type="button" class="ind-t rel-t" data-nota="' + id + '"><div class="l">' + k + '</div><div class="v num">' + v + '</div><div class="s">' + sub + '</div></button>';
+  }
+  if (D.util > 0) {
+    var pu = precio / eps;
+    h += t('Precio / Utilidad', fmtDec(pu, 2) + 'x', ref ? 'Sector ~' + fmtDec(ref, 0) + 'x' : 'veces la utilidad', 'Precio / Utilidad (P/U)',
+      '<p><b>P/U = Precio ÷ Utilidad por acción</b></p><p>' + fmtP(precio) + ' ÷ $' + fmtDec(eps, 2) + ' = <b>' + fmtDec(pu, 2) + 'x</b></p>' +
+      '<p>Utilidad por acción = utilidad de los últimos 12 meses (' + mm(D.util) + ') ÷ ' + acc + '.</p>' +
+      '<p>Se lee como los años de utilidad actual que pagas al comprar hoy. Más bajo suele ser más barato, pero hay que compararlo con empresas parecidas' + (ref ? ' (su sector transa cerca de ' + fmtDec(ref, 0) + 'x)' : '') + ' y con su crecimiento.</p>');
+    h += t('Utilidad / Precio', fmtDec(100 / pu, 2) + '%', 'utilidad por cada $100', 'Utilidad / Precio',
+      '<p><b>U/P = Utilidad por acción ÷ Precio × 100</b> (es el inverso del P/U)</p><p>$' + fmtDec(eps, 2) + ' ÷ ' + fmtP(precio) + ' × 100 = <b>' + fmtDec(100 / pu, 2) + '%</b></p>' +
+      '<p>Es la utilidad que genera la empresa por cada $100 que pagas por la acción. Sirve para compararla con la tasa de un depósito o un bono: si el U/P es menor que la tasa libre de riesgo, la acción necesita que la utilidad crezca para valer la pena.</p>');
+  }
+  if (D.pat > 0) {
+    var bl = mc / D.pat;
+    h += t('Bolsa / Libro', fmtDec(bl, 2) + 'x', bl < 1 ? 'bajo su valor contable' : 'sobre su valor contable', 'Valor Bolsa / Libro',
+      '<p><b>Bolsa / Libro = Precio ÷ Valor libro por acción</b></p><p>' + fmtP(precio) + ' ÷ $' + fmtDec(vl, 2) + ' = <b>' + fmtDec(bl, 2) + 'x</b></p>' +
+      '<p>Es lo mismo que el valor de todas las acciones en bolsa (' + mm(mc) + ') dividido por el patrimonio contable (' + mm(D.pat) + ').</p>' +
+      '<p>Bajo 1x, la bolsa paga menos de lo que la contabilidad dice que vale el patrimonio. Sobre 1x, el mercado paga por la capacidad de generar utilidades (por ejemplo, un ROE alto, como en los bancos).</p>');
+    h += t('Valor libro', '$' + fmtDec(vl, 2), 'por acción', 'Valor libro por acción',
+      '<p><b>Valor libro = Patrimonio ÷ Número de acciones</b></p><p>' + mm(D.pat) + ' ÷ ' + acc + ' = <b>$' + fmtDec(vl, 2) + '</b> por acción</p>' +
+      '<p>Es la parte del patrimonio contable (activos menos deudas) que le corresponde a cada acción. Se compara con el precio: hoy la acción vale ' + fmtP(precio) + '.</p>' +
+      (/US\$/.test(D.fecha || '') ? '<p>La empresa reporta en dólares; se pasó a pesos con el tipo de cambio indicado.</p>' : ''));
+  }
+  return h ? '<div class="lbl" style="margin-top:14px">Relaciones</div><div class="ind-g rel-g">' + h + '</div>' : '';
+}
 function htmlValor(D, precio, beta, tk) {
   if (!D) return '';
-  var R = valorar(D, precio, beta), h = '<div class="val"><div class="lbl" style="margin-top:14px">Valoración · ¿Barata o cara?</div>';
+  var R = valorar(D, precio, beta), h = '<div class="val">' + htmlRelaciones(D, precio, tk) + '<div class="lbl" style="margin-top:14px">Valoración · ¿Barata o cara?</div>';
   if (R.justo) {
     var NV = { ok: 'Barata', md: 'Precio justo', ko: 'Cara' };
     h += '<div class="val-v ' + R.ver + '"><div><div class="k">Precio hoy</div><b class="num">' + fmtP(precio) + '</b></div><div><div class="k">Valor justo estimado</div><b class="num">' + fmtP(R.justo) + '</b></div>' +
