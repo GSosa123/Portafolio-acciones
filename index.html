@@ -4750,7 +4750,7 @@ function enRueda() {
   try {
     var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Santiago' }));
     var m = d.getHours() * 60 + d.getMinutes(), w = d.getDay();
-    return w >= 1 && w <= 5 && m >= 9 * 60 + 30 && m <= 16 * 60 + 15;
+    return w >= 1 && w <= 5 && m >= 9 * 60 && m <= 16 * 60 + 20; // rueda 9:00–16:05 + 15 min de retraso de Yahoo
   } catch (e) { return true; }
 }
 function yahooProxy(tk) {
@@ -4894,7 +4894,7 @@ function htmlVivoIn() {
   var cuando = VIVO.ts ? horaStgo(VIVO.ts) : '';
   h += '<div class="vv-ft">' + htmlNota('15 min de retraso' + (cuando ? ' · ' + cuando : ''), 'Precios de hoy',
     '<p>Los precios vienen de Yahoo Finance, que publica la Bolsa de Santiago con 15 minutos de retraso (dato oficial de Yahoo, proveedor ICE Data Services).</p>' +
-    '<p>Mientras tengas la app abierta y la bolsa esté operando (lun–vie 9:30 a 16:00), la app los pide cada 1 minuto.' + (cuando ? ' Último precio recibido: ' + cuando + '.' : '') + '</p>' +
+    '<p>Mientras tengas la app abierta y la bolsa esté operando (lun–vie 9:00 a 16:05, hora de Chile), la app los pide cada 1 minuto.' + (cuando ? ' Último precio recibido: ' + cuando + '.' : '') + '</p>' +
     '<p>El gráfico es el día de hoy; la línea punteada es el cierre de ayer. Precios sin retraso solo los entrega la Bolsa (de pago) o la app de tu corredora.</p>') + '</div>';
   VIVO.prev = {};
   return h;
