@@ -865,6 +865,222 @@
     ]
    ],
    "contraste": "Cifras en millones de pesos. 9M26 cuadra con el comunicado de Schwager y con Portal Minero: ventas $ 104.086 MM (+36,7%), EBITDA 12.276 MM (+49,7%), utilidad 4.532 MM. Ventas anuales 2023–2025 cuadran con Yahoo Finance (81,3 / 94,1 / 112,7 mil MM). La utilidad mostrada es la de los dueños de Schwager (controladora)."
+  },
+  "CHILE": {
+   "nombre": "Banco de Chile",
+   "tipo": "banco",
+   "moneda": "$",
+   "unidad": "MM",
+   "ultimo": "3T26",
+   "anual": [
+    {
+     "p": "2023",
+     "ing": 2994872,
+     "nii": 1890660,
+     "nonint": 1104212,
+     "prov": 361251,
+     "gastos": 1116099,
+     "imp": 273887,
+     "util": 1243634,
+     "loans": 36941087,
+     "activos": 55718041,
+     "pat": 6081943,
+     "div": 815208
+    },
+    {
+     "p": "2024",
+     "ing": 3050285,
+     "nii": 2140851,
+     "nonint": 909434,
+     "prov": 391754,
+     "gastos": 1132734,
+     "imp": 318405,
+     "util": 1207392,
+     "loans": 38242862,
+     "activos": 52055542,
+     "pat": 6504894,
+     "div": 995321
+    },
+    {
+     "p": "2025",
+     "ing": 3026043,
+     "nii": 2051884,
+     "nonint": 974159,
+     "prov": 381922,
+     "gastos": 1130938,
+     "imp": 320921,
+     "util": 1192262,
+     "loans": 38542311,
+     "activos": 54104608,
+     "pat": 6687846,
+     "div": 1009969
+    }
+   ],
+   "trim": [
+    {
+     "p": "3T24",
+     "ing": 720846,
+     "nii": 500073,
+     "prov": 80354,
+     "gastos": 272941,
+     "util": 288071,
+     "loans": 38207321,
+     "activos": 51687858,
+     "pat": 5474643
+    },
+    {
+     "p": "4T24",
+     "ing": 778152,
+     "nii": 555602,
+     "prov": 103296,
+     "gastos": 303146,
+     "util": 298066,
+     "loans": 38242862,
+     "activos": 52055542,
+     "pat": 6504894
+    },
+    {
+     "p": "1T25",
+     "ing": 779216,
+     "nii": 545671,
+     "prov": 90204,
+     "gastos": 281038,
+     "util": 328944,
+     "loans": 39320335,
+     "activos": 53769904,
+     "pat": 5395358
+    },
+    {
+     "p": "2T25",
+     "ing": 762564,
+     "nii": 518246,
+     "prov": 96316,
+     "gastos": 280934,
+     "util": 304867,
+     "loans": 39374489,
+     "activos": 53320903,
+     "pat": 5567388
+    },
+    {
+     "p": "3T25",
+     "ing": 735683,
+     "nii": 487843,
+     "prov": 79560,
+     "gastos": 276346,
+     "util": 292914,
+     "loans": 39607801,
+     "activos": 55470093,
+     "pat": 5681544
+    },
+    {
+     "p": "4T25",
+     "ing": 748580,
+     "nii": 500124,
+     "prov": 115842,
+     "gastos": 292620,
+     "util": 265537,
+     "loans": 38542311,
+     "activos": 54104608,
+     "pat": 6687846
+    },
+    {
+     "p": "1T26",
+     "ing": 748885,
+     "nii": 471150,
+     "prov": 114178,
+     "gastos": 287925,
+     "util": 268628,
+     "loans": 39352262,
+     "activos": 55393885,
+     "pat": 5519746
+    },
+    {
+     "p": "2T26",
+     "ing": 922026,
+     "nii": 679894,
+     "prov": 165080,
+     "gastos": 288674,
+     "util": 390567,
+     "loans": 40274221,
+     "activos": 55236682,
+     "pat": 5717465
+    },
+    {
+     "p": "3T26",
+     "ing": 757587,
+     "nii": 518387,
+     "prov": 96392,
+     "gastos": 296231,
+     "util": 287733,
+     "loans": 40767705,
+     "activos": 55912332,
+     "pat": 5824293
+    }
+   ],
+   "ytd": {
+    "p": "9M26",
+    "pAnt": "9M25",
+    "act": {
+     "ing": 2428498,
+     "nii": 1669431,
+     "nonint": 759067,
+     "prov": 375650,
+     "gastos": 872830,
+     "imp": 233089,
+     "util": 946928
+    },
+    "ant": {
+     "ing": 2277463,
+     "nii": 1551760,
+     "nonint": 725703,
+     "prov": 266080,
+     "gastos": 838318,
+     "imp": 246340,
+     "util": 926725
+    }
+   },
+   "bal": {
+    "fecha": "2026-09-30",
+    "activos": 55912332,
+    "pasivos": 50088037,
+    "patrimonio": 5824293,
+    "loans": 40767705,
+    "caja": 3527260,
+    "inv": 8981774
+   },
+   "empresaDice": {
+    "roe": 21.9,
+    "roeP": "2025"
+   },
+   "notas": {
+    "div": "Dividendo que se paga en marzo con cargo a la utilidad de ese año: $8,07, $9,853 y $9,99 por acción (101.017 millones de acciones).",
+    "ing": "Ingresos operacionales = margen de intereses y reajustes + comisiones y otros ingresos.",
+    "trim": "El 2T26 sube por la mayor inflación (UF) del trimestre, que eleva el margen de reajustes.",
+    "roe": "Patrimonio promedio de los últimos 5 cierres trimestrales. El banco informa ROE sobre capital y reservas, por eso su cifra es algo mayor."
+   },
+   "fuentes": [
+    [
+     "Banco de Chile · dividendo 2026",
+     "https://sitiospublicos.bancochile.cl/nuestro-banco/es/prensa/noticias/detalle/banco-de-chile-renueva-su-directorio-aprueba-distribucion-dividendo-y-pone-en-marcha-inversiones-por-usdollar-100-millones"
+    ],
+    [
+     "Banco de Chile · evolución de dividendos",
+     "https://sitiospublicos.bancochile.cl/nuestro-banco/es/investor-relations/inversionistas/evolucion-de-dividendos"
+    ],
+    [
+     "Espabila 3T26 (CMF)",
+     "https://www.espabila.cl/CHILE"
+    ],
+    [
+     "Investing.com",
+     "https://es.investing.com/equities/banco-de-chile-(sn)-income-statement"
+    ],
+    [
+     "Fiscal.ai (estados por trimestre)",
+     "https://fiscal.ai"
+    ]
+   ],
+   "contraste": "Utilidad 2025 de $1.192.262 MM y pagos de 82,4% y 84,7% de la utilidad: iguales a lo informado por el banco. 3T26: ingresos $757.588 MM, gastos $296.232 MM y utilidad $287.733 MM, iguales en Espabila (datos CMF) e Investing. Patrimonio/activos 10,4% y costo de riesgo 1,2%: cuadran con Espabila."
   }
  }
 }

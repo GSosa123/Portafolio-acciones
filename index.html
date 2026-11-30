@@ -679,7 +679,7 @@ body{position:relative;z-index:0}
 .ef-bc b{display:block;margin-top:5px;font-size:11px;font-weight:800}
 .ef-bb{height:150px;border-radius:10px;overflow:hidden;display:flex;flex-direction:column-reverse;background:color-mix(in srgb,var(--tx) 5%,transparent)}
 .ef-bb i{display:block;width:100%;animation:efUp .6s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
-i.ca{background:var(--up)}i.ac{background:color-mix(in srgb,var(--acc) 55%,transparent)}i.de{background:var(--dn)}i.ot{background:color-mix(in srgb,var(--warn) 60%,transparent)}i.pa{background:var(--acc)}
+i.ca{background:var(--up)}i.ac{background:color-mix(in srgb,var(--acc) 55%,transparent)}i.de{background:var(--dn)}i.ot{background:color-mix(in srgb,var(--warn) 60%,transparent)}i.pa{background:var(--acc)}i.iv{background:color-mix(in srgb,var(--acc) 28%,transparent)}i.ox{background:color-mix(in srgb,var(--tx) 18%,transparent)}
 .ef-bl{display:flex;flex-direction:column;gap:7px;font-size:11.5px;color:var(--mut);padding-bottom:22px}
 .ef-bl div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ef-bl i{width:9px;height:9px;border-radius:3px;flex:none;animation:none}
@@ -2430,6 +2430,7 @@ function eefMesFin(f) { var M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul'
 function eefCalc(tk) {
   var E = EEF.emp[tk];
   if (!E || !E.anual || !E.anual.length) return null;
+  if (E.tipo === 'banco') return eefCalcBanco(tk, E);
   var A = E.anual, U = A[A.length - 1], Y = E.ytd, B = E.bal || U, C = {};
   function ttm(k) { return Y && Y.act[k] != null && Y.ant[k] != null && U[k] != null ? U[k] - Y.ant[k] + Y.act[k] : U[k]; }
   ['ing', 'ebit', 'ebitda', 'util', 'gFin', 'cfo', 'capex', 'arr', 'intPag', 'div', 'recompra'].forEach(function (k) { C[k] = ttm(k); });
@@ -2509,15 +2510,65 @@ function eefCalc(tk) {
     c: 'Flujo libre = ' + mm(C.cfo) + ' − ' + mm(C.capex) + (C.arr ? ' − ' + mm(C.arr) : '') + (C.intPag ? ' − ' + mm(C.intPag) : '') + ' = ' + mm(C.fcl) + '.<br>' + mm(C.div + (C.recompra || 0)) + ' ÷ ' + mm(C.fcl) + ' = <b>' + (pc == null ? '—' : fmtDec(pc, 0) + '%') + '</b>.',
     sig: 'Si lo que reparte al accionista sale de la caja que genera. Sobre 100% lo paga con caja guardada o deuda.',
     bien: 'El flujo libre cubre los dividendos (' + (pc == null ? '' : fmtDec(pc, 0) + '%') + ')', mal: C.fcl <= 0 ? 'No genera flujo libre' : 'Reparte más de lo que genera (' + fmtDec(pc, 0) + '%)' });
-  /* Veredicto */
+  return eefVer(E, C, R, ke, ['de', 'roe', 'cv', 'fc', 'me', 'cu', 'co', 'mn', 'lq']);
+}
+/* Veredicto: Sólida sin rojos y máximo un ámbar; Débil con dos o más rojos. */
+function eefVer(E, C, R, ke, pri) {
   var ko = R.filter(function (r) { return r.s === 'ko'; }), md = R.filter(function (r) { return r.s === 'md'; }), ok = R.filter(function (r) { return r.s === 'ok'; });
   var ver = ko.length >= 2 ? 'ko' : ko.length === 0 && md.length <= 1 ? 'ok' : 'md';
-  var pri = ['de', 'roe', 'cv', 'fc', 'me', 'cu', 'co', 'mn', 'lq'];
   function orden(L) { return L.slice().sort(function (a, b) { var x = pri.indexOf(a.id), y = pri.indexOf(b.id); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); }
   var razones = orden(ko).map(function (r) { return { s: 'ko', t: r.mal }; }).concat(orden(md).map(function (r) { return { s: 'md', t: r.mal }; }));
   var buenas = orden(ok).map(function (r) { return { s: 'ok', t: r.bien }; });
   razones = ver === 'ok' ? buenas.slice(0, 3 - Math.min(razones.length, 1)).concat(razones).slice(0, 3) : razones.slice(0, 2).concat(buenas).slice(0, 3);
   return { E: E, C: C, R: R, ver: ver, razones: razones, ke: ke, cuenta: { ok: ok.length, md: md.length, ko: ko.length } };
+}
+/* Bancos: se miden por rentabilidad, eficiencia, riesgo de crédito y capital (no por margen bruto, EBITDA ni deuda). */
+function eefCalcBanco(tk, E) {
+  var A = E.anual, U = A[A.length - 1], Y = E.ytd, B = E.bal, C = {};
+  function ttm(k) { return Y && Y.act[k] != null && Y.ant[k] != null && U[k] != null ? U[k] - Y.ant[k] + Y.act[k] : U[k]; }
+  ['ing', 'nii', 'nonint', 'prov', 'gastos', 'imp', 'util'].forEach(function (k) { C[k] = ttm(k); });
+  C.per = Y ? '12 meses a ' + eefMesFin(B.fecha || '') : 'año ' + U.p;
+  C.divU = U.div; C.utilU = U.util; C.pU = U.p;
+  var T5 = (E.trim || []).slice(-5);
+  function prom(k) { return T5.length === 5 ? T5.reduce(function (s, q) { return s + q[k]; }, 0) / 5 : (B[k === 'pat' ? 'patrimonio' : k] + U[k]) / 2; }
+  var ke = CALC.ke(S.cfg.rf, eefBeta(tk), S.cfg.erp), R = [];
+  function add(o) { R.push(o); }
+  function f1(x) { return fmtDec(x, 1); }
+  function mm(x) { return eefMM(E, x); }
+  var cv = Y ? (Y.act.ing / Y.ant.ing - 1) * 100 : null;
+  if (cv != null) add({ id: 'cv', g: 'Crecimiento', k: 'Ingresos', v: (cv >= 0 ? '+' : '') + f1(cv) + '%', s: cv >= 3 ? 'ok' : cv >= 0 ? 'md' : 'ko', f: 'Ingresos ' + Y.p + ' ÷ ingresos ' + Y.pAnt + ' − 1', ap: E.notas && E.notas.ing,
+    c: mm(Y.act.ing) + ' ÷ ' + mm(Y.ant.ing) + ' − 1 = <b>' + f1(cv) + '%</b>.', sig: 'Verde si crece 3% o más (sobre la inflación); ámbar entre 0 y 3%; rojo si cae.',
+    bien: 'Los ingresos crecen ' + f1(cv) + '% este año', mal: cv < 0 ? 'Los ingresos caen ' + f1(-cv) + '%' : 'Los ingresos crecen poco (' + f1(cv) + '%)' });
+  var cu = Y && Y.ant.util > 0 ? (Y.act.util / Y.ant.util - 1) * 100 : null;
+  if (cu != null) add({ id: 'cu', g: 'Crecimiento', k: 'Utilidad', v: (cu >= 0 ? '+' : '') + f1(cu) + '%', s: cu >= 0 ? 'ok' : cu >= -10 ? 'md' : 'ko', f: 'Utilidad ' + Y.p + ' ÷ utilidad ' + Y.pAnt + ' − 1',
+    c: mm(Y.act.util) + ' ÷ ' + mm(Y.ant.util) + ' − 1 = <b>' + f1(cu) + '%</b>.', sig: 'Verde si crece; ámbar si cae hasta 10%; rojo si cae más.',
+    bien: 'La utilidad sube ' + f1(cu) + '%', mal: 'La utilidad cae ' + f1(-cu) + '%' });
+  var pm = prom('pat'), roe = C.util / pm * 100;
+  add({ id: 'roe', g: 'Rentabilidad', k: 'ROE', v: f1(roe) + '%', s: roe >= ke + 3 ? 'ok' : roe >= ke ? 'md' : 'ko', f: 'Utilidad 12 meses ÷ patrimonio promedio', ap: E.notas && E.notas.roe,
+    c: mm(C.util) + ' ÷ ' + mm(pm) + ' = <b>' + f1(roe) + '%</b>.' + (E.empresaDice && E.empresaDice.roe ? ' El banco informa ' + fmtDec(E.empresaDice.roe, 1) + '% en ' + (E.empresaDice.roeP || '') + '.' : ''),
+    sig: 'Cuánto gana por cada $100 que pusieron los accionistas. Su riesgo exige ' + f1(ke) + '% (CAPM): ' + (roe >= ke ? 'crea valor.' : 'destruye valor.'),
+    bien: 'ROE ' + f1(roe) + '%, muy sobre el ' + f1(ke) + '% que exige su riesgo', mal: 'ROE ' + f1(roe) + '%, bajo el ' + f1(ke) + '% que exige su riesgo' });
+  var am = prom('activos'), roa = C.util / am * 100;
+  add({ id: 'roa', g: 'Rentabilidad', k: 'ROA', v: f1(roa) + '%', s: roa >= 1.5 ? 'ok' : roa >= 1 ? 'md' : 'ko', f: 'Utilidad 12 meses ÷ activos promedio',
+    c: mm(C.util) + ' ÷ ' + mm(am) + ' = <b>' + fmtDec(roa, 2) + '%</b>.', sig: 'En un banco, ganar 1,5% o más sobre todo lo que presta e invierte es muy bueno; 1% a 1,5% es normal.',
+    bien: 'ROA de ' + f1(roa) + '%, alto para un banco', mal: 'ROA bajo (' + f1(roa) + '%)' });
+  var ef = C.gastos / C.ing * 100;
+  add({ id: 'ef', g: 'Eficiencia y riesgo', k: 'Eficiencia', v: f1(ef) + '%', s: ef <= 45 ? 'ok' : ef <= 55 ? 'md' : 'ko', f: 'Gastos de apoyo (personal, administración y depreciación) ÷ ingresos',
+    c: mm(C.gastos) + ' ÷ ' + mm(C.ing) + ' = <b>' + f1(ef) + '%</b>.', sig: 'De cada $100 que ingresa, cuánto gasta en funcionar. Menos es mejor: verde hasta 45%; ámbar hasta 55%.',
+    bien: 'Muy eficiente: gasta $' + fmtDec(ef, 0) + ' de cada $100', mal: 'Gasta mucho en funcionar (' + f1(ef) + '%)' });
+  var lm = prom('loans'), cr = C.prov / lm * 100;
+  add({ id: 'cr', g: 'Eficiencia y riesgo', k: 'Costo de riesgo', v: fmtDec(cr, 2) + '%', s: cr <= 1.2 ? 'ok' : cr <= 2 ? 'md' : 'ko', f: 'Provisiones por créditos 12 meses ÷ colocaciones promedio',
+    c: mm(C.prov) + ' ÷ ' + mm(lm) + ' = <b>' + fmtDec(cr, 2) + '%</b>.', sig: 'Cuánto de lo prestado da por perdido cada año. Verde hasta 1,2%; ámbar hasta 2%; sobre eso, los clientes pagan mal.',
+    bien: 'Pérdidas por créditos bajas (' + fmtDec(cr, 2) + '%)', mal: 'Sube el costo de los créditos impagos (' + fmtDec(cr, 2) + '% de lo prestado)' });
+  var pa = B.patrimonio / B.activos * 100;
+  add({ id: 'pa', g: 'Solvencia', k: 'Patrimonio / activos', v: f1(pa) + '%', s: pa >= 8 ? 'ok' : pa >= 6 ? 'md' : 'ko', f: 'Patrimonio ÷ activos totales',
+    c: mm(B.patrimonio) + ' ÷ ' + mm(B.activos) + ' = <b>' + f1(pa) + '%</b>.', sig: 'Colchón propio frente a todo lo que tiene prestado e invertido. Verde desde 8%; ámbar 6–8%.',
+    bien: 'Buen colchón de capital (' + f1(pa) + '% de sus activos)', mal: 'Colchón de capital delgado (' + f1(pa) + '%)' });
+  var po = C.divU / C.utilU * 100;
+  add({ id: 'po', g: 'Accionista', k: 'Reparto de utilidad', v: fmtDec(po, 0) + '%', s: po <= 100 ? 'ok' : 'md', f: 'Dividendo con cargo a ' + C.pU + ' ÷ utilidad ' + C.pU, ap: E.notas && E.notas.div,
+    c: mm(C.divU) + ' ÷ ' + mm(C.utilU) + ' = <b>' + fmtDec(po, 1) + '%</b>.', sig: 'Qué parte de la ganancia entrega en dividendos. Bajo 100% paga con lo que gana; el resto queda como capital para crecer.',
+    bien: 'Reparte ' + fmtDec(po, 0) + '% de su utilidad', mal: 'Reparte más de lo que gana (' + fmtDec(po, 0) + '%)' });
+  return eefVer(E, C, R, ke, ['roe', 'cr', 'ef', 'cu', 'cv', 'pa', 'roa', 'po']);
 }
 var EEF_VER = { ok: 'Sólida', md: 'Atención', ko: 'Débil' };
 
@@ -2605,6 +2656,34 @@ function eefBalance(E, C, B) {
   h += '<div class="ef-dn"><span>Deuda neta <small>deuda − caja' + (B.coberturas ? ' − coberturas' : '') + '</small></span><b class="num">' + eefMM(E, C.dn) + '</b></div>';
   return h;
 }
+function eefCascadaBanco(C) {
+  var p = C.prov / C.ing * 100, g = C.gastos / C.ing * 100, n = C.util / C.ing * 100, x = 100 - p - g - n, a = C.nii / C.ing * 100;
+  var F = [['Ingresos', 100, 'tot'], ['Créditos que no se pagarán (provisiones)', -p, 'neg'], ['Gastos de apoyo (personal, oficinas)', -g, 'neg'], ['Impuestos y otros', -x, 'neg'], ['Utilidad', n, 'fin']];
+  var h = '<div class="ef-cas">', acc = 100;
+  F.forEach(function (f, i) {
+    var w = Math.abs(f[1]), left = f[2] === 'neg' ? acc - w : 0;
+    if (f[2] === 'neg') acc -= w;
+    h += '<div class="ef-cr ' + f[2] + '"><span>' + f[0] + '</span><div class="ef-ct"><i style="left:' + Math.max(0, left).toFixed(1) + '%;width:' + w.toFixed(1) + '%;animation-delay:' + (i * 0.07).toFixed(2) + 's"></i></div><b class="num">' + (f[2] === 'neg' ? '−' : '') + '$' + fmtDec(w, 1) + '</b></div>';
+  });
+  return h + '</div><p class="ef-nota">ⓘ De cada $100 de ingresos, $' + fmtDec(a, 0) + ' vienen de intereses y reajustes (prestar más caro de lo que capta) y $' + fmtDec(100 - a, 0) + ' de comisiones y otros.</p>';
+}
+function eefDivBanco(E, C, B) {
+  var q = C.utilU - C.divU, rows = [['Utilidad ' + C.pU, C.utilU, 'tot'], ['Dividendo a los accionistas', -C.divU, 'dv'], ['Queda en el banco para crecer', q, q >= 0 ? 'fin' : 'finko']];
+  var mx = Math.max.apply(null, rows.map(function (r) { return Math.abs(r[1]); })) || 1, h = '<div class="ef-fl">';
+  rows.forEach(function (r, i) { h += '<div class="ef-fr ' + r[2] + '"><span>' + r[0] + '</span><div class="ef-ct"><i style="width:' + (Math.abs(r[1]) / mx * 100).toFixed(1) + '%;animation-delay:' + (i * 0.07).toFixed(2) + 's"></i></div><b class="num">' + eefMM(E, r[1]) + '</b></div>'; });
+  return h + '</div><div class="ef-acc"><div><div class="k">Al accionista</div><b class="num">' + eefMM(E, C.divU) + '</b><small>' + fmtDec(C.divU / C.utilU * 100, 0) + '% de la utilidad ' + C.pU + '</small></div>' +
+    '<div><div class="k">Caja y bancos</div><b class="num">' + eefMM(E, B.caja) + '</b><small>al ' + fFecha(B.fecha) + '</small></div></div>' +
+    '<p class="ef-nota">ⓘ En un banco el flujo de caja se mueve con los depósitos y créditos de sus clientes, por eso no sirve para medirlo. Lo que llega al accionista sale de la utilidad.</p>';
+}
+function eefBalanceBanco(E, B) {
+  var a = B.activos, otA = a - B.loans - B.inv - B.caja;
+  function pc(v) { return (v / a * 100).toFixed(1); }
+  return '<div class="ef-bal"><div class="ef-bc"><div class="k">Lo que tiene</div><div class="ef-bb"><i class="ca" style="height:' + pc(B.caja) + '%"></i><i class="ac" style="height:' + pc(B.loans) + '%"></i><i class="iv" style="height:' + pc(B.inv) + '%"></i><i class="ox" style="height:' + pc(otA) + '%"></i></div><b class="num">' + eefMM(E, a) + '</b></div>' +
+    '<div class="ef-bc"><div class="k">Cómo se financia</div><div class="ef-bb"><i class="ot" style="height:' + pc(B.pasivos) + '%"></i><i class="pa" style="height:' + pc(B.patrimonio) + '%"></i></div><b class="num">' + eefMM(E, B.pasivos + B.patrimonio) + '</b></div>' +
+    '<div class="ef-bl"><div><i class="ac"></i>Créditos a clientes <b class="num">' + eefMM(E, B.loans) + '</b></div><div><i class="iv"></i>Inversiones <b class="num">' + eefMM(E, B.inv) + '</b></div><div><i class="ca"></i>Caja <b class="num">' + eefMM(E, B.caja) + '</b></div><div><i class="ox"></i>Otros <b class="num">' + eefMM(E, otA) + '</b></div>' +
+    '<div><i class="ot"></i>Depósitos y otros <b class="num">' + eefMM(E, B.pasivos) + '</b></div><div><i class="pa"></i>Patrimonio <b class="num">' + eefMM(E, B.patrimonio) + '</b></div></div></div>' +
+    '<div class="ef-dn"><span>Capital propio <small>patrimonio ÷ activos</small></span><b class="num">' + fmtDec(B.patrimonio / a * 100, 1) + '%</b></div>';
+}
 function eefRatios(tk, X) {
   var id = 'efr-' + String(tk).replace(/[^A-Za-z0-9]/g, ''), SN = { ok: 'Favorable', md: 'Vigilar', ko: 'Desfavorable', nd: 'Referencia' };
   var h = '<div class="rel ef-rel" id="' + id + '"><div class="rel-g">';
@@ -2621,6 +2700,12 @@ function eefRatios(tk, X) {
 }
 function eefSerie(E, vista, quien) {
   var A = E.anual, T = E.trim || [], Y = E.ytd, pts = [];
+  if (E.tipo === 'banco') {
+    /* Línea: ingresos → eficiencia; margen de intereses → % de los ingresos; utilidad → margen neto. */
+    var L = (vista === 'a' ? A : T.slice(-8)).map(function (a) { return { p: a.p, o: a }; });
+    if (vista === 'a' && Y) L.push({ p: Y.p, o: Y.act });
+    return L.map(function (x) { var o = x.o, m = { ing: o.gastos / o.ing, nii: o.nii / o.ing, util: o.util / o.ing }[quien]; return { p: x.p, v: o[quien], m: m == null || isNaN(m) ? null : m * 100 }; }).filter(function (q) { return q.v != null; });
+  }
   if (vista === 'a') {
     A.forEach(function (a) {
       var m = { ing: [a.ing, a.bruta / a.ing], ebit: [a.ebit, a.ebit / a.ing], ebitda: [a.ebitda, a.ebitda != null ? a.ebitda / a.ing : null], util: [a.util, a.util / a.ing] }[quien];
@@ -2635,6 +2720,7 @@ function eefSerie(E, vista, quien) {
   }
   return pts.filter(function (q) { return q.v != null; });
 }
+var EEF_VER_OP_B = [['ing', 'Ingresos', 'Eficiencia'], ['nii', 'Margen de intereses', '% ingresos'], ['util', 'Utilidad', 'Margen neto']];
 var EEF_VER_OP = [['ing', 'Ventas', 'Margen bruto'], ['ebitda', 'EBITDA', 'Margen'], ['ebit', 'Resultado operacional', 'Margen'], ['util', 'Utilidad', 'Margen neto']];
 function htmlEefEmpresa(tk) {
   var X = eefCalc(tk), h = '', tc = colorTk(tk), f = FUND[tk];
@@ -2653,35 +2739,39 @@ function htmlEefEmpresa(tk) {
     h += '<div class="w"><details class="tech"' + ((S.eeff || {})[tk] ? ' open' : '') + '><summary>Tus EEFF en PDF ▾</summary>' + htmlEeff(tk) + '</details></div>';
     return h;
   }
-  var E = X.E, C = X.C, B = E.bal || E.anual[E.anual.length - 1], Y = E.ytd;
+  var E = X.E, C = X.C, B = E.bal || E.anual[E.anual.length - 1], Y = E.ytd, bk = E.tipo === 'banco', OPS = bk ? EEF_VER_OP_B : EEF_VER_OP;
   /* 1. Veredicto */
   h += '<div class="w ef-hero" style="--tc:' + tc + '"><div class="emp-hd"><span class="emp-tk">' + esc(tk) + '</span><b>' + esc(E.nombre || tk) + '</b><small>' + esc(C.per) + '</small></div>' +
     '<div class="ef-ver ' + X.ver + '"><i></i><b>' + EEF_VER[X.ver] + '</b><span class="ef-cnt" title="Ratios en verde, ámbar y rojo"><em class="ok">' + X.cuenta.ok + '</em><em class="md">' + X.cuenta.md + '</em><em class="ko">' + X.cuenta.ko + '</em></span></div><ul class="ef-raz">' +
     X.razones.map(function (r) { return '<li class="' + r.s + '">' + esc(r.t) + '</li>'; }).join('') + '</ul>' +
-    '<details class="rel-src"><summary>ⓘ Cómo se decide</summary><p>Se miran ' + X.R.length + ' ratios, cada uno con su semáforo (tócalos abajo). Sólida: ninguno en rojo y como máximo uno en ámbar. Débil: dos o más en rojo. Atención: el resto. Los márgenes se comparan con el propio promedio de la empresa desde ' + E.anual[0].p + '; el ROE, con lo que exige su riesgo (' + fmtDec(X.ke, 1) + '%).</p></details></div>';
+    '<details class="rel-src"><summary>ⓘ Cómo se decide</summary><p>Se miran ' + X.R.length + ' ratios, cada uno con su semáforo (tócalos abajo). Sólida: ninguno en rojo y como máximo uno en ámbar. Débil: dos o más en rojo. Atención: el resto. ' + (bk ? 'Al ser banco se mide distinto: eficiencia, costo de riesgo y capital propio en vez de márgenes y deuda' : 'Los márgenes se comparan con el propio promedio de la empresa desde ' + E.anual[0].p) + '; el ROE, con lo que exige su riesgo (' + fmtDec(X.ke, 1) + '%).</p></details></div>';
   /* 2. Lo esencial */
   var cv = Y ? (Y.act.ing / Y.ant.ing - 1) * 100 : null, cu = Y && Y.ant.util > 0 ? (Y.act.util / Y.ant.util - 1) * 100 : null;
   function kp(k, v, s, cls) { return '<div class="ef-k"><div class="k">' + k + '</div><b class="num">' + v + '</b><small class="num ' + (cls || '') + '">' + s + '</small></div>'; }
-  h += '<div class="w ef-ks">' + kp('Ventas', eefMM(E, C.ing), cv == null ? '12 meses' : (cv >= 0 ? '▲ ' : '▼ ') + fmtDec(Math.abs(cv), 1) + '% ' + (Y ? Y.p : ''), cv == null ? '' : cv >= 0 ? 'up' : 'dn') +
-    (C.ebitda != null ? kp('EBITDA', eefMM(E, C.ebitda), 'margen ' + fmtDec(C.ebitda / C.ing * 100, 1) + '%') : kp('Resultado operacional', eefMM(E, C.ebit), 'margen ' + fmtDec(C.ebit / C.ing * 100, 1) + '%')) +
+  h += '<div class="w ef-ks">' + kp(bk ? 'Ingresos' : 'Ventas', eefMM(E, C.ing), cv == null ? '12 meses' : (cv >= 0 ? '▲ ' : '▼ ') + fmtDec(Math.abs(cv), 1) + '% ' + (Y ? Y.p : ''), cv == null ? '' : cv >= 0 ? 'up' : 'dn') +
+    (bk ? kp('Gastos', eefMM(E, C.gastos), 'eficiencia ' + fmtDec(C.gastos / C.ing * 100, 1) + '%') : C.ebitda != null ? kp('EBITDA', eefMM(E, C.ebitda), 'margen ' + fmtDec(C.ebitda / C.ing * 100, 1) + '%') : kp('Resultado operacional', eefMM(E, C.ebit), 'margen ' + fmtDec(C.ebit / C.ing * 100, 1) + '%')) +
     kp('Utilidad', eefMM(E, C.util), cu == null ? '12 meses' : (cu >= 0 ? '▲ ' : '▼ ') + fmtDec(Math.abs(cu), 1) + '% ' + (Y ? Y.p : ''), cu == null ? '' : cu >= 0 ? 'up' : 'dn') + '</div>';
   /* 3. Estado de resultados */
   var vista = S.eefVista || 'a', quien = S.eefQuien || 'ing';
   if (vista === 't' && quien === 'ebitda' && !(E.trim || []).some(function (q) { return q.ebitda != null; })) quien = 'ing';
-  var op = EEF_VER_OP.filter(function (o) { return o[0] === quien; })[0];
+  if (!OPS.some(function (o) { return o[0] === quien; })) quien = 'ing';
+  var op = OPS.filter(function (o) { return o[0] === quien; })[0];
   h += '<div class="w"><div class="ef-h"><h3>Estado de resultados</h3><div class="seg ef-seg"><button type="button" class="' + (vista === 'a' ? 'on' : '') + '" data-efv="a">Años</button><button type="button" class="' + (vista === 't' ? 'on' : '') + '" data-efv="t">Trimestres</button></div></div>' +
     '<div class="tk-dd ef-dd"><b>Ver:</b><span>' + op[1] + '</span><select data-efq aria-label="Qué cifra ver">' +
-    EEF_VER_OP.filter(function (o) { return !(vista === 't' && o[0] === 'ebitda' && !(E.trim || []).some(function (q) { return q.ebitda != null; })); }).map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === quien ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+    OPS.filter(function (o) { return !(vista === 't' && o[0] === 'ebitda' && !(E.trim || []).some(function (q) { return q.ebitda != null; })); }).map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === quien ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
     eefChart(E, eefSerie(E, vista, quien), { ml: op[2] }) +
     (vista === 't' && E.notas && E.notas.trim ? '<p class="ef-nota">ⓘ ' + esc(E.notas.trim) + '</p>' : '') +
-    '<div class="lbl" style="margin-top:16px">De cada $100 que vende <small class="mut">· ' + esc(C.per) + '</small></div>' + eefCascada(C) + '</div>';
-  /* 4. Flujo de caja */
-  h += '<div class="w"><h3>Flujo de caja <small>' + esc(C.per) + '</small></h3>' + eefFlujo(E, C, B);
-  h += '<details class="tech" style="margin-top:10px"><summary>Flujo libre y dividendos por año ▾</summary>' +
+    '<div class="lbl" style="margin-top:16px">De cada $100 ' + (bk ? 'de ingresos' : 'que vende') + ' <small class="mut">· ' + esc(C.per) + '</small></div>' + (bk ? eefCascadaBanco(C) : eefCascada(C)) + '</div>';
+  /* 4. Flujo de caja (banco: utilidad y dividendos) */
+  if (bk) h += '<div class="w"><h3>Para el accionista <small>ejercicio ' + C.pU + '</small></h3>' + eefDivBanco(E, C, B) +
+    '<details class="tech" style="margin-top:10px"><summary>Utilidad y reparto por año ▾</summary>' + eefChart(E, E.anual.map(function (a) { return { p: a.p, v: a.util, m: a.div ? a.div / a.util * 100 : null }; }), { ml: 'Reparte' }) +
+    '<p class="ef-nota">Barras: utilidad del año. Línea: qué parte se pagó como dividendo (en marzo siguiente).</p></details></div>';
+  else h += '<div class="w"><h3>Flujo de caja <small>' + esc(C.per) + '</small></h3>' + eefFlujo(E, C, B) +
+    '<details class="tech" style="margin-top:10px"><summary>Flujo libre y dividendos por año ▾</summary>' +
     eefChart(E, E.anual.filter(function (a) { return a.cfo != null; }).map(function (a) { var fl = a.cfo - a.capex - (a.arr || 0) - (a.intPag || 0); return { p: a.p, v: fl, m: fl > 0 ? (a.div + (a.recompra || 0)) / fl * 100 : null }; }), { ml: 'Reparte' }) +
     '<p class="ef-nota">Barras: flujo libre (caja de la operación − inversión' + (C.arr ? ' − arriendos' : '') + (C.intPag ? ' − intereses' : '') + '). Línea: qué parte de ese flujo se fue en dividendos y recompras.' + (C.arr && E.notas && E.notas.fcl ? ' ⓘ ' + esc(E.notas.fcl) : '') + '</p></details></div>';
   /* 5. Balance */
-  h += '<div class="w"><h3>Balance <small>al ' + (B.fecha ? fFecha(B.fecha) : '31-12-' + B.p) + '</small></h3>' + eefBalance(E, C, B) + '</div>';
+  h += '<div class="w"><h3>Balance <small>al ' + (B.fecha ? fFecha(B.fecha) : '31-12-' + B.p) + '</small></h3>' + (bk ? eefBalanceBanco(E, B) : eefBalance(E, C, B)) + '</div>';
   /* 6. Ratios */
   h += '<div class="w"><h3>Ratios <small>toca cada uno</small></h3>' + eefRatios(tk, X) + '</div>';
   /* 7. Fuentes y PDF propio */
@@ -2697,7 +2787,7 @@ function htmlEefResumen(L) {
     var X = eefCalc(tk), f = FUND[tk], ver = null, sub = '';
     if (X) {
       ver = X.ver;
-      var me = X.C.ebitda != null ? 'EBITDA ' + fmtDec(X.C.ebitda / X.C.ing * 100, 1) + '%' : 'Margen ' + fmtDec(X.C.ebit / X.C.ing * 100, 1) + '%';
+      var me = X.E.tipo === 'banco' ? 'Eficiencia ' + fmtDec(X.C.gastos / X.C.ing * 100, 1) + '%' : X.C.ebitda != null ? 'EBITDA ' + fmtDec(X.C.ebitda / X.C.ing * 100, 1) + '%' : 'Margen ' + fmtDec(X.C.ebit / X.C.ing * 100, 1) + '%';
       var de = X.R.filter(function (r) { return r.id === 'de'; })[0];
       sub = me + (de ? ' · Deuda ' + de.v : '') + ' · ROE ' + X.R.filter(function (r) { return r.id === 'roe'; })[0].v;
     } else if (f) {
