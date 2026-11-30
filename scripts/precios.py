@@ -11,6 +11,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 UA = {"User-Agent": "Mozilla/5.0 (precios-cartera)"}
+# Historia desde antes de la primera compra (06/10/2025) para comparar contra el IPSA desde el inicio real.
+DESDE = datetime(2025, 9, 1, tzinfo=timezone.utc)
 SIMBOLOS = {}
 
 
@@ -30,7 +32,7 @@ def tickers():
 def cotizar(tk):
     sym = {"ECH_": "ECH", "CLP_": "CLP=X"}.get(tk) or (tk if tk.startswith("^") else tk + ".SN")
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
-           + urllib.parse.quote(sym) + "?range=1y&interval=1d")
+           + urllib.parse.quote(sym) + f"?period1={int(DESDE.timestamp())}&period2={int(time.time())}&interval=1d")
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
         d = json.load(r)
     res = d["chart"]["result"][0]
@@ -52,7 +54,7 @@ def cotizar(tk):
 
 
 def historia(res, fecha=None, precio=None):
-    """Cierres diarios del último año: {"t": [fechas], "c": [cierres]} (para IPSA, Sharpe, caída máxima)."""
+    """Cierres diarios desde DESDE: {"t": [fechas], "c": [cierres]} (para IPSA, Sharpe, caída máxima)."""
     ts = res.get("timestamp") or []
     cl = (res.get("indicators", {}).get("quote", [{}])[0].get("close") or [])
     t, c = [], []
@@ -72,11 +74,11 @@ def historia(res, fecha=None, precio=None):
 
 def mercado_chile():
     """Referencia de mercado: S&P IPSA, cierre oficial diario de la Bolsa de Santiago, desde findic.cl
-    (gratis, sin clave). Se piden el año actual y el anterior para tener al menos 12 meses.
+    (gratis, sin clave). Se piden todos los años desde DESDE (primera compra) hasta hoy.
     Si falla, main() conserva el último dato válido de precios.json."""
     hoy = datetime.now(timezone(timedelta(hours=-3)))
     serie = {}
-    for anio in (hoy.year - 1, hoy.year):
+    for anio in range(min(DESDE.year, hoy.year - 1), hoy.year + 1):
         url = f"https://findic.cl/api/ipsa/{anio}"
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
             d = json.load(r)
