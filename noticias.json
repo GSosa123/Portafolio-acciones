@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-11-30 11:25",
- "usdclp": 1033.34,
+ "actualizado": "2026-11-30 11:27",
+ "usdclp": 1033.26,
  "items": [
   {
    "ticker": "COLBUN",
@@ -1087,10 +1087,10 @@
   }
  ],
  "errores": [
-  "CHILE hechos_bolsa: Expecting value: line 1 column 1 (char 0)",
-  "ANDINA-B hechos_bolsa: Expecting value: line 1 column 1 (char 0)",
-  "COLBUN hechos_bolsa: Expecting value: line 1 column 1 (char 0)",
-  "LTM hechos_bolsa: Expecting value: line 1 column 1 (char 0)",
-  "SCHWAGER hechos_bolsa: Expecting value: line 1 column 1 (char 0)"
+  "CHILE hechos_bolsa: Bolsa HTTP 200 b'<!DOCTYPE html>\\n<html lang=\"en\">\\n<head>\\n    <title>Radware Captcha Page</title>\\n    <meta charset=\"utf-8\">\\n<meta name=\"v' b''",
+  "ANDINA-B hechos_bolsa: Bolsa HTTP 200 b'<!DOCTYPE html>\\n<html lang=\"en\">\\n<head>\\n    <title>Radware Captcha Page</title>\\n    <meta charset=\"utf-8\">\\n<meta name=\"v' b''",
+  "COLBUN hechos_bolsa: Bolsa HTTP 200 b'<!DOCTYPE html>\\n<html lang=\"en\">\\n<head>\\n    <title>Radware Captcha Page</title>\\n    <meta charset=\"utf-8\">\\n<meta name=\"v' b''",
+  "LTM hechos_bolsa: Bolsa HTTP 200 b'<!DOCTYPE html>\\n<html lang=\"en\">\\n<head>\\n    <title>Radware Captcha Page</title>\\n    <meta charset=\"utf-8\">\\n<meta name=\"v' b''",
+  "SCHWAGER hechos_bolsa: Bolsa HTTP 200 b'<!DOCTYPE html>\\n<html lang=\"en\">\\n<head>\\n    <title>Radware Captcha Page</title>\\n    <meta charset=\"utf-8\">\\n<meta name=\"v' b''"
  ]
 }
