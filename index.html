@@ -1687,7 +1687,7 @@ function scReg(W, Hh, xs, fechas, series) {
 function scCapa(id) {
   var R = SCRUB[id];
   return '<g class="sc-g" style="display:none"><line class="sc-l" x1="0" x2="0" y1="0" y2="' + R.H + '"/>' +
-    R.s.map(function (q) { return '<circle class="sc-p" r="7" fill="' + q.col + '"/>'; }).join('') + '</g>';
+    R.s.map(function (q) { return '<circle class="sc-p" r="7" style="fill:' + q.col + '"/>'; }).join('') + '</g>';
 }
 function svgPrecio(tk) {
   var h = (S.hist || {})[tk];
@@ -1748,12 +1748,12 @@ function svgLinea(m) {
   var colC = '#5f97e0';
   var scx = [], c1 = [], c2 = [], t1 = [], t2 = [], k;
   for (k = 0; k < n; k++) { scx.push(X(k)); c1.push(Y(m.idx[k])); c2.push(Y(m.ipx[k])); t1.push(pp(m.idx[k] - 100)); t2.push(pp(m.ipx[k] - 100)); }
-  var sid = scReg(W, Hh, scx, m.fechas, [{ nom: 'Tu cartera', col: colC, ys: c1, tx: t1 }, { nom: 'Mercado', col: '#6596d7', ys: c2, tx: t2 }]);
+  var sid = scReg(W, Hh, scx, m.fechas, [{ nom: 'Tu cartera', col: colC, ys: c1, tx: t1 }, { nom: 'IPSA', col: 'var(--warn)', ys: c2, tx: t2 }]);
   return '<div class="sc-w"><svg data-sc="' + sid + '" viewBox="0 0 ' + W + ' ' + Hh + '" width="100%" style="display:block;margin-top:10px" role="img" aria-label="Cartera vs mercado chileno">' +
     '<defs><filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + colC + '" stop-opacity=".28"/><stop offset="1" stop-color="' + colC + '" stop-opacity="0"/></linearGradient></defs>' +
     '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y100 + '" y2="' + y100 + '" style="stroke:var(--mut2)" stroke-dasharray="4 4"/>' +
     '<path class="fadein" d="' + area + '" fill="url(#ga)"/>' +
-    '<path class="draw" style="--len:3000" d="' + pi + '" fill="none" stroke="#6596d7" stroke-width="2" stroke-opacity=".85"/>' +
+    '<path class="draw" style="--len:3000;stroke:var(--warn)" d="' + pi + '" fill="none" stroke-width="2.2" stroke-opacity=".95"/>' +
     '<path class="draw" style="--len:3000" d="' + pc + '" fill="none" stroke="' + colC + '" stroke-width="2.6" stroke-linejoin="round" filter="url(#glow)"/>' +
     '<circle class="fadein" cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(m.idx[n - 1]).toFixed(1) + '" r="4.5" fill="' + colC + '"/>' +
     lbl + scCapa(sid) + '</svg><div class="sc-tip"></div></div>';
@@ -3018,7 +3018,7 @@ function renderDash(k) {
       (MW ? '<p><b>Con tu plata real:</b> es la rentabilidad ponderada por montos (Dietz modificado). Se compara con el IPSA haciendo las mismas compras y ventas en las mismas fechas. Hoy tus acciones valen ' + clp(MW.v) + '; la misma plata en el IPSA valdría ' + clp(MW.vi) + '.</p>' : '') +
       '<p>Las dos cifras pueden no coincidir: en 2025 la cartera era chica y la comisión fija (~$5.600 por compra) pesaba mucho, justo cuando el IPSA subía fuerte. La mayor parte de tu plata entró en febrero de 2026.</p>');
     h += '<div class="flip s8" data-flip><div class="flip-in"><div class="w flip-f"><h3>Tu cartera vs. IPSA <small>base 100 · desde ' + fFecha(m.fechas[0]) + '</small></h3>' + svgLinea(m) +
-      '<div class="leg"><span><i style="background:' + '#5f97e0' + '"></i>Tu cartera ' + pp(m.retTot) + '</span><span><i style="background:#6596d7"></i>IPSA ' + pp(m.retI) + '</span>' +
+      '<div class="leg"><span><i style="background:' + '#5f97e0' + '"></i>Tu cartera ' + pp(m.retTot) + '</span><span><i style="background:var(--warn)"></i>IPSA ' + pp(m.retI) + '</span>' +
       '<span class="chip ' + (m.alfa >= 0 ? 'up' : 'dn') + '">' + (m.alfa >= 0 ? 'Le ganas por ' : 'Pierdes por ') + fmtDec(Math.abs(m.alfa), 2) + ' pp</span></div>' +
       (MW ? '<div class="leg"><span>Con tu plata real ' + pp(MW.r) + ' vs IPSA ' + pp(MW.rI) + '</span><span class="chip ' + (MW.dif >= 0 ? 'up' : 'dn') + '">' + clpS(MW.dif) + '</span></div>' : '') +
       '<div class="leg">' + nIni + '</div>' +
@@ -3051,7 +3051,7 @@ function renderDash(k) {
     { t: 'WACC', v: num(cfg.wacc), c: '#315788' },
     { t: 'Costo crédito', v: num(cfg.costoCredito), c: '#ff6b6b' }
   ];
-  if (m) barras.splice(1, 0, { t: 'Mercado (anual)', v: m.retAnI, c: '#6596d7' });
+  if (m) barras.splice(1, 0, { t: 'Mercado (anual)', v: m.retAnI, c: 'var(--warn)' });
   var maxB = Math.max.apply(null, barras.map(function (b) { return Math.abs(b.v); })) * 1.1 || 1;
   h += '<div class="w s6"><h3>¿Rinde más de lo que cuesta? <small>% anual</small></h3><div class="hb">';
   barras.forEach(function (b, ix) {
