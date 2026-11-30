@@ -222,92 +222,38 @@ def leer_dividendo(texto, serie=""):
     return d if d.get("por_accion") else {}
 
 
-# ---------------------------------------------------------------- Bolsa de Santiago
-# Los BANCOS (Banco de Chile) no aparecen en la consulta de emisores de la CMF: informan sus hechos
-# esenciales a la Bolsa. La Bolsa además los publica para todas las demás acciones, así que se usa
-# como segunda fuente para todas.
-BOLSA = "https://www.bolsadesantiago.com"
-BOLSA_DOCS = "https://cibe.bolsadesantiago.com/Documentos"
-# Trámites de rutina que no dicen nada al inversionista
-RUTINA = re.compile(r"remite informes? para inversi|circular 1375|circular 995|bonos vigentes|ncg 277|"
-                    r"recomendaciones a emisores|publicaci[óo]n de prensa", re.I)
-GENERICO = re.compile(r"^hecho esencial de la sociedad\s*", re.I)
-_cookies = None
+# ---------------------------------------------------------------- CMF: listado general (bancos)
+# Los BANCOS (Banco de Chile) no aparecen en la consulta por emisor de la CMF (tampoco su ficha de banco
+# tiene hechos esenciales). Sí aparecen en el listado general de la CMF con TODOS los hechos de los
+# últimos 7 días: se revisa ese listado y se toma lo de nuestras empresas. (La API de la Bolsa de
+# Santiago bloquea a los servidores automáticos con un captcha, así que no se usa.)
+CMF_PORTADA = "https://www.cmfchile.cl/institucional/hechos/hechos_portada.php"
+ENTIDADES = {"CHILE": "BANCO DE CHILE"}  # nombre exacto en el listado general (los demás vienen por RUT)
+GENERICO = re.compile(r"^(otros|hecho esencial)$", re.I)
 
 
-def bolsa_post(ruta, cuerpo):
-    """POST a la API pública de la Bolsa (la misma que usa su página): pide primero el token anti-CSRF."""
-    global _cookies
-    if _cookies is None:
-        _cookies = tempfile.NamedTemporaryFile(delete=False, suffix=".txt").name
-        subprocess.run(["curl", "-sSL", "--compressed", "-m", "40", "-A", UA["User-Agent"], "-c", _cookies, "-o", os.devnull,
-                        BOLSA + "/resumen_instrumento/CHILE"], capture_output=True, timeout=50)
-    base = ["curl", "-sSL", "--compressed", "-m", "40", "-A", UA["User-Agent"], "-b", _cookies, "-c", _cookies,
-            "-H", "Referer: " + BOLSA + "/resumen_instrumento/CHILE", "-H", "Origin: " + BOLSA,
-            "-H", "Accept: application/json, text/plain, */*", "-H", "Accept-Language: es-CL,es;q=0.9",
-            "-w", "\n%{http_code}"]
-
-    def correr(args):
-        r = subprocess.run(base + args, capture_output=True, timeout=50)
-        cuerpo_, _, cod = r.stdout.rpartition(b"\n")
-        try:
-            return json.loads(cuerpo_.decode("utf-8", "replace"))
-        except ValueError:
-            raise RuntimeError(f"Bolsa HTTP {cod.decode().strip()} {cuerpo_[:120]!r} {r.stderr[:80]!r}")
-
-    tok = correr([BOLSA + "/api/Securities/csrfToken"]).get("csrf", "")
-    return correr(["-H", "Content-Type: application/json;charset=UTF-8", "-H", "X-CSRF-Token: " + tok,
-                   "--data-binary", json.dumps(cuerpo), BOLSA + "/api/" + ruta])
-
-
-def limpiar_titulo_bolsa(t, nemo):
-    t = re.sub(r"^\s*" + re.escape(nemo) + r"\s*:\s*", "", limpio(t))
-    t = GENERICO.sub("", t).strip()
-    t = re.sub(r"\s*Formulario N°\s*1 Pago de Dividendos, Circular N°\s*660 de la CMF\.?-?\s*$", "", t)
-    if re.search(r"transacci[óo]n de sus acciones", t, re.I):
-        art = re.search(r"Art[íi]culo (\d+)", t)
-        t = "Relacionado informa compra o venta de acciones" + (f" (Art. {art.group(1)})" if art else "")
-    return t or "Hecho esencial"
-
-
-def hechos_bolsa(tk, emp, dias=120):
-    nemo = emp.get("nemo") or tk
-    d = bolsa_post("RV_ResumenMercado/getNoticiasNemo", {"Nemo": nemo, "Limit": 0, "OffSet": 0, "Texto": ""})
-    corte = (datetime.now(CL) - timedelta(days=dias)).strftime("%Y-%m-%d")
+def hechos_cmf_portada():
+    h = decodificar(get(CMF_PORTADA))
     out = []
-    for x in d.get("listaResult") or []:
-        fecha = str(x.get("Fecha", ""))[:10]
-        titulo = limpio(x.get("Titulo", ""))
-        if not re.fullmatch(r"\d{4}-\d\d-\d\d", fecha) or fecha < corte or RUTINA.search(titulo):
+    print("Listado general CMF:", len(re.findall(r"ver_sgd\.php", h)), "hechos de los últimos 7 días")
+    for fila in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S | re.I):
+        celdas = re.findall(r"<td[^>]*>(.*?)</td>", fila, re.S | re.I)
+        if len(celdas) < 4:
             continue
-        m = re.search(r'href="([^"]+)"', H.unescape(x.get("Url") or ""))
-        if not m:
+        m = re.search(r"(\d{2})/(\d{2})/(\d{4})", limpio(celdas[0]))
+        link = re.search(r'href="([^"]+)"', celdas[1])
+        ent = limpio(celdas[2]).upper()
+        tk = next((t for t, n in ENTIDADES.items() if ent == n), None)
+        if not (m and link and tk):
             continue
-        doc = m.group(1)
-        url = doc if doc.startswith("http") else BOLSA_DOCS + doc
-        tit = limpiar_titulo_bolsa(titulo, nemo)
-        out.append({"ticker": tk, "fuente": "Bolsa", "tipo": "Hecho esencial", "fecha": fecha, "titulo": tit,
-                    "generico": tit == "Hecho esencial", "url": url, "doc": doc.rsplit("/", 1)[-1], "importante": True})
+        materia = " · ".join(x for x in (limpio(x) for x in re.split(r"<br\s*/?>", celdas[3], flags=re.I)) if x)
+        href = H.unescape(link.group(1))
+        if href.startswith("/"):
+            href = "https://www.cmfchile.cl" + href
+        out.append({"ticker": tk, "fuente": "CMF", "tipo": "Hecho esencial",
+                    "fecha": f"{m.group(3)}-{m.group(2)}-{m.group(1)}", "titulo": materia or "Hecho esencial",
+                    "url": href, "importante": True})
     return out
-
-
-def duplicado_bolsa(it, existentes):
-    """El mismo hecho ya llegó por la CMF (o el aviso de dividendo repite el hecho esencial de esos días)."""
-    d0 = datetime.strptime(it["fecha"], "%Y-%m-%d")
-    for e in existentes:
-        if e.get("ticker") != it["ticker"] or e.get("tipo") != "Hecho esencial" or e is it:
-            continue
-        try:
-            dd = abs((datetime.strptime(e["fecha"], "%Y-%m-%d") - d0).days)
-        except Exception:
-            continue
-        if e.get("fuente") == "CMF" and dd <= 1 and (e["titulo"].lower() in it["titulo"].lower() or it.get("generico")):
-            return True
-        if it.get("generico") and dd == 0 and not e.get("generico"):
-            return True  # la Bolsa sube el mismo hecho dos veces: con título genérico y con el texto
-        if dd <= 3 and re.search(r"dividend", it["titulo"], re.I) and re.search(r"dividend", e["titulo"], re.I):
-            return True
-    return False
 
 
 def resumir(texto):
@@ -422,12 +368,18 @@ def main():
                 it["url_cmf"] = it["url"]
                 it["url"] = CMF_URL.format(rut=EMPRESAS[it["ticker"]]["rut"])
 
+    try:
+        portada = hechos_cmf_portada()
+    except Exception as e:
+        portada = []
+        errores.append(f"listado general CMF: {e}")
+
     for tk, emp in EMPRESAS.items():
         if tk not in vigentes:
             continue
-        for fn in (hechos_cmf, hechos_bolsa, noticias_google):
+        for fn in (hechos_cmf, noticias_google):
             try:
-                lista = fn(tk, emp)
+                lista = fn(tk, emp) + ([i for i in portada if i["ticker"] == tk] if fn is hechos_cmf else [])
             except Exception as e:
                 errores.append(f"{tk} {fn.__name__}: {e}")
                 continue
@@ -435,28 +387,14 @@ def main():
                 it["id"] = clave(it)
                 if it["id"] in vistos:
                     continue
-                if it["fuente"] == "Bolsa" and duplicado_bolsa(it, vistos.values()):
-                    continue
-                if it["fuente"] == "Bolsa" and (it.get("generico") or re.search(r"dividend", it["titulo"], re.I)) \
-                        and it["url"].lower().endswith(".pdf"):
-                    try:
-                        pdf = get(it["url"], timeout=60)
-                        txt = texto_pdf(pdf) if pdf.startswith(b"%PDF") else ""
-                    except Exception as e:
-                        txt = ""
-                        print("  pdf bolsa no disponible:", e)
-                    if it.get("generico") and txt:
-                        it["resumen"] = resumir(txt)
-                    if txt and re.search(r"dividend", it["titulo"], re.I):
-                        dv = leer_dividendo(txt, tk.split("-")[1] if "-" in tk else "")
-                        if dv:
-                            it["dividendo"] = dv
                 if it["fuente"] == "CMF":
                     pdf = bajar_pdf(it["url"])
                     if pdf:
                         archivar(it, pdf)
-                    else:
+                    elif tk not in ENTIDADES:
                         it["url"] = CMF_URL.format(rut=emp["rut"])  # respaldo: listado de hechos de la empresa
+                    if pdf and (GENERICO.match(it["titulo"]) or tk in ENTIDADES):
+                        it["resumen"] = resumir(texto_pdf(pdf))
                     if pdf and re.search(r"dividend", it["titulo"], re.I):
                         dv = leer_dividendo(texto_pdf(pdf), tk.split("-")[1] if "-" in tk else "")
                         if dv:
