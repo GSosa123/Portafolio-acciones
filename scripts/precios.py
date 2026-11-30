@@ -83,7 +83,9 @@ def intradia(sym, out):
         t.append(out["fecha"]); c.append(out["precio"])
     elif t and t[-1] == out["fecha"]:
         c[-1] = out["precio"]
-    if ant and len(t) > 1 and t[-1] == out["fecha"]:
+    hoy = datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
+    # Solo si el papel ya transó hoy: si no, el "cierre anterior" de Yahoo es el mismo último precio.
+    if ant and len(t) > 1 and t[-1] == out["fecha"] == hoy:
         out["ant"] = round(float(ant), 4)
         c[-2] = out["ant"]  # cierre anterior oficial (corrige días repetidos por Yahoo)
     dia = datetime.fromtimestamp(ts or time.time(), timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
