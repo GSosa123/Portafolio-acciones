@@ -800,7 +800,7 @@ i.ca{background:var(--up)}i.ac{background:color-mix(in srgb,var(--acc) 55%,trans
 <div class="al al-media"><span class="al-n">MEDIA</span><span class="al-t">Spread DY−TPM en +0,57 pp. Bajo +1 pp no compensa el riesgo</span></div>
 <div class="al al-media"><span class="al-n">MEDIA</span><span class="al-t">Intereses acumulados ($721.814) superan los dividendos cobrados ($0)</span></div>
 
-<div class="sec"><p class="i" style="margin-bottom:0;color:var(--dn);font-weight:600">Vista de solo lectura: este visor no ejecuta JavaScript. Para editar precios, correr el test de compra o importar la cartola, abre el archivo en Safari (Compartir → Abrir en Safari).</p></div>
+<div class="sec"><p class="i" style="margin-bottom:0;color:var(--dn);font-weight:600">Vista de solo lectura. Para ver la app completa, ábrela en Safari (Compartir → Abrir en Safari).</p></div>
 
 <div class="card"><div class="lbl">01 · Valor mercado y G/P real</div><div class="big num">$11.647.779</div><div class="sub num">+$405.551 · +3,61% sobre costo real $11.242.228</div></div>
 <div class="card ancla"><div class="lbl">02 · Retorno anualizado vs. costo del crédito</div><div class="big num s">7,15% vs 19,87%</div><div class="sub num">El apalancamiento destruye 12,72 puntos por peso invertido</div></div>
@@ -1789,7 +1789,7 @@ function svgPrecio(tk) {
   for (i = 0; i < n; i++) { d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(h.c[i]).toFixed(1); xs.push(X(i)); ys.push(Y(h.c[i])); tx.push('$' + fmtDec(h.c[i], 2)); }
   var col = colorTk(tk), up = h.c[n - 1] >= h.c[0];
   var id = scReg(W, Hh, xs, h.t, [{ nom: tk, col: col, ys: ys, tx: tx }]);
-  return '<div class="sc-w"><div class="mini" style="margin-bottom:4px">Precio último año · desliza el dedo <span class="num ' + (up ? 'up' : 'dn') + '" style="float:right">' + pp((h.c[n - 1] / h.c[0] - 1) * 100) + '</span></div>' +
+  return '<div class="sc-w"><div class="mini" style="margin-bottom:4px">Precio último año <span class="num ' + (up ? 'up' : 'dn') + '" style="float:right">' + pp((h.c[n - 1] / h.c[0] - 1) * 100) + '</span></div>' +
     '<svg data-sc="' + id + '" viewBox="0 0 ' + W + ' ' + Hh + '" width="100%" style="display:block">' +
     '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-linejoin="round"/>' +
     '<text x="' + pl + '" y="' + (Hh - 8) + '" font-size="21" style="fill:var(--mut)">' + fFecha(h.t[0]) + '</text><text x="' + (W - pr) + '" y="' + (Hh - 8) + '" font-size="21" text-anchor="end" style="fill:var(--mut)">' + fFecha(h.t[n - 1]) + '</text>' +
@@ -3437,16 +3437,16 @@ function renderDash(k) {
       '<span class="chip ' + (m.alfa >= 0 ? 'up' : 'dn') + '">' + (m.alfa >= 0 ? 'Le ganas por ' : 'Pierdes por ') + fmtDec(Math.abs(m.alfa), 2) + ' pp</span></div>' +
       (MW ? '<div class="leg"><span>Con tu plata real ' + pp(MW.r) + ' vs IPSA ' + pp(MW.rI) + '</span><span class="chip ' + (MW.dif >= 0 ? 'up' : 'dn') + '">' + clpS(MW.dif) + '</span></div>' : '') +
       '<div class="leg">' + nIni + '</div>' +
-      '<div class="flip-hint">Toca dos veces para ver de dónde sale ↻</div></div>' +
-      '<div class="w flip-b"><h3>¿De dónde sale esto? <small>desliza para leer más</small></h3><ul class="flip-l">' +
+      '<div class="flip-hint">↻</div></div>' +
+      '<div class="w flip-b"><h3>¿De dónde sale esto?</h3><ul class="flip-l">' +
       '<li><b>Ventaja:</b> ' + pp(m.retTot) + ' − (' + pp(m.retI) + ') = ' + fmtDec(m.alfa, 2) + ' pp.</li>' +
       '<li><b>Tu cartera (' + pp(m.retTot) + '):</b> rentabilidad ponderada por tiempo (TWR) de todas tus operaciones desde la primera compra, incluidas las acciones ya vendidas, con comisiones. Solo precio: sin dividendos, para comparar parejo con el índice.</li>' +
       '<li><b>IPSA (' + pp(m.retI) + '):</b> S&amp;P IPSA, cierre oficial de cada día de la Bolsa de Santiago (fuente findic.cl, revisado contra la prensa). Es un índice de precio: no suma dividendos, igual que tu cartera acá.</li>' +
-      '<li><b>Desde ' + fFecha(m.fechas[0]) + ':</b> tu primera compra según las cartolas (antes partía el ' + fFecha(m.inicioR) + ', la primera compra que sigue en cartera, y dejaba fuera 2025).</li>' +
+      '<li><b>Desde ' + fFecha(m.fechas[0]) + ':</b> tu primera compra según las cartolas.</li>' +
       '<li><b>Desde ' + fFecha(m.inicioR) + ':</b> tu cartera ' + pp(m.retTotR) + ' vs IPSA ' + pp(m.retIR) + '.</li>' +
       (MW ? '<li><b>Con tu plata real (' + pp(MW.r) + '):</b> ponderada por montos, solo precio. Las mismas compras y ventas hechas en el IPSA darían ' + pp(MW.rI) + '. Diferencia hoy: ' + clpS(MW.dif) + '.</li>' : '') +
       (r9 != null ? '<li><b>¿Por qué Inicio dice ' + fmtPct(r9) + ' en ' + String(S.cfg.hoy).slice(0, 4) + '?</b> Allá se suman dividendos y ventas cerradas y se parte del precio real de compra con comisión. Acá es solo precio, para comparar parejo con el índice.</li>' : '') +
-      '</ul><div class="flip-hint">Toca dos veces para volver ↻</div></div></div></div>';
+      '</ul><div class="flip-hint">↻</div></div></div></div>';
     ini();
     h += '<div class="w s4"><h3>Riesgo de mercado</h3><div class="minis">' +
       '<div><div class="k">Sharpe</div><div class="v num ' + (m.sharpe >= 0.5 ? 'up' : m.sharpe >= 0 ? 'acc' : 'dn') + '">' + cuenta(m.sharpe, 'dec') + '</div><div class="n">mercado ' + fmtDec(m.sharpeI, 2) + '</div></div>' +
@@ -3916,7 +3916,6 @@ function eventos(futuros) {
    Hechos esenciales y noticias (noticias.json, lo genera un GitHub Action cada 2 h)
    ============================================================ */
 var NOTICIAS_URL = 'https://raw.githubusercontent.com/GSosa123/Portafolio-acciones/main/noticias.json';
-var NTFY_TOPIC = 'cartera-gsosa-7k3q9xw2';
 var NOT = { items: [], usdclp: 0, actualizado: '', estado: 'Cargando hechos esenciales y noticias…', merc: [] };
 var MERC_URL = 'https://raw.githubusercontent.com/GSosa123/Portafolio-acciones/main/mercurio.json';
 var MERC_LINKS = [
@@ -3926,6 +3925,16 @@ var MERC_LINKS = [
   ['Carteras recomendadas', 'https://www.elmercurio.com/Inversiones/buscador/index.aspx?tema=288'],
   ['Portada EM Inversiones', 'https://www.elmercurio.com/inversiones/_portada/index.aspx']
 ];
+/* "Actualizado hace X" a partir de 'AAAA-MM-DD HH:MM' (hora de Chile). */
+function haceCuanto(t) {
+  var m = String(t || '').match(/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/);
+  if (!m) return '';
+  var min = Math.round((Date.now() - new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]).getTime()) / 60000);
+  if (min < 2) return 'Actualizado recién';
+  if (min < 60) return 'Actualizado hace ' + min + ' min';
+  if (min < 48 * 60) return 'Actualizado hace ' + Math.round(min / 60) + ' h';
+  return 'Actualizado el ' + m[3] + '/' + m[2];
+}
 function cargarNoticias() {
   getJSON(NOTICIAS_URL + '?t=' + Date.now(), 10000).then(function (j) {
     NOT.items = j.items || []; NOT.usdclp = num(j.usdclp); NOT.actualizado = j.actualizado || ''; NOT.estado = '';
@@ -3941,7 +3950,6 @@ function itemMerc(it) {
 }
 function seccionMercurio(mias) {
   var h = '<div class="lbl" style="margin-top:6px">El Mercurio Inversiones</div><div class="sec">' +
-    '<p class="i" style="margin:0 0 8px">Se abre con tu sesión de suscriptor (inicia sesión una vez en el navegador).</p>' +
     '<div style="display:flex;flex-wrap:wrap;gap:6px">' + MERC_LINKS.map(function (l) {
       return '<a class="btn o" style="margin:0;padding:7px 11px;font-size:12px;text-decoration:none" target="_blank" rel="noopener" href="' + l[1] + '">' + esc(l[0]) + '</a>';
     }).join('') + '</div></div>';
@@ -3954,7 +3962,7 @@ function seccionMercurio(mias) {
   if (mi.length) h += '<div class="lbl" style="margin-top:4px">Sobre tus acciones</div>' + mi.slice(0, 15).map(itemMerc).join('');
   if (reco.length) h += '<div class="lbl" style="margin-top:4px">Recomendaciones de corredoras</div>' + reco.slice(0, 15).map(itemMerc).join('');
   if (otros.length) h += '<details class="tech"><summary>Otros titulares de Mercurio (' + otros.length + ') ▾</summary><div style="display:flex;flex-direction:column;gap:8px">' + otros.slice(0, 40).map(itemMerc).join('') + '</div></details>';
-  if (!NOT.merc.length) h += '<p class="i">Los titulares del newsletter se suman cada noche.</p>';
+  if (!NOT.merc.length) h += '<p class="i">Aún no hay titulares de El Mercurio.</p>';
   return h;
 }
 function dividendosDetectados(existentes) {
@@ -4076,8 +4084,7 @@ function seccionPrivada(mias) {
   var l = mpriv(), filtro = filtroTk(), vis = [];
   l.forEach(function (x, i) { if (filtro === 'todas' || x.ticker === filtro) vis.push(itemPriv(x, i, mias)); });
   return '<div class="lbl" style="margin-top:6px">Tabla y comentarios de corredoras (' + vis.length + ')</div>' +
-    '<div class="sec"><p class="i" style="margin:0 0 8px;font-size:12px">En El Mercurio abre <b>Acciones más recomendadas</b>, copia la tabla o el <b>Abstracto</b> de una fila y pégalo aquí. ' +
-    'Se guarda <b>solo en este teléfono</b> (es contenido de tu suscripción y la app es pública). Calculo el potencial al precio objetivo.</p>' +
+    '<div class="sec"><p class="i" style="margin:0 0 8px;font-size:12px">Pega una tabla o comentario de corredoras de El Mercurio. Se guarda solo en este teléfono y se calcula el potencial al precio objetivo.</p>' +
     '<textarea id="mprivTxt" rows="4" placeholder="Pega aquí la tabla o el abstracto"></textarea>' +
     '<button type="button" class="btn" data-mpriv="pegar">Guardar</button>' +
     (NOT.mprivMsg ? '<p class="i" style="margin:6px 0 0;font-size:12px">' + esc(NOT.mprivMsg) + '</p>' : '') + '</div>' +
@@ -4089,7 +4096,7 @@ function seccionRecos(mias) {
   for (i = 0; i < NOT.merc.length; i++) if (NOT.merc[i].recomendacion && NOT.merc[i].fecha >= corte && (filtroTk() === 'todas' || (NOT.merc[i].tickers || []).indexOf(filtroTk()) >= 0)) lista.push(NOT.merc[i]);
   lista.sort(function (a, b) { return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0; });
   var h = '<div class="lbl" style="margin-top:6px">Recomendaciones de corredoras · últimos 2 meses (' + lista.length + ')</div>' +
-    '<p class="i" style="margin:0 0 4px;font-size:12px">Según los titulares de El Mercurio Inversiones. Toca una para leer el análisis completo con tu suscripción. Borde azul = acción de tu cartera.</p>';
+    '<p class="i" style="margin:0 0 4px;font-size:12px">Según El Mercurio Inversiones. Borde azul = acción de tu cartera.</p>';
   return h + (lista.length ? lista.map(function (x) { return itemReco(x, mias); }).join('') : '<p class="i">Aún no hay recomendaciones registradas.</p>');
 }
 function renderNoticias() {
@@ -4104,9 +4111,8 @@ function renderNoticias() {
   h += '<div style="display:flex;align-items:center;gap:10px;margin:0 0 8px"><span class="lbl" style="margin:0">Ver</span>' +
     '<select id="notfSel" style="flex:1;min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--tx);font-size:14px;font-weight:700;text-transform:none;letter-spacing:0">' +
     NOTF_OPC.map(function (o) { return '<option value="' + o[0] + '"' + (NOTF === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>';
-  if (NOTF === 'todo') h += '<div class="sec"><div class="lbl">Seguimiento automático</div><p class="i" style="margin:8px 0 0">' +
-    esc(NOT.estado || ('Revisado ' + NOT.actualizado + '. Se revisa la CMF y la prensa cada 2 horas.')) + '</p>' +
-    '<p class="i" style="margin:6px 0 0;font-size:12px">Avisos al celular: instala la app <b>ntfy</b> y suscríbete a <b>' + NTFY_TOPIC + '</b>.</p></div>';
+  var notAct = NOT.estado || haceCuanto(NOT.actualizado);
+  if (notAct) h += '<p class="mini" style="margin:0 0 4px;text-align:right;opacity:.7;text-transform:none;letter-spacing:0">' + esc(notAct) + '</p>';
   if (NOTF === 'todo' || NOTF === 'cmf') {
     h += '<div class="lbl" style="margin-top:6px">Hechos esenciales (CMF)</div>';
     h += cmf.length ? cmf.slice(0, 25).map(itemNoticia).join('') : '<p class="i">Sin hechos esenciales recientes.</p>';
@@ -4392,7 +4398,7 @@ function procesarCartola() {
 function renderCartola(k) {
   var h = '', i;
   h += '<div class="sec"><h2>Subir cartola Banchile</h2>' +
-    '<p class="i">' + esc(S.cartolaMsg || 'Elige el PDF de la cartola (desde Archivos o Mail). Lo leo aquí mismo en tu teléfono y actualizo acciones, precios, compras, ventas y dividendos.') + '</p>' +
+    '<p class="i">' + esc(S.cartolaMsg || 'Elige el PDF de tu cartola y se actualizan acciones, precios, compras, ventas y dividendos. Se lee en tu teléfono, no se envía a ningún lado.') + '</p>' +
     '<label class="btn subir">Subir cartola PDF<input type="file" accept="application/pdf,.pdf" id="pdfIn" style="display:none"></label>' +
     (S.pideClave || claveGuardada() ? '<div class="fr" style="grid-template-columns:1fr auto;align-items:end"><label>Clave del PDF<input type="password" id="pdfClave" autocomplete="off" inputmode="numeric" value="' + esc(claveGuardada()) + '" placeholder="clave"></label>' +
       '<button type="button" class="btn o" style="margin-top:0" data-act="pdfclave">Abrir con esta clave</button></div><p class="i" style="font-size:11px">La clave queda guardada solo en este teléfono.</p>' : '') +
@@ -4465,22 +4471,12 @@ function renderAjustes() {
   h += '</div>';
 
   h += '<div class="sec"><div class="lbl">Respaldo</div>' +
-    '<p class="i" style="margin-top:5px">' + (S.backupMsg || 'El respaldo es un JSON que solo abre esta app. Incluye posiciones, crédito, rotaciones y el histórico de tesis.') + '</p>' +
-    '<div class="fr" style="margin-top:0"><button type="button" class="btn o" style="margin-top:0" data-act="export">Exportar JSON</button>' +
-    '<label style="justify-content:center;border:1px solid var(--line2);border-radius:12px;min-height:48px;padding:0 12px;font-size:13px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--tx)">Importar JSON' +
+    '<p class="i" style="margin-top:5px">' + (S.backupMsg || 'Guarda una copia de tus posiciones, crédito, rotaciones y tesis para recuperarlas después.') + '</p>' +
+    '<div class="fr" style="margin-top:0"><button type="button" class="btn o" style="margin-top:0" data-act="export">Exportar respaldo</button>' +
+    '<label style="justify-content:center;border:1px solid var(--line2);border-radius:12px;min-height:48px;padding:0 12px;font-size:13px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--tx)">Importar respaldo' +
     '<input type="file" accept="application/json,.json" id="fileIn" style="display:none"></label></div>' +
     '<button type="button" class="acc" style="margin-top:12px;font-size:12px;font-weight:800;text-transform:uppercase" data-act="reset">Restaurar datos maestros</button></div>';
 
-  var no = [
-    'No muestra recomendaciones automáticas de compra o venta.',
-    'No usa el precio costo del broker en ningún cálculo.',
-    'No suma dividendos pass-through al ingreso recurrente.',
-    'No celebra ganancias nominales sin contrastarlas con inflación y crédito.',
-    'No borra el histórico de tesis: las decisiones pasadas quedan auditables.'
-  ];
-  h += '<div class="sec" style="border-bottom:none"><div class="lbl">Lo que esta app no hace</div><div style="margin-top:8px">';
-  for (i = 0; i < no.length; i++) h += '<div class="no"><b>—</b><span>' + no[i] + '</span></div>';
-  h += '</div></div>';
   document.getElementById('ajustes').innerHTML = h;
 }
 
@@ -4813,7 +4809,7 @@ function aplicarPrecios(q, fuente, manual) {
   if (ult) {
     var d = new Date(ult);
     S.preciosMsg = 'Precios al ' + fFecha(S.cfg.hoy) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) +
-      ' (' + fuente + '). ' + (n ? n + ' cambiaron.' : 'Ya estaban al día.');
+      '.';
   }
   return n;
 }

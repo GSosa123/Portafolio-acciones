@@ -23,8 +23,9 @@ jobs:
   noticias:
     runs-on: ubuntu-latest
     env:
-      # Canal de avisos al celular (app ntfy). Suscríbete a este mismo nombre en la app.
-      NTFY_TOPIC: cartera-gsosa-7k3q9xw2
+      # Canal privado de avisos al celular (ntfy). Se toma del secreto NTFY_TOPIC del repositorio;
+      # mientras no exista, usa el canal actual para no cortar los avisos.
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC || 'cartera-gsosa-7k3q9xw2' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
