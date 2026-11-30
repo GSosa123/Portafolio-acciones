@@ -2432,12 +2432,12 @@ function eefCalc(tk) {
   if (!E || !E.anual || !E.anual.length) return null;
   var A = E.anual, U = A[A.length - 1], Y = E.ytd, B = E.bal || U, C = {};
   function ttm(k) { return Y && Y.act[k] != null && Y.ant[k] != null && U[k] != null ? U[k] - Y.ant[k] + Y.act[k] : U[k]; }
-  ['ing', 'ebit', 'ebitda', 'util', 'gFin', 'cfo', 'capex', 'div', 'recompra'].forEach(function (k) { C[k] = ttm(k); });
+  ['ing', 'ebit', 'ebitda', 'util', 'gFin', 'cfo', 'capex', 'arr', 'intPag', 'div', 'recompra'].forEach(function (k) { C[k] = ttm(k); });
   var T = E.trim || [], t4 = T.slice(-4);
   C.bruta = t4.length === 4 ? t4.reduce(function (s, q) { return s + q.bruta; }, 0) : U.bruta;
   C.ingT = t4.length === 4 ? t4.reduce(function (s, q) { return s + q.ing; }, 0) : U.ing;
   C.per = Y ? '12 meses a ' + eefMesFin(B.fecha || '') : 'año ' + U.p;
-  C.fcl = C.cfo - C.capex;
+  C.fcl = C.cfo - C.capex - (C.arr || 0) - (C.intPag || 0);
   C.queda = C.fcl - C.div - (C.recompra || 0);
   C.dn = B.deuda - B.caja - (B.coberturas || 0);
   var ke = CALC.ke(S.cfg.rf, eefBeta(tk), S.cfg.erp);
@@ -2448,7 +2448,7 @@ function eefCalc(tk) {
   function f1(x) { return fmtDec(x, 1); }
   function mm(x) { return eefMM(E, x); }
   var cv = Y ? (Y.act.ing / Y.ant.ing - 1) * 100 : null;
-  if (cv != null) add({ id: 'cv', g: 'Crecimiento', k: 'Ventas', v: (cv >= 0 ? '+' : '') + f1(cv) + '%', s: cv >= 3 ? 'ok' : cv >= 0 ? 'md' : 'ko', f: 'Ventas ' + Y.p + ' ÷ ventas ' + Y.pAnt + ' − 1',
+  if (cv != null) add({ id: 'cv', g: 'Crecimiento', k: 'Ventas', v: (cv >= 0 ? '+' : '') + f1(cv) + '%', s: cv >= 3 ? 'ok' : cv >= 0 ? 'md' : 'ko', f: 'Ventas ' + Y.p + ' ÷ ventas ' + Y.pAnt + ' − 1', ap: E.notas && E.notas.ing,
     c: mm(Y.act.ing) + ' ÷ ' + mm(Y.ant.ing) + ' − 1 = <b>' + f1(cv) + '%</b>.', sig: 'Verde si crece 3% o más (sobre la inflación); ámbar entre 0 y 3%; rojo si cae.',
     bien: 'Las ventas crecen ' + f1(cv) + '% este año', mal: cv < 0 ? 'Las ventas caen ' + f1(-cv) + '%' : 'Las ventas crecen poco (' + f1(cv) + '%)' });
   var cu = Y && Y.ant.util > 0 ? (Y.act.util / Y.ant.util - 1) * 100 : null;
@@ -2474,7 +2474,7 @@ function eefCalc(tk) {
     c: mm(C.util) + ' ÷ ' + mm(C.ing) + ' = <b>' + f1(mn) + '%</b>.', sig: 'Lo que queda para el accionista de cada $100 vendidos. Promedio ' + f1(hn) + '%.',
     bien: 'Margen neto de ' + f1(mn) + '%', mal: 'Margen neto delgado (' + f1(mn) + '%)' });
   var pm = (B.patCtrl + U.patCtrl) / 2, roe = C.util / pm * 100;
-  add({ id: 'roe', g: 'Rentabilidad', k: 'ROE', v: f1(roe) + '%', s: roe >= ke + 3 ? 'ok' : roe >= ke ? 'md' : 'ko', f: 'Utilidad 12 meses ÷ patrimonio promedio de los dueños',
+  add({ id: 'roe', g: 'Rentabilidad', k: 'ROE', v: f1(roe) + '%', s: roe >= ke + 3 ? 'ok' : roe >= ke ? 'md' : 'ko', f: 'Utilidad 12 meses ÷ patrimonio promedio de los dueños', ap: E.notas && E.notas.roe,
     c: mm(C.util) + ' ÷ ' + mm(pm) + ' = <b>' + f1(roe) + '%</b>.' + (E.empresaDice && E.empresaDice.roe ? ' La empresa informa ' + fmtDec(E.empresaDice.roe, 1) + '%.' : ''),
     sig: 'Cuánto gana por cada $100 que pusieron los accionistas. Su riesgo exige ' + f1(ke) + '% (CAPM): ' + (roe >= ke ? 'crea valor.' : 'destruye valor.'),
     bien: 'ROE ' + f1(roe) + '%, sobre el ' + f1(ke) + '% que exige su riesgo', mal: 'ROE ' + f1(roe) + '%, bajo el ' + f1(ke) + '% que exige su riesgo' });
@@ -2482,9 +2482,9 @@ function eefCalc(tk) {
   add({ id: 'roa', g: 'Rentabilidad', k: 'ROA', v: f1(roa) + '%', s: roa >= 6 ? 'ok' : roa >= 3 ? 'md' : 'ko', f: 'Utilidad 12 meses ÷ activos promedio',
     c: mm(C.util) + ' ÷ ' + mm(am) + ' = <b>' + f1(roa) + '%</b>.', sig: 'Rentabilidad de todo lo que la empresa tiene, sin importar cómo lo financió. Verde desde 6%; ámbar 3–6%.',
     bien: 'ROA de ' + f1(roa) + '%', mal: 'ROA bajo (' + f1(roa) + '%)' });
-  var lq = B.actCorr / B.pasCorr;
-  add({ id: 'lq', g: 'Solvencia', k: 'Liquidez corriente', v: fmtDec(lq, 2) + 'x', s: lq >= 1.2 ? 'ok' : lq >= 1 ? 'md' : 'ko', f: 'Activo corriente ÷ pasivo corriente',
-    c: mm(B.actCorr) + ' ÷ ' + mm(B.pasCorr) + ' = <b>' + fmtDec(lq, 2) + ' veces</b>.', sig: 'Si puede pagar lo que vence en un año con lo que tiene a mano. Verde desde 1,2.',
+  var pcL = B.pasCorr - (B.anticipos || 0), lq = B.actCorr / pcL;
+  add({ id: 'lq', g: 'Solvencia', k: 'Liquidez corriente', v: fmtDec(lq, 2) + 'x', s: lq >= 1.2 ? 'ok' : lq >= 1 ? 'md' : 'ko', f: B.anticipos ? 'Activo corriente ÷ (pasivo corriente − pasajes vendidos por adelantado)' : 'Activo corriente ÷ pasivo corriente', ap: B.anticipos && E.notas && E.notas.liq,
+    c: mm(B.actCorr) + ' ÷ ' + (B.anticipos ? '(' + mm(B.pasCorr) + ' − ' + mm(B.anticipos) + ')' : mm(B.pasCorr)) + ' = <b>' + fmtDec(lq, 2) + ' veces</b>.', sig: 'Si puede pagar lo que vence en un año con lo que tiene a mano. Verde desde 1,2.',
     bien: 'Liquidez holgada (' + fmtDec(lq, 2) + 'x)', mal: 'Liquidez justa (' + fmtDec(lq, 2) + 'x)' });
   var dp = C.dn / B.patrimonio;
   add({ id: 'dp', g: 'Solvencia', k: 'Deuda neta / patrimonio', v: fmtDec(dp, 2) + 'x', s: dp <= 1 ? 'ok' : dp <= 1.5 ? 'md' : 'ko', f: '(Deuda financiera − caja) ÷ patrimonio total', ap: E.notas && E.notas.deuda,
@@ -2505,8 +2505,8 @@ function eefCalc(tk) {
       bien: 'Paga sus intereses ' + fmtDec(co, 1) + ' veces', mal: 'Cobertura de intereses ajustada (' + fmtDec(co, 1) + 'x)' });
   }
   var pc = C.fcl > 0 ? (C.div + (C.recompra || 0)) / C.fcl * 100 : null;
-  add({ id: 'fc', g: 'Caja', k: 'Dividendos / flujo libre', v: pc == null ? 'Negativo' : fmtDec(pc, 0) + '%', s: C.fcl <= 0 ? 'ko' : pc <= 100 ? 'ok' : 'md', f: '(Dividendos + recompras) ÷ (caja de la operación − inversión)',
-    c: 'Flujo libre = ' + mm(C.cfo) + ' − ' + mm(C.capex) + ' = ' + mm(C.fcl) + '.<br>' + mm(C.div + (C.recompra || 0)) + ' ÷ ' + mm(C.fcl) + ' = <b>' + (pc == null ? '—' : fmtDec(pc, 0) + '%') + '</b>.',
+  add({ id: 'fc', g: 'Caja', k: 'Dividendos / flujo libre', v: pc == null ? 'Negativo' : fmtDec(pc, 0) + '%', s: C.fcl <= 0 ? 'ko' : pc <= 100 ? 'ok' : 'md', f: '(Dividendos + recompras) ÷ (caja de la operación − inversión' + (C.arr ? ' − arriendos − intereses' : '') + ')', ap: C.arr ? E.notas && E.notas.fcl : null,
+    c: 'Flujo libre = ' + mm(C.cfo) + ' − ' + mm(C.capex) + (C.arr ? ' − ' + mm(C.arr) + ' − ' + mm(C.intPag || 0) : '') + ' = ' + mm(C.fcl) + '.<br>' + mm(C.div + (C.recompra || 0)) + ' ÷ ' + mm(C.fcl) + ' = <b>' + (pc == null ? '—' : fmtDec(pc, 0) + '%') + '</b>.',
     sig: 'Si lo que reparte al accionista sale de la caja que genera. Sobre 100% lo paga con caja guardada o deuda.',
     bien: 'El flujo libre cubre los dividendos (' + (pc == null ? '' : fmtDec(pc, 0) + '%') + ')', mal: C.fcl <= 0 ? 'No genera flujo libre' : 'Reparte más de lo que genera (' + fmtDec(pc, 0) + '%)' });
   /* Veredicto */
@@ -2580,7 +2580,10 @@ function eefCascada(C) {
 }
 /* Flujo de caja: de la operación a lo que queda para el accionista. */
 function eefFlujo(E, C, B) {
-  var rows = [['Caja que generó la operación', C.cfo, 'tot'], ['Inversión en activo fijo', -C.capex, 'neg'], ['Flujo libre de caja', C.fcl, 'sub'], ['Dividendos pagados', -C.div, 'dv']];
+  var rows = [['Caja que generó la operación', C.cfo, 'tot'], ['Inversión en activo fijo', -C.capex, 'neg']];
+  if (C.arr) rows.push(['Pago de arriendos (aviones)', -C.arr, 'neg']);
+  if (C.intPag) rows.push(['Intereses pagados', -C.intPag, 'neg']);
+  rows.push(['Flujo libre de caja', C.fcl, 'sub'], ['Dividendos pagados', -C.div, 'dv']);
   if (C.recompra) rows.push(['Recompra de acciones', -C.recompra, 'dv']);
   rows.push([C.queda >= 0 ? 'Le sobra a la empresa' : 'Le faltó (usa caja o deuda)', C.queda, C.queda >= 0 ? 'fin' : 'finko']);
   var mx = Math.max.apply(null, rows.map(function (r) { return Math.abs(r[1]); })) || 1, h = '<div class="ef-fl">';
@@ -2675,8 +2678,8 @@ function htmlEefEmpresa(tk) {
   /* 4. Flujo de caja */
   h += '<div class="w"><h3>Flujo de caja <small>' + esc(C.per) + '</small></h3>' + eefFlujo(E, C, B);
   h += '<details class="tech" style="margin-top:10px"><summary>Flujo libre y dividendos por año ▾</summary>' +
-    eefChart(E, E.anual.map(function (a) { return { p: a.p, v: a.cfo - a.capex, m: a.cfo - a.capex > 0 ? (a.div + (a.recompra || 0)) / (a.cfo - a.capex) * 100 : null }; }), { ml: 'Reparte' }) +
-    '<p class="ef-nota">Barras: flujo libre (caja de la operación − inversión). Línea: qué parte de ese flujo se fue en dividendos y recompras.</p></details></div>';
+    eefChart(E, E.anual.filter(function (a) { return a.cfo != null; }).map(function (a) { var fl = a.cfo - a.capex - (a.arr || 0) - (a.intPag || 0); return { p: a.p, v: fl, m: fl > 0 ? (a.div + (a.recompra || 0)) / fl * 100 : null }; }), { ml: 'Reparte' }) +
+    '<p class="ef-nota">Barras: flujo libre (caja de la operación − inversión' + (C.arr ? ' − arriendos − intereses' : '') + '). Línea: qué parte de ese flujo se fue en dividendos y recompras.' + (C.arr && E.notas && E.notas.fcl ? ' ⓘ ' + esc(E.notas.fcl) : '') + '</p></details></div>';
   /* 5. Balance */
   h += '<div class="w"><h3>Balance <small>al ' + (B.fecha ? fFecha(B.fecha) : '31-12-' + B.p) + '</small></h3>' + eefBalance(E, C, B) + '</div>';
   /* 6. Ratios */
