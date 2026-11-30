@@ -29,6 +29,43 @@ def serie(base, cod):
     return s
 
 
+def contrastar(s1, s2):
+    """Compara dos series {fecha: valor} en las fechas comunes."""
+    com = [f for f in s1 if f in s2 and s1[f]]
+    if not com:
+        return {"n": 0}
+    dif = max(abs(s2[f] / s1[f] - 1) * 100 for f in com)
+    return {"n": len(com), "maxDifPct": round(dif, 4), "desde": min(com), "hasta": max(com)}
+
+
+def historia(cod, dias=100):
+    """Serie diaria del último ~3 meses (año anterior + actual) desde mindicador, contrastada con findic."""
+    a = datetime.now(timezone.utc).year
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    m = {}
+    for y in (a - 1, a):
+        m.update(dict(serie(f"https://mindicador.cl/api/{cod}", str(y))))
+        time.sleep(0.5)
+    t = [f for f in sorted(m) if f <= hoy][-dias:]
+    if len(t) < 20:
+        raise ValueError("historia corta")
+    out = {"t": t, "c": [m[f] for f in t]}
+    s2 = {}
+    for y in (a - 1, a):  # findic por año; si no lo soporta, sus últimos 30 valores
+        try:
+            s2.update(dict(serie(f"https://findic.cl/api/{cod}", str(y))))
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(0.5)
+    if not s2:
+        try:
+            s2 = dict(serie("https://findic.cl/api", cod))
+        except Exception:  # noqa: BLE001
+            s2 = {}
+    out["contraste"] = dict(contrastar({f: m[f] for f in t}, s2), fuente="findic.cl")
+    return out
+
+
 def oficial(cod):
     s = serie("https://mindicador.cl/api", cod)
     if not s:
@@ -40,6 +77,7 @@ def oficial(cod):
         s2 = dict(serie("https://findic.cl/api", cod))
         if f in s2:
             out["contraste"] = {"fuente": "findic.cl", "valor": s2[f], "difPct": round((s2[f] / v - 1) * 100, 4)}
+            out["contraste"]["serie"] = contrastar(dict(s), s2)
     except Exception as e:  # noqa: BLE001
         out["contraste"] = {"fuente": "findic.cl", "error": str(e)[:80]}
     return out
@@ -95,15 +133,21 @@ def main():
             uh = {"t": t, "c": [m[k] for k in t]}
     except Exception as e:  # noqa: BLE001
         err.append(f"ufHist: {e}")
+    hi = dict(previo.get("hist") or {})
+    for c in ("dolar", "euro"):  # histórico diario para el detalle de cada tarjeta
+        try:
+            hi[c] = historia(c)
+        except Exception as e:  # noqa: BLE001
+            err.append(f"hist {c}: {e}")
     if not of and not me:
         print("Sin datos:", *err, sep="\n", file=sys.stderr)
         return 1
-    if of == previo.get("oficial") and me == previo.get("mercado") and uh == previo.get("ufHist"):
+    if of == previo.get("oficial") and me == previo.get("mercado") and uh == previo.get("ufHist") and hi == previo.get("hist"):
         print("Sin cambios.")
         return 0
     ruta.write_text(json.dumps({
         "actualizado": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "oficial": of, "mercado": me, "ufHist": uh,
+        "oficial": of, "mercado": me, "ufHist": uh, "hist": hi,
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(of)} oficiales, {len(me)} de mercado.", *err, sep="\n")
     return 0

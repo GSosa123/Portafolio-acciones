@@ -262,6 +262,17 @@ svg[data-sc]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webki
 .ind-t .d{font-size:11.5px;font-weight:700;margin-top:2px}
 .ind-t .s{font-size:11px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ind-t .v.fl-up{animation:vvFlU 1.8s ease-out}.ind-t .v.fl-dn{animation:vvFlD 1.8s ease-out}
+.ind-t[data-ih]{cursor:pointer;position:relative;transition:transform .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.ind-t[data-ih]:active{transform:scale(.97);background:var(--line)}
+.ind-t[data-ih]::after{content:'';position:absolute;top:13px;right:12px;width:6px;height:6px;border-top:1.6px solid var(--mut2);border-right:1.6px solid var(--mut2);transform:rotate(45deg);opacity:.7}
+.ih-v{font-size:30px;font-weight:900;margin-top:6px;letter-spacing:-.01em}
+.ih-d{font-size:13px;font-weight:700;color:var(--mut);margin-top:2px}
+.ih-mm{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:2px}.ih-mm b{color:var(--txt);font-weight:800}
+.ih-l{max-height:30vh;overflow:auto;margin-top:10px;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.ih-r{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+.ih-r span{color:var(--mut)}.ih-r b{font-weight:800;text-align:right}.ih-r b small{font-size:11.5px;font-weight:700;margin-left:8px;display:inline-block;min-width:62px}
+.ih-ft{margin-top:8px;display:flex;justify-content:flex-end}
+.ih-nt{display:none;font-size:12.5px;line-height:1.45;color:var(--mut);margin-top:6px}.ih-nt.ab{display:block}.ih-nt p{margin:0 0 6px}
 .ind-mas{margin-top:8px}
 .ind-mas>summary{list-style:none;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand2);padding:8px 0 4px;display:flex;align-items:center;gap:6px}
 .ind-mas>summary::-webkit-details-marker{display:none}
@@ -4314,6 +4325,7 @@ function yahooSimbolo(sym) {
 function indCargar() {
   getJSON(IND_URL + '?t=' + Date.now(), 8000).catch(function () { return null; }).then(function (j) {
     if (j && j.oficial) IND.of = j.oficial;
+    if (j && j.hist) IND.hist = j.hist;
     if (j && j.ufHist && j.ufHist.t && j.ufHist.t.length > 30) { var nueva = !IND.ufH; IND.ufH = j.ufHist; if (nueva && S.miUF) { var y0 = window.scrollY; render(); window.scrollTo(0, y0); } }
     else if (S.miUF) indUfHist();
     if (j && j.mercado) for (var k in j.mercado) if (!IND.me[k] || !IND.me[k].vivo) IND.me[k] = j.mercado[k];
@@ -4371,20 +4383,20 @@ function indFechaC(f) { var p = String(f || '').split('-'); return p.length === 
 function htmlIndIn(abierto) {
   var O = IND.of, M = IND.me, h = '', vivo = indDivisasAbiertas() && M.dolar && M.dolar.vivo;
   h += '<div class="vv-hd"><h3>Dólar y UF</h3><span class="vv-est' + (vivo ? ' on' : '') + '"><i></i>' + (vivo ? 'En vivo' : 'Mercado cerrado') + '</span></div>';
-  function tile(l, v, d, ant, sub, id) {
+  function tile(l, v, d, ant, sub, id, ih) {
     var cam = id && IND.prev[id] && M[id] && Math.abs(IND.prev[id] - M[id].valor) > 1e-6 ? (M[id].valor > IND.prev[id] ? ' fl-up' : ' fl-dn') : '';
-    return '<div class="ind-t"><div class="l">' + l + '</div><div class="v num' + cam + '">' + (v > 0 ? '$' + indNum(v, d) : '—') + '</div><div class="d num">' + indVar(v, ant) + '</div><div class="s">' + sub + '</div></div>';
+    return '<div class="ind-t"' + (ih && indSerie(ih) ? ' data-ih="' + ih + '" role="button" tabindex="0"' : '') + '><div class="l">' + l + '</div><div class="v num' + cam + '">' + (v > 0 ? '$' + indNum(v, d) : '—') + '</div><div class="d num">' + indVar(v, ant) + '</div><div class="s">' + sub + '</div></div>';
   }
   function divisa(id, nombre, cod) {
     var m = M[id], o = O[cod];
-    if (m && m.valor > 0) return tile(nombre, m.valor, 2, m.ant, o ? 'Oficial $' + indNum(o.valor, 2) : 'Mercado', id);
-    return tile(nombre, o ? o.valor : 0, 2, o ? o.ant : 0, o ? 'Oficial · ' + indFechaC(o.fecha) : 'sin datos');
+    if (m && m.valor > 0) return tile(nombre, m.valor, 2, m.ant, o ? 'Oficial $' + indNum(o.valor, 2) : 'Mercado', id, cod);
+    return tile(nombre, o ? o.valor : 0, 2, o ? o.ant : 0, o ? 'Oficial · ' + indFechaC(o.fecha) : 'sin datos', null, cod);
   }
   h += '<div class="ind-g">';
   h += divisa('dolar', 'Dólar', 'dolar');
   h += divisa('euro', 'Euro', 'euro');
-  h += tile('UF', O.uf ? O.uf.valor : 0, 2, O.uf ? O.uf.ant : 0, O.uf ? 'Hoy ' + indFechaC(O.uf.fecha) + ' · vs ayer' : 'sin datos');
-  h += tile('UTM', O.utm ? O.utm.valor : 0, 0, O.utm ? O.utm.ant : 0, O.utm ? MESES_C[+O.utm.fecha.slice(5, 7) - 1] + ' · vs mes anterior' : 'sin datos');
+  h += tile('UF', O.uf ? O.uf.valor : 0, 2, O.uf ? O.uf.ant : 0, O.uf ? 'Hoy ' + indFechaC(O.uf.fecha) + ' · vs ayer' : 'sin datos', null, 'uf');
+  h += tile('UTM', O.utm ? O.utm.valor : 0, 0, O.utm ? O.utm.ant : 0, O.utm ? MESES_C[+O.utm.fecha.slice(5, 7) - 1] + ' · vs mes anterior' : 'sin datos', null, 'utm');
   h += '</div>';
   var filas = '';
   IND_MER.forEach(function (m) {
@@ -4409,6 +4421,94 @@ function htmlIndIn(abierto) {
     '<p>' + (cuando ? 'Último precio de mercado: ' + cuando + '. ' : '') + (O.dolar ? 'Dólar observado del ' + fFecha(O.dolar.fecha) + '. ' : '') + (O.uf ? 'UF del ' + fFecha(O.uf.fecha) + '.' : '') + '</p>') + '</div>';
   return h;
 }
+/* ---------- Histórico al tocar Dólar, Euro, UF o UTM ---------- */
+var IND_IH = {
+  dolar: { n: 'Dólar observado', d: 2, mes: 0 }, euro: { n: 'Euro', d: 2, mes: 0 },
+  uf: { n: 'UF', d: 2, mes: 0 }, utm: { n: 'UTM', d: 0, mes: 1 }
+};
+function indHoy() { return new Date(Date.now() - 4 * 3600000).toISOString().slice(0, 10); }
+function indSerie(id) {
+  var t = [], c = [], i, hoy = indHoy(), H;
+  if (id === 'uf') H = IND.ufH && IND.ufH.t && IND.ufH.t.length > 20 ? IND.ufH : IND.of.uf;
+  else if (id === 'utm') H = IND.of.utm;
+  else H = IND.hist && IND.hist[id] && IND.hist[id].t && IND.hist[id].t.length > 20 ? IND.hist[id] : IND.of[id];
+  if (!H || !H.t || !H.c) return null;
+  for (i = 0; i < H.t.length; i++) if (H.c[i] > 0 && H.t[i] <= hoy) { t.push(H.t[i]); c.push(H.c[i]); }
+  if (id === 'utm') { t = t.slice(-13); c = c.slice(-13); }      /* 12 meses + el actual */
+  else {                                                          /* ~3 meses */
+    var corte = sumarMeses(hoy, -3), k = 0;
+    while (k < t.length - 1 && t[k] < corte) k++;
+    t = t.slice(k); c = c.slice(k);
+  }
+  return t.length >= 3 ? { t: t, c: c, fut: id === 'uf' && H.t[H.t.length - 1] > hoy ? { f: H.t[H.t.length - 1], v: H.c[H.c.length - 1] } : null } : null;
+}
+function indEtq(f, mes) { var p = String(f).split('-'); return mes ? MESES_C[+p[1] - 1] + ' ' + p[0] : (+p[2]) + ' ' + MESES_C[+p[1] - 1]; }
+function svgIndHist(S0, cfg) {
+  var W = 640, Hh = 230, pl = 6, pr = 6, pt = 14, pb = 34, n = S0.c.length, i;
+  var mn = Math.min.apply(null, S0.c), mx = Math.max.apply(null, S0.c), pad = (mx - mn) * 0.14 || mx * 0.01 || 1; mn -= pad; mx += pad;
+  function X(i) { return pl + i / (n - 1) * (W - pl - pr); }
+  function Y(v) { return pt + (1 - (v - mn) / (mx - mn)) * (Hh - pt - pb); }
+  var d = '', xs = [], ys = [], tx = [], fl = [];
+  for (i = 0; i < n; i++) {
+    d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(S0.c[i]).toFixed(1);
+    xs.push(X(i)); ys.push(Y(S0.c[i])); tx.push('$' + indNum(S0.c[i], cfg.d)); fl.push(cfg.mes ? indEtq(S0.t[i], 1) : fFecha(S0.t[i]));
+  }
+  var col = '#5f97e0', area = d + 'L' + X(n - 1).toFixed(1) + ' ' + (Hh - pb) + 'L' + X(0).toFixed(1) + ' ' + (Hh - pb) + 'Z';
+  var id = scReg(W, Hh, xs, S0.t, [{ nom: cfg.n, col: col, ys: ys, tx: tx }]);
+  SCRUB[id].fl = fl;
+  return '<div class="sc-w"><svg data-sc="' + id + '" viewBox="0 0 ' + W + ' ' + Hh + '" width="100%" style="display:block;margin-top:12px" role="img" aria-label="Histórico ' + cfg.n + '">' +
+    '<defs><linearGradient id="gih" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col + '" stop-opacity=".26"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>' +
+    '<path class="fadein" d="' + area + '" fill="url(#gih)"/><path class="draw" style="--len:3000" d="' + d + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<circle cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(S0.c[n - 1]).toFixed(1) + '" r="6" fill="' + col + '"/>' +
+    '<text x="' + pl + '" y="' + (Hh - 8) + '" font-size="21" style="fill:var(--mut)">' + indEtq(S0.t[0], cfg.mes) + '</text>' +
+    '<text x="' + (W - pr) + '" y="' + (Hh - 8) + '" font-size="21" text-anchor="end" style="fill:var(--mut)">' + indEtq(S0.t[n - 1], cfg.mes) + '</text>' +
+    scCapa(id) + '</svg><div class="sc-tip"></div></div>';
+}
+function indContrasteTxt(id) {
+  var x = id === 'dolar' || id === 'euro' ? (IND.hist && IND.hist[id] && IND.hist[id].contraste) : (IND.of[id] && IND.of[id].contraste && IND.of[id].contraste.serie);
+  if (!x || !x.n) return '';
+  return x.maxDifPct < 0.01 ? 'Contrastado con findic.cl: ' + x.n + ' valores, todos coinciden.' : '⚠ Contrastado con findic.cl: diferencia máxima de ' + fmtDec(x.maxDifPct, 2) + '% en ' + x.n + ' valores.';
+}
+function abrirIndHist(id) {
+  var S0 = indSerie(id), cfg = IND_IH[id]; if (!S0 || !cfg) return;
+  cerrarEsfSel(true);
+  var n = S0.c.length, ult = S0.c[n - 1], ini = S0.c[0], i;
+  var mn = Math.min.apply(null, S0.c), mx = Math.max.apply(null, S0.c);
+  var dias = (Date.parse(S0.t[n - 1]) - Date.parse(S0.t[0])) / 864e5, mm = Math.max(1, Math.round(dias / 30.4));
+  var per = cfg.mes ? (n - 1) + ' meses' : mm === 1 ? '1 mes' : mm + ' meses';
+  var filas = '';
+  for (i = n - 1; i >= 0; i--) filas += '<div class="ih-r"><span>' + (cfg.mes ? indEtq(S0.t[i], 1) : fFecha(S0.t[i])) + '</span><b class="num">$' + indNum(S0.c[i], cfg.d) + '<small>' + (i ? indVar(S0.c[i], S0.c[i - 1]) : '') + '</small></b></div>';
+  var con = indContrasteTxt(id);
+  var nota = '<p>' + (id === 'utm' ? 'Valor oficial mensual de la UTM' : id === 'uf' ? 'Valor oficial diario de la UF' : 'Valor oficial diario (' + (id === 'dolar' ? 'dólar observado' : 'euro') + ') publicado por el Banco Central; distinto al precio de mercado de la tarjeta, que cambia minuto a minuto') + '. Fuente: Banco Central de Chile vía mindicador.cl.</p>' +
+    (con ? '<p>' + con + '</p>' : '') +
+    (S0.fut ? '<p>La UF ya está publicada hasta el ' + indEtq(S0.fut.f) + ': $' + indNum(S0.fut.v, 2) + '.</p>' : '') +
+    (cfg.mes ? '' : '<p>Solo días hábiles para dólar y euro; la UF tiene valor todos los días.</p>');
+  var d = document.createElement('div');
+  d.id = 'esfSel'; d.className = 'esfsel';
+  d.innerHTML = '<div class="esfsel-fondo"></div><div class="esfsel-hoja" role="dialog" aria-label="Histórico ' + cfg.n + '"><div class="esfsel-asa"></div>' +
+    '<div class="esfsel-t"><b>' + cfg.n + '</b><span>' + (per === '1 mes' ? 'Último mes' : 'Últimos ' + per) + '</span></div>' +
+    '<div class="ih-v num">$' + indNum(ult, cfg.d) + '</div>' +
+    '<div class="ih-d num">' + indVar(ult, ini) + ' en ' + per + '</div>' +
+    svgIndHist(S0, cfg) +
+    '<div class="ih-mm num"><span>Mín <b>$' + indNum(mn, cfg.d) + '</b></span><span>Máx <b>$' + indNum(mx, cfg.d) + '</b></span></div>' +
+    '<div class="ih-l">' + filas + '</div>' +
+    '<div class="ih-ft"><button type="button" class="nota-i ih-ni">Banco Central' + (con && con.charAt(0) !== '⚠' ? ' · verificado' : '') + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>' +
+    '<div class="ih-nt">' + nota + '</div>' +
+    '<button type="button" class="esfsel-todas on">Listo</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.esfsel-fondo').addEventListener('click', function () { cerrarEsfSel(); });
+  d.querySelector('.esfsel-todas').addEventListener('click', function () { cerrarEsfSel(); });
+  d.querySelector('.ih-ni').addEventListener('click', function () { d.querySelector('.ih-nt').classList.toggle('ab'); });
+  requestAnimationFrame(function () { d.classList.add('ab'); });
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-ih]');
+  if (t) abrirIndHist(t.getAttribute('data-ih'));
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target.closest && e.target.closest('[data-ih]');
+  if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirIndHist(t.getAttribute('data-ih')); }
+});
 function htmlInd() { return '<div class="w ind" id="ind">' + htmlIndIn(false) + '</div>'; }
 
 var estatico = document.getElementById('estatico');
@@ -4439,7 +4539,7 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
     g.style.display = ''; ln.setAttribute('x1', R.xs[i]); ln.setAttribute('x2', R.xs[i]);
     R.s.forEach(function (q, k) { ps[k].setAttribute('cx', R.xs[i]); ps[k].setAttribute('cy', q.ys[i]); });
     var tip = sv.parentNode.querySelector('.sc-tip'), px = R.xs[i] / R.W * r.width, wr = sv.parentNode.getBoundingClientRect();
-    tip.innerHTML = fFecha(R.f[i]) + R.s.map(function (q) { return '<b>' + (R.s.length > 1 ? '<i style="background:' + q.col + '"></i>' : '') + q.tx[i] + (R.s.length > 1 ? ' <small style="font-weight:700;color:var(--mut)">' + q.nom + '</small>' : '') + '</b>'; }).join('');
+    tip.innerHTML = (R.fl ? R.fl[i] : fFecha(R.f[i])) + R.s.map(function (q) { return '<b>' + (R.s.length > 1 ? '<i style="background:' + q.col + '"></i>' : '') + q.tx[i] + (R.s.length > 1 ? ' <small style="font-weight:700;color:var(--mut)">' + q.nom + '</small>' : '') + '</b>'; }).join('');
     tip.style.display = 'block';
     var tw = tip.offsetWidth / 2, left = Math.max(tw, Math.min(wr.width - tw, px + (r.left - wr.left)));
     tip.style.left = left + 'px';
