@@ -548,6 +548,29 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .emp-sel button i{width:9px;height:9px;border-radius:3px;background:var(--tc)}
 .emp-sel button.on{color:var(--tx);border-color:var(--tc,var(--gold));background:color-mix(in srgb,var(--tc,#4e87d2) 22%,transparent)}
 
+.rel{margin-top:10px;border:1px solid var(--line2);border-radius:14px;background:var(--panel2);overflow:hidden}
+.rel-hd{display:flex;align-items:baseline;justify-content:space-between;padding:10px 12px 8px;border-bottom:1px solid var(--line2)}
+.rel-p{font-size:11px}
+.rel-g{display:grid;grid-template-columns:1fr 1fr}
+.rel-c{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:58px;padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);transition:background .15s}
+.rel-c:nth-child(odd){border-right:1px solid var(--line)}
+.rel-c:active,.rel-c.on{background:var(--acc-bg)}
+.rel-c.on .rel-k{color:var(--acc)}
+.rel-k{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);line-height:1.25}
+.rel-v{font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px}
+.rel-d{width:6px;height:6px;border-radius:50%;flex:none;background:var(--mut2)}
+.rel-d.ok{background:var(--up)}.rel-d.md{background:var(--warn)}.rel-d.ko{background:var(--dn)}
+.rel-a{font-size:9px;color:var(--mut);font-weight:600;margin-left:-2px}
+.rel-x{display:none;padding:12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--acc) 5%,transparent);animation:relIn .2s ease}
+.rel-x.on{display:block}
+@keyframes relIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.rel-xh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px}
+.rel-f{margin-top:8px;font-size:12px;font-weight:700;color:var(--acc)}
+.rel-c2{margin-top:4px;font-size:12.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+.rel-sig{margin-top:8px;font-size:12px;line-height:1.5;color:var(--mut)}
+.rel-src summary{list-style:none;cursor:pointer;font-size:11px;color:var(--mut);padding:9px 12px}
+.rel-src summary::-webkit-details-marker{display:none}
+.rel-src p{font-size:11px;line-height:1.5;color:var(--mut);padding:0 12px 10px}
 .mir{margin-top:8px;border:1px solid var(--line2);border-radius:14px;background:var(--panel2);padding:2px 12px}
 .mir-r{border-bottom:1px solid var(--line)}
 .mir-r:last-child{border-bottom:none}
@@ -2242,23 +2265,23 @@ function htmlEeff(tk) {
    obj = múltiplos objetivo del sector (supuestos explícitos, editables aquí). */
 var VAL_FX = 970; // CLP por US$ implícito en los balances de Colbún (patrimonio y deuda en US$ vs. en pesos), nov-2026
 var VAL = {
-  'CHILE': { tipo: 'banco', fecha: 'utilidad 12m a jun-26 · patrimonio sep-26', acc: 101017, util: 1217646, pat: 5824295, dps: 9.998, roe: 0.209, g: 0.04,
+  'CHILE': { tipo: 'banco', fecha: 'utilidad 12m a jun-26 · patrimonio sep-26', contraste: 'StockAnalysis (S&P): P/U 16,4x, P/VL 3,5x y dividendo 5,1% (precio $197,9). Cuadra con este cálculo.', acc: 101017, util: 1217646, pat: 5824295, dps: 9.998, roe: 0.209, g: 0.04,
     obj: { pu: 11.5 }, hist: 'Últimos 5 años: P/U ~10,5–12x y P/VL ~1,9–2,1x.',
     notas: 'Banco: se valora por su capacidad de generar retorno sobre el patrimonio (ROE) y por dividendos, no por EBITDA.',
     fuentes: [['Investing.com ratios', 'https://www.investing.com/equities/banco-de-chile-(sn)-ratios'], ['MarketScreener', 'https://www.marketscreener.com/quote/stock/BANCO-DE-CHILE-6492973/valuation-dividend/'], ['KoalaGains (históricos)', 'https://koalagains.com/stocks/NYSE/BCH/fair-value']] },
-  'ANDINA-B': { tipo: 'empresa', fecha: 'LTM a sep-26', acc: 946.57, util: 297477, pat: 1377528, ebitda: 685292, dn: 856900, dps: 208.45, g: 0.04,
+  'ANDINA-B': { tipo: 'empresa', fecha: 'LTM a sep-26', aprox: ['ev', 'dn'], contraste: 'StockAnalysis (S&P): P/U 15,3x y P/VL 3,05x (precio $4.799), en línea. Su EV/EBITDA da 8,1x porque S&P usa un EBITDA menor ($608 mil MM) al informado por Andina; aquí se usa el de la empresa.', acc: 946.57, util: 297477, pat: 1377528, ebitda: 685292, dn: 856900, dps: 208.45, g: 0.04,
     obj: { ev: 8, pu: 15 }, hist: 'Pares embotelladores de Latinoamérica transan ~8x EV/EBITDA y ~15x P/U. Consenso 2026: P/U 14,8x, dividendo 4,7%.',
     notas: 'Dividendo: pagos de 2026 (may $112,20 + ago $56,10 + oct $40,15 = $208,45 por acción). Precio de la serie B aplicado a todas las acciones (A+B).',
     fuentes: [['Infobae 3T26', 'https://www.infobae.com/america/agencias/2026/10/28/embotelladora-andina-gana-1794-millones-de-euros-hasta-septiembre-un-171-mas/'], ['MarketScreener', 'https://www.marketscreener.com/quote/stock/EMBOTELLADORA-ANDINA-S-A-15789405/finances/']] },
-  'COLBUN': { tipo: 'empresa', fecha: 'LTM a sep-26 (US$ × ' + 970 + ')', acc: 17536.6, util: 160310, pat: 3282868, ebitda: 631179, dn: 1494091, dps: 4.93, g: 0.03,
+  'COLBUN': { tipo: 'empresa', fecha: 'LTM a sep-26 (US$ × ' + 970 + ')', aprox: ['ev', 'dn'], contraste: 'StockAnalysis (S&P): P/U 16,85x, P/VL 0,82x y valor libro $187,7: iguales. Su EV/EBITDA da 7,7x porque S&P usa un EBITDA menor al ajustado de Colbún. Montos en US$ pasados a pesos a $970 (aproximado).', acc: 17536.6, util: 160310, pat: 3282868, ebitda: 631179, dn: 1494091, dps: 4.93, g: 0.03,
     obj: { ev: 7.5, pu: 13 }, hist: 'Eléctricas chilenas transan ~7–8x EV/EBITDA. Consenso: P/U a 12 meses 11,6x. BCI precio objetivo $170; Credicorp rebajó a Mantener.',
     notas: 'Viene un beneficio tributario único de ~US$140 MM (Ley 21.850) que no se incluye por no ser recurrente.',
     fuentes: [['Colbún 3T26', 'https://www.colbun.cl/docs/default-source/resultados-trimestrales-2026/earnings-report-3q26.pdf'], ['StockAnalysis', 'https://stockanalysis.com/quote/snse/COLBUN/statistics']] },
-  'LTM': { tipo: 'empresa', fecha: 'LTM a sep-26 (US$ × 970)', acc: 573619, util: 1476728, pat: 2158735, ebitda: 4124731, dn: 6174535, dps: 0.215, g: 0.03,
+  'LTM': { tipo: 'empresa', fecha: 'LTM a sep-26 (US$ × 970)', aprox: ['pu', 'up', 'dy'], contraste: 'StockAnalysis (S&P, 27-nov): P/U 9,3x (su utilidad 12m es algo mayor), P/VL 6,8x, EV/EBITDA 5,2x y dividendo 2,9%: en línea. Utilidad 12m estimada y montos en US$ a $970 (aproximado).', acc: 573619, util: 1476728, pat: 2158735, ebitda: 4124731, dn: 6174535, dps: 0.71, g: 0.03,
     obj: { ev: 5.5, pu: 9 }, hist: 'Aerolíneas transan barato por su ciclo: ~5–6x EV/EBITDA y ~8–10x P/U. Guía 2026: EBITDA US$3.900–4.050 MM (rebajada por combustible).',
-    notas: 'Deuda neta incluye arriendos de aviones (US$6.366 MM). Utilidad 12 meses estimada desde 9M26 (US$1.142 MM).',
+    notas: 'Deuda neta incluye arriendos de aviones (US$6.366 MM). Utilidad 12 meses estimada desde 9M26 (US$1.142 MM). Dividendo 12 meses: dic-25 US$0,000697 (≈$0,65) + may-26 $0,059 por acción.',
     fuentes: [['LATAM 3T26', 'https://www.sec.gov/Archives/edgar/data/1047716/000104771626000108/results-eng3q2026.htm']] },
-  'SCHWAGER': { tipo: 'empresa', fecha: 'LTM a sep-26 (2025 + 9M26 − 9M25)', acc: 26479.12, util: 5950, pat: 30850, ebitda: 17206, dn: 20412, dps: 0.09, g: 0.03,
+  'SCHWAGER': { tipo: 'empresa', fecha: 'LTM a sep-26 (2025 + 9M26 − 9M25)', aprox: ['pu', 'up', 'roe'], contraste: 'StockAnalysis (S&P): P/U ~21,7x (usa utilidad 12m de $5.370 MM, aquí $5.950 MM), P/VL 4,1x y valor libro $1,16: en línea. Acción poco líquida: el precio puede moverse mucho.', acc: 26479.12, util: 5950, pat: 30850, ebitda: 17206, dn: 20412, dps: 0.09, g: 0.03,
     obj: { ev: 6, pu: 12 }, hist: 'Servicios mineros pequeños y poco líquidos: ~6x EV/EBITDA y ~12x P/U.',
     notas: 'Desde la fusión de mayo-2026 tiene 26.479 millones de acciones (Diario Oficial). Crece fuerte (EBITDA a septiembre +50%), lo que puede justificar algo más de múltiplo.',
     fuentes: [['Guía Minera 9M26', 'https://www.guiaminera.cl/schwager-multiplico-por-mas-de-8-veces-sus-ingresos-en-once-anos-y-tiene-contratos-mineros-comprometidos-hasta-2032/'], ['Diario Oficial (acciones)', 'https://www.portalchile.org/diario-oficial/2026/05/16/schwager-s-a-96-766-600-9-2811832'], ['Reporte Minero 1S26', 'https://www.reporteminero.cl/noticia/noticias/2026/08/schwager-crece-58-porciento-ebitda-mineria-primer-semestre-2026'], ['StockAnalysis', 'https://stockanalysis.com/quote/snse/SCHWAGER/market-cap/']] }
@@ -2329,6 +2352,88 @@ function htmlMiradas(tk, precio) {
   }
   return h + '</div>';
 }
+/* Relaciones (múltiplos de bolsa): cuadrícula; al tocar cada uno se explica el cálculo con las cifras reales. */
+function relN(v, d) { return Math.abs(v) >= 1000 ? miles(v) : fmtDec(v, d == null ? 2 : d); }
+function htmlRel(D, precio, beta, tk) {
+  if (!D || !(precio > 0) || !(D.acc > 0)) return '';
+  var L = [], ap = D.aprox || [], P = '$' + relN(precio), acc = relN(D.acc, 0) + ' MM acciones';
+  var upa = D.util / D.acc, vl = D.pat ? D.pat / D.acc : NaN, mc = precio * D.acc;
+  var ke = CALC.ke(S.cfg.rf, beta || 1, S.cfg.erp), rf = num(S.cfg.rf), tpm = num(S.cfg.tpm);
+  function sem(v, ok, md) { return v <= ok ? 'ok' : v <= md ? 'md' : 'ko'; }
+  function add(id, k, v, s, f, c, sig) { L.push({ id: id, k: k, v: v, s: s, f: f, c: c, sig: sig }); }
+  var bpa = 'Utilidad por acción = utilidad 12 meses $' + miles(D.util) + ' MM ÷ ' + acc + ' = $' + relN(upa) + '.';
+  if (D.util > 0) {
+    var pu = precio / upa, o = D.obj && D.obj.pu;
+    add('pu', 'Precio / Utilidad', fmtDec(pu, 2), o ? sem(pu, o * 0.9, o * 1.1) : 'nd', 'Precio ÷ utilidad por acción',
+      P + ' ÷ $' + relN(upa) + ' = <b>' + fmtDec(pu, 2) + ' veces</b>.<br>' + bpa,
+      'Son los años de utilidad que pagas al precio de hoy. ' + (o ? 'Su sector transa a ~' + fmtDec(o, 1) + ' veces: ' + (pu <= o * 0.9 ? 'está más barata que sus pares.' : pu <= o * 1.1 ? 'está en línea con sus pares.' : 'está más cara que sus pares.') : 'Menos veces = más barata.'));
+    var up = upa / precio * 100;
+    add('up', 'Utilidad / Precio', fmtPct(up, 2), up >= rf + 2 ? 'ok' : up >= rf ? 'md' : 'ko', 'Utilidad por acción ÷ precio × 100',
+      '$' + relN(upa) + ' ÷ ' + P + ' × 100 = <b>' + fmtPct(up, 2) + '</b>.<br>Es el inverso del P/U (1 ÷ ' + fmtDec(pu, 2) + ').',
+      'Lo que "rinde" la empresa en utilidades por cada $100 invertidos. ' + (up >= rf ? 'Supera' : 'Está bajo') + ' el bono del Estado a 10 años (' + fmtPct(rf, 1) + '): ' + (up >= rf + 2 ? 'atractiva.' : up >= rf ? 'justa, poco premio por el riesgo.' : 'cara frente a un bono sin riesgo.'));
+  }
+  if (vl > 0) {
+    var pvl = precio / vl;
+    add('pvl', 'Valor bolsa / Libro', fmtDec(pvl, 2), pvl < 1 ? 'ok' : 'nd', 'Precio ÷ valor libro por acción',
+      P + ' ÷ $' + relN(vl) + ' = <b>' + fmtDec(pvl, 2) + ' veces</b>.',
+      pvl < 1 ? 'Transa bajo su patrimonio contable: pagas $' + fmtDec(pvl * 100, 0) + ' por cada $100 de patrimonio. Señal de barata, salvo que el mercado espere pérdidas.' :
+        'Pagas $' + relN(pvl * 100, 0) + ' por cada $100 de patrimonio contable. Un múltiplo alto se justifica si la empresa rentabiliza bien ese patrimonio (ver ROE).');
+    add('vl', 'Valor libro ajustado', '$' + relN(vl), 'nd', 'Patrimonio de los dueños ÷ acciones en circulación',
+      '$' + miles(D.pat) + ' MM ÷ ' + acc + ' = <b>$' + relN(vl) + ' por acción</b>.',
+      '"Ajustado" porque usa el número de acciones vigente hoy. Es lo que vale cada acción según la contabilidad. El precio está ' + fmtPct(Math.abs(precio / vl - 1) * 100, 0) + (precio >= vl ? ' sobre' : ' bajo') + ' ese valor.');
+  }
+  if (D.nav > 0) add('nav', 'NAV (hoy)', '$' + relN(D.nav), precio < D.nav ? 'ok' : 'nd', 'Valor de mercado de los activos − deudas, por acción',
+    'NAV por acción = <b>$' + relN(D.nav) + '</b>; precio ' + P + '.', 'Para sociedades de inversión: si el precio está bajo el NAV, compras sus activos con descuento.');
+  if (D.ebitda > 0) {
+    var ev = mc + (D.dn || 0), eve = ev / D.ebitda, oe = D.obj && D.obj.ev;
+    add('ev', 'Valor empresa / EBITDA', fmtDec(eve, 2), oe ? sem(eve, oe * 0.9, oe * 1.1) : 'nd', '(Valor bolsa + deuda neta) ÷ EBITDA',
+      '(' + P + ' × ' + acc + ' = $' + miles(mc) + ' MM) + deuda neta $' + miles(D.dn || 0) + ' MM = $' + miles(ev) + ' MM.<br>$' + miles(ev) + ' MM ÷ EBITDA $' + miles(D.ebitda) + ' MM = <b>' + fmtDec(eve, 2) + ' veces</b>.',
+      'Precio de toda la empresa (acciones + deuda) frente a su caja operacional. ' + (oe ? 'Sector ~' + fmtDec(oe, 1) + ' veces: ' + (eve <= oe * 0.9 ? 'barata.' : eve <= oe * 1.1 ? 'en línea.' : 'cara.') : ''));
+    if (D.dn != null) {
+      var de = D.dn / D.ebitda;
+      add('dn', 'Deuda neta / EBITDA', fmtDec(de, 2), sem(de, 2.5, 3.5), 'Deuda financiera − caja, ÷ EBITDA',
+        '$' + miles(D.dn) + ' MM ÷ $' + miles(D.ebitda) + ' MM = <b>' + fmtDec(de, 2) + ' años</b>.',
+        'Años de caja operacional para pagar la deuda. Hasta 2,5 sano; 2,5 a 3,5 vigilar; sobre 3,5 alto.');
+    }
+  }
+  if (D.dps > 0) {
+    var dy = D.dps / precio * 100;
+    add('dy', 'Dividendo / Precio', fmtPct(dy, 2), dy >= tpm ? 'ok' : dy >= tpm - 1.5 ? 'md' : 'ko', 'Dividendos 12 meses por acción ÷ precio × 100',
+      '$' + relN(D.dps) + ' ÷ ' + P + ' × 100 = <b>' + fmtPct(dy, 2) + '</b>.',
+      'Lo que te pagan en efectivo al año por cada $100. ' + (dy >= tpm ? 'Supera' : 'Está bajo') + ' la tasa del Banco Central (' + fmtPct(tpm, 2) + ').');
+  }
+  if (D.util && D.pat) {
+    var roe = D.util / D.pat * 100;
+    add('roe', 'Rentabilidad patrimonio (ROE)', fmtPct(roe, 1), roe >= ke + 3 ? 'ok' : roe >= ke ? 'md' : 'ko', 'Utilidad 12 meses ÷ patrimonio × 100',
+      '$' + miles(D.util) + ' MM ÷ $' + miles(D.pat) + ' MM × 100 = <b>' + fmtPct(roe, 1) + '</b>.',
+      'Cuánto gana por cada $100 de patrimonio. ' + (roe >= ke ? 'Supera' : 'No alcanza') + ' el ' + fmtPct(ke, 1) + ' que exige su riesgo: ' + (roe >= ke ? 'crea valor.' : 'destruye valor.'));
+  }
+  if (!L.length) return '';
+  var SN = { ok: 'Favorable', md: 'Neutral', ko: 'Desfavorable', nd: 'Referencia' }, id = 'rel-' + String(tk).replace(/[^A-Za-z0-9]/g, '');
+  var h = '<div class="rel" id="' + id + '"><div class="rel-hd"><span class="lbl">Relaciones</span><span class="rel-p mut">precio ' + P + '</span></div><div class="rel-g">';
+  L.forEach(function (m, i) {
+    var a = ap.indexOf(m.id) >= 0;
+    h += '<button type="button" class="rel-c" data-rel="' + id + '|' + i + '"><span class="rel-k">' + m.k + '</span><span class="rel-v num"><i class="rel-d ' + m.s + '"></i>' + m.v + (a ? '<sup class="rel-a" title="Aproximado">ⓘ</sup>' : '') + '</span></button>';
+  });
+  if (L.length % 2) h += '<span class="rel-c rel-vac"></span>';
+  h += '</div>';
+  L.forEach(function (m, i) {
+    h += '<div class="rel-x" data-i="' + i + '"><div class="rel-xh"><b>' + m.k + '</b><span class="tag ' + m.s + '" style="font-size:10px;padding:2px 8px">' + SN[m.s] + '</span></div>' +
+      '<div class="rel-f">' + m.f + '</div><p class="rel-c2">' + m.c + '</p><p class="rel-sig">' + m.sig + (ap.indexOf(m.id) >= 0 ? ' <span class="mut">ⓘ Dato aproximado (ver fuente).</span>' : '') + '</p></div>';
+  });
+  h += '<details class="rel-src"><summary>ⓘ Fuente y contraste</summary><p>Cifras ' + esc(D.fecha || '') + ', precio de hoy. ' + esc(D.contraste || '') + '</p></details></div>';
+  return h;
+}
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('[data-rel]') : null;
+  if (!b) return;
+  var x = b.getAttribute('data-rel').split('|'), box = document.getElementById(x[0]);
+  if (!box) return;
+  var on = b.classList.contains('on');
+  box.querySelectorAll('.rel-c.on').forEach(function (c) { c.classList.remove('on'); });
+  box.querySelectorAll('.rel-x.on').forEach(function (c) { c.classList.remove('on'); });
+  if (!on) { b.classList.add('on'); var e = box.querySelector('.rel-x[data-i="' + x[1] + '"]'); if (e) e.classList.add('on'); }
+});
 function htmlValor(D, precio, beta, tk) {
   if (!D) return '';
   var R = valorar(D, precio, beta), h = '<div class="val"><div class="lbl" style="margin-top:14px">Valoración · ¿Barata o cara?</div>';
@@ -2337,6 +2442,7 @@ function htmlValor(D, precio, beta, tk) {
     h += '<div class="val-v ' + R.ver + '"><div><div class="k">Precio hoy</div><b class="num">' + fmtP(precio) + '</b></div><div><div class="k">Valor justo estimado</div><b class="num">' + fmtP(R.justo) + '</b></div>' +
       '<div><span class="tag ' + R.ver + '">' + NV[R.ver] + '</span><div class="num" style="font-size:12px;margin-top:4px">' + (R.margen >= 0 ? 'Margen de seguridad +' : 'Sobreprecio ') + fmtPct(Math.abs(R.margen), 1) + '</div></div></div>';
   }
+  h += htmlRel(D, precio, beta, tk);
   h += htmlMiradas(tk, precio);
   h += '<details class="tech" style="margin-top:8px"><summary>Ver múltiplos y cómo se calculó ▾</summary><div class="chk">';
   R.mult.forEach(function (m) {
