@@ -2505,8 +2505,8 @@ function eefCalc(tk) {
       bien: 'Paga sus intereses ' + fmtDec(co, 1) + ' veces', mal: 'Cobertura de intereses ajustada (' + fmtDec(co, 1) + 'x)' });
   }
   var pc = C.fcl > 0 ? (C.div + (C.recompra || 0)) / C.fcl * 100 : null;
-  add({ id: 'fc', g: 'Caja', k: 'Dividendos / flujo libre', v: pc == null ? 'Negativo' : fmtDec(pc, 0) + '%', s: C.fcl <= 0 ? 'ko' : pc <= 100 ? 'ok' : 'md', f: '(Dividendos + recompras) ÷ (caja de la operación − inversión' + (C.arr ? ' − arriendos − intereses' : '') + ')', ap: C.arr ? E.notas && E.notas.fcl : null,
-    c: 'Flujo libre = ' + mm(C.cfo) + ' − ' + mm(C.capex) + (C.arr ? ' − ' + mm(C.arr) + ' − ' + mm(C.intPag || 0) : '') + ' = ' + mm(C.fcl) + '.<br>' + mm(C.div + (C.recompra || 0)) + ' ÷ ' + mm(C.fcl) + ' = <b>' + (pc == null ? '—' : fmtDec(pc, 0) + '%') + '</b>.',
+  add({ id: 'fc', g: 'Caja', k: 'Dividendos / flujo libre', v: pc == null ? 'Negativo' : fmtDec(pc, 0) + '%', s: C.fcl <= 0 ? 'ko' : pc <= 100 ? 'ok' : 'md', f: '(Dividendos + recompras) ÷ (caja de la operación − inversión' + (C.arr ? ' − arriendos' : '') + (C.intPag ? ' − intereses' : '') + ')', ap: C.arr ? E.notas && E.notas.fcl : null,
+    c: 'Flujo libre = ' + mm(C.cfo) + ' − ' + mm(C.capex) + (C.arr ? ' − ' + mm(C.arr) : '') + (C.intPag ? ' − ' + mm(C.intPag) : '') + ' = ' + mm(C.fcl) + '.<br>' + mm(C.div + (C.recompra || 0)) + ' ÷ ' + mm(C.fcl) + ' = <b>' + (pc == null ? '—' : fmtDec(pc, 0) + '%') + '</b>.',
     sig: 'Si lo que reparte al accionista sale de la caja que genera. Sobre 100% lo paga con caja guardada o deuda.',
     bien: 'El flujo libre cubre los dividendos (' + (pc == null ? '' : fmtDec(pc, 0) + '%') + ')', mal: C.fcl <= 0 ? 'No genera flujo libre' : 'Reparte más de lo que genera (' + fmtDec(pc, 0) + '%)' });
   /* Veredicto */
@@ -2581,7 +2581,7 @@ function eefCascada(C) {
 /* Flujo de caja: de la operación a lo que queda para el accionista. */
 function eefFlujo(E, C, B) {
   var rows = [['Caja que generó la operación', C.cfo, 'tot'], ['Inversión en activo fijo', -C.capex, 'neg']];
-  if (C.arr) rows.push(['Pago de arriendos (aviones)', -C.arr, 'neg']);
+  if (C.arr) rows.push([(E.notas && E.notas.arrLbl) || 'Pago de arriendos (aviones)', -C.arr, 'neg']);
   if (C.intPag) rows.push(['Intereses pagados', -C.intPag, 'neg']);
   rows.push(['Flujo libre de caja', C.fcl, 'sub'], ['Dividendos pagados', -C.div, 'dv']);
   if (C.recompra) rows.push(['Recompra de acciones', -C.recompra, 'dv']);
@@ -2679,7 +2679,7 @@ function htmlEefEmpresa(tk) {
   h += '<div class="w"><h3>Flujo de caja <small>' + esc(C.per) + '</small></h3>' + eefFlujo(E, C, B);
   h += '<details class="tech" style="margin-top:10px"><summary>Flujo libre y dividendos por año ▾</summary>' +
     eefChart(E, E.anual.filter(function (a) { return a.cfo != null; }).map(function (a) { var fl = a.cfo - a.capex - (a.arr || 0) - (a.intPag || 0); return { p: a.p, v: fl, m: fl > 0 ? (a.div + (a.recompra || 0)) / fl * 100 : null }; }), { ml: 'Reparte' }) +
-    '<p class="ef-nota">Barras: flujo libre (caja de la operación − inversión' + (C.arr ? ' − arriendos − intereses' : '') + '). Línea: qué parte de ese flujo se fue en dividendos y recompras.' + (C.arr && E.notas && E.notas.fcl ? ' ⓘ ' + esc(E.notas.fcl) : '') + '</p></details></div>';
+    '<p class="ef-nota">Barras: flujo libre (caja de la operación − inversión' + (C.arr ? ' − arriendos' : '') + (C.intPag ? ' − intereses' : '') + '). Línea: qué parte de ese flujo se fue en dividendos y recompras.' + (C.arr && E.notas && E.notas.fcl ? ' ⓘ ' + esc(E.notas.fcl) : '') + '</p></details></div>';
   /* 5. Balance */
   h += '<div class="w"><h3>Balance <small>al ' + (B.fecha ? fFecha(B.fecha) : '31-12-' + B.p) + '</small></h3>' + eefBalance(E, C, B) + '</div>';
   /* 6. Ratios */
