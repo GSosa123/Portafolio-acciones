@@ -4979,7 +4979,7 @@ function actualizarPrecios(manual) {
 
 /* ============================================================
    Precios en vivo: con la app abierta y la bolsa operando, pide a Yahoo
-   el precio del día cada 1 minuto (Yahoo publica la Bolsa de Santiago con 15 min de retraso).
+   el precio del día cada 1 minuto (Yahoo publica la Bolsa de Santiago con 20 a 40 min de retraso).
    Solo toca la tarjeta #vivo; el resto de la pantalla se refresca cuando el usuario no está interactuando.
    ============================================================ */
 var VIVO = { intra: {}, ts: 0, chk: 0, timer: 0, fallas: 0, enCurso: false, toque: 0, prev: {} };
@@ -5027,9 +5027,10 @@ function htmlVivoIn() {
       '<div class="vv-p"><b class="num' + cam + '">' + precioTxt(p.precio) + '</b><small class="num ' + cls + '">' + (v ? (v.abs > 0.0001 ? '+' : v.abs < -0.0001 ? '−' : '') + fmtPct(Math.abs(v.pct)) : '—') + '</small></div></div>';
   }
   var cuando = VIVO.ts ? horaStgo(VIVO.ts) : '';
-  h += '<div class="vv-ft">' + htmlNota('15 min de retraso' + (cuando ? ' · ' + cuando : ''), 'Precios de hoy',
-    '<p>Los precios vienen de Yahoo Finance, que publica la Bolsa de Santiago con 15 minutos de retraso (dato oficial de Yahoo, proveedor ICE Data Services).</p>' +
-    '<p>Mientras tengas la app abierta y la bolsa esté operando (lun–vie 9:00 a 16:05, hora de Chile), la app los pide cada 1 minuto.' + (cuando ? ' Último precio recibido: ' + cuando + '.' : '') + '</p>' +
+  var rev = VIVO.rev ? horaStgo(VIVO.rev) : '';
+  h += '<div class="vv-ft">' + htmlNota((cuando ? 'Precio de las ' + cuando : 'Precios con retraso') + (rev ? ' · revisado ' + rev : ''), 'Precios de hoy',
+    '<p>Los precios vienen de Yahoo Finance. Yahoo declara 20 minutos de retraso para la Bolsa de Santiago, pero en la práctica suele llegar con 30 a 40 minutos.</p>' +
+    '<p>La app revisa precios nuevos cada 15 minutos mientras la bolsa opera (lun–vie 9:00 a 16:05, hora de Chile).' + (cuando ? ' "Precio de las ' + cuando + '" es la hora del último negocio que Yahoo tiene.' : '') + (rev ? ' Última revisión: ' + rev + '.' : '') + '</p>' +
     '<p>El gráfico es el día de hoy; la línea punteada es el cierre de ayer. Precios sin retraso solo los entrega la Bolsa (de pago) o la app de tu corredora.</p>') + '</div>';
   VIVO.prev = {};
   return h;
@@ -5049,6 +5050,7 @@ function vivoTick() {
   /* 1) precios.json (GitHub, cada 15 min, confiable). 2) Yahoo vía proxy solo si ese dato tiene más de 20 min. */
   getJSON(PRECIOS_URL + '?t=' + Date.now(), 8000).catch(function () { return null; }).then(function (j) {
     var q = (j && j.precios) || {};
+    if (j && j.actualizado) VIVO.rev = Math.max(VIVO.rev || 0, Date.parse(j.actualizado));
     return Promise.all(S.posiciones.map(function (p) {
       var g = q[p.ticker], gx = null;
       if (g && g.precio > 0) {
