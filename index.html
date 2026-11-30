@@ -295,7 +295,19 @@ svg[data-sc]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webki
 .ix-sub{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);margin-top:14px}
 .ix-n{display:block;padding:9px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--txt);font-size:13px;line-height:1.35}
 .ix-n small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
-.vv-ft{display:flex;justify-content:flex-end;border-top:1px solid var(--line);margin-top:2px;padding-top:4px}
+.vv-ft{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:2px;padding-top:4px}
+.cap-btn{display:inline-flex;flex-direction:row;text-transform:none;letter-spacing:0;margin:0;min-height:0;line-height:1;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--acc);padding:6px 10px 6px 8px;border-radius:99px;border:1px solid rgba(64,133,223,.35);background:var(--acc-bg);cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none}
+.cap-btn svg{width:15px;height:15px}
+.cap-l{display:flex;flex-direction:column}
+.cap-r{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cap-r .vv-tk small{display:block;font-size:11.5px;color:var(--mut)}
+.cap-p{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.cap-p input{width:110px;text-align:right;font:inherit;font-weight:800;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.cap-p small{font-size:12px;font-weight:700}
+.cap-av{grid-column:1/-1;font-size:11.5px;color:var(--gold)}
+.cap-mut{font-size:12px;color:var(--mut)}
+.cap-b{display:flex;flex-direction:column;gap:4px}
+.cap-x{border-color:transparent;color:var(--mut)}
 .nota-txt{margin:12px 0 6px;font-size:14px;line-height:1.5;color:var(--txt);max-height:50vh;overflow:auto}.nota-txt p{margin:0 0 10px}
 .giro-pista{position:absolute;left:50%;bottom:6px;width:54px;height:54px;margin-left:-27px;border-radius:50%;z-index:400;pointer-events:none;
 background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 55%,rgba(64,133,223,.10));backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);
@@ -4827,6 +4839,7 @@ document.addEventListener('change', function (ev) {
   if (!el || !el.getAttribute) return;
   if (el.id === 'fileIn') { importar(el); return; }
   if (el.id === 'pdfIn' || el.id === 'pdfIn2') { subirPdf(el); return; }
+  if (el.id === 'capIn') { subirCapturas(el); return; }
   if (el.classList && el.classList.contains('eeffIn')) { subirEeff(el); return; }
   var et = el.getAttribute('data-et'), ef = el.getAttribute('data-ef');
   if (et && ef) {
@@ -5053,10 +5066,11 @@ function htmlVivoIn() {
   }
   var cuando = VIVO.ts ? horaStgo(VIVO.ts) : '';
   var rev = VIVO.rev ? horaStgo(VIVO.rev) : '';
-  h += '<div class="vv-ft">' + htmlNota((cuando ? 'Precio de las ' + cuando : 'Precios con retraso') + (rev ? ' · revisado ' + rev : ''), 'Precios de hoy',
+  h += '<div class="vv-ft"><label class="cap-btn" aria-label="Actualizar precios con capturas de Banchile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Captura<input type="file" accept="image/*" multiple id="capIn" style="display:none"></label>' + htmlNota((cuando ? 'Precio de las ' + cuando : 'Precios con retraso') + (rev ? ' · revisado ' + rev : ''), 'Precios de hoy',
     '<p>Los precios vienen de Yahoo Finance. Yahoo declara 20 minutos de retraso para la Bolsa de Santiago, pero en la práctica suele llegar con 30 a 40 minutos.</p>' +
     '<p>La app revisa precios nuevos cada 15 minutos mientras la bolsa opera (lun–vie 9:00 a 16:05, hora de Chile).' + (cuando ? ' "Precio de las ' + cuando + '" es la hora del último negocio que Yahoo tiene.' : '') + (rev ? ' Última revisión: ' + rev + '.' : '') + '</p>' +
-    '<p>El gráfico es el día de hoy; la línea punteada es el cierre de ayer. Precios sin retraso solo los entrega la Bolsa (de pago) o la app de tu corredora.</p>') + '</div>';
+    '<p>El gráfico es el día de hoy; la línea punteada es el cierre de ayer. Precios sin retraso solo los entrega la Bolsa (de pago) o la app de tu corredora.</p>' +
+    '<p><b>Captura:</b> sube capturas de la ficha de cada acción en la app Banchile y los precios se actualizan al tiro. Se leen en tu teléfono; las imágenes no salen de aquí.</p>') + '</div>';
   VIVO.prev = {};
   return h;
 }
@@ -5105,18 +5119,210 @@ function vivoTick() {
     vivoPintar(cambio);
   }).then(function () { VIVO.enCurso = false; }, function () { VIVO.enCurso = false; });
 }
+/* Después de las 16:05 (lun–vie): si el último precio es de antes del cierre, sigue buscando el cierre final
+   (Yahoo lo publica con 30–40 min de retraso). Deja de buscar a las 19:00. */
+function faltaCierre() {
+  try {
+    var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Santiago' }));
+    var m = d.getHours() * 60 + d.getMinutes(), w = d.getDay();
+    if (w < 1 || w > 5 || m < 16 * 60 + 5 || m > 19 * 60) return false;
+    var hoy = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var cierre = Date.parse(hoy + 'T15:59:00-03:00'), ult = 0;
+    S.posiciones.forEach(function (p) { ult = Math.max(ult, num(p.precioTs)); });
+    return ult < cierre;
+  } catch (e) { return false; }
+}
 function vivoProgramar() {
   clearTimeout(VIVO.timer);
   if (document.visibilityState === 'hidden') return;
   /* Cada 1 min en rueda; si las consultas fallan, espera más (hasta 5 min). Fuera de rueda solo revisa cada 10 min si ya abrió. */
   var ms = enRueda() ? Math.min(60000 * Math.pow(2, VIVO.fallas), 300000) : 600000;
-  VIVO.timer = setTimeout(function () { if (enRueda()) vivoTick(); else { var el = document.getElementById('vivo'); if (el) el.innerHTML = htmlVivoIn(); } vivoProgramar(); }, ms);
+  VIVO.timer = setTimeout(function () { if (enRueda() || faltaCierre()) vivoTick(); else { var el = document.getElementById('vivo'); if (el) el.innerHTML = htmlVivoIn(); } vivoProgramar(); }, ms);
 }
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState === 'visible') { if (Date.now() - VIVO.chk > 55000) vivoTick(); vivoProgramar(); }
   else clearTimeout(VIVO.timer);
 });
 ['pointerdown', 'touchstart', 'wheel'].forEach(function (e) { document.addEventListener(e, function () { VIVO.toque = Date.now(); }, { passive: true }); });
+
+/* ============================================================
+   Captura de Banchile: el usuario sube capturas de la ficha de cada acción (app Banchile)
+   y la app lee precio, variación y N° de acciones EN EL TELÉFONO (Tesseract, nada se sube).
+   Antes de aplicar muestra lo leído para confirmar. Verifica precio × acciones = saldo.
+   ============================================================ */
+var TESS_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+var CAP = { worker: null, filas: [] };
+function cargarTess() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  return new Promise(function (ok, ko) {
+    var s = document.createElement('script');
+    s.src = TESS_URL;
+    s.onload = function () { window.Tesseract ? ok(window.Tesseract) : ko(new Error('ocr')); };
+    s.onerror = function () { ko(new Error('ocr')); };
+    document.head.appendChild(s);
+  });
+}
+function capWorker() {
+  if (CAP.worker) return Promise.resolve(CAP.worker);
+  return cargarTess().then(function (T) { return T.createWorker('eng'); }).then(function (w) { CAP.worker = w; return w; });
+}
+/* Blanco y negro con texto oscuro: las franjas de fondo oscuro (cabecera azul de Banchile) se invierten. */
+function capPrep(file) {
+  return new Promise(function (ok, ko) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var W = Math.min(1200, img.naturalWidth), H = Math.round(img.naturalHeight * W / img.naturalWidth);
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, W, H);
+      URL.revokeObjectURL(url);
+      var d = cx.getImageData(0, 0, W, H), px = d.data, y, x, i, band = 24;
+      for (y = 0; y < H; y += band) {
+        var y2 = Math.min(H, y + band), s = 0, n = 0;
+        for (i = y * W * 4; i < y2 * W * 4; i += 16) { s += px[i] * .3 + px[i + 1] * .59 + px[i + 2] * .11; n++; }
+        var inv = s / n < 115;
+        for (i = y * W * 4; i < y2 * W * 4; i += 4) {
+          var g = px[i] * .3 + px[i + 1] * .59 + px[i + 2] * .11;
+          if (inv) g = 255 - g;
+          g = g < 150 ? 0 : 255;
+          px[i] = px[i + 1] = px[i + 2] = g;
+        }
+      }
+      cx.putImageData(d, 0, 0);
+      ok(cv);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); ko(new Error('img')); };
+    img.src = url;
+  });
+}
+function capNum(s) { return parseCL(String(s || '').replace(/[^\d.,]/g, '')); }
+/* Lee una captura de la ficha de Banchile. Devuelve null si no reconoce una acción de la cartera. */
+function capParse(txt) {
+  var T = String(txt || '').toUpperCase().replace(/[—–]/g, '-'), L = T.split('\n'), i, j, p = null, linea = '';
+  for (i = 0; i < L.length && !p; i++) {
+    var c = L[i].replace(/[^A-Z0-9]/g, '');
+    for (j = 0; j < S.posiciones.length; j++) {
+      var k = S.posiciones[j].ticker.replace(/[^A-Z0-9]/g, '');
+      if (c.indexOf(k) === 0 && /^\d?$/.test(c.charAt(k.length) || '')) { p = S.posiciones[j]; linea = L[i]; break; }
+    }
+  }
+  if (!p) return null;
+  var r = { tk: p.ticker, p: p, precio: 0, pct: null, signo: 0, q: 0, saldo: 0, fecha: '' };
+  var m = linea.replace(p.ticker, '').match(/(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+,\d+|\d+)\s*$/);
+  if (m) r.precio = capNum(m[1]);
+  m = T.match(/PRECIO[\s\S]{0,40}?\$\s*([\d.,]+)/);
+  var p2 = m ? capNum(m[1]) : 0;
+  if (!(r.precio > 0) || (p2 > 0 && Math.abs(r.precio / p2 - 1) > 0.02)) r.precio = p2 || r.precio;
+  m = T.match(/([+\-−]?)\s*(\d+[.,]\d+)\s*%\s*H[O0]Y/);
+  if (m) { r.pct = parseFloat(m[2].replace(',', '.')); r.signo = m[1] ? (m[1] === '+' ? 1 : -1) : 0; }
+  m = T.match(/ACCIONES\s*DISPONIBLE[S]?\s*([\d.]+)/);
+  if (m) r.q = capNum(m[1]);
+  m = T.match(/SALDO\s*DISPONIBLE[^\n$]*\$\s*([\d.]+)/);
+  if (m) r.saldo = capNum(m[1]);
+  m = T.match(/(\d{2})\/(\d{2})\/(20\d{2})/);
+  if (m) r.fecha = m[3] + '-' + m[2] + '-' + m[1];
+  /* Saldo ÷ acciones confirma el precio (o lo corrige si el número grande se leyó mal). */
+  if (r.q > 0 && r.saldo > 0) {
+    var ps = r.saldo / r.q;
+    if (!(r.precio > 0) || Math.abs(r.precio / ps - 1) > 0.01) r.precio = Math.round(ps * 100) / 100;
+    r.ok = true;
+  }
+  /* Cierre anterior: precio ÷ (1 + variación). Si la flecha no se leyó, el signo que calza con el cierre conocido. */
+  if (r.precio > 0 && r.pct != null) {
+    var ref = cierreAntConocido(p, r.fecha), a1 = r.precio / (1 + r.pct / 100), a2 = r.precio / (1 - r.pct / 100);
+    if (!r.signo) r.signo = ref > 0 && Math.abs(a2 - ref) < Math.abs(a1 - ref) ? -1 : 1;
+    r.ant = r.precio / (1 + r.signo * r.pct / 100);
+    /* Banchile redondea la variación a 3 decimales: si calza con el cierre conocido, se usa ese cierre exacto. */
+    r.ant = ref > 0 && Math.abs(r.ant / ref - 1) < 0.0015 ? ref : Math.round(r.ant * 10000) / 10000;
+  }
+  return r.precio > 0 ? r : null;
+}
+function cierreAntConocido(p, f) {
+  var h = S.hist && S.hist[p.ticker], i;
+  if (p.dia && p.dia.fecha === f && p.dia.ant > 0) return p.dia.ant;
+  if (h && h.t) for (i = h.t.length - 1; i >= 0; i--) if (!f || h.t[i] < f) return h.c[i];
+  return 0;
+}
+function capHoja(cuerpo, botones) {
+  var d = document.getElementById('esfSel');
+  if (!d || !d.querySelector('.cap-hoja')) {
+    cerrarEsfSel(true);
+    d = document.createElement('div'); d.id = 'esfSel'; d.className = 'esfsel';
+    d.innerHTML = '<div class="esfsel-fondo"></div><div class="esfsel-hoja nota-hoja cap-hoja" role="dialog" aria-label="Precios desde captura"><div class="esfsel-asa"></div><div class="esfsel-t"><b>Precios desde captura</b></div><div class="nota-txt cap-c"></div><div class="cap-b"></div></div>';
+    document.body.appendChild(d);
+    d.querySelector('.esfsel-fondo').addEventListener('click', function () { cerrarEsfSel(); });
+    requestAnimationFrame(function () { d.classList.add('ab'); });
+  }
+  d.querySelector('.cap-c').innerHTML = cuerpo;
+  d.querySelector('.cap-b').innerHTML = botones || '';
+}
+function subirCapturas(el) {
+  var fs = Array.prototype.slice.call(el.files || []); el.value = '';
+  if (!fs.length) return;
+  CAP.filas = []; var malas = 0, n = 0;
+  capHoja('<p class="cap-msg">Leyendo captura 1 de ' + fs.length + '…</p><p class="cap-mut">Se lee en tu teléfono; la imagen no sale de aquí.</p>');
+  capWorker().then(function (w) {
+    return fs.reduce(function (pr, f) {
+      return pr.then(function () {
+        n++; var m = document.querySelector('.cap-msg'); if (m) m.textContent = 'Leyendo captura ' + n + ' de ' + fs.length + '…';
+        return capPrep(f).then(function (cv) { return w.recognize(cv); }).then(function (res) {
+          var r = capParse(res.data.text);
+          if (!r) { malas++; return; }
+          CAP.filas = CAP.filas.filter(function (x) { return x.tk !== r.tk; }).concat([r]);
+        }, function () { malas++; });
+      });
+    }, Promise.resolve());
+  }).then(function () { capMostrar(malas); }, function () {
+    capHoja('<p>⚠ No pude cargar el lector de imágenes. Revisa la conexión e inténtalo de nuevo.</p>', '<button type="button" class="esfsel-todas" data-cap="no">Cerrar</button>');
+  });
+}
+function capMostrar(malas) {
+  var h = '', i;
+  if (!CAP.filas.length) {
+    capHoja('<p>⚠ No reconocí ninguna acción de tu cartera. Sube la captura de la ficha de la acción en la app Banchile (donde aparece el precio y "Hoy").</p>', '<button type="button" class="esfsel-todas" data-cap="no">Cerrar</button>');
+    return;
+  }
+  h += '<div class="cap-l">';
+  for (i = 0; i < CAP.filas.length; i++) {
+    var r = CAP.filas[i], v = r.ant > 0 ? (r.precio / r.ant - 1) * 100 : null, cls = v == null ? '' : v > 0.0001 ? 'up' : v < -0.0001 ? 'dn' : '';
+    var aviso = r.q > 0 && Math.abs(r.q - num(r.p.acciones)) > 0.5 ? '<small class="cap-av">⚠ Banchile: ' + miles(r.q) + ' acciones; aquí ' + miles(num(r.p.acciones)) + '. Sube la cartola para cuadrarlas.</small>' : '';
+    h += '<div class="cap-r"><div class="vv-tk"><em style="background:' + colorTk(r.tk) + '"></em><div><b>' + esc(r.tk) + '</b><small>' + (r.fecha ? fFecha(r.fecha) : 'Hoy') + (r.ok ? ' · cuadra con tu saldo' : '') + '</small></div></div>' +
+      '<div class="cap-p"><input class="num" inputmode="decimal" data-capi="' + i + '" value="' + precioTxt(r.precio).slice(1) + '" aria-label="Precio ' + esc(r.tk) + '">' +
+      '<small class="num ' + cls + '">' + (v == null ? '—' : (v > 0.0001 ? '+' : v < -0.0001 ? '−' : '') + fmtPct(Math.abs(v))) + '</small></div>' + aviso + '</div>';
+  }
+  h += '</div>';
+  if (malas) h += '<p class="cap-mut">⚠ ' + malas + (malas === 1 ? ' imagen no se pudo leer.' : ' imágenes no se pudieron leer.') + '</p>';
+  capHoja(h, '<button type="button" class="esfsel-todas on" data-cap="si">Aplicar</button><button type="button" class="esfsel-todas cap-x" data-cap="no">Cancelar</button>');
+}
+function capAplicar() {
+  var ahora = Date.now(), i;
+  document.querySelectorAll('[data-capi]').forEach(function (inp) {
+    var r = CAP.filas[+inp.getAttribute('data-capi')], v = parseCL(inp.value);
+    if (r && v > 0 && Math.abs(v - r.precio) > 0.004) { if (r.ant > 0 && r.pct != null) r.ant = Math.round(v / (1 + r.signo * r.pct / 100) * 10000) / 10000; r.precio = v; }
+  });
+  for (i = 0; i < CAP.filas.length; i++) {
+    var r = CAP.filas[i], p = r.p, f = r.fecha || S.cfg.hoy;
+    /* Hora del dato: cierre (16:05) si la captura es de un día ya cerrado; si no, ahora. */
+    var ts = Math.min(ahora, Date.parse(f + 'T16:05:00-03:00') || ahora);
+    VIVO.prev[p.ticker] = p.precio;
+    p.precio = Math.round(r.precio * 100) / 100;
+    var mismo = p.dia && p.dia.fecha === f;
+    p.dia = { ant: r.ant > 0 ? r.ant : (mismo ? num(p.dia.ant) : 0), max: mismo ? Math.max(num(p.dia.max), p.precio) : 0, min: mismo ? num(p.dia.min) : 0, vol: mismo ? num(p.dia.vol) : 0, fecha: f };
+    p.precioTs = ts;
+    if (f > S.cfg.hoy) S.cfg.hoy = f;
+    var h = S.hist && S.hist[p.ticker];
+    if (h && h.t && h.t.length) { if (h.t[h.t.length - 1] === f) h.c[h.c.length - 1] = p.precio; else if (h.t[h.t.length - 1] < f) { h.t.push(f); h.c.push(p.precio); } }
+    if (ts > VIVO.ts) VIVO.ts = ts;
+  }
+  S.preciosMsg = 'Precios desde captura de Banchile (' + CAP.filas.length + (CAP.filas.length === 1 ? ' acción' : ' acciones') + ').';
+  CAP.filas = [];
+  guardar(); cerrarEsfSel(); render();
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-cap]');
+  if (!b) return;
+  e.preventDefault();
+  if (b.getAttribute('data-cap') === 'si') capAplicar(); else { CAP.filas = []; cerrarEsfSel(); }
+});
 
 /* ============================================================
    Dólar, UF y monedas.
