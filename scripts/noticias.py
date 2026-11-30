@@ -240,14 +240,24 @@ def bolsa_post(ruta, cuerpo):
     global _cookies
     if _cookies is None:
         _cookies = tempfile.NamedTemporaryFile(delete=False, suffix=".txt").name
+        subprocess.run(["curl", "-sSL", "--compressed", "-m", "40", "-A", UA["User-Agent"], "-c", _cookies, "-o", os.devnull,
+                        BOLSA + "/resumen_instrumento/CHILE"], capture_output=True, timeout=50)
     base = ["curl", "-sSL", "--compressed", "-m", "40", "-A", UA["User-Agent"], "-b", _cookies, "-c", _cookies,
-            "-H", "Referer: " + BOLSA + "/resumen_instrumento/CHILE", "-H", "Accept: application/json, text/plain, */*"]
-    r = subprocess.run(base + [BOLSA + "/api/Securities/csrfToken"], capture_output=True, timeout=50)
-    tok = json.loads(r.stdout.decode() or "{}").get("csrf", "")
-    r = subprocess.run(base + ["-H", "Content-Type: application/json;charset=UTF-8", "-H", "X-CSRF-Token: " + tok,
-                               "--data-binary", json.dumps(cuerpo), BOLSA + "/api/" + ruta],
-                       capture_output=True, timeout=50)
-    return json.loads(r.stdout.decode("utf-8", "replace") or "{}")
+            "-H", "Referer: " + BOLSA + "/resumen_instrumento/CHILE", "-H", "Origin: " + BOLSA,
+            "-H", "Accept: application/json, text/plain, */*", "-H", "Accept-Language: es-CL,es;q=0.9",
+            "-w", "\n%{http_code}"]
+
+    def correr(args):
+        r = subprocess.run(base + args, capture_output=True, timeout=50)
+        cuerpo_, _, cod = r.stdout.rpartition(b"\n")
+        try:
+            return json.loads(cuerpo_.decode("utf-8", "replace"))
+        except ValueError:
+            raise RuntimeError(f"Bolsa HTTP {cod.decode().strip()} {cuerpo_[:120]!r} {r.stderr[:80]!r}")
+
+    tok = correr([BOLSA + "/api/Securities/csrfToken"]).get("csrf", "")
+    return correr(["-H", "Content-Type: application/json;charset=UTF-8", "-H", "X-CSRF-Token: " + tok,
+                   "--data-binary", json.dumps(cuerpo), BOLSA + "/api/" + ruta])
 
 
 def limpiar_titulo_bolsa(t, nemo):
