@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29",
+ "actualizado": "2026-11-30",
  "nota": "Modelos de valoración (Excel), consenso de analistas, revisión de resultados y próximos eventos. Lo actualiza la revisión automática de resultados.",
  "tickers": {
   "CHILE": {
@@ -109,11 +109,11 @@
    "analistas": {
     "rating": "Compra fuerte",
     "n": 7,
-    "po": 30.91,
-    "rango": "ADR US$65 – 80",
-    "fuente": "S&P Global vía StockAnalysis",
-    "fecha": "2026-08-31",
-    "contraste": "ADR en Nueva York: 10 analistas, objetivo US$73,86 (+50%)"
+    "po": 35.35,
+    "rango": "$33 – 37",
+    "fuente": "Investing.com (7 de 7 recomiendan comprar)",
+    "fecha": "2026-11-27",
+    "contraste": "MarketScreener, 7 analistas: US$0,0343 por acción (≈ $35,5)"
    },
    "resultados": [
     {

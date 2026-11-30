@@ -1,0 +1,469 @@
+{
+ "actualizado": "2026-11-30",
+ "empresas": {
+  "ANDINA-B": {
+   "nombre": "Coca-Cola Andina",
+   "tipo": "empresa",
+   "moneda": "$",
+   "unidad": "MM",
+   "ultimo": "3T26",
+   "anual": [
+    {
+     "p": "2021",
+     "ing": 2216733,
+     "bruta": 841340,
+     "ebit": 277226,
+     "ebitda": 397213,
+     "util": 154698,
+     "gFin": 52992,
+     "cfo": 305055,
+     "capex": 138856,
+     "div": 106347,
+     "recompra": 0,
+     "caja": 499783,
+     "deuda": 1088812,
+     "activos": 2946107,
+     "pasivos": 1844693,
+     "patrimonio": 1101414,
+     "patCtrl": 1076144,
+     "actCorr": 990986,
+     "pasCorr": 529567
+    },
+    {
+     "p": "2022",
+     "ing": 2656878,
+     "bruta": 1028177,
+     "ebit": 319274,
+     "ebitda": 464510,
+     "util": 125498,
+     "gFin": 59548,
+     "cfo": 397452,
+     "capex": 186702,
+     "div": 274316,
+     "recompra": 0,
+     "caja": 554727,
+     "deuda": 1272104,
+     "activos": 3010701,
+     "pasivos": 2127298,
+     "patrimonio": 883403,
+     "patCtrl": 855260,
+     "actCorr": 1161729,
+     "pasCorr": 949245
+    },
+    {
+     "p": "2023",
+     "ing": 2618437,
+     "bruta": 1016440,
+     "ebit": 314986,
+     "ebitda": 470108,
+     "util": 171441,
+     "gFin": 65288,
+     "cfo": 366830,
+     "capex": 192708,
+     "div": 165877,
+     "recompra": 0,
+     "caja": 370970,
+     "deuda": 1097323,
+     "activos": 2921521,
+     "pasivos": 2000536,
+     "patrimonio": 920985,
+     "patCtrl": 886290,
+     "actCorr": 981771,
+     "pasCorr": 692871
+    },
+    {
+     "p": "2024",
+     "ing": 3224233,
+     "bruta": 1278870,
+     "ebit": 390431,
+     "ebitda": 578192,
+     "util": 232663,
+     "gFin": 70414,
+     "cfo": 357242,
+     "capex": 291542,
+     "div": 158408,
+     "recompra": 0,
+     "caja": 325486,
+     "deuda": 1176874,
+     "activos": 3291104,
+     "pasivos": 2276707,
+     "patrimonio": 1014397,
+     "patCtrl": 976409,
+     "actCorr": 1013196,
+     "pasCorr": 906144
+    },
+    {
+     "p": "2025",
+     "ing": 3344836,
+     "bruta": 1307157,
+     "ebit": 423435,
+     "ebitda": 614607,
+     "util": 268697,
+     "gFin": 68218,
+     "cfo": 461127,
+     "capex": 277822,
+     "div": 195890,
+     "recompra": 0,
+     "caja": 342514,
+     "deuda": 1254215,
+     "activos": 3420405,
+     "pasivos": 2223852,
+     "patrimonio": 1196554,
+     "patCtrl": 1157399,
+     "actCorr": 1033053,
+     "pasCorr": 730413
+    }
+   ],
+   "trim": [
+    {
+     "p": "1T24",
+     "ing": 804637,
+     "bruta": 326897,
+     "ebit": 115253,
+     "util": 70814
+    },
+    {
+     "p": "2T24",
+     "ing": 672193,
+     "bruta": 260397,
+     "ebit": 63459,
+     "util": 24602
+    },
+    {
+     "p": "3T24",
+     "ing": 726806,
+     "bruta": 275264,
+     "ebit": 73650,
+     "util": 41942
+    },
+    {
+     "p": "4T24",
+     "ing": 1011690,
+     "bruta": 411756,
+     "ebit": 136493,
+     "util": 97132
+    },
+    {
+     "p": "1T25",
+     "ing": 888179,
+     "bruta": 358001,
+     "ebit": 129865,
+     "util": 79219
+    },
+    {
+     "p": "2T25",
+     "ing": 738154,
+     "bruta": 279841,
+     "ebit": 69596,
+     "util": 37233
+    },
+    {
+     "p": "3T25",
+     "ing": 800361,
+     "bruta": 301918,
+     "ebit": 92162,
+     "util": 57178
+    },
+    {
+     "p": "4T25",
+     "ing": 951677,
+     "bruta": 383181,
+     "ebit": 131351,
+     "util": 100313
+    },
+    {
+     "p": "1T26",
+     "ing": 924358,
+     "bruta": 379086,
+     "ebit": 141765,
+     "util": 97642
+    },
+    {
+     "p": "2T26",
+     "ing": 820087,
+     "bruta": 319178,
+     "ebit": 86274,
+     "util": 37260
+    },
+    {
+     "p": "3T26",
+     "ing": 896609,
+     "bruta": 344207,
+     "ebit": 93618,
+     "util": 61482
+    }
+   ],
+   "ytd": {
+    "p": "9M26",
+    "pAnt": "9M25",
+    "act": {
+     "ing": 2675065,
+     "ebit": 321657,
+     "ebitda": 488932,
+     "util": 197164,
+     "gFin": 52488,
+     "cfo": 313347,
+     "capex": 156986,
+     "div": 153160,
+     "recompra": 0
+    },
+    "ant": {
+     "ing": 2393159,
+     "ebit": 291623,
+     "ebitda": 418239,
+     "util": 168384,
+     "gFin": 51566,
+     "cfo": 246706,
+     "capex": 192635,
+     "div": 140974,
+     "recompra": 0
+    }
+   },
+   "bal": {
+    "fecha": "2026-09-30",
+    "caja": 435775,
+    "deuda": 1361435,
+    "activos": 3779655,
+    "pasivos": 2360810,
+    "patrimonio": 1418845,
+    "patCtrl": 1377528,
+    "actCorr": 1142422,
+    "pasCorr": 708210,
+    "coberturas": 68760
+   },
+   "empresaDice": {
+    "dnEbitda": 1.1,
+    "roe": 23.5,
+    "cobertura": 15.7
+   },
+   "notas": {
+    "ebitda": "EBITDA ajustado como lo define Andina: ventas − costo − distribución − administración + depreciación. 2025 calculado con los EEFF auditados (no viene en el comunicado anual).",
+    "trim": "Trimestres tal como los publicó Andina. Por la hiperinflación en Argentina (NIC 29) la suma de trimestres puede diferir levemente del acumulado.",
+    "deuda": "Deuda neta como la define Andina: deuda financiera − caja y depósitos − derivados de cobertura de esa deuda. En su comunicado Andina informa 1,1x con su propio cálculo.",
+    "ebit": "Resultado operacional según IFRS (incluye otros gastos por función). Andina publica uno algo mayor porque los excluye."
+   },
+   "fuentes": [
+    [
+     "EEFF auditados 2025 (CMF)",
+     "https://www.cmfchile.cl/"
+    ],
+    [
+     "Comunicado de resultados 3T26",
+     "https://koandina-prod-files-bucket.s3.amazonaws.com/wp-content/uploads/2026/10/27205905/3T26-PR.pdf"
+    ],
+    [
+     "Estados financieros 3T26",
+     "https://koandina-prod-files-bucket.s3.amazonaws.com/wp-content/uploads/2026/10/27205903/3T26-FECU.pdf"
+    ],
+    [
+     "Fiscal.ai (series históricas, filings SEC 20-F)",
+     "https://fiscal.ai/"
+    ]
+   ],
+   "contraste": "2024 y 2025 cuadran al peso con los EEFF auditados. 3T26 y 9M26 cuadran con el comunicado oficial de Andina (ventas $896.609 MM, utilidad $61.482 MM)."
+  },
+  "LTM": {
+   "nombre": "LATAM Airlines Group",
+   "tipo": "empresa",
+   "moneda": "US$",
+   "unidad": "MM",
+   "ultimo": "3T26",
+   "anual": [
+    {
+     "p": "2023",
+     "ing": 11640.7,
+     "bruta": 2823.7,
+     "ebit": 1078.0,
+     "ebitda": 2441,
+     "util": 582.0,
+     "gFin": 698.0,
+     "caja": 1714.9,
+     "activos": 14666.9,
+     "patrimonio": 438.0,
+     "patCtrl": 450.0
+    },
+    {
+     "p": "2024",
+     "ing": 12833.0,
+     "bruta": 3267.0,
+     "ebit": 1541.0,
+     "ebitda": 3104,
+     "util": 977.0,
+     "gFin": 882.0,
+     "cfo": 3106.3,
+     "capex": 1419.9,
+     "arr": 344.0,
+     "intPag": 717.6,
+     "div": 174.8,
+     "recompra": 0,
+     "caja": 1958.0,
+     "activos": 15253.4,
+     "patrimonio": 711.3,
+     "patCtrl": 723.0
+    },
+    {
+     "p": "2025",
+     "ing": 14265.0,
+     "bruta": 4160.0,
+     "ebit": 2336.0,
+     "ebitda": 4091,
+     "util": 1460.0,
+     "gFin": 721.0,
+     "cfo": 3737.1,
+     "capex": 1880.3,
+     "arr": 463.4,
+     "intPag": 600.7,
+     "div": 605.2,
+     "recompra": 584.8,
+     "caja": 2150.1,
+     "deuda": 8088.5,
+     "activos": 17640.9,
+     "pasivos": 16303.7,
+     "patrimonio": 1337.2,
+     "patCtrl": 1345.6,
+     "actCorr": 4383.2,
+     "pasCorr": 7294.4
+    }
+   ],
+   "trim": [
+    {
+     "p": "3T24",
+     "ing": 3245,
+     "bruta": 837,
+     "ebit": 436,
+     "util": 301
+    },
+    {
+     "p": "4T24",
+     "ing": 3337,
+     "bruta": 920,
+     "ebit": 450,
+     "util": 272
+    },
+    {
+     "p": "1T25",
+     "ing": 3348,
+     "bruta": 949,
+     "ebit": 558,
+     "util": 355
+    },
+    {
+     "p": "2T25",
+     "ing": 3243,
+     "bruta": 877,
+     "ebit": 432,
+     "util": 242
+    },
+    {
+     "p": "3T25",
+     "ing": 3799,
+     "bruta": 1178,
+     "ebit": 689,
+     "util": 379
+    },
+    {
+     "p": "4T25",
+     "ing": 3875,
+     "bruta": 1157,
+     "ebit": 656,
+     "util": 484
+    },
+    {
+     "p": "1T26",
+     "ing": 4081,
+     "bruta": 1277,
+     "ebit": 811,
+     "util": 576
+    },
+    {
+     "p": "2T26",
+     "ing": 4124,
+     "bruta": 671,
+     "ebit": 218,
+     "util": 125
+    },
+    {
+     "p": "3T26",
+     "ing": 4482,
+     "bruta": 1032,
+     "ebit": 589,
+     "util": 441
+    }
+   ],
+   "ytd": {
+    "p": "9M26",
+    "pAnt": "9M25",
+    "act": {
+     "ing": 12685.7,
+     "ebit": 1618.6,
+     "ebitda": 3123.1,
+     "util": 1141.8,
+     "gFin": 511.0,
+     "cfo": 2573.4,
+     "capex": 1242.6,
+     "arr": 378.3,
+     "intPag": 457.5,
+     "div": 127.3,
+     "recompra": 85.0
+    },
+    "ant": {
+     "ing": 10390.4,
+     "ebit": 1679.0,
+     "ebitda": 2961.8,
+     "util": 975.7,
+     "gFin": 564.0,
+     "cfo": 2528.7,
+     "capex": 1353.8,
+     "arr": 326.0,
+     "intPag": 423.4,
+     "div": 293.4,
+     "recompra": 584.8
+    }
+   },
+   "bal": {
+    "fecha": "2026-09-30",
+    "caja": 2870.9,
+    "deuda": 9236.5,
+    "activos": 20502.8,
+    "pasivos": 18293.7,
+    "patrimonio": 2209.1,
+    "patCtrl": 2225.5,
+    "actCorr": 5733.1,
+    "pasCorr": 8441.4,
+    "anticipos": 4345.1
+   },
+   "empresaDice": {
+    "dnEbitda": 1.5
+   },
+   "desde": "2023",
+   "notas": {
+    "ebitda": "EBITDA ajustado como lo informa LATAM (excluye otras ganancias/pérdidas, diferencias de cambio y el plan de incentivos). Con la norma IFRS 16 los arriendos de aviones quedan como deuda y fuera de los gastos, por eso el EBITDA de una aerolínea se ve alto.",
+    "ing": "Ventas = pasajes + carga (ingresos ordinarios IFRS). LATAM suma además “otros ingresos” (≈2%): en 3T26 informa US$ 4.567 MM totales.",
+    "trim": "4T25 calculado como año 2025 − 9 meses, para que los trimestres sumen el año.",
+    "deuda": "Deuda financiera + arriendos de aviones (IFRS 16), como la informa LATAM: US$ 9.236 MM brutos y 6.366 MM netos. LATAM publica 1,5x deuda neta/EBITDA.",
+    "liq": "Se descuentan los pasajes vendidos por adelantado (US$ 4.345 MM): son un pasivo que se paga volando, no con caja. Con ellos la liquidez sería 0,68x, normal en aerolíneas.",
+    "fcl": "En una aerolínea se restan también los arriendos de aviones y los intereses pagados, que la norma contable deja en financiamiento.",
+    "roe": "El patrimonio es chico porque aún arrastra las pérdidas de la pandemia y la reorganización (Capítulo 11, terminado en nov-2022): eso infla el ROE."
+   },
+   "fuentes": [
+    [
+     "Comunicado de resultados 3T26",
+     "https://s205.q4cdn.com/986550758/files/content_files/Results-ENG-_3Q2026_.pdf"
+    ],
+    [
+     "Estados financieros sep-26",
+     "https://s205.q4cdn.com/986550758/files/content_files/Estados-Financieros-Ingl_s-FT-09-2026.pdf"
+    ],
+    [
+     "Estados financieros auditados 2025",
+     "https://s205.q4cdn.com/986550758/files/doc_financials/2025/q4/Estados-Financieros-Ingle%CC%81s-FT-12-2025.pdf"
+    ],
+    [
+     "Fiscal.ai (series históricas, 20-F en la SEC)",
+     "https://fiscal.ai/"
+    ]
+   ],
+   "contraste": "Cifras en millones de dólares. 3T26 y 9M26 cuadran con el comunicado oficial de LATAM y con su 6-K en la SEC (vía StockTitan): utilidad US$ 441 MM en 3T26 y 1.142 MM en 9M26; deuda neta 6.366 MM. 2025 cuadra con los EEFF auditados (caja operacional 3.737 MM). Desde 2023: antes la empresa estaba en reorganización y las cifras no son comparables."
+  }
+ }
+}
