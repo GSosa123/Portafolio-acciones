@@ -17,7 +17,7 @@ OFICIALES = ["dolar", "euro", "uf", "utm", "libra_cobre"]
 # código interno -> símbolo Yahoo
 MERCADO = {"dolar": "CLP=X", "euro": "EURCLP=X", "libra": "GBPCLP=X", "real": "BRLCLP=X",
            "yuan": "CNYCLP=X", "yen": "JPYCLP=X", "cobre": "HG=F", "bitcoin": "BTC-USD",
-           "ipsa": "^IPSA", "brent": "BZ=F", "wti": "CL=F", "diesel": "HO=F"}
+           "brent": "BZ=F", "wti": "CL=F", "diesel": "HO=F"}
 # Economía chilena (mensual o por reunión), Banco Central / INE vía mindicador.cl, contraste findic.cl
 MACRO = ["ipc", "imacec", "tasa_desempleo", "tpm"]
 # Histórico diario de mercado (Yahoo) y su contraste con una fuente independiente
@@ -160,7 +160,31 @@ def macro(cod):
             for f in t[i - 11:i + 1]:
                 v *= 1 + m[f] / 100
             t12.append(t[i]); c12.append(round((v - 1) * 100, 2))
-        out["anual"] = {"t": t12, "c": c12}
+        out["anual"] = {"t": t12, "c": c12, "aprox": t12[:]}
+        # Inflación 12 meses oficial: con el índice (no con variaciones redondeadas). OCDE vía FRED.
+        try:
+            idx = fred("CHLCPIALLMINMEI", dias=1400)
+            ym = {f[:7]: v for f, v in idx.items()}
+            ofi = {}
+            for k, v in ym.items():
+                y0 = f"{int(k[:4]) - 1}{k[4:]}"
+                if y0 in ym and ym[y0]:
+                    ofi[k] = round((v / ym[y0] - 1) * 100, 1)
+            ap = []
+            for i, f in enumerate(t12):
+                if f[:7] in ofi:
+                    c12[i] = ofi[f[:7]]
+                elif i:
+                    # encadena desde el mes anterior: solo agrega el error de redondeo de 2 meses
+                    j = t.index(f)
+                    c12[i] = round(((1 + c12[i - 1] / 100) * (1 + m[f] / 100) / (1 + m[t[j - 12]] / 100) - 1) * 100, 2)
+                    ap.append(f)
+                else:
+                    ap.append(f)
+            out["anual"] = {"t": t12, "c": c12, "aprox": ap, "fuenteOficial": "OCDE con datos del INE (vía FRED)",
+                            "ultOficial": max(ofi) if ofi else ""}
+        except Exception as e:  # noqa: BLE001
+            out["anual"]["error"] = str(e)[:80]
     s2 = {}
     for y in (a - 1, a):
         try:

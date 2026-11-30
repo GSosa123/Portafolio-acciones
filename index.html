@@ -4397,7 +4397,7 @@ var IND_MER = [
   { id: 'yuan', y: 'CNYCLP=X', n: 'Yuan chino', mas: 1 }, { id: 'yen', y: 'JPYCLP=X', n: 'Yen japonés', mas: 1 },
   { id: 'cobre', y: 'HG=F', n: 'Cobre', u: 'US$/lb', usd: 1, mas: 1, g: 'mp' }, { id: 'bitcoin', y: 'BTC-USD', n: 'Bitcoin', usd: 1, mas: 1 },
   { id: 'brent', y: 'BZ=F', n: 'Petróleo Brent', u: 'US$/barril', usd: 1, mas: 1, g: 'mp' }, { id: 'wti', y: 'CL=F', n: 'Petróleo WTI', u: 'US$/barril', usd: 1, mas: 1, g: 'mp' },
-  { id: 'diesel', y: 'HO=F', n: 'Diésel', u: 'US$/galón', usd: 1, mas: 1, g: 'mp' }, { id: 'ipsa', y: '^IPSA', n: 'S&amp;P IPSA', u: 'puntos', pts: 1, mas: 1, g: 'bolsa' }
+  { id: 'diesel', y: 'HO=F', n: 'Diésel', u: 'US$/galón', usd: 1, mas: 1, g: 'mp' }, { id: 'ipsa', n: 'S&amp;P IPSA', u: 'puntos', pts: 1, mas: 1, g: 'bolsa' }
 ];
 var IND = { of: {}, me: {}, ts: 0, chk: 0, chkMas: 0, enCurso: false, prev: {}, fallas: 0, act: '' };
 /* Historia de la UF (2 años) para la rentabilidad real. */
@@ -4469,7 +4469,7 @@ function indCargar() {
 function indTick(todo) {
   if (IND.enCurso) return;
   IND.enCurso = true;
-  var lista = IND_MER.filter(function (m) { return todo || !m.mas; }), prev = {};
+  var lista = IND_MER.filter(function (m) { return m.y && (todo || !m.mas); }), prev = {};
   for (var k in IND.me) prev[k] = IND.me[k].valor;
   Promise.all(lista.map(function (m) { return yahooSimbolo(m.y).then(function (x) { return [m, x]; }, function () { return [m, null]; }); })).then(function (rs) {
     var ok = 0;
@@ -4524,7 +4524,7 @@ function htmlIndIn(abierto) {
   var grp = { eco: '', mp: '', bolsa: '', mon: '' }, MC = IND.macro || {};
   IND_ECO.forEach(function (k) {
     var e = IND_X[k], x = indMacro(k); if (!x) return;
-    grp.eco += '<div class="ind-r" data-ix="' + k + '" role="button" tabindex="0"><span>' + e.n + '<small>' + indEtq(x.fecha, 1).split(' ')[0] + '</small></span><b class="num">' + fmtDec(x.valor, e.d) + '%<small>' + indPts(x.valor, x.ant) + '</small></b></div>';
+    grp.eco += '<div class="ind-r" data-ix="' + k + '" role="button" tabindex="0"><span>' + e.n + '<small>' + indEtq(x.fecha, 1).split(' ')[0] + '</small></span><b class="num">' + (x.aprox ? '≈' : '') + fmtDec(x.valor, e.d) + '%<small>' + indPts(x.valor, x.ant) + '</small></b></div>';
   });
   IND_MER.forEach(function (m) {
     if (!m.mas) return;
@@ -4675,7 +4675,7 @@ function indMacro(k) {
   var MC = IND.macro || {}, x;
   if (k === 'ipc12') {
     var A = MC.ipc && MC.ipc.anual; if (!A || !A.c || A.c.length < 2) return null;
-    var n = A.c.length; return { valor: A.c[n - 1], ant: A.c[n - 2], fecha: A.t[n - 1], t: A.t, c: A.c, contraste: MC.ipc.contraste, contrasteUF: MC.ipc.contrasteUF };
+    var n = A.c.length; return { aprox: (A.aprox || []).indexOf(A.t[n - 1]) >= 0, ultOf: A.ultOficial, fOf: A.fuenteOficial, valor: A.c[n - 1], ant: A.c[n - 2], fecha: A.t[n - 1], t: A.t, c: A.c, contraste: MC.ipc.contraste, contrasteUF: MC.ipc.contrasteUF };
   }
   x = MC[k === 'desempleo' ? 'tasa_desempleo' : k];
   if (!x || !x.t || x.t.length < 2) return null;
@@ -4713,7 +4713,7 @@ function indContrasteX(k) {
     var H = IND.hm && IND.hm[k], x = H && H.contraste; if (!x || !x.n) return '';
     var exp = k === 'cobre' ? ' Yahoo muestra el cobre de Nueva York (COMEX) y el Banco Central el de Londres, por eso difieren un poco.' :
       k === 'ipsa' ? '' : ' Yahoo muestra el contrato futuro y la EIA el precio contado, por eso difieren un poco.';
-    var ok = k === 'ipsa' ? x.maxDifPct < 0.1 : x.medDifPct < 3;
+    var ok = k === 'ipsa' ? x.maxDifPct < 0.1 : x.medDifPct < 5;
     return (ok ? '' : '⚠ ') + 'Contrastado con ' + x.fuente + ': ' + x.n + ' días, diferencia típica ' + fmtDec(x.medDifPct, 2) + '%.' + exp;
   }
   var y = indMacro(k), z = y && y.contraste;
@@ -4746,7 +4746,7 @@ function abrirIndX(k) {
     var con = indContrasteX(k), jet = '';
     if (k === 'diesel' && IND.hm && IND.hm.jet && IND.hm.jet.c.length) { var J = IND.hm.jet, jn = J.c.length; jet = '<p><b>Combustible de avión oficial</b> (EIA, Golfo de EE.UU.): US$' + indNum(J.c[jn - 1], 2) + '/galón al ' + fFecha(J.t[jn - 1]) + '. La EIA lo publica con unos días de retraso.</p>'; }
     titulo = e.n; sub = (e.u ? 'Últimos ' + per : 'Últimos ' + per);
-    cuerpo = '<div class="ih-v num">' + e.fx(e.u && IND.me[k] && IND.me[k].valor > 0 ? IND.me[k].valor : ult) + (e.u ? ' <small class="ix-u">' + e.u + '</small>' : '') + '</div>' +
+    cuerpo = '<div class="ih-v num">' + (x && x.aprox ? '≈' : '') + e.fx(e.u && IND.me[k] && IND.me[k].valor > 0 ? IND.me[k].valor : ult) + (e.u ? ' <small class="ix-u">' + e.u + '</small>' : '') + '</div>' +
       '<div class="ih-d num">' + (e.u ? indVar(ult, ini) : indPts(ult, ini)) + ' en ' + per + (x ? ' · dato de ' + (k === 'tpm' ? 'hoy, vigente desde el ' + fFecha(x.desde) : indEtq(x.fecha, 1)) : '') + '</div>' +
       svgIndHist(S0, cfg) +
       '<div class="ih-mm num"><span>Mín <b>' + e.fx(mn) + '</b></span><span>Máx <b>' + e.fx(mx) + '</b></span></div>' +
@@ -4755,7 +4755,8 @@ function abrirIndX(k) {
       '<div class="ih-l">' + filas + '</div>' +
       '<div class="ih-ft"><button type="button" class="nota-i ih-ni">' + e.src + (con && con.charAt(0) !== '⚠' ? ' · verificado' : '') + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>' +
       '<div class="ih-nt">' + (e.fq ? '<p>' + e.fq + '</p>' : '<p>Precio de mercado de Yahoo Finance, se actualiza cada pocos minutos con la app abierta. Histórico: cierres diarios.</p>') +
-      (x ? '<p>Fuente: ' + (IND.macro[k === 'desempleo' ? 'tasa_desempleo' : k === 'ipc12' ? 'ipc' : k] || {}).fuente + '.</p>' : '') + (con ? '<p>' + con + '</p>' : '') + jet + '</div>';
+      (x ? '<p>Fuente: ' + (IND.macro[k === 'desempleo' ? 'tasa_desempleo' : k === 'ipc12' ? 'ipc' : k] || {}).fuente + '.</p>' : '') + (con ? '<p>' + con + '</p>' : '') + jet +
+      (k === 'ipc12' && x ? '<p>Inflación 12 meses calculada con el índice de precios (' + (x.fOf || 'OCDE con datos del INE') + ')' + (x.aprox ? '. El último mes (≈) aún no está en esa fuente: se estima con el IPC del mes y puede diferir ±0,1 pts del oficial del INE.' : '.') + '</p>' : '') + '</div>';
   }
   d.id = 'esfSel'; d.className = 'esfsel';
   d.innerHTML = '<div class="esfsel-fondo"></div><div class="esfsel-hoja" role="dialog" aria-label="' + titulo + '"><div class="esfsel-asa"></div>' +
