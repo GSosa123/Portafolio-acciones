@@ -153,21 +153,20 @@ def macro(cod):
         t = tt
     out = {"valor": m[t[-1]], "fecha": t[-1], "ant": m[t[-2]], "fechaAnt": t[-2], "t": t, "c": [m[f] for f in t],
            "fuente": ("INE (meses recientes calculados desde la UF oficial)" if cod == "ipc" and any(f in deriv and f[:7] not in s_orig for f in t[-3:]) else "INE" if cod in ("ipc", "tasa_desempleo") else "Banco Central de Chile") + " (vía mindicador.cl)"}
-    if cod == "ipc":  # inflación 12 meses OFICIAL (con el índice, no componiendo variaciones redondeadas)
+    if cod == "ipc" and len(t) >= 12:
+        # Inflación 12 meses: el INE la calcula con el índice; componer los IPC mensuales (redondeados)
+        # puede diferir unas décimas. Se toma la cifra del INE informada en prensa y se exige que cuadre.
+        v = 1.0
+        for f in t[-12:]:
+            v *= 1 + m[f] / 100
+        comp = round((v - 1) * 100, 2)
+        out["anual"] = {"mes": t[-1], "compuesto": comp}
         try:
-            ofi = ocde_ipc12()
-            tt = sorted(ofi)
-            if len(tt) >= 6:
-                out["anual"] = {"t": tt, "c": [ofi[f] for f in tt], "fuente": "OCDE con datos del INE"}
-                # contraste: componer los 12 IPC mensuales debe dar casi lo mismo (difiere solo por redondeo)
-                k = tt[-1]
-                if k in m and t.index(k) >= 11:
-                    v = 1.0
-                    for f in t[t.index(k) - 11:t.index(k) + 1]:
-                        v *= 1 + m[f] / 100
-                    out["anual"]["contraste"] = {"compuesto": round((v - 1) * 100, 2), "fecha": k}
+            r = ipc12_prensa(t[-1], comp)
+            if r:
+                out["anual"].update(r)
         except Exception as e:  # noqa: BLE001
-            out["anualError"] = str(e)[:120]
+            out["anual"]["error"] = str(e)[:100]
     s2 = {}
     for y in (a - 1, a):
         try:
@@ -197,19 +196,37 @@ def macro(cod):
     return out
 
 
-def ocde_ipc12():
-    """Variación 12 meses del IPC de Chile (OCDE, que la recibe del INE). {"AAAA-MM-01": %}"""
-    url = ("https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/"
-           "CHL.M.N.CPI.PA._T.N.GY?startPeriod=" + str(datetime.now(timezone.utc).year - 3) + "-01&format=csv")
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
-        txt = r.read().decode("utf-8", "replace")
-    rd = csv.DictReader(io.StringIO(txt))
-    out = {}
-    for row in rd:
-        tp, v = row.get("TIME_PERIOD", ""), row.get("OBS_VALUE", "")
-        if re.match(r"\d{4}-\d\d$", tp) and v:
-            out[tp + "-01"] = round(float(v), 1)
-    return out
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+         "noviembre", "diciembre"]
+
+
+def ipc12_prensa(mes, comp):
+    """Busca en prensa (Google News) la inflación 12 meses que informó el INE para `mes` (AAAA-MM-01)."""
+    nom = MESES[int(mes[5:7]) - 1]
+    q = f'IPC {nom} INE "12 meses" when:45d'
+    url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q) + "&hl=es-419&gl=CL&ceid=CL:es-419"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        raiz = ET.fromstring(r.read())
+    votos = {}
+    pat = re.compile(r"(\d{1,2}[,.]\d)\s*%[^.]{0,40}?(?:12|doce) meses|(?:12|doce) meses[^.]{0,30}?(\d{1,2}[,.]\d)\s*%", re.I)
+    for it in raiz.iter("item"):
+        tit = it.findtext("title") or ""
+        if nom not in tit.lower():
+            continue
+        mt = pat.search(tit)
+        if not mt:
+            continue
+        v = float((mt.group(1) or mt.group(2)).replace(",", "."))
+        if abs(v - comp) > 0.5:  # no cuadra con los IPC mensuales: se descarta
+            continue
+        x = votos.setdefault(v, {"n": 0, "titular": re.sub(r"\s+", " ", tit).strip(), "url": it.findtext("link") or "",
+                                  "medio": (it.findtext("source") or "").strip()})
+        x["n"] += 1
+    if not votos:
+        return None
+    v, x = max(votos.items(), key=lambda kv: kv[1]["n"])
+    return {"valor": v, "fuente": "INE (informado en prensa)", "titular": x["titular"], "url": x["url"],
+            "medio": x["medio"], "nTitulares": x["n"]}
 
 
 def yahoo_hist(sym, rango="6mo"):
@@ -362,6 +379,10 @@ def main():
     for c in MACRO:
         try:
             ma[c] = macro(c)
+            pa = ((previo.get("macro") or {}).get(c) or {}).get("anual") or {}
+            na = ma[c].get("anual")
+            if na and "valor" not in na and pa.get("valor") is not None and pa.get("mes") == na.get("mes"):
+                ma[c]["anual"] = pa  # conserva la cifra del INE ya encontrada para ese mes
         except Exception as e:  # noqa: BLE001
             err.append(f"macro {c}: {e}")
     hm = dict(previo.get("histMer") or {})

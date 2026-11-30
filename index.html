@@ -287,7 +287,7 @@ svg[data-sc]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webki
 .ind-r[data-ix]>b{position:relative;padding-right:14px}
 .ind-r[data-ix]>b::after{content:'';position:absolute;right:1px;top:50%;width:5px;height:5px;margin-top:-4px;border-top:1.5px solid var(--mut2);border-right:1.5px solid var(--mut2);transform:rotate(45deg);opacity:.7}
 .ind-oz{color:var(--warn,#e0a845)}
-.ix-u{font-size:13px;font-weight:700;color:var(--mut)}
+.ix-u{font-size:13px;font-weight:700;color:var(--mut)}.ix-an{color:var(--txt);font-weight:800}
 .ix-por{margin-top:12px;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.45}
 .ix-por b{font-size:12px;color:var(--brand2)}.ix-por p{margin:4px 0 0;color:var(--txt)}.ix-por p b{font-size:inherit;color:var(--txt)}
 .ix-sub{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);margin-top:14px}
@@ -4524,7 +4524,8 @@ function htmlIndIn(abierto) {
   var grp = { eco: '', mp: '', bolsa: '', mon: '' }, MC = IND.macro || {};
   IND_ECO.forEach(function (k) {
     var e = IND_X[k], x = indMacro(k); if (!x) return;
-    grp.eco += '<div class="ind-r" data-ix="' + k + '" role="button" tabindex="0"><span>' + e.n + '<small>' + indEtq(x.fecha, 1).split(' ')[0] + '</small></span><b class="num">' + fmtDec(x.valor, e.d) + '%<small>' + indPts(x.valor, x.ant) + '</small></b></div>';
+    var an = k === 'ipc' && x.anual && x.anual.valor != null ? ' · ' + fmtDec(x.anual.valor, 1) + '% en 12 meses' : '';
+    grp.eco += '<div class="ind-r" data-ix="' + k + '" role="button" tabindex="0"><span>' + e.n + '<small>' + (k === 'tpm' ? 'vigente' : indEtq(x.fecha, 1).split(' ')[0] + an) + '</small></span><b class="num">' + fmtDec(x.valor, e.d) + '%<small>' + indPts(x.valor, x.ant) + '</small></b></div>';
   });
   IND_MER.forEach(function (m) {
     if (!m.mas) return;
@@ -4641,14 +4642,12 @@ document.addEventListener('keydown', function (e) {
   if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirIndHist(t.getAttribute('data-ih')); }
 });
 /* ---------- Más indicadores: economía chilena, materias primas e IPSA (al tocar, histórico + por qué importa) ---------- */
-var IND_ECO = ['ipc', 'ipc12', 'imacec', 'desempleo', 'tpm'];
+var IND_ECO = ['ipc', 'imacec', 'desempleo', 'tpm'];
 function indPct(d) { return function (v) { return fmtDec(v, d) + '%'; }; }
 function indUsd(v) { return 'US$' + indNum(v, 2); }
 var IND_X = {
-  ipc: { n: 'IPC del mes', d: 1, fx: indPct(1), src: 'INE', fq: 'Mensual. El INE lo publica cerca del día 8 del mes siguiente; no existe un dato oficial en tiempo real.',
-    por: 'Mide cuánto subieron los precios en el mes. Si la inflación sube, el Banco Central tiende a mantener o subir la tasa, lo que encarece el crédito y suele pesar sobre la bolsa. <b>Banco de Chile</b> gana algo más con inflación alta, porque buena parte de sus préstamos están en UF.' },
-  ipc12: { n: 'Inflación 12 meses', d: 1, fx: indPct(1), src: 'INE', fq: 'Mensual. Cifra oficial del INE, tomada de la OCDE, que la publica unos días después.',
-    por: 'Es la inflación anual, la que el Banco Central compara con su meta de 3%. Lejos de la meta, la tasa se queda alta más tiempo: malo para el crédito y para las acciones en general. También te dice si tu cartera le gana a la inflación (mira "Real (UF)" en Mis inversiones).' },
+  ipc: { n: 'Inflación (IPC)', d: 1, fx: indPct(1), src: 'INE', fq: 'Mensual. El INE lo publica cerca del día 8 del mes siguiente; no existe un dato oficial en tiempo real.',
+    por: 'Mide cuánto subieron los precios: en el mes y en 12 meses (esta última es la que el Banco Central compara con su meta de 3%). Si la inflación sube, el Banco Central tiende a mantener o subir la tasa, lo que encarece el crédito y suele pesar sobre la bolsa. <b>Banco de Chile</b> gana algo más con inflación alta, porque buena parte de sus préstamos están en UF.' },
   imacec: { n: 'IMACEC', d: 1, fx: indPct(1), src: 'Banco Central', fq: 'Mensual. El Banco Central lo publica cerca del día 1 del segundo mes siguiente. Es la variación contra el mismo mes del año anterior.',
     por: 'Es el "PIB del mes": si la economía crece. Más actividad significa más créditos para <b>Banco de Chile</b>, más consumo para <b>Andina</b>, más demanda de energía para <b>Colbún</b> y más viajes para <b>LATAM</b>.' },
   desempleo: { n: 'Desempleo', d: 1, fx: indPct(1), src: 'INE', fq: 'Mensual, promedio de 3 meses (trimestre móvil). El INE lo publica a fin del mes siguiente.',
@@ -4673,10 +4672,6 @@ function indPts(v, ant) {
 }
 function indMacro(k) {
   var MC = IND.macro || {}, x;
-  if (k === 'ipc12') {
-    var A = MC.ipc && MC.ipc.anual; if (!A || !A.c || A.c.length < 2) return null;
-    var n = A.c.length; return { valor: A.c[n - 1], ant: A.c[n - 2], fecha: A.t[n - 1], t: A.t, c: A.c, comp: A.contraste, fuente: A.fuente };
-  }
   x = MC[k === 'desempleo' ? 'tasa_desempleo' : k];
   if (!x || !x.t || x.t.length < 2) return null;
   if (k === 'tpm') { /* valor vigente y el anterior distinto */
@@ -4707,6 +4702,11 @@ function indSerieX(k) {
   t = x.t.slice(-25); c = x.c.slice(-25);
   return t.length >= 3 ? { t: t, c: c, mes: 1 } : null;
 }
+function indAnualTxt(x) {
+  var A = x && x.anual; if (!A) return '';
+  if (A.valor == null) return '<p>Inflación 12 meses: el INE aún no la informa en prensa para este mes; componiendo los 12 IPC mensuales da ≈' + fmtDec(A.compuesto, 1) + '%.</p>';
+  return '<p><b>Inflación 12 meses ' + fmtDec(A.valor, 1) + '%</b>: cifra del INE (calculada con el índice de precios), tomada de ' + A.nTitulares + ' titular' + (A.nTitulares > 1 ? 'es' : '') + ' de prensa' + (A.url ? ' (<a href="' + esc(A.url) + '" target="_blank" rel="noopener">' + esc(A.medio || 'ver') + '</a>)' : '') + '. Contraste: componer los 12 IPC mensuales da ' + fmtDec(A.compuesto, 1) + '%; la diferencia viene de que cada IPC mensual se publica redondeado.</p>';
+}
 function indContrasteX(k) {
   var e = IND_X[k];
   if (e.u) {
@@ -4717,10 +4717,9 @@ function indContrasteX(k) {
     return (ok ? '' : '⚠ ') + 'Contrastado con ' + x.fuente + ': ' + x.n + ' días, diferencia típica ' + fmtDec(x.medDifPct, 2) + '%.' + exp;
   }
   var y = indMacro(k), z = y && y.contraste;
-  if (k === 'ipc12') return y && y.comp ? (Math.abs(y.comp.compuesto - y.valor) <= 0.3 ? '' : '⚠ ') + 'Contraste: componer los 12 IPC mensuales del INE da ' + fmtDec(y.comp.compuesto, 1) + '%; la pequeña diferencia viene de que cada IPC mensual se publica redondeado.' : '';
   if (!z || !z.n) return '';
   var cu = y.contrasteUF && y.contrasteUF.n ? ' Además, cada IPC se revisó contra la variación de la UF oficial: ' + (y.contrasteUF.maxDifPts < 0.05 ? 'coinciden.' : '⚠ diferencia máxima ' + fmtDec(y.contrasteUF.maxDifPts, 1) + ' pts.') : '';
-  return (z.maxDifPts < 0.01 ? 'Contrastado con findic.cl: ' + z.n + ' valores, todos coinciden.' : '⚠ Contrastado con findic.cl: diferencia máxima de ' + fmtDec(z.maxDifPts, 2) + ' pts en ' + z.n + ' valores.') + (k === 'ipc12' ? ' (sobre los IPC mensuales)' : '') + (k === 'imacec' && z.maxDifPts >= 0.01 ? ' El Banco Central revisa el IMACEC de meses anteriores; la diferencia viene de esas revisiones.' : '') + cu;
+  return (z.maxDifPts < 0.01 ? 'Contrastado con findic.cl: ' + z.n + ' valores, todos coinciden.' : '⚠ Contrastado con findic.cl: diferencia máxima de ' + fmtDec(z.maxDifPts, 2) + ' pts en ' + z.n + ' valores.') + (k === 'imacec' && z.maxDifPts >= 0.01 ? ' El Banco Central revisa el IMACEC de meses anteriores; la diferencia viene de esas revisiones.' : '') + cu;
 }
 function indOrmuzHtml() {
   var L = IND.oz || []; if (!L.length) return '';
@@ -4748,7 +4747,7 @@ function abrirIndX(k) {
     if (k === 'diesel' && IND.hm && IND.hm.jet && IND.hm.jet.c.length) { var J = IND.hm.jet, jn = J.c.length; jet = '<p><b>Combustible de avión oficial</b> (EIA, Golfo de EE.UU.): US$' + indNum(J.c[jn - 1], 2) + '/galón al ' + fFecha(J.t[jn - 1]) + '. La EIA lo publica con unos días de retraso.</p>'; }
     titulo = e.n; sub = (e.u ? 'Últimos ' + per : 'Últimos ' + per);
     cuerpo = '<div class="ih-v num">' + e.fx(e.u && IND.me[k] && IND.me[k].valor > 0 ? IND.me[k].valor : ult) + (e.u ? ' <small class="ix-u">' + e.u + '</small>' : '') + '</div>' +
-      '<div class="ih-d num">' + (e.u ? indVar(ult, ini) : indPts(ult, ini)) + ' en ' + per + (x ? ' · dato de ' + (k === 'tpm' ? 'hoy, vigente desde el ' + fFecha(x.desde) : indEtq(x.fecha, 1)) : '') + '</div>' +
+      '<div class="ih-d num">' + (e.u ? indVar(ult, ini) : indPts(ult, ini)) + ' en ' + per + (k === 'ipc' && x.anual && x.anual.valor != null ? ' · <b class="ix-an">' + fmtDec(x.anual.valor, 1) + '% en 12 meses</b>' : '') + (x ? ' · dato de ' + (k === 'tpm' ? 'hoy, vigente desde el ' + fFecha(x.desde) : indEtq(x.fecha, 1)) : '') + '</div>' +
       svgIndHist(S0, cfg) +
       '<div class="ih-mm num"><span>Mín <b>' + e.fx(mn) + '</b></span><span>Máx <b>' + e.fx(mx) + '</b></span></div>' +
       '<div class="ix-por"><b>Por qué importa para tu cartera</b><p>' + e.por + '</p></div>' +
@@ -4756,7 +4755,7 @@ function abrirIndX(k) {
       '<div class="ih-l">' + filas + '</div>' +
       '<div class="ih-ft"><button type="button" class="nota-i ih-ni">' + e.src + (con && con.charAt(0) !== '⚠' ? ' · verificado' : '') + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>' +
       '<div class="ih-nt">' + (e.fq ? '<p>' + e.fq + '</p>' : '<p>Precio de mercado de Yahoo Finance, se actualiza cada pocos minutos con la app abierta. Histórico: cierres diarios.</p>') +
-      (x ? '<p>Fuente: ' + (k === 'ipc12' ? x.fuente : (IND.macro[k === 'desempleo' ? 'tasa_desempleo' : k] || {}).fuente) + '.</p>' : '') + (con ? '<p>' + con + '</p>' : '') + jet +
+      (x ? '<p>Fuente: ' + (IND.macro[k === 'desempleo' ? 'tasa_desempleo' : k] || {}).fuente + '.</p>' : '') + (k === 'ipc' ? indAnualTxt(x) : '') + (con ? '<p>' + con + '</p>' : '') + jet +
 '</div>';
   }
   d.id = 'esfSel'; d.className = 'esfsel';
