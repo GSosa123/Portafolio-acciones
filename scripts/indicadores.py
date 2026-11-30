@@ -153,38 +153,21 @@ def macro(cod):
         t = tt
     out = {"valor": m[t[-1]], "fecha": t[-1], "ant": m[t[-2]], "fechaAnt": t[-2], "t": t, "c": [m[f] for f in t],
            "fuente": ("INE (meses recientes calculados desde la UF oficial)" if cod == "ipc" and any(f in deriv and f[:7] not in s_orig for f in t[-3:]) else "INE" if cod in ("ipc", "tasa_desempleo") else "Banco Central de Chile") + " (vía mindicador.cl)"}
-    if cod == "ipc":  # inflación 12 meses: compone los 12 IPC mensuales
-        t12, c12 = [], []
-        for i in range(11, len(t)):
-            v = 1.0
-            for f in t[i - 11:i + 1]:
-                v *= 1 + m[f] / 100
-            t12.append(t[i]); c12.append(round((v - 1) * 100, 2))
-        out["anual"] = {"t": t12, "c": c12, "aprox": t12[:]}
-        # Inflación 12 meses oficial: con el índice (no con variaciones redondeadas). OCDE vía FRED.
+    if cod == "ipc":  # inflación 12 meses OFICIAL (con el índice, no componiendo variaciones redondeadas)
         try:
-            idx = fred("CHLCPIALLMINMEI", dias=1400)
-            ym = {f[:7]: v for f, v in idx.items()}
-            ofi = {}
-            for k, v in ym.items():
-                y0 = f"{int(k[:4]) - 1}{k[4:]}"
-                if y0 in ym and ym[y0]:
-                    ofi[k] = round((v / ym[y0] - 1) * 100, 1)
-            ap = []
-            for i, f in enumerate(t12):
-                if f[:7] in ofi:
-                    c12[i] = ofi[f[:7]]
-                elif i:
-                    # encadena desde el mes anterior: solo agrega el error de redondeo de 2 meses
-                    j = t.index(f)
-                    c12[i] = round(((1 + c12[i - 1] / 100) * (1 + m[f] / 100) / (1 + m[t[j - 12]] / 100) - 1) * 100, 2)
-                    ap.append(f)
-                else:
-                    ap.append(f)
-            out["anual"] = {"t": t12, "c": c12, "aprox": ap, "fuenteOficial": "OCDE con datos del INE (vía FRED)",
-                            "ultOficial": max(ofi) if ofi else ""}
+            ofi = ocde_ipc12()
+            tt = sorted(ofi)
+            if len(tt) >= 6:
+                out["anual"] = {"t": tt, "c": [ofi[f] for f in tt], "fuente": "OCDE con datos del INE"}
+                # contraste: componer los 12 IPC mensuales debe dar casi lo mismo (difiere solo por redondeo)
+                k = tt[-1]
+                if k in m and t.index(k) >= 11:
+                    v = 1.0
+                    for f in t[t.index(k) - 11:t.index(k) + 1]:
+                        v *= 1 + m[f] / 100
+                    out["anual"]["contraste"] = {"compuesto": round((v - 1) * 100, 2), "fecha": k}
         except Exception as e:  # noqa: BLE001
-            out["anual"]["error"] = str(e)[:80]
+            out["anualError"] = str(e)[:120]
     s2 = {}
     for y in (a - 1, a):
         try:
@@ -211,6 +194,21 @@ def macro(cod):
         com = [f for f in t if f[:7] in s_orig and f in deriv]
         if com:
             out["contrasteUF"] = {"n": len(com), "maxDifPts": round(max(abs(deriv[f] - m[f]) for f in com), 2)}
+    return out
+
+
+def ocde_ipc12():
+    """Variación 12 meses del IPC de Chile (OCDE, que la recibe del INE). {"AAAA-MM-01": %}"""
+    url = ("https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/"
+           "CHL.M.N.CPI.PA._T.N.GY?startPeriod=" + str(datetime.now(timezone.utc).year - 3) + "-01&format=csv")
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
+        txt = r.read().decode("utf-8", "replace")
+    rd = csv.DictReader(io.StringIO(txt))
+    out = {}
+    for row in rd:
+        tp, v = row.get("TIME_PERIOD", ""), row.get("OBS_VALUE", "")
+        if re.match(r"\d{4}-\d\d$", tp) and v:
+            out[tp + "-01"] = round(float(v), 1)
     return out
 
 
