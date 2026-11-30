@@ -2,9 +2,10 @@ name: Actualizar precios
 
 on:
   schedule:
-    # Lun–Vie cada 15 min, 12:00–20:59 UTC (cubre la rueda 9:00–16:05 hora Chile en verano e invierno).
-    # Minutos impares a propósito: GitHub suele saltarse los cron en :00 y :30 (por eso no corría).
-    - cron: "7,22,37,52 12-20 * * 1-5"
+    # GitHub no garantiza los horarios programados (en este repo casi nunca disparan a la hora).
+    # Por eso cada ejecución se queda revisando cada 10 min hasta el cierre final (16:45 hora Chile):
+    # basta con que UNA de estas horas dispare para cubrir el resto del día y el cierre.
+    - cron: "7,22,37,52 11-21 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -17,18 +18,28 @@ concurrency:
 jobs:
   precios:
     runs-on: ubuntu-latest
+    timeout-minutes: 600
+    env:
+      TZ: America/Santiago
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/precios.py
-      - name: Commit si hay cambios
+      - name: Precios (en rueda repite cada 10 min hasta el cierre final)
         run: |
-          if [ -n "$(git status --porcelain precios.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-            git add precios.json
-            git commit -m "Precios $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase -q origin main && git push
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          while true; do
+            git pull -q --rebase origin main || true
+            python scripts/precios.py || echo "precios.py falló; se reintenta"
+            if [ -n "$(git status --porcelain precios.json)" ]; then
+              git add precios.json
+              git commit -q -m "Precios $(date -u +%Y-%m-%dT%H:%MZ)"
+              git pull -q --rebase origin main && git push -q || echo "push falló; se reintenta"
+            fi
+            dia=$(date +%u); hm=$(date +%H%M)
+            # Sigue mientras sea lun–vie y antes de las 16:45 (cierre 16:05 + retraso de Yahoo).
+            if [ "$dia" -gt 5 ] || [ "$hm" -ge 1645 ]; then break; fi
+            sleep 600
+          done
