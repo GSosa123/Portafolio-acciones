@@ -2285,7 +2285,7 @@ var VAL = {
     fuentes: [['Investing.com ratios', 'https://www.investing.com/equities/banco-de-chile-(sn)-ratios'], ['MarketScreener', 'https://www.marketscreener.com/quote/stock/BANCO-DE-CHILE-6492973/valuation-dividend/'], ['KoalaGains (históricos)', 'https://koalagains.com/stocks/NYSE/BCH/fair-value']] },
   'ANDINA-B': { tipo: 'empresa', fecha: 'LTM a sep-26', aprox: ['ev', 'dn'], contraste: 'StockAnalysis (S&P): P/U 15,3x y P/VL 3,05x (precio $4.799), en línea. Su EV/EBITDA da 8,1x porque S&P usa un EBITDA menor ($608 mil MM) al informado por Andina; aquí se usa el de la empresa.', acc: 946.57, util: 297477, pat: 1377528, ebitda: 685292, dn: 856900, dps: 208.45, g: 0.04,
     obj: { ev: 8, pu: 15 }, hist: 'Pares embotelladores de Latinoamérica transan ~8x EV/EBITDA y ~15x P/U. Consenso 2026: P/U 14,8x, dividendo 4,7%.',
-    notas: 'Dividendo: pagos de 2026 (may $112,20 + ago $56,10 + oct $40,15 = $208,45 por acción). Precio de la serie B aplicado a todas las acciones (A+B).',
+    notas: 'Dividendo y precio de la serie B aplicados a todas las acciones (A+B).',
     fuentes: [['Infobae 3T26', 'https://www.infobae.com/america/agencias/2026/10/28/embotelladora-andina-gana-1794-millones-de-euros-hasta-septiembre-un-171-mas/'], ['MarketScreener', 'https://www.marketscreener.com/quote/stock/EMBOTELLADORA-ANDINA-S-A-15789405/finances/']] },
   'COLBUN': { tipo: 'empresa', fecha: 'LTM a sep-26 (US$ × ' + 970 + ')', aprox: ['ev', 'dn'], contraste: 'StockAnalysis (S&P): P/U 16,85x, P/VL 0,82x y valor libro $187,7: iguales. Su EV/EBITDA da 7,7x porque S&P usa un EBITDA menor al ajustado de Colbún. Montos en US$ pasados a pesos a $970 (aproximado).', acc: 17536.6, util: 160310, pat: 3282868, ebitda: 631179, dn: 1494091, dps: 4.93, g: 0.03,
     obj: { ev: 7.5, pu: 13 }, hist: 'Eléctricas chilenas transan ~7–8x EV/EBITDA. Consenso: P/U a 12 meses 11,6x. BCI precio objetivo $170; Credicorp rebajó a Mantener.',
@@ -2293,13 +2293,83 @@ var VAL = {
     fuentes: [['Colbún 3T26', 'https://www.colbun.cl/docs/default-source/resultados-trimestrales-2026/earnings-report-3q26.pdf'], ['StockAnalysis', 'https://stockanalysis.com/quote/snse/COLBUN/statistics']] },
   'LTM': { tipo: 'empresa', fecha: 'LTM a sep-26 (US$ × 970)', aprox: ['pu', 'up', 'dy'], contraste: 'StockAnalysis (S&P, 27-nov): P/U 9,3x (su utilidad 12m es algo mayor), P/VL 6,8x, EV/EBITDA 5,2x y dividendo 2,9%: en línea. Utilidad 12m estimada y montos en US$ a $970 (aproximado).', acc: 573619, util: 1476728, pat: 2158735, ebitda: 4124731, dn: 6174535, dps: 0.71, g: 0.03,
     obj: { ev: 5.5, pu: 9 }, hist: 'Aerolíneas transan barato por su ciclo: ~5–6x EV/EBITDA y ~8–10x P/U. Guía 2026: EBITDA US$3.900–4.050 MM (rebajada por combustible).',
-    notas: 'Deuda neta incluye arriendos de aviones (US$6.366 MM). Utilidad 12 meses estimada desde 9M26 (US$1.142 MM). Dividendo 12 meses: dic-25 US$0,000697 (≈$0,65) + may-26 $0,059 por acción.',
+    notas: 'Deuda neta incluye arriendos de aviones (US$6.366 MM). Utilidad 12 meses estimada desde 9M26 (US$1.142 MM).',
     fuentes: [['LATAM 3T26', 'https://www.sec.gov/Archives/edgar/data/1047716/000104771626000108/results-eng3q2026.htm']] },
   'SCHWAGER': { tipo: 'empresa', fecha: 'LTM a sep-26 (2025 + 9M26 − 9M25)', aprox: ['pu', 'up', 'roe'], contraste: 'StockAnalysis (S&P): P/U ~21,7x (usa utilidad 12m de $5.370 MM, aquí $5.950 MM), P/VL 4,1x y valor libro $1,16: en línea. Acción poco líquida: el precio puede moverse mucho.', acc: 26479.12, util: 5950, pat: 30850, ebitda: 17206, dn: 20412, dps: 0.09, g: 0.03,
     obj: { ev: 6, pu: 12 }, hist: 'Servicios mineros pequeños y poco líquidos: ~6x EV/EBITDA y ~12x P/U.',
     notas: 'Desde la fusión de mayo-2026 tiene 26.479 millones de acciones (Diario Oficial). Crece fuerte (EBITDA a septiembre +50%), lo que puede justificar algo más de múltiplo.',
     fuentes: [['Guía Minera 9M26', 'https://www.guiaminera.cl/schwager-multiplico-por-mas-de-8-veces-sus-ingresos-en-once-anos-y-tiene-contratos-mineros-comprometidos-hasta-2032/'], ['Diario Oficial (acciones)', 'https://www.portalchile.org/diario-oficial/2026/05/16/schwager-s-a-96-766-600-9-2811832'], ['Reporte Minero 1S26', 'https://www.reporteminero.cl/noticia/noticias/2026/08/schwager-crece-58-porciento-ebitda-mineria-primer-semestre-2026'], ['StockAnalysis', 'https://stockanalysis.com/quote/snse/SCHWAGER/market-cap/']] }
 };
+/* ---------- Dividendos de cualquier acción ----------
+   dividendos.json: registro oficial de la Bolsa de Santiago (toda la bolsa, lo actualiza la revisión automática cada 2 h)
+   + hechos esenciales CMF recién detectados (noticias.json). Alimenta el dividendo 12 meses, la rentabilidad por
+   dividendo, la valoración y la Agenda de cualquier acción (cartera o En estudio), incluidos los ya anunciados por pagar. */
+var DIV_URL = 'https://raw.githubusercontent.com/GSosa123/Portafolio-acciones/main/dividendos.json';
+var DIVB = { tickers: {}, actualizado: '' };
+function cargarDividendos() {
+  getJSON(DIV_URL + '?t=' + Date.now(), 10000).then(function (j) {
+    DIVB.tickers = j.tickers || {}; DIVB.actualizado = j.actualizado || ''; calcCache = null; render();
+  }, function () {});
+}
+function divFx() { return num(NOT.usdclp) || VAL_FX; }
+function divClp(d) { return d.moneda === 'USD' ? num(d.monto) * divFx() : num(d.monto); }
+function divPagos(tk) {
+  var L = [];
+  function add(d, src) {
+    if (!d || !d.pago || !(num(d.monto) > 0)) return;
+    for (var i = 0; i < L.length; i++) {
+      var x = L[i];
+      // El registro de la Bolsa manda; el hecho esencial solo se suma si la Bolsa aún no tiene ese pago.
+      if (src === 'CMF' && x.pago === d.pago) { x.cmf = true; return; }
+      if (x.pago === d.pago && x.moneda === (d.moneda === 'USD' ? 'USD' : 'CLP') && (Math.abs(num(x.monto) - num(d.monto)) <= 0.006 || Math.abs(num(x.monto) / num(d.monto) - 1) < 0.02)) return;
+    }
+    L.push({ pago: d.pago, limite: d.limite || '', monto: num(d.monto), moneda: d.moneda === 'USD' ? 'USD' : 'CLP', clase: d.clase || '', src: src });
+  }
+  var T = DIVB.tickers, base = String(tk).replace(/-[A-Z]$/, '');
+  (T[tk] || T[base] || T[base + '-B'] || []).forEach(function (d) { add(d, 'Bolsa'); });
+  (NOT.items || []).forEach(function (it) {
+    var dv = it.dividendo;
+    if (it.ticker === tk && dv) add({ pago: dv.pago, limite: dv.registro, monto: dv.por_accion, moneda: dv.moneda, clase: dv.clase }, 'CMF');
+  });
+  return L.sort(function (a, b) { return a.pago < b.pago ? -1 : 1; });
+}
+/* Dividendo 12 meses: pagos de los 12 meses que terminan en el último pago conocido (ya pagado o anunciado).
+   Se toman ~11,5 meses (350 días) para no contar dos veces el mismo pago anual (ej. dic-25 y dic-26). */
+function div12(tk) {
+  var L = divPagos(tk); if (!L.length) return null;
+  var hoy = hoyLocal(), fin = hoy;
+  L.forEach(function (d) { if (d.pago > fin) fin = d.pago; });
+  var f = new Date(fin + 'T12:00:00'); f.setDate(f.getDate() - 350);
+  var ini = f.toISOString().slice(0, 10);
+  var P = L.filter(function (d) { return d.pago > ini && d.pago <= fin; });
+  return { dps: P.reduce(function (a, d) { return a + divClp(d); }, 0), pagos: P, hoy: hoy, usd: P.some(function (d) { return d.moneda === 'USD'; }) };
+}
+function conDiv(D, tk) {
+  if (!D) return D;
+  var x = div12(tk); if (!x) return D;
+  var C = {}, k; for (k in D) C[k] = D[k];
+  C.dps = x.dps; C.div = x;
+  return C;
+}
+/* Texto de la nota: "Dividendo 12 meses: may-26 $112,20 + … + dic-26 $56,10 (por pagar el 17-dic) = $264,55 por acción." */
+function divNota(x) {
+  if (!x || !x.pagos.length) return '';
+  var M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], G = [], i;
+  x.pagos.forEach(function (d) {
+    var g = G.length && G[G.length - 1].pago === d.pago ? G[G.length - 1] : null;
+    if (!g) { g = { pago: d.pago, clp: 0, usd: 0, cl: [], cmf: false }; G.push(g); }
+    g.clp += divClp(d); if (d.moneda === 'USD') g.usd += d.monto; if (d.clase && g.cl.indexOf(d.clase) < 0) g.cl.push(d.clase); if (d.src === 'CMF' || d.cmf) g.cmf = true;
+  });
+  function pm(v) { var t = fmtDec(v, v >= 10 ? 2 : 3); if (v < 10) t = t.replace(/(,\d\d)0$/, '$1'); return '$' + t; }
+  var partes = G.map(function (g) {
+    var p = g.pago.split('-'), fut = g.pago > x.hoy;
+    return (fut ? '<b>' : '') + M[+p[1] - 1] + '-' + p[0].slice(2) + ' ' + (g.usd ? 'US$' + String(+g.usd.toFixed(6)).replace('.', ',') + ' (≈' + pm(g.clp) + ')' : pm(g.clp)) +
+      (fut ? ' · por pagar el ' + (+p[2]) + '-' + M[+p[1] - 1] + (g.cl.length ? ', ' + esc(g.cl.join(' + ')) : '') + '</b>' : '');
+  });
+  var fut = G.some(function (g) { return g.pago > x.hoy; });
+  return 'Dividendo 12 meses' + (fut ? ' (incluye lo ya anunciado)' : '') + ': ' + partes.join(' + ') + ' = <b>' + pm(x.dps) + ' por acción</b>' +
+    (x.usd ? ' (US$ al dólar de hoy, $' + fmtDec(divFx(), 0) + ')' : '') + '. <span class="mut">ⓘ Bolsa de Santiago' + (G.some(function (g) { return g.cmf; }) ? ' y hecho esencial CMF' : '') + '.</span>';
+}
 function valorar(D, precio, beta) {
   var ke = CALC.ke(S.cfg.rf, beta || 1, S.cfg.erp) / 100, g = D.g || 0.03, mc = precio * D.acc, R = { ke: ke, g: g, mult: [], met: [] };
   function mult(k, v, ref, txt) { if (isFinite(v) && v > 0) R.mult.push({ k: k, v: v, ref: ref, txt: txt }); }
@@ -2325,7 +2395,7 @@ function valorar(D, precio, beta) {
   return R;
 }
 function veredictoTk(tk, precio, beta) {
-  var D = VAL[tk]; if (!D || !(precio > 0)) return null;
+  var D = conDiv(VAL[tk], tk); if (!D || !(precio > 0)) return null;
   var R = valorar(D, precio, beta); return R.justo ? R : null;
 }
 function tagVer(R, chico) {
@@ -2450,6 +2520,7 @@ document.addEventListener('click', function (ev) {
 });
 function htmlValor(D, precio, beta, tk) {
   if (!D) return '';
+  D = conDiv(D, tk);
   var R = valorar(D, precio, beta), h = '<div class="val"><div class="lbl" style="margin-top:14px">Valoración · ¿Barata o cara?</div>';
   if (R.justo) {
     var NV = { ok: 'Barata', md: 'Precio justo', ko: 'Cara' };
@@ -2471,7 +2542,8 @@ function htmlValor(D, precio, beta, tk) {
     h += '<p class="expl" style="margin-top:6px">Valor justo = promedio de los métodos.' + (D.tipo === 'banco' ? ' Costo de capital (Ke, CAPM) = ' + fmtPct(S.cfg.rf, 1) + ' + β ' + fmtDec(beta || 1, 2) + ' × ' + fmtPct(S.cfg.erp, 1) + ' = ' + fmtPct(R.ke * 100, 1) + '. Crecimiento de largo plazo g = ' + fmtPct(R.g * 100, 1) + ' (nominal, cerca de la inflación).' : ' Los múltiplos objetivo son los típicos de empresas comparables del sector (ver Referencia).') + '</p>' +
       '<p class="expl" style="margin-top:6px">Regla: Barata si el valor justo supera el precio en 15% o más (margen de seguridad); Cara si está 10% o más bajo el precio; entre medio, Precio justo.</p>';
     if (D.hist) h += '<p class="expl" style="margin-top:6px"><b>Referencia:</b> ' + esc(D.hist) + '</p>';
-    if (D.notas) h += '<p class="expl" style="margin-top:6px"><b>⚠️ Atención:</b> ' + esc(D.notas) + '</p>';
+    var dvT = divNota(D.div);
+    if (D.notas || dvT) h += '<p class="expl" style="margin-top:6px"><b>⚠️ Atención:</b> ' + dvT + (dvT && D.notas ? ' ' : '') + esc(D.notas || '') + '</p>';
     h += '<p class="expl" style="margin-top:6px;font-size:11px">Cifras ' + esc(D.fecha || '') + (D.fuentes ? '. Fuentes: ' + D.fuentes.map(function (f) { return '<a href="' + esc(f[1]) + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a>'; }).join(' · ') : '') + '. No es recomendación de inversión.</p></div></details>';
   }
   return h + '</details></div>';
@@ -2547,7 +2619,7 @@ function renderEstudio() {
     h += htmlDdTk('data-estdd', sel, L.map(function (q) { return q.ticker; }), 'margin:4px 0');
     L.forEach(function (e) {
       if (sel !== 'todas' && e.ticker !== sel) return;
-      var tk = e.ticker, E = (S.eeff || {})[tk], D = datosEeff(E, e);
+      var tk = e.ticker, E = (S.eeff || {})[tk], D = conDiv(datosEeff(E, e), tk);
       h += '<div class="w s6 emp" style="--tc:' + colorTk(tk) + '"><div class="emp-hd"><span class="emp-tk">' + esc(tk) + '</span><b>' + esc(e.nombre || (SECT[e.sector] || SECT.otro).lab) + '</b>' + (D && E && num(e.acciones) && num(e.precio) ? tagVer(valorar(D, num(e.precio), num(e.beta) || 1)) : '') + '<small>en estudio</small></div>' +
         '<div class="est-f">' +
         '<label>Precio hoy ($)<input type="number" step="any" inputmode="decimal" data-et="' + esc(tk) + '" data-ef="precio" value="' + esc(e.precio || '') + '"></label>' +
@@ -3428,24 +3500,22 @@ function seccionMercurio(mias) {
   return h;
 }
 function dividendosDetectados(existentes) {
-  var out = [], i, j, vistos = {};
+  var out = [], j, vistos = {}, hoy = hoyLocal();
   for (j = 0; j < existentes.length; j++) vistos[String(existentes[j].txt).split(' ')[0] + '|' + existentes[j].fecha] = 1;
-  for (i = 0; i < NOT.items.length; i++) {
-    var it = NOT.items[i], dv = it.dividendo;
-    if (!dv || !dv.pago) continue;
-    var pos = null;
-    for (j = 0; j < S.posiciones.length; j++) if (S.posiciones[j].ticker === it.ticker) pos = S.posiciones[j];
-    if (!pos || vistos[it.ticker + '|' + dv.pago]) continue;
-    vistos[it.ticker + '|' + dv.pago] = 1;
-    var usd = dv.moneda === 'USD', fx = NOT.usdclp || 0;
-    var monto = Math.round(num(pos.acciones) * num(dv.por_accion) * (usd ? fx : 1));
-    out.push({
-      tipo: 'Dividendo', fecha: dv.pago, registro: dv.registro || '', monto: monto,
-      txt: it.ticker + ' paga ' + (usd ? 'US$ ' + String(dv.por_accion).replace('.', ',') : '$' + fmtDec(dv.por_accion, 2)) +
-        ' por acción' + (dv.clase ? ' (' + dv.clase + ')' : '') + ' · ' + fmtDec(pos.acciones, 0) + ' acc.' +
-        (usd ? ' · US$ ' + fmtDec(num(pos.acciones) * num(dv.por_accion), 2) + (fx ? ' a $' + fmtDec(fx, 0) : '') : '') + ' · hecho esencial CMF'
+  S.posiciones.forEach(function (pos) {
+    var tk = pos.ticker;
+    divPagos(tk).forEach(function (dv) {
+      if (dv.pago < hoy || vistos[tk + '|' + dv.pago]) return;
+      vistos[tk + '|' + dv.pago] = 1;
+      var usd = dv.moneda === 'USD';
+      out.push({
+        tipo: 'Dividendo', fecha: dv.pago, registro: dv.limite || '', monto: Math.round(num(pos.acciones) * divClp(dv)),
+        txt: tk + ' paga ' + (usd ? 'US$ ' + String(dv.monto).replace('.', ',') : '$' + fmtDec(dv.monto, 2)) +
+          ' por acción' + (dv.clase ? ' (' + dv.clase + ')' : '') + ' · ' + fmtDec(pos.acciones, 0) + ' acc.' +
+          (usd ? ' · US$ ' + fmtDec(num(pos.acciones) * dv.monto, 2) + ' a $' + fmtDec(divFx(), 0) : '') + ' · ' + (dv.src === 'CMF' ? 'hecho esencial CMF' : 'Bolsa de Santiago')
+      });
     });
-  }
+  });
   return out;
 }
 function itemNoticia(it) {
@@ -4820,7 +4890,7 @@ cargar();
 try { S.miUF = localStorage.getItem('cartera_miuf') === '1'; } catch (e) {}
 if (avanzarCredito() || S.migrado) guardar();
 render();
-if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias(); cargarAnalisis(); setTimeout(vivoTick, 1500); vivoProgramar(); indCargar(); setTimeout(function () { indTick(true); }, 2500); indProgramar(); }
+if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias(); cargarAnalisis(); cargarDividendos(); setTimeout(vivoTick, 1500); vivoProgramar(); indCargar(); setTimeout(function () { indTick(true); }, 2500); indProgramar(); }
 </script>
 <script>
 /* Deslizar por los gráficos: funciona con dedo o mouse. Vibración suave al cambiar de mes (iPhone con iOS 18+). */

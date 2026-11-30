@@ -1,0 +1,770 @@
+{
+ "actualizado": "2026-11-30 00:01",
+ "fuente": "Registro de dividendos de la Bolsa de Santiago (vía findata.cl) + hechos esenciales CMF",
+ "tickers": {
+  "AGUAS-A": [
+   {
+    "pago": "2026-12-11",
+    "limite": "2026-12-04",
+    "monto": 7.35,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-04-30",
+    "limite": "2026-04-24",
+    "monto": 10.27,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-12-02",
+    "limite": "2025-11-26",
+    "monto": 6.86,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-04-28",
+    "limite": "2025-04-22",
+    "monto": 7.92,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-01-10",
+    "limite": "2025-01-04",
+    "monto": 6.3,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2024-05-17",
+    "limite": "2024-05-11",
+    "monto": 14.47,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2023-12-15",
+    "limite": "2023-12-09",
+    "monto": 6.54,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "ANDINA-A": [
+   {
+    "pago": "2026-12-17",
+    "limite": "2026-12-11",
+    "monto": 51.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-10-29",
+    "limite": "2026-10-23",
+    "monto": 36.5,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "ANDINA-B": [
+   {
+    "pago": "2026-12-17",
+    "limite": "2026-12-11",
+    "monto": 56.1,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-10-29",
+    "limite": "2026-10-23",
+    "monto": 40.15,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-08-27",
+    "limite": "2026-08-21",
+    "monto": 56.1,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-05-14",
+    "limite": "2026-05-08",
+    "monto": 83.49,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2026-05-14",
+    "limite": "2026-05-08",
+    "monto": 28.71,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-12-18",
+    "limite": "2025-12-12",
+    "monto": 22.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-10-23",
+    "limite": "2025-10-17",
+    "monto": 38.5,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-01-31",
+    "limite": "2025-01-25",
+    "monto": 155.1,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2024-10-24",
+    "limite": "2024-10-18",
+    "monto": 35.2,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2024-08-14",
+    "limite": "2024-08-08",
+    "monto": 35.2,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2024-05-30",
+    "limite": "2024-05-24",
+    "monto": 33.0,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-05-23",
+    "limite": "2024-05-16",
+    "monto": 35.2,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-01-25",
+    "limite": "2024-01-19",
+    "monto": 35.2,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "BESALCO": [
+   {
+    "pago": "2026-11-25",
+    "limite": "2026-11-19",
+    "monto": 10.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "CCU": [
+   {
+    "pago": "2026-11-26",
+    "limite": "2026-11-20",
+    "monto": 66.87,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "CENCOMALL": [
+   {
+    "pago": "2026-11-18",
+    "limite": "2026-11-12",
+    "monto": 40.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "CFIBTGRCA": [
+   {
+    "pago": "2026-10-29",
+    "limite": "2026-10-23",
+    "monto": 350.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "CFINRENTAS": [
+   {
+    "pago": "2026-12-23",
+    "limite": "2026-12-17",
+    "monto": 17.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-09-30",
+    "limite": "2026-09-24",
+    "monto": 17.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "CHILE": [
+   {
+    "pago": "2026-03-26",
+    "limite": "2026-03-20",
+    "monto": 9.9975,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   }
+  ],
+  "COLBUN": [
+   {
+    "pago": "2026-12-11",
+    "limite": "2026-12-04",
+    "monto": 0.00781,
+    "moneda": "USD",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-05-15",
+    "limite": "2026-05-09",
+    "monto": 0.8,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-12-12",
+    "limite": "2025-12-05",
+    "monto": 4.13,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-05-09",
+    "limite": "2025-05-03",
+    "monto": 1.42,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-12-13",
+    "limite": "2024-12-07",
+    "monto": 5.53,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2024-05-10",
+    "limite": "2024-05-04",
+    "monto": 1.44,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2023-12-15",
+    "limite": "2023-12-09",
+    "monto": 8.4,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "CONCHATORO": [
+   {
+    "pago": "2027-03-30",
+    "limite": "2027-03-22",
+    "monto": 5.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-09-30",
+    "limite": "2026-09-24",
+    "monto": 5.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-03-29",
+    "limite": "2025-12-22",
+    "monto": 5.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "EDELMAG": [
+   {
+    "pago": "2026-09-16",
+    "limite": "2026-09-10",
+    "monto": 53.7,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "EISA": [
+   {
+    "pago": "2026-12-16",
+    "limite": "2026-12-10",
+    "monto": 8.48,
+    "moneda": "CLP",
+    "clase": "adicional"
+   }
+  ],
+  "ELECMETAL": [
+   {
+    "pago": "2026-10-29",
+    "limite": "2026-10-23",
+    "monto": 74.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "EMBONOR-B": [
+   {
+    "pago": "2026-11-19",
+    "limite": "2026-11-13",
+    "monto": 80.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "ENAEX": [
+   {
+    "pago": "2026-11-19",
+    "limite": "2026-11-13",
+    "monto": 295.41,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "ENELAM": [
+   {
+    "pago": "2027-01-22",
+    "limite": "2027-01-16",
+    "monto": 0.00138,
+    "moneda": "USD",
+    "clase": "provisorio"
+   }
+  ],
+  "ENELCHILE": [
+   {
+    "pago": "2027-01-22",
+    "limite": "2027-01-16",
+    "monto": 0.00084,
+    "moneda": "USD",
+    "clase": "provisorio"
+   }
+  ],
+  "ENELGXCH": [
+   {
+    "pago": "2027-01-15",
+    "limite": "2027-01-09",
+    "monto": 0.0069,
+    "moneda": "USD",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-05-15",
+    "limite": "2026-05-09",
+    "monto": 34.82,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2026-01-16",
+    "limite": "2026-01-10",
+    "monto": 6.31,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-05-16",
+    "limite": "2025-05-10",
+    "monto": 33.88,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-05-16",
+    "limite": "2025-05-10",
+    "monto": 14.07,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2025-01-17",
+    "limite": "2025-01-11",
+    "monto": 8.03,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2024-05-17",
+    "limite": "2024-05-11",
+    "monto": 32.12,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-01-19",
+    "limite": "2024-01-13",
+    "monto": 4.88,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "ENTEL": [
+   {
+    "pago": "2026-12-02",
+    "limite": "2026-11-26",
+    "monto": 115.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "FALABELLA": [
+   {
+    "pago": "2026-10-22",
+    "limite": "2026-10-16",
+    "monto": 46.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "FORUS": [
+   {
+    "pago": "2026-12-11",
+    "limite": "2026-12-04",
+    "monto": 15.5,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "GASCO": [
+   {
+    "pago": "2026-12-16",
+    "limite": "2026-12-10",
+    "monto": 9.0,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2026-10-21",
+    "limite": "2026-10-15",
+    "monto": 9.0,
+    "moneda": "CLP",
+    "clase": "adicional"
+   }
+  ],
+  "HABITAT": [
+   {
+    "pago": "2026-10-21",
+    "limite": "2026-10-15",
+    "monto": 20.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "IAM": [
+   {
+    "pago": "2026-12-16",
+    "limite": "2026-12-10",
+    "monto": 22.55,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "LIPIGAS": [
+   {
+    "pago": "2026-12-21",
+    "limite": "2026-12-15",
+    "monto": 170.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-03-22",
+    "limite": "2025-09-14",
+    "monto": 143.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "LTM": [
+   {
+    "pago": "2026-05-14",
+    "limite": "2026-05-08",
+    "monto": 0.0587,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-12-23",
+    "limite": "2025-12-17",
+    "monto": 0.64,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-04-22",
+    "limite": "2025-04-14",
+    "monto": 0.47,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-05-16",
+    "limite": "2024-05-10",
+    "monto": 0.27,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   }
+  ],
+  "MALLPLAZA": [
+   {
+    "pago": "2026-03-15",
+    "limite": "2025-09-09",
+    "monto": 30.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "MINERA": [
+   {
+    "pago": "2026-12-17",
+    "limite": "2026-12-11",
+    "monto": 0.918,
+    "moneda": "USD",
+    "clase": "provisorio"
+   }
+  ],
+  "NTGCLGAS": [
+   {
+    "pago": "2026-12-16",
+    "limite": "2026-12-10",
+    "monto": 50.0,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2026-12-16",
+    "limite": "2026-12-10",
+    "monto": 32.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "OXIQUIM": [
+   {
+    "pago": "2026-09-30",
+    "limite": "2026-09-24",
+    "monto": 402.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "PEHUENCHE": [
+   {
+    "pago": "2026-10-23",
+    "limite": "2026-10-17",
+    "monto": 62.81,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "SCHWAGER": [
+   {
+    "pago": "2026-11-20",
+    "limite": "2026-11-14",
+    "monto": 0.03,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-05-29",
+    "limite": "2026-05-23",
+    "monto": 0.07,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-12-17",
+    "limite": "2025-12-11",
+    "monto": 0.02,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-05-15",
+    "limite": "2025-05-09",
+    "monto": 0.03,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-11-25",
+    "limite": "2024-11-19",
+    "monto": 0.02,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2024-05-10",
+    "limite": "2024-05-04",
+    "monto": 0.02,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2023-12-07",
+    "limite": "2023-12-01",
+    "monto": 0.01,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "SK": [
+   {
+    "pago": "2026-03-15",
+    "limite": "2025-09-09",
+    "monto": 8.55,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "SQM-A": [
+   {
+    "pago": "2026-09-11",
+    "limite": "2026-09-05",
+    "monto": 1340.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "SQM-B": [
+   {
+    "pago": "2026-09-11",
+    "limite": "2026-09-05",
+    "monto": 1340.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "TRICOT": [
+   {
+    "pago": "2026-03-15",
+    "limite": "2025-09-09",
+    "monto": 8.77,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "VAPORES": [
+   {
+    "pago": "2026-06-04",
+    "limite": "2026-05-29",
+    "monto": 1.69,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2026-05-20",
+    "limite": "2026-05-14",
+    "monto": 1.11,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2026-05-20",
+    "limite": "2026-05-14",
+    "monto": 2.58,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2026-05-20",
+    "limite": "2026-05-14",
+    "monto": 1.33,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2026-05-20",
+    "limite": "2026-05-14",
+    "monto": 1.68,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2025-10-23",
+    "limite": "2025-10-17",
+    "monto": 3.73,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2025-05-23",
+    "limite": "2025-05-16",
+    "monto": 0.12,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2025-05-23",
+    "limite": "2025-05-16",
+    "monto": 4.89,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2025-05-23",
+    "limite": "2025-05-16",
+    "monto": 2.13,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-05-24",
+    "limite": "2024-05-17",
+    "monto": 5.06,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-05-24",
+    "limite": "2024-05-17",
+    "monto": 1.36,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-05-24",
+    "limite": "2024-05-17",
+    "monto": 3.17,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-05-24",
+    "limite": "2024-05-17",
+    "monto": 10.57,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   }
+  ],
+  "ZOFRI": [
+   {
+    "pago": "2026-11-27",
+    "limite": "2026-11-21",
+    "monto": 36.19,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   }
+  ]
+ }
+}
