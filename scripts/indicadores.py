@@ -117,6 +117,32 @@ def macro(cod):
         except Exception:  # noqa: BLE001
             pass
         time.sleep(0.4)
+    try:  # el endpoint general a veces trae meses más nuevos que el anual
+        m.update(dict(serie("https://mindicador.cl/api", cod)))
+    except Exception:  # noqa: BLE001
+        pass
+    s_orig = {k[:7] for k in m}
+    deriv = {}
+    if cod == "ipc":
+        # La UF del día 10 del mes m+1 al 9 del m+2 crece exactamente el IPC del mes m (Banco Central).
+        # Sirve para llenar meses que mindicador aún no publica y para contrastar.
+        uf = {}
+        for y in (a - 2, a - 1, a):
+            try:
+                uf.update(dict(serie("https://mindicador.cl/api/uf", str(y))))
+            except Exception:  # noqa: BLE001
+                pass
+            time.sleep(0.4)
+        for f9 in sorted(k for k in uf if k.endswith("-09")):
+            y, mo = int(f9[:4]), int(f9[5:7])
+            ym, mm_ = (y, mo - 1) if mo > 1 else (y - 1, 12)
+            prev = f"{ym}-{mm_:02d}-09"
+            if prev in uf:
+                y2, m2 = (ym, mm_ - 1) if mm_ > 1 else (ym - 1, 12)
+                deriv[f"{y2}-{m2:02d}-01"] = round((uf[f9] / uf[prev] - 1) * 100, 1)
+        for f, v in deriv.items():
+            if f[:7] not in {k[:7] for k in m} and f <= hoy:
+                m[f] = v
     t = [f for f in sorted(m) if f <= hoy]
     if len(t) < 6:
         raise ValueError("pocos datos")
@@ -126,7 +152,7 @@ def macro(cod):
             tt.append(t[-1])
         t = tt
     out = {"valor": m[t[-1]], "fecha": t[-1], "ant": m[t[-2]], "fechaAnt": t[-2], "t": t, "c": [m[f] for f in t],
-           "fuente": ("INE" if cod in ("ipc", "tasa_desempleo") else "Banco Central de Chile") + " (vía mindicador.cl)"}
+           "fuente": ("INE (meses recientes calculados desde la UF oficial)" if cod == "ipc" and any(f in deriv and f[:7] not in s_orig for f in t[-3:]) else "INE" if cod in ("ipc", "tasa_desempleo") else "Banco Central de Chile") + " (vía mindicador.cl)"}
     if cod == "ipc":  # inflación 12 meses: compone los 12 IPC mensuales
         t12, c12 = [], []
         for i in range(11, len(t)):
@@ -157,6 +183,10 @@ def macro(cod):
         out["contraste"] = {"fuente": "findic.cl", "n": len(com), "maxDifPts": round(dif, 4), "hasta": max(com)}
     else:
         out["contraste"] = {"fuente": "findic.cl", "n": 0}
+    if deriv:
+        com = [f for f in t if f[:7] in s_orig and f in deriv]
+        if com:
+            out["contrasteUF"] = {"n": len(com), "maxDifPts": round(max(abs(deriv[f] - m[f]) for f in com), 2)}
     return out
 
 
@@ -166,11 +196,11 @@ def yahoo_hist(sym, rango="6mo"):
     res = leer(url)["chart"]["result"][0]
     ts = res.get("timestamp") or []
     cl = (res.get("indicators", {}).get("quote") or [{}])[0].get("close") or []
-    tz = res.get("meta", {}).get("gmtoffset", 0)
     d = {}
     for x, c in zip(ts, cl):
         if c:
-            d[datetime.fromtimestamp(x + tz, timezone.utc).strftime("%Y-%m-%d")] = round(float(c), 4)
+            # +8 h: la sesión de futuros abre la tarde anterior (hora de Nueva York)
+            d[datetime.fromtimestamp(x + 8 * 3600, timezone.utc).strftime("%Y-%m-%d")] = round(float(c), 4)
     return d
 
 
@@ -201,6 +231,21 @@ def findic_ipsa():
 
 
 def hist_mercado(sym, ref):
+    if ref == "ipsa":  # cierre oficial de la Bolsa (findic); Yahoo como contraste si responde
+        f = findic_ipsa()
+        t = sorted(f)[-130:]
+        if len(t) < 20:
+            raise ValueError("IPSA corto")
+        out = {"t": t, "c": [f[k] for k in t], "fuente": "findic.cl (cierre Bolsa de Santiago)"}
+        try:
+            y = yahoo_hist(sym)
+            com = [k for k in t if k in y]
+            difs = sorted(abs(y[k] / f[k] - 1) * 100 for k in com)
+            out["contraste"] = {"fuente": "Yahoo Finance", "n": len(com), "maxDifPct": round(difs[-1], 3),
+                                "medDifPct": round(difs[len(difs) // 2], 3), "hasta": max(com)}
+        except Exception as e:  # noqa: BLE001
+            out["contraste"] = {"fuente": "Yahoo Finance", "n": 0, "error": str(e)[:80]}
+        return out
     y = yahoo_hist(sym)
     t = sorted(y)
     if len(t) < 20:
