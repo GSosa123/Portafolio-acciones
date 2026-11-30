@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-11-30 06:50",
- "usdclp": 1029.6,
+ "actualizado": "2026-11-30 11:25",
+ "usdclp": 1033.34,
  "items": [
   {
    "ticker": "COLBUN",
@@ -21,6 +21,36 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQmtJZncxVXBxVVk4RVpWbzRBdElnOW0yVWoteVFydDlRVXZHMG5LaUJDMGdRdG1iYnhzNl8takZsSjNzOVNud3R3R0JTc2xoaWxYM2MzdVl6TmNReC1oMC1OUkd5X2JYQXVtR3pQcFNBY0NxLVJnRFRyS19VMlZiWW5xa3N1TDY3TUFRMGUxdzc2WjAzTXVMdnBqV0VGWEloZk51S0NweXYzSkowNk5icE5WZ9IBuwFBVV95cUxNREZoZmpPQkw5X09EOHA5aUNmT2J1cWxTazZJV0tTUGk5dHlWTTJTWnVhWkRCR2ppeGdEQ1VnQzEwXy02VlJyalFsU25vbERpaUxHQTIwTF9scUJ1MmdlOTFCUkxtSzZFWkpGV2NYZFYzMzZVcVlKYWFxTWlxbkVhZ2NVcUNPNzBzZHhrRV9uejBWXzV0Vk1wNUZUcURrZEwxSWc5U3piUVJ5VXZ0ZHpxOGpJbG1xZ2gzaVdN?oc=5",
    "importante": false,
    "id": "SCHWAGER|Diario Concepción|renatoramosalfinaldabagustoverjugaraesteequipodiarioconcepción"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "BNamericas",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Concesión da impulso a los planes de 2,6GW de la chilena Colbún en Perú - BNamericas",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMk5MbjRHQy1pc3dCNkhWcEcxRUdnQlg2aTlldHZsenhpblV1NHpJUzQ1aEFtMFk0eWtrVUE5QXZJQVZHWnRRYjFycTVpWTdfbHJLRFY0VDE3WlR3NzdaOHBxYTlBekpVcll2clB1NWVPZ0Rzd0dENEhmN1FHZTdfZXF3VW54TWNnZGFvYXBRYTRfaGdlMHFGVGZZanVnZERrQmhYdFRiYXlhMnpSaXc?oc=5",
+   "importante": false,
+   "id": "COLBUN|BNamericas|concesióndaimpulsoalosplanesde26gwdelachilenacolbúnenperúbnamericas"
+  },
+  {
+   "ticker": "SCHWAGER",
+   "fuente": "www.aqua.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Camanchaca y Lota Schwager cerraron ciclo de clínicas deportivas con escolares de Coronel - www.aqua.cl",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNREc4aDhSazZsZWVBMWxBUmpNTmFCbGVpQjVwazBHaGdCYXBRUHRqa3JRRGtpbmRCSU4zd0NfaS1zbVg3SUMtNUNuenNfNERTRG53YTMwU1F4T3Q5V1pnNGdTSm83VkFGd1FzdUNPcWgwSDNkSXViUW5yRnMyQ2lFUjFOX0lzRzdjQWpqcVdrSF96RTF3X3p0Tk1nQUR5Z2tmdWNBbXVyRTlLTGpFdW1N?oc=5",
+   "importante": false,
+   "id": "SCHWAGER|www.aqua.cl|camanchacaylotaschwagercerraronciclodeclínicasdeportivasconescolaresdecoronelwww"
+  },
+  {
+   "ticker": "SCHWAGER",
+   "fuente": "Sala de Prensa",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Lota Schwager cerró el año de su retorno al profesionalismo con goleada al descendido Real San Joaquín - Sala de Prensa",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWlVDaXVlQUpBcnFlX1NKN0Jpdkp5R1RvSGhBVG9hVFZGLXVYVV94MFhGUks3S1IydlRiRzE1OTltSTR1VXJreFk4d0RJS2QyeWpUckJ3WGhMdWdCOXpqUTNRVXJzRUkzMnN0MWRJTlZsUTl2bmgybGNJb0VzSk1kQjN0eFN3eWNmaEpBV3F4NUdFMllRNE9GRUdhZlBpNHVJQS1tMEl0d3hLbDlaczZTaEZKUUlRSmpUVjFwV1Z2WDBiYnNkYTNjNjBOWQ?oc=5",
+   "importante": false,
+   "id": "SCHWAGER|Sala de Prensa|lotaschwagercerróelañodesuretornoalprofesionalismocongoleadaaldescendidorealsanj"
   },
   {
    "ticker": "LTM",
@@ -261,6 +291,16 @@
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZmw2b3YtNWNmdmp0OFFRazI2azJWYkxmQnhmN1JKci11aE5PWGRnTDJscEdaRlB2SVJFcVBJN1JkeFdmNXZueldMWVBWQUxfY005bGU2S0ZzRkNmNUJ6aXV1cnp5NGM5TS1wcWJkVGF2Z3BlZ2xCR3J6VWdPTHZVdWhTT2ZZcW11N1UzcTBrVEYwX01ZTEs4N1BYcWFnSU9fVlRUMFhUOWVhWmJEM0ZKSklGWGo0c05hZXRCemsyS3RzRHA3MWlJ?oc=5",
    "importante": false,
    "id": "LTM|G5noticias|másde80destinosenpromociónydescuentosdehastael63enpasajesesteblackfridaylatamg5n"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "El Repuertero",
+   "tipo": "Noticia",
+   "fecha": "2026-11-27",
+   "titulo": "¿Quieres viajar barato? LATAM lanza descuentos de hasta 63% en vuelos nacionales e internacionales - El Repuertero",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxONUpvcVRvZ2dmdG1Fa2U0a193aEFTOUV0RjJ3ZU1TMmFXRmtrV3AxVTNHeDZoX0tXakxEbGJBanlfLUY5NmNSRVJ3dXFLMGktV3ZuSjlmTlZPT3g0SGdtRUdxd1FzZmV2WllOamxWaHRIa29kU3M5MGhKTjVsTTBITTFJZU54RFNDN2RJLURUaEx1QlJPMWxZNzVjQml6RTd5MHFnTURtRXlXTUlFa094U2VZYmNUSjR1SUdpWVpldWxwUERXX1Vr?oc=5",
+   "importante": false,
+   "id": "LTM|El Repuertero|quieresviajarbaratolatamlanzadescuentosdehasta63envuelosnacionaleseinternacional"
   },
   {
    "ticker": "ANDINA-B",
@@ -1046,5 +1086,11 @@
    "id": "CHILE|Bolsa|hes_2026080558840.pdf"
   }
  ],
- "errores": []
+ "errores": [
+  "CHILE hechos_bolsa: Expecting value: line 1 column 1 (char 0)",
+  "ANDINA-B hechos_bolsa: Expecting value: line 1 column 1 (char 0)",
+  "COLBUN hechos_bolsa: Expecting value: line 1 column 1 (char 0)",
+  "LTM hechos_bolsa: Expecting value: line 1 column 1 (char 0)",
+  "SCHWAGER hechos_bolsa: Expecting value: line 1 column 1 (char 0)"
+ ]
 }
