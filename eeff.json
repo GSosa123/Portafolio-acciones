@@ -1,0 +1,266 @@
+{
+ "actualizado": "2026-11-30",
+ "empresas": {
+  "ANDINA-B": {
+   "nombre": "Coca-Cola Andina",
+   "tipo": "empresa",
+   "moneda": "$",
+   "unidad": "MM",
+   "ultimo": "3T26",
+   "anual": [
+    {
+     "p": "2021",
+     "ing": 2216733,
+     "bruta": 841340,
+     "ebit": 277226,
+     "ebitda": 397213,
+     "util": 154698,
+     "gFin": 52992,
+     "cfo": 305055,
+     "capex": 138856,
+     "div": 106347,
+     "recompra": 0,
+     "caja": 499783,
+     "deuda": 1088812,
+     "activos": 2946107,
+     "pasivos": 1844693,
+     "patrimonio": 1101414,
+     "patCtrl": 1076144,
+     "actCorr": 990986,
+     "pasCorr": 529567
+    },
+    {
+     "p": "2022",
+     "ing": 2656878,
+     "bruta": 1028177,
+     "ebit": 319274,
+     "ebitda": 464510,
+     "util": 125498,
+     "gFin": 59548,
+     "cfo": 397452,
+     "capex": 186702,
+     "div": 274316,
+     "recompra": 0,
+     "caja": 554727,
+     "deuda": 1272104,
+     "activos": 3010701,
+     "pasivos": 2127298,
+     "patrimonio": 883403,
+     "patCtrl": 855260,
+     "actCorr": 1161729,
+     "pasCorr": 949245
+    },
+    {
+     "p": "2023",
+     "ing": 2618437,
+     "bruta": 1016440,
+     "ebit": 314986,
+     "ebitda": 470108,
+     "util": 171441,
+     "gFin": 65288,
+     "cfo": 366830,
+     "capex": 192708,
+     "div": 165877,
+     "recompra": 0,
+     "caja": 370970,
+     "deuda": 1097323,
+     "activos": 2921521,
+     "pasivos": 2000536,
+     "patrimonio": 920985,
+     "patCtrl": 886290,
+     "actCorr": 981771,
+     "pasCorr": 692871
+    },
+    {
+     "p": "2024",
+     "ing": 3224233,
+     "bruta": 1278870,
+     "ebit": 390431,
+     "ebitda": 578192,
+     "util": 232663,
+     "gFin": 70414,
+     "cfo": 357242,
+     "capex": 291542,
+     "div": 158408,
+     "recompra": 0,
+     "caja": 325486,
+     "deuda": 1176874,
+     "activos": 3291104,
+     "pasivos": 2276707,
+     "patrimonio": 1014397,
+     "patCtrl": 976409,
+     "actCorr": 1013196,
+     "pasCorr": 906144
+    },
+    {
+     "p": "2025",
+     "ing": 3344836,
+     "bruta": 1307157,
+     "ebit": 423435,
+     "ebitda": 614607,
+     "util": 268697,
+     "gFin": 68218,
+     "cfo": 461127,
+     "capex": 277822,
+     "div": 195890,
+     "recompra": 0,
+     "caja": 342514,
+     "deuda": 1254215,
+     "activos": 3420405,
+     "pasivos": 2223852,
+     "patrimonio": 1196554,
+     "patCtrl": 1157399,
+     "actCorr": 1033053,
+     "pasCorr": 730413
+    }
+   ],
+   "trim": [
+    {
+     "p": "1T24",
+     "ing": 804637,
+     "bruta": 326897,
+     "ebit": 115253,
+     "util": 70814
+    },
+    {
+     "p": "2T24",
+     "ing": 672193,
+     "bruta": 260397,
+     "ebit": 63459,
+     "util": 24602
+    },
+    {
+     "p": "3T24",
+     "ing": 726806,
+     "bruta": 275264,
+     "ebit": 73650,
+     "util": 41942
+    },
+    {
+     "p": "4T24",
+     "ing": 1011690,
+     "bruta": 411756,
+     "ebit": 136493,
+     "util": 97132
+    },
+    {
+     "p": "1T25",
+     "ing": 888179,
+     "bruta": 358001,
+     "ebit": 129865,
+     "util": 79219
+    },
+    {
+     "p": "2T25",
+     "ing": 738154,
+     "bruta": 279841,
+     "ebit": 69596,
+     "util": 37233
+    },
+    {
+     "p": "3T25",
+     "ing": 800361,
+     "bruta": 301918,
+     "ebit": 92162,
+     "util": 57178
+    },
+    {
+     "p": "4T25",
+     "ing": 951677,
+     "bruta": 383181,
+     "ebit": 131351,
+     "util": 100313
+    },
+    {
+     "p": "1T26",
+     "ing": 924358,
+     "bruta": 379086,
+     "ebit": 141765,
+     "util": 97642
+    },
+    {
+     "p": "2T26",
+     "ing": 820087,
+     "bruta": 319178,
+     "ebit": 86274,
+     "util": 37260
+    },
+    {
+     "p": "3T26",
+     "ing": 896609,
+     "bruta": 344207,
+     "ebit": 93618,
+     "util": 61482
+    }
+   ],
+   "ytd": {
+    "p": "9M26",
+    "pAnt": "9M25",
+    "act": {
+     "ing": 2675065,
+     "ebit": 321657,
+     "ebitda": 488932,
+     "util": 197164,
+     "gFin": 52488,
+     "cfo": 313347,
+     "capex": 156986,
+     "div": 153160,
+     "recompra": 0
+    },
+    "ant": {
+     "ing": 2393159,
+     "ebit": 291623,
+     "ebitda": 418239,
+     "util": 168384,
+     "gFin": 51566,
+     "cfo": 246706,
+     "capex": 192635,
+     "div": 140974,
+     "recompra": 0
+    }
+   },
+   "bal": {
+    "fecha": "2026-09-30",
+    "caja": 435775,
+    "deuda": 1361435,
+    "activos": 3779655,
+    "pasivos": 2360810,
+    "patrimonio": 1418845,
+    "patCtrl": 1377528,
+    "actCorr": 1142422,
+    "pasCorr": 708210,
+    "coberturas": 68760
+   },
+   "empresaDice": {
+    "dnEbitda": 1.1,
+    "roe": 23.5,
+    "cobertura": 15.7
+   },
+   "notas": {
+    "ebitda": "EBITDA ajustado como lo define Andina: ventas − costo − distribución − administración + depreciación. 2025 calculado con los EEFF auditados (no viene en el comunicado anual).",
+    "trim": "Trimestres tal como los publicó Andina. Por la hiperinflación en Argentina (NIC 29) la suma de trimestres puede diferir levemente del acumulado.",
+    "deuda": "Deuda neta como la define Andina: deuda financiera − caja y depósitos − derivados de cobertura de esa deuda. En su comunicado Andina informa 1,1x con su propio cálculo.",
+    "ebit": "Resultado operacional según IFRS (incluye otros gastos por función). Andina publica uno algo mayor porque los excluye."
+   },
+   "fuentes": [
+    [
+     "EEFF auditados 2025 (CMF)",
+     "https://www.cmfchile.cl/"
+    ],
+    [
+     "Comunicado de resultados 3T26",
+     "https://koandina-prod-files-bucket.s3.amazonaws.com/wp-content/uploads/2026/10/27205905/3T26-PR.pdf"
+    ],
+    [
+     "Estados financieros 3T26",
+     "https://koandina-prod-files-bucket.s3.amazonaws.com/wp-content/uploads/2026/10/27205903/3T26-FECU.pdf"
+    ],
+    [
+     "Fiscal.ai (series históricas, filings SEC 20-F)",
+     "https://fiscal.ai/"
+    ]
+   ],
+   "contraste": "2024 y 2025 cuadran al peso con los EEFF auditados. 3T26 y 9M26 cuadran con el comunicado oficial de Andina (ventas $896.609 MM, utilidad $61.482 MM)."
+  }
+ }
+}

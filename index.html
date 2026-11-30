@@ -525,7 +525,7 @@ details.tech>div{display:flex;flex-direction:column;gap:12px}
 
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:40;pointer-events:none}
 
-#barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(10,10,10,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(10,10,10,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 #barra button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:50px;justify-content:center;color:var(--mut2);font-size:10.5px;font-weight:700;transition:color .2s}
 #barra button svg{width:24px;height:24px}
 #barra button.on{color:var(--brand2)}
@@ -534,7 +534,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(min-width:900px){#barra{left:50%;right:auto;transform:translateX(-50%);width:520px;bottom:14px;border:1px solid var(--line);border-radius:22px;padding:6px}}
 /* Barra flotante de vidrio líquido: cápsula con burbuja que se desliza a la pestaña activa (--i) */
 #barra{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));padding:6px;border-radius:32px;border:1px solid rgba(255,255,255,.13);background:rgba(16,22,32,.82);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);box-shadow:0 14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 16px color-mix(in srgb,var(--acc) 6%,transparent)}
-#barra::before{content:'';position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);transform:translateX(calc(var(--i,0)*100%));border-radius:26px;background:linear-gradient(180deg,color-mix(in srgb,var(--brand2) 30%,transparent),color-mix(in srgb,var(--acc) 10%,transparent));border:1px solid color-mix(in srgb,var(--brand2) 38%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--acc) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .5s cubic-bezier(.3,1.35,.5,1);pointer-events:none}
+#barra::before{content:'';position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);transform:translateX(calc(var(--i,0)*100%));border-radius:26px;background:linear-gradient(180deg,color-mix(in srgb,var(--brand2) 30%,transparent),color-mix(in srgb,var(--acc) 10%,transparent));border:1px solid color-mix(in srgb,var(--brand2) 38%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--acc) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .5s cubic-bezier(.3,1.35,.5,1);pointer-events:none}
 #barra button{position:relative;z-index:1;min-height:54px;color:rgba(235,237,239,.55);-webkit-tap-highlight-color:transparent}
 #barra button svg *{stroke-width:1.6}
 #barra button.on{color:#eef4ff;text-shadow:0 0 10px color-mix(in srgb,var(--brand2) 60%,transparent)}
@@ -612,6 +612,93 @@ body{position:relative;z-index:0}
 .w{background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(180deg,rgba(22,22,22,.66),rgba(16,16,16,.74))}
 :root[data-tema="claro"] .card,:root[data-tema="claro"] .pos,:root[data-tema="claro"] .cell,:root[data-tema="claro"] .item{background:rgba(250,251,253,.86)}
 :root[data-tema="claro"] .w{background:linear-gradient(180deg,rgba(250,251,253,.86),rgba(240,243,247,.9));background-image:none}
+/* Pestaña EEFF */
+.ef-hero .emp-hd small{margin-left:auto}
+.ef-ver{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2)}
+.ef-ver>i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--mut2);box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
+.ef-ver>b{font-size:22px;font-weight:900;letter-spacing:-.01em}
+.ef-ver.ok{color:var(--up)}.ef-ver.ok>i{background:var(--up)}
+.ef-ver.md{color:var(--warn)}.ef-ver.md>i{background:var(--warn)}
+.ef-ver.ko{color:var(--dn)}.ef-ver.ko>i{background:var(--dn)}
+.ef-ver .mut{margin-left:auto;font-size:11px;font-weight:600}
+.ef-cnt{margin-left:auto;display:flex;gap:6px}
+.ef-cnt em{font-style:normal;font-size:11px;font-weight:900;min-width:22px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;color:#0b0b0b}
+.ef-cnt em.ok{background:var(--up)}.ef-cnt em.md{background:var(--warn)}.ef-cnt em.ko{background:var(--dn)}
+.ef-raz{list-style:none;margin:10px 0 2px;padding:0}
+.ef-raz li{position:relative;padding:6px 0 6px 18px;font-size:13.5px;line-height:1.4;color:var(--tx)}
+.ef-raz li:before{content:'';position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--mut2)}
+.ef-raz li.ok:before{background:var(--up)}.ef-raz li.md:before{background:var(--warn)}.ef-raz li.ko:before{background:var(--dn)}
+.ef-ks{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0!important;overflow:hidden}
+.ef-k{padding:12px 10px;border-right:1px solid var(--line)}.ef-k:last-child{border-right:0}
+.ef-k .k{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.ef-k b{display:block;margin-top:4px;font-size:15px;font-weight:900;line-height:1.15}
+.ef-k small{display:block;margin-top:3px;font-size:11px;color:var(--mut)}
+.ef-k small.up{color:var(--up)}.ef-k small.dn{color:var(--dn)}
+.ef-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ef-h h3{margin:0}
+.ef-seg{margin:0;flex:none}.ef-seg button{min-height:30px;font-size:10.5px;padding:0 10px}
+.ef-dd{margin-top:10px}
+.ef-ch{margin-top:10px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ef-chh{display:flex;align-items:baseline;gap:8px;min-height:24px}
+.ef-chp{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.04em}
+.ef-chv{font-size:17px;font-weight:900}
+.ef-chm{margin-left:auto;font-size:11px;color:var(--mut);display:flex;align-items:center;gap:5px}
+.ef-chm i{width:12px;height:2px;border-radius:1px;background:var(--warn)}
+.ef-chm b{color:var(--warn)}
+.ef-svg{display:block;width:100%;height:150px;margin-top:4px;overflow:visible}
+.ef-b{fill:color-mix(in srgb,var(--acc) 55%,transparent);transform-origin:bottom;transform-box:fill-box;animation:efUp .5s cubic-bezier(.2,.8,.2,1) both;transition:fill .15s}
+.ef-b.ult{fill:var(--acc)}.ef-b.on{fill:var(--brand2)}
+.ef-b.neg{fill:var(--dn)}
+@keyframes efUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ef-x{font-size:9.5px;fill:var(--mut);font-weight:700}
+.ef-ln{fill:none;stroke:var(--warn);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ef-dm{fill:var(--warn)}
+.ef-sel{fill:color-mix(in srgb,var(--tx) 6%,transparent);opacity:0;transition:x .12s,opacity .15s}.ef-sel.on{opacity:1}
+.ef-nota{margin-top:8px;font-size:11px;line-height:1.5;color:var(--mut)}
+.ef-cas,.ef-fl{margin-top:8px;display:flex;flex-direction:column;gap:7px}
+.ef-cr,.ef-fr{display:grid;grid-template-columns:42% 1fr auto;align-items:center;gap:8px;font-size:12px}
+.ef-cr span,.ef-fr span{color:var(--mut);line-height:1.25}
+.ef-cr.tot span,.ef-cr.sub span,.ef-cr.fin span,.ef-fr.tot span,.ef-fr.sub span,.ef-fr.fin span,.ef-fr.finko span{color:var(--tx);font-weight:700}
+.ef-ct{position:relative;height:10px;border-radius:5px;background:color-mix(in srgb,var(--tx) 6%,transparent);overflow:hidden}
+.ef-ct i{position:absolute;top:0;bottom:0;left:0;border-radius:5px;background:var(--acc);animation:efW .6s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@keyframes efW{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ef-cr.neg i,.ef-fr.neg i{background:color-mix(in srgb,var(--dn) 70%,transparent)}
+.ef-cr.sub i,.ef-fr.sub i{background:color-mix(in srgb,var(--acc) 70%,transparent)}
+.ef-cr.fin i,.ef-fr.fin i{background:var(--up)}
+.ef-fr.dv i{background:var(--warn)}
+.ef-fr.finko i{background:var(--dn)}
+.ef-cr b,.ef-fr b{font-size:12px;font-weight:800;min-width:62px;text-align:right;color:var(--tx)}
+.ef-fr b{min-width:84px}
+.ef-acc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ef-acc>div{padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2)}
+.ef-acc .k{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.ef-acc b{display:block;margin-top:4px;font-size:16px;font-weight:900}
+.ef-acc small{display:block;margin-top:2px;font-size:11px;color:var(--mut)}
+.ef-bal{display:grid;grid-template-columns:76px 76px 1fr;gap:12px;margin-top:10px;align-items:end}
+.ef-bc{text-align:center}.ef-bc .k{font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;min-height:24px}
+.ef-bc b{display:block;margin-top:5px;font-size:11px;font-weight:800}
+.ef-bb{height:150px;border-radius:10px;overflow:hidden;display:flex;flex-direction:column-reverse;background:color-mix(in srgb,var(--tx) 5%,transparent)}
+.ef-bb i{display:block;width:100%;animation:efUp .6s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+i.ca{background:var(--up)}i.ac{background:color-mix(in srgb,var(--acc) 55%,transparent)}i.de{background:var(--dn)}i.ot{background:color-mix(in srgb,var(--warn) 60%,transparent)}i.pa{background:var(--acc)}
+.ef-bl{display:flex;flex-direction:column;gap:7px;font-size:11.5px;color:var(--mut);padding-bottom:22px}
+.ef-bl div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ef-bl i{width:9px;height:9px;border-radius:3px;flex:none;animation:none}
+.ef-bl b{color:var(--tx);font-weight:800;margin-left:auto}
+.ef-dn{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2);font-size:13px;font-weight:700}
+.ef-dn small{color:var(--mut);font-weight:600;margin-left:4px}
+.ef-dn b{font-size:15px;font-weight:900}
+.ef-rel{margin-top:10px}
+.ef-lis{display:flex;flex-direction:column;margin-top:8px}
+.ef-li{display:flex;align-items:center;gap:12px;width:100%;padding:12px 2px;border-bottom:1px solid var(--line);text-align:left}
+.ef-li:last-child{border-bottom:0}
+.ef-li>i{width:10px;height:10px;border-radius:3px;flex:none}
+.ef-li span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.ef-li b{font-size:14px;font-weight:800}
+.ef-li small{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ef-li u{text-decoration:none;color:var(--mut);font-size:18px}
+.ef-pill{font-style:normal;font-size:10.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:#0b0b0b;background:var(--mut2)}
+.ef-pill.ok{background:var(--up)}.ef-pill.md{background:var(--warn)}.ef-pill.ko{background:var(--dn)}.ef-pill.nd{background:transparent;color:var(--mut);border:1px solid var(--line2)}
+.btn-eef{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--acc-bg);color:var(--acc);font-weight:800;font-size:13px}
 </style>
 <script>
 /* Si hay una versión nueva publicada, la app se recarga sola (evita la caché del iPhone). */
@@ -750,6 +837,7 @@ body{position:relative;z-index:0}
 <div class="pane" id="p-papeles"><div id="papeles"></div></div>
 <div class="pane" id="p-empresas"><div id="empresas"></div></div>
 <div class="pane" id="p-estudio"><div id="estudio"></div></div>
+<div class="pane" id="p-eeff"><div id="eeff"></div></div>
 <div class="pane" id="p-credito"><div id="credito"></div></div>
 <div class="pane" id="p-test"><div id="test"></div></div>
 <div class="pane" id="p-cartera"><div id="cartera"></div></div>
@@ -1037,13 +1125,14 @@ var TABS = [
   { id: 'panel', label: 'Panel' }, { id: 'papeles', label: 'Papeles' },
   { id: 'empresas', label: 'Empresas' }, { id: 'credito', label: 'Crédito' }, { id: 'test', label: 'Test compra' },
   { id: 'cartera', label: 'Cartera' }, { id: 'agenda', label: 'Agenda' }, { id: 'noticias', label: 'Noticias' },
-  { id: 'cartola', label: 'Cartola' }, { id: 'ajustes', label: 'Ajustes' }, { id: 'estudio', label: 'En estudio' }
+  { id: 'cartola', label: 'Cartola' }, { id: 'ajustes', label: 'Ajustes' }, { id: 'estudio', label: 'En estudio' }, { id: 'eeff', label: 'EEFF' }
 ];
 /* Secciones de la barra inferior (estilo iPhone). Cada una agrupa pestañas, que se muestran como filtros arriba. */
 var SECC = [
   { id: 'inicio', label: 'Inicio', tabs: ['panel'], ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>' },
   { id: 'cartera', label: 'Cartera', tabs: ['papeles', 'cartera', 'credito', 'cartola'], sub: { papeles: 'Acciones', cartera: 'Ratios', credito: 'Crédito', cartola: 'Cartola' }, ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' },
   { id: 'analisis', label: 'Empresas', tabs: ['empresas', 'estudio'], sub: { empresas: 'Mis acciones', estudio: 'En estudio' }, ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>' },
+  { id: 'eeff', label: 'EEFF', tabs: ['eeff'], ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 17v-3M12 17v-6M15 17v-4"/></svg>' },
   { id: 'noticias', label: 'Noticias', tabs: ['noticias', 'agenda'], sub: { noticias: 'Noticias', agenda: 'Agenda' }, ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>' },
   { id: 'ajustes', label: 'Ajustes', tabs: ['ajustes'], ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>' }
 ];
@@ -2307,6 +2396,334 @@ function htmlEeff(tk) {
   return h;
 }
 
+
+/* ============================================================
+   Pestaña EEFF: estados financieros de cada empresa (eeff.json),
+   veredicto con semáforo, gráficos deslizables y ratios que se
+   explican al tocarlos. Montos en millones (MM) de la moneda de la empresa.
+   ============================================================ */
+var EEF_URL = 'https://raw.githubusercontent.com/GSosa123/Portafolio-acciones/main/eeff.json';
+var EEF = { emp: {} };
+function cargarEeffData() {
+  getJSON(EEF_URL + '?t=' + Date.now(), 10000).then(function (j) {
+    EEF.emp = j.empresas || {}; EEF.act = j.actualizado || '';
+    if (S.tab === 'eeff') render();
+  }, function () { EEF.err = 1; if (S.tab === 'eeff') render(); });
+}
+function eefTks() {
+  var L = S.posiciones.map(function (p) { return p.ticker; });
+  (S.estudio || []).forEach(function (e) { if (L.indexOf(e.ticker) < 0) L.push(e.ticker); });
+  return L;
+}
+function eefBeta(tk) {
+  var p = S.posiciones.filter(function (q) { return q.ticker === tk; })[0] || (S.estudio || []).filter(function (q) { return q.ticker === tk; })[0];
+  return p ? num(p.beta) || 1 : 1;
+}
+function eefMM(E, v) {
+  if (v == null || isNaN(v)) return '—';
+  var a = Math.abs(v), s = v < 0 ? '−' : '', m = E.moneda || '$';
+  return s + m + ' ' + (a >= 1e6 ? fmtDec(a / 1e6, 2) + ' billones' : a >= 1000 ? fmtDec(a / 1000, a >= 1e5 ? 0 : 1) + ' mil MM' : miles(Math.round(a)) + ' MM');
+}
+function eefMesFin(f) { var M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], p = String(f || '').split('-'); return p.length > 1 ? M[(+p[1] || 1) - 1] + '-' + p[0].slice(2) : ''; }
+
+/* Cálculos: últimos 12 meses (año cerrado − acumulado anterior + acumulado actual) y ratios con semáforo. */
+function eefCalc(tk) {
+  var E = EEF.emp[tk];
+  if (!E || !E.anual || !E.anual.length) return null;
+  var A = E.anual, U = A[A.length - 1], Y = E.ytd, B = E.bal || U, C = {};
+  function ttm(k) { return Y && Y.act[k] != null && Y.ant[k] != null && U[k] != null ? U[k] - Y.ant[k] + Y.act[k] : U[k]; }
+  ['ing', 'ebit', 'ebitda', 'util', 'gFin', 'cfo', 'capex', 'div', 'recompra'].forEach(function (k) { C[k] = ttm(k); });
+  var T = E.trim || [], t4 = T.slice(-4);
+  C.bruta = t4.length === 4 ? t4.reduce(function (s, q) { return s + q.bruta; }, 0) : U.bruta;
+  C.ingT = t4.length === 4 ? t4.reduce(function (s, q) { return s + q.ing; }, 0) : U.ing;
+  C.per = Y ? '12 meses a ' + eefMesFin(B.fecha || '') : 'año ' + U.p;
+  C.fcl = C.cfo - C.capex;
+  C.queda = C.fcl - C.div - (C.recompra || 0);
+  C.dn = B.deuda - B.caja - (B.coberturas || 0);
+  var ke = CALC.ke(S.cfg.rf, eefBeta(tk), S.cfg.erp);
+  function avg(f) { var s = 0, n = 0; A.forEach(function (a) { var v = f(a); if (v != null && !isNaN(v)) { s += v; n++; } }); return n ? s / n : null; }
+  function tend(v, h) { return h == null ? 'nd' : v >= h - 1 ? 'ok' : v >= h - 3 ? 'md' : 'ko'; }
+  var R = [], M = E.moneda || '$';
+  function add(o) { R.push(o); }
+  function f1(x) { return fmtDec(x, 1); }
+  function mm(x) { return eefMM(E, x); }
+  var cv = Y ? (Y.act.ing / Y.ant.ing - 1) * 100 : null;
+  if (cv != null) add({ id: 'cv', g: 'Crecimiento', k: 'Ventas', v: (cv >= 0 ? '+' : '') + f1(cv) + '%', s: cv >= 3 ? 'ok' : cv >= 0 ? 'md' : 'ko', f: 'Ventas ' + Y.p + ' ÷ ventas ' + Y.pAnt + ' − 1',
+    c: mm(Y.act.ing) + ' ÷ ' + mm(Y.ant.ing) + ' − 1 = <b>' + f1(cv) + '%</b>.', sig: 'Verde si crece 3% o más (sobre la inflación); ámbar entre 0 y 3%; rojo si cae.',
+    bien: 'Las ventas crecen ' + f1(cv) + '% este año', mal: cv < 0 ? 'Las ventas caen ' + f1(-cv) + '%' : 'Las ventas crecen poco (' + f1(cv) + '%)' });
+  var cu = Y && Y.ant.util > 0 ? (Y.act.util / Y.ant.util - 1) * 100 : null;
+  if (cu != null) add({ id: 'cu', g: 'Crecimiento', k: 'Utilidad', v: (cu >= 0 ? '+' : '') + f1(cu) + '%', s: cu >= 0 ? 'ok' : cu >= -10 ? 'md' : 'ko', f: 'Utilidad ' + Y.p + ' ÷ utilidad ' + Y.pAnt + ' − 1',
+    c: mm(Y.act.util) + ' ÷ ' + mm(Y.ant.util) + ' − 1 = <b>' + f1(cu) + '%</b>.', sig: 'Verde si crece; ámbar si cae hasta 10%; rojo si cae más.',
+    bien: 'La utilidad sube ' + f1(cu) + '%', mal: 'La utilidad cae ' + f1(-cu) + '%' });
+  var mb = C.bruta / C.ingT * 100, hb = avg(function (a) { return a.bruta / a.ing * 100; });
+  add({ id: 'mb', g: 'Márgenes', k: 'Margen bruto', v: f1(mb) + '%', s: tend(mb, hb), f: '(Ventas − costo de ventas) ÷ ventas',
+    c: mm(C.bruta) + ' ÷ ' + mm(C.ingT) + ' = <b>' + f1(mb) + '%</b> (últimos 4 trimestres).', sig: 'De cada $100 que vende, le quedan $' + f1(mb) + ' después de fabricar. Promedio ' + A[0].p + '–' + U.p + ': ' + f1(hb) + '%. Verde si está a 1 punto o menos de su promedio.',
+    bien: 'Margen bruto firme (' + f1(mb) + '%)', mal: 'El margen bruto baja a ' + f1(mb) + '% (promedio ' + f1(hb) + '%)' });
+  if (C.ebitda != null) {
+    var me = C.ebitda / C.ing * 100, he = avg(function (a) { return a.ebitda != null ? a.ebitda / a.ing * 100 : null; });
+    add({ id: 'me', g: 'Márgenes', k: 'Margen EBITDA', v: f1(me) + '%', s: tend(me, he), f: 'EBITDA ÷ ventas', ap: E.notas && E.notas.ebitda,
+      c: mm(C.ebitda) + ' ÷ ' + mm(C.ing) + ' = <b>' + f1(me) + '%</b>.', sig: 'Caja que genera el negocio por cada $100 de ventas, antes de intereses, impuestos e inversión. Promedio histórico ' + f1(he) + '%.',
+      bien: 'Margen EBITDA de ' + f1(me) + '%, sobre su promedio (' + f1(he) + '%)', mal: 'Margen EBITDA ' + f1(me) + '%, bajo su promedio (' + f1(he) + '%)' });
+  }
+  var mo = C.ebit / C.ing * 100, ho = avg(function (a) { return a.ebit / a.ing * 100; });
+  add({ id: 'mo', g: 'Márgenes', k: 'Margen operacional', v: f1(mo) + '%', s: tend(mo, ho), f: 'Resultado operacional ÷ ventas', ap: E.notas && E.notas.ebit,
+    c: mm(C.ebit) + ' ÷ ' + mm(C.ing) + ' = <b>' + f1(mo) + '%</b>.', sig: 'Lo que gana el negocio en sí, después de todos sus gastos y antes de intereses e impuestos. Promedio ' + f1(ho) + '%.',
+    bien: 'Margen operacional sano (' + f1(mo) + '%)', mal: 'El margen operacional baja a ' + f1(mo) + '%' });
+  var mn = C.util / C.ing * 100, hn = avg(function (a) { return a.util / a.ing * 100; });
+  add({ id: 'mn', g: 'Márgenes', k: 'Margen neto', v: f1(mn) + '%', s: tend(mn, hn), f: 'Utilidad de los dueños ÷ ventas',
+    c: mm(C.util) + ' ÷ ' + mm(C.ing) + ' = <b>' + f1(mn) + '%</b>.', sig: 'Lo que queda para el accionista de cada $100 vendidos. Promedio ' + f1(hn) + '%.',
+    bien: 'Margen neto de ' + f1(mn) + '%', mal: 'Margen neto delgado (' + f1(mn) + '%)' });
+  var pm = (B.patCtrl + U.patCtrl) / 2, roe = C.util / pm * 100;
+  add({ id: 'roe', g: 'Rentabilidad', k: 'ROE', v: f1(roe) + '%', s: roe >= ke + 3 ? 'ok' : roe >= ke ? 'md' : 'ko', f: 'Utilidad 12 meses ÷ patrimonio promedio de los dueños',
+    c: mm(C.util) + ' ÷ ' + mm(pm) + ' = <b>' + f1(roe) + '%</b>.' + (E.empresaDice && E.empresaDice.roe ? ' La empresa informa ' + fmtDec(E.empresaDice.roe, 1) + '%.' : ''),
+    sig: 'Cuánto gana por cada $100 que pusieron los accionistas. Su riesgo exige ' + f1(ke) + '% (CAPM): ' + (roe >= ke ? 'crea valor.' : 'destruye valor.'),
+    bien: 'ROE ' + f1(roe) + '%, sobre el ' + f1(ke) + '% que exige su riesgo', mal: 'ROE ' + f1(roe) + '%, bajo el ' + f1(ke) + '% que exige su riesgo' });
+  var am = (B.activos + U.activos) / 2, roa = C.util / am * 100;
+  add({ id: 'roa', g: 'Rentabilidad', k: 'ROA', v: f1(roa) + '%', s: roa >= 6 ? 'ok' : roa >= 3 ? 'md' : 'ko', f: 'Utilidad 12 meses ÷ activos promedio',
+    c: mm(C.util) + ' ÷ ' + mm(am) + ' = <b>' + f1(roa) + '%</b>.', sig: 'Rentabilidad de todo lo que la empresa tiene, sin importar cómo lo financió. Verde desde 6%; ámbar 3–6%.',
+    bien: 'ROA de ' + f1(roa) + '%', mal: 'ROA bajo (' + f1(roa) + '%)' });
+  var lq = B.actCorr / B.pasCorr;
+  add({ id: 'lq', g: 'Solvencia', k: 'Liquidez corriente', v: fmtDec(lq, 2) + 'x', s: lq >= 1.2 ? 'ok' : lq >= 1 ? 'md' : 'ko', f: 'Activo corriente ÷ pasivo corriente',
+    c: mm(B.actCorr) + ' ÷ ' + mm(B.pasCorr) + ' = <b>' + fmtDec(lq, 2) + ' veces</b>.', sig: 'Si puede pagar lo que vence en un año con lo que tiene a mano. Verde desde 1,2.',
+    bien: 'Liquidez holgada (' + fmtDec(lq, 2) + 'x)', mal: 'Liquidez justa (' + fmtDec(lq, 2) + 'x)' });
+  var dp = C.dn / B.patrimonio;
+  add({ id: 'dp', g: 'Solvencia', k: 'Deuda neta / patrimonio', v: fmtDec(dp, 2) + 'x', s: dp <= 1 ? 'ok' : dp <= 1.5 ? 'md' : 'ko', f: '(Deuda financiera − caja) ÷ patrimonio total', ap: E.notas && E.notas.deuda,
+    c: mm(C.dn) + ' ÷ ' + mm(B.patrimonio) + ' = <b>' + fmtDec(dp, 2) + ' veces</b>.', sig: 'Cuánto debe por cada $1 de los dueños. Verde hasta 1; ámbar hasta 1,5.',
+    bien: 'Endeudamiento moderado', mal: 'Endeudamiento alto frente al patrimonio' });
+  if (C.ebitda > 0) {
+    var de = C.dn / C.ebitda;
+    add({ id: 'de', g: 'Solvencia', k: 'Deuda neta / EBITDA', v: fmtDec(de, 2) + 'x', s: de <= 2.5 ? 'ok' : de <= 3.5 ? 'md' : 'ko', f: '(Deuda financiera − caja) ÷ EBITDA 12 meses', ap: E.notas && E.notas.deuda,
+      c: mm(C.dn) + ' ÷ ' + mm(C.ebitda) + ' = <b>' + fmtDec(de, 2) + ' años</b>.' + (E.empresaDice && E.empresaDice.dnEbitda ? ' La empresa informa ' + fmtDec(E.empresaDice.dnEbitda, 1) + 'x.' : ''),
+      sig: 'Años de caja operacional para pagar toda la deuda. Hasta 2,5 sano; 2,5 a 3,5 vigilar; sobre 3,5 alto.',
+      bien: 'Deuda baja: ' + fmtDec(de, 1) + ' años de EBITDA', mal: 'Deuda alta: ' + fmtDec(de, 1) + ' años de EBITDA' });
+  }
+  if (C.gFin > 0) {
+    var co = C.ebit / C.gFin;
+    add({ id: 'co', g: 'Solvencia', k: 'Cobertura de intereses', v: fmtDec(co, 1) + 'x', s: co >= 5 ? 'ok' : co >= 3 ? 'md' : 'ko', f: 'Resultado operacional ÷ gastos financieros',
+      c: mm(C.ebit) + ' ÷ ' + mm(C.gFin) + ' = <b>' + fmtDec(co, 1) + ' veces</b>.' + (E.empresaDice && E.empresaDice.cobertura ? ' La empresa informa ' + fmtDec(E.empresaDice.cobertura, 1) + 'x (usa EBITDA e intereses netos).' : ''),
+      sig: 'Cuántas veces su ganancia operacional paga los intereses. Verde desde 5; ámbar 3–5.',
+      bien: 'Paga sus intereses ' + fmtDec(co, 1) + ' veces', mal: 'Cobertura de intereses ajustada (' + fmtDec(co, 1) + 'x)' });
+  }
+  var pc = C.fcl > 0 ? (C.div + (C.recompra || 0)) / C.fcl * 100 : null;
+  add({ id: 'fc', g: 'Caja', k: 'Dividendos / flujo libre', v: pc == null ? 'Negativo' : fmtDec(pc, 0) + '%', s: C.fcl <= 0 ? 'ko' : pc <= 100 ? 'ok' : 'md', f: '(Dividendos + recompras) ÷ (caja de la operación − inversión)',
+    c: 'Flujo libre = ' + mm(C.cfo) + ' − ' + mm(C.capex) + ' = ' + mm(C.fcl) + '.<br>' + mm(C.div + (C.recompra || 0)) + ' ÷ ' + mm(C.fcl) + ' = <b>' + (pc == null ? '—' : fmtDec(pc, 0) + '%') + '</b>.',
+    sig: 'Si lo que reparte al accionista sale de la caja que genera. Sobre 100% lo paga con caja guardada o deuda.',
+    bien: 'El flujo libre cubre los dividendos (' + (pc == null ? '' : fmtDec(pc, 0) + '%') + ')', mal: C.fcl <= 0 ? 'No genera flujo libre' : 'Reparte más de lo que genera (' + fmtDec(pc, 0) + '%)' });
+  /* Veredicto */
+  var ko = R.filter(function (r) { return r.s === 'ko'; }), md = R.filter(function (r) { return r.s === 'md'; }), ok = R.filter(function (r) { return r.s === 'ok'; });
+  var ver = ko.length >= 2 ? 'ko' : ko.length === 0 && md.length <= 1 ? 'ok' : 'md';
+  var pri = ['de', 'roe', 'cv', 'fc', 'me', 'cu', 'co', 'mn', 'lq'];
+  function orden(L) { return L.slice().sort(function (a, b) { var x = pri.indexOf(a.id), y = pri.indexOf(b.id); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); }
+  var razones = orden(ko).map(function (r) { return { s: 'ko', t: r.mal }; }).concat(orden(md).map(function (r) { return { s: 'md', t: r.mal }; }));
+  var buenas = orden(ok).map(function (r) { return { s: 'ok', t: r.bien }; });
+  razones = ver === 'ok' ? buenas.slice(0, 3 - Math.min(razones.length, 1)).concat(razones).slice(0, 3) : razones.slice(0, 2).concat(buenas).slice(0, 3);
+  return { E: E, C: C, R: R, ver: ver, razones: razones, ke: ke, cuenta: { ok: ok.length, md: md.length, ko: ko.length } };
+}
+var EEF_VER = { ok: 'Sólida', md: 'Atención', ko: 'Débil' };
+
+/* Gráfico de barras con línea de margen. Se toca o desliza el dedo para ver cada período. */
+var EEF_CH = 0;
+function eefChart(E, pts, opt) {
+  /* pts: [{p, v, m}] v = monto (barra), m = % (línea, opcional) */
+  var id = 'efc' + (++EEF_CH), n = pts.length, W = 320, H = 150, top = 16, bot = 22, ph = H - top - bot;
+  var mx = Math.max.apply(null, pts.map(function (q) { return Math.abs(q.v || 0); })) || 1;
+  var hasM = pts.some(function (q) { return q.m != null; });
+  var mms = pts.filter(function (q) { return q.m != null; }).map(function (q) { return q.m; }), mmin = Math.min.apply(null, mms), mmax = Math.max.apply(null, mms);
+  if (mmax - mmin < 2) { mmin -= 1; mmax += 1; }
+  var bw = W / n, h = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="ef-svg" preserveAspectRatio="none">';
+  var line = '';
+  pts.forEach(function (q, i) {
+    var bh = Math.abs(q.v || 0) / mx * ph * (hasM ? 0.78 : 0.95), x = i * bw + bw * 0.18, y = top + ph - bh, neg = (q.v || 0) < 0;
+    h += '<rect class="ef-b' + (neg ? ' neg' : '') + (i === n - 1 ? ' ult' : '') + '" data-i="' + i + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (bw * 0.64).toFixed(1) + '" height="' + Math.max(bh, 1).toFixed(1) + '" rx="3" style="animation-delay:' + (i * 0.04).toFixed(2) + 's"/>';
+    h += '<text class="ef-x" x="' + (i * bw + bw / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(q.p) + '</text>';
+    if (q.m != null) { var my = top + 6 + (1 - (q.m - mmin) / (mmax - mmin)) * ph * 0.45; line += (line ? ' L' : 'M') + (i * bw + bw / 2).toFixed(1) + ' ' + my.toFixed(1); h += '<circle class="ef-dm" cx="' + (i * bw + bw / 2).toFixed(1) + '" cy="' + my.toFixed(1) + '" r="2.6"/>'; }
+  });
+  if (line) h = h.replace('<svg viewBox="0 0 ' + W + ' ' + H + '" class="ef-svg" preserveAspectRatio="none">', '<svg viewBox="0 0 ' + W + ' ' + H + '" class="ef-svg" preserveAspectRatio="none"><path class="ef-ln" d="' + line + '"/>');
+  h += '<rect class="ef-sel" x="0" y="' + top + '" width="' + bw.toFixed(1) + '" height="' + ph + '" rx="6"/></svg>';
+  var data = pts.map(function (q) { return [q.p, eefMM(E, q.v), q.m == null ? '' : fmtDec(q.m, 1) + '%', q.n || '']; });
+  return '<div class="ef-ch" id="' + id + '" data-n="' + n + '" data-pts="' + esc(JSON.stringify(data)) + '" data-ml="' + esc(opt.ml || '') + '">' +
+    '<div class="ef-chh"><span class="ef-chp">' + esc(data[n - 1][0]) + '</span><b class="num ef-chv">' + data[n - 1][1] + '</b>' + (hasM ? '<span class="ef-chm num"><i></i>' + esc(opt.ml || '') + ' <b>' + data[n - 1][2] + '</b></span>' : '') + '</div>' + h + '</div>';
+}
+(function () {
+  function sel(ch, x) {
+    var r = ch.querySelector('svg').getBoundingClientRect(), n = +ch.getAttribute('data-n'), i = Math.max(0, Math.min(n - 1, Math.floor((x - r.left) / r.width * n)));
+    if (ch._i === i) return; ch._i = i;
+    var d = JSON.parse(ch.getAttribute('data-pts'))[i];
+    ch.querySelector('.ef-chp').textContent = d[0]; ch.querySelector('.ef-chv').textContent = d[1];
+    var m = ch.querySelector('.ef-chm b'); if (m) m.textContent = d[2];
+    var s = ch.querySelector('.ef-sel'); s.setAttribute('x', (i * 320 / n).toFixed(1)); s.classList.add('on');
+    ch.querySelectorAll('.ef-b').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-i') === i); });
+  }
+  var act = null;
+  document.addEventListener('pointerdown', function (e) { var ch = e.target.closest && e.target.closest('.ef-ch'); if (!ch) return; act = { ch: ch, x0: e.clientX, y0: e.clientY, h: false }; sel(ch, e.clientX); });
+  document.addEventListener('pointermove', function (e) {
+    if (!act) return;
+    if (!act.h && Math.abs(e.clientY - act.y0) > 12 && Math.abs(e.clientY - act.y0) > Math.abs(e.clientX - act.x0)) { act = null; return; } // scroll vertical manda
+    act.h = true; sel(act.ch, e.clientX);
+  });
+  document.addEventListener('pointerup', function () { act = null; });
+  document.addEventListener('pointercancel', function () { act = null; });
+})();
+
+/* "De cada $100 de ventas": cascada horizontal del estado de resultados. */
+function eefCascada(C) {
+  var b = C.bruta / C.ingT * 100, o = C.ebit / C.ing * 100, n = C.util / C.ing * 100;
+  var F = [['Ventas', 100, 'tot'], ['Costo de ventas', -(100 - b), 'neg'], ['Margen bruto', b, 'sub'], ['Gastos del negocio', -(b - o), 'neg'], ['Resultado operacional', o, 'sub'], ['Intereses, impuestos y otros', -(o - n), 'neg'], ['Utilidad', n, 'fin']];
+  var h = '<div class="ef-cas">', acc = 0;
+  F.forEach(function (f, i) {
+    var w = Math.abs(f[1]), left = f[2] === 'neg' ? acc - w : 0;
+    if (f[2] !== 'neg') acc = f[1];
+    else acc = acc - w;
+    h += '<div class="ef-cr ' + f[2] + '"><span>' + f[0] + '</span><div class="ef-ct"><i style="left:' + Math.max(0, left).toFixed(1) + '%;width:' + w.toFixed(1) + '%;animation-delay:' + (i * 0.07).toFixed(2) + 's"></i></div><b class="num">' + (f[2] === 'neg' ? '−' : '') + '$' + fmtDec(w, 1) + '</b></div>';
+  });
+  return h + '</div>';
+}
+/* Flujo de caja: de la operación a lo que queda para el accionista. */
+function eefFlujo(E, C, B) {
+  var rows = [['Caja que generó la operación', C.cfo, 'tot'], ['Inversión en activo fijo', -C.capex, 'neg'], ['Flujo libre de caja', C.fcl, 'sub'], ['Dividendos pagados', -C.div, 'dv']];
+  if (C.recompra) rows.push(['Recompra de acciones', -C.recompra, 'dv']);
+  rows.push([C.queda >= 0 ? 'Le sobra a la empresa' : 'Le faltó (usa caja o deuda)', C.queda, C.queda >= 0 ? 'fin' : 'finko']);
+  var mx = Math.max.apply(null, rows.map(function (r) { return Math.abs(r[1]); })) || 1, h = '<div class="ef-fl">';
+  rows.forEach(function (r, i) {
+    h += '<div class="ef-fr ' + r[2] + '"><span>' + r[0] + '</span><div class="ef-ct"><i style="width:' + (Math.abs(r[1]) / mx * 100).toFixed(1) + '%;animation-delay:' + (i * 0.07).toFixed(2) + 's"></i></div><b class="num">' + eefMM(E, r[1]) + '</b></div>';
+  });
+  var pct = C.cfo > 0 ? (C.div + (C.recompra || 0)) / C.cfo * 100 : 0;
+  h += '</div><div class="ef-acc"><div><div class="k">Al accionista</div><b class="num">' + eefMM(E, C.div + (C.recompra || 0)) + '</b><small>' + fmtDec(pct, 0) + '% de la caja operacional</small></div>' +
+    '<div><div class="k">Caja disponible</div><b class="num">' + eefMM(E, B.caja) + '</b><small>al ' + (B.fecha ? fFecha(B.fecha) : E.anual[E.anual.length - 1].p) + '</small></div></div>';
+  return h;
+}
+/* Balance: activos = pasivos + patrimonio, y deuda neta. */
+function eefBalance(E, C, B) {
+  var otros = B.pasivos - B.deuda, a = B.activos;
+  var h = '<div class="ef-bal"><div class="ef-bc"><div class="k">Lo que tiene</div><div class="ef-bb"><i class="ca" style="height:' + (B.caja / a * 100).toFixed(1) + '%"></i><i class="ac" style="height:' + ((a - B.caja) / a * 100).toFixed(1) + '%"></i></div><b class="num">' + eefMM(E, a) + '</b></div>' +
+    '<div class="ef-bc"><div class="k">Cómo se financia</div><div class="ef-bb"><i class="de" style="height:' + (B.deuda / a * 100).toFixed(1) + '%"></i><i class="ot" style="height:' + (otros / a * 100).toFixed(1) + '%"></i><i class="pa" style="height:' + (B.patrimonio / a * 100).toFixed(1) + '%"></i></div><b class="num">' + eefMM(E, B.pasivos + B.patrimonio) + '</b></div>' +
+    '<div class="ef-bl"><div><i class="ca"></i>Caja <b class="num">' + eefMM(E, B.caja) + '</b></div><div><i class="ac"></i>Otros activos <b class="num">' + eefMM(E, a - B.caja) + '</b></div>' +
+    '<div><i class="de"></i>Deuda financiera <b class="num">' + eefMM(E, B.deuda) + '</b></div><div><i class="ot"></i>Proveedores y otros <b class="num">' + eefMM(E, otros) + '</b></div><div><i class="pa"></i>Patrimonio <b class="num">' + eefMM(E, B.patrimonio) + '</b></div></div></div>';
+  h += '<div class="ef-dn"><span>Deuda neta <small>deuda − caja' + (B.coberturas ? ' − coberturas' : '') + '</small></span><b class="num">' + eefMM(E, C.dn) + '</b></div>';
+  return h;
+}
+function eefRatios(tk, X) {
+  var id = 'efr-' + String(tk).replace(/[^A-Za-z0-9]/g, ''), SN = { ok: 'Favorable', md: 'Vigilar', ko: 'Desfavorable', nd: 'Referencia' };
+  var h = '<div class="rel ef-rel" id="' + id + '"><div class="rel-g">';
+  X.R.forEach(function (m, i) {
+    h += '<button type="button" class="rel-c" data-rel="' + id + '|' + i + '"><span class="rel-k">' + m.k + '</span><span class="rel-v num"><i class="rel-d ' + m.s + '"></i>' + m.v + (m.ap ? '<sup class="rel-a">ⓘ</sup>' : '') + '</span></button>';
+  });
+  if (X.R.length % 2) h += '<span class="rel-c rel-vac"></span>';
+  h += '</div>';
+  X.R.forEach(function (m, i) {
+    h += '<div class="rel-x" data-i="' + i + '"><div class="rel-xh"><b>' + m.k + '</b><span class="tag ' + m.s + '" style="font-size:10px;padding:2px 8px">' + SN[m.s] + '</span></div>' +
+      '<div class="rel-f">' + m.f + '</div><p class="rel-c2">' + m.c + '</p><p class="rel-sig">' + m.sig + (m.ap ? ' <span class="mut">ⓘ ' + esc(m.ap) + '</span>' : '') + '</p></div>';
+  });
+  return h + '</div>';
+}
+function eefSerie(E, vista, quien) {
+  var A = E.anual, T = E.trim || [], Y = E.ytd, pts = [];
+  if (vista === 'a') {
+    A.forEach(function (a) {
+      var m = { ing: [a.ing, a.bruta / a.ing], ebit: [a.ebit, a.ebit / a.ing], ebitda: [a.ebitda, a.ebitda != null ? a.ebitda / a.ing : null], util: [a.util, a.util / a.ing] }[quien];
+      pts.push({ p: a.p, v: m[0], m: m[1] == null ? null : m[1] * 100 });
+    });
+    if (Y && Y.act[quien] != null) pts.push({ p: Y.p, v: Y.act[quien], m: quien === 'ing' ? null : Y.act[quien] / Y.act.ing * 100 });
+  } else {
+    T.slice(-8).forEach(function (q) {
+      var m = { ing: [q.ing, q.bruta / q.ing], ebit: [q.ebit, q.ebit / q.ing], util: [q.util, q.util / q.ing], ebitda: [q.ebitda, q.ebitda != null ? q.ebitda / q.ing : null] }[quien];
+      pts.push({ p: q.p, v: m[0], m: m[1] == null ? null : m[1] * 100 });
+    });
+  }
+  return pts.filter(function (q) { return q.v != null; });
+}
+var EEF_VER_OP = [['ing', 'Ventas', 'Margen bruto'], ['ebitda', 'EBITDA', 'Margen'], ['ebit', 'Resultado operacional', 'Margen'], ['util', 'Utilidad', 'Margen neto']];
+function htmlEefEmpresa(tk) {
+  var X = eefCalc(tk), h = '', tc = colorTk(tk), f = FUND[tk];
+  if (!X) {
+    /* Sin histórico aún: se muestran los ratios del último reporte (antes en Empresas). */
+    h += '<div class="w ef-hero" style="--tc:' + tc + '"><div class="emp-hd"><span class="emp-tk">' + esc(tk) + '</span><b>' + esc((S.posiciones.filter(function (q) { return q.ticker === tk; })[0] || {}).nombre || tk) + '</b></div>';
+    if (f) {
+      var c = { ok: 0, md: 0, ko: 0, nd: 0 }; f.ratios.forEach(function (r) { c[r.s]++; });
+      var est = c.ko ? 'ko' : c.md ? 'md' : 'ok';
+      h += '<div class="ef-ver ' + est + '"><i></i><b>' + EEF_VER[est] + '</b><span class="mut">' + esc(f.periodo) + '</span></div><p class="expl" style="margin-top:6px">' + esc(f.tipo) + '</p><div class="emp-vig">⚠ ' + esc(f.vigilar) + '</div>';
+      h += '<div class="lbl" style="margin-top:14px">Ratios del último reporte</div><div class="chk">';
+      f.ratios.forEach(function (r) { h += '<div class="chk-r"><div class="ic ' + r.s + '">' + (r.s === 'ok' ? '✓' : r.s === 'md' ? '!' : r.s === 'ko' ? '✕' : '–') + '</div><div class="tx">' + esc(r.k) + '<span>' + esc(r.r) + '</span></div><div class="vv num">' + esc(r.v) + '</div></div>'; });
+      h += '</div><details class="rel-src"><summary>ⓘ Fuentes · histórico en la próxima etapa</summary><p>' + f.fuentes.map(function (s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' · ') + '</p></details>';
+    } else h += '<p class="expl">Sube sus estados financieros en PDF para ver sus ratios.</p>';
+    h += '</div>';
+    h += '<div class="w"><details class="tech"' + ((S.eeff || {})[tk] ? ' open' : '') + '><summary>Tus EEFF en PDF ▾</summary>' + htmlEeff(tk) + '</details></div>';
+    return h;
+  }
+  var E = X.E, C = X.C, B = E.bal || E.anual[E.anual.length - 1], Y = E.ytd;
+  /* 1. Veredicto */
+  h += '<div class="w ef-hero" style="--tc:' + tc + '"><div class="emp-hd"><span class="emp-tk">' + esc(tk) + '</span><b>' + esc(E.nombre || tk) + '</b><small>' + esc(C.per) + '</small></div>' +
+    '<div class="ef-ver ' + X.ver + '"><i></i><b>' + EEF_VER[X.ver] + '</b><span class="ef-cnt" title="Ratios en verde, ámbar y rojo"><em class="ok">' + X.cuenta.ok + '</em><em class="md">' + X.cuenta.md + '</em><em class="ko">' + X.cuenta.ko + '</em></span></div><ul class="ef-raz">' +
+    X.razones.map(function (r) { return '<li class="' + r.s + '">' + esc(r.t) + '</li>'; }).join('') + '</ul>' +
+    '<details class="rel-src"><summary>ⓘ Cómo se decide</summary><p>Se miran ' + X.R.length + ' ratios, cada uno con su semáforo (tócalos abajo). Sólida: ninguno en rojo y como máximo uno en ámbar. Débil: dos o más en rojo. Atención: el resto. Los márgenes se comparan con el propio promedio de la empresa desde ' + E.anual[0].p + '; el ROE, con lo que exige su riesgo (' + fmtDec(X.ke, 1) + '%).</p></details></div>';
+  /* 2. Lo esencial */
+  var cv = Y ? (Y.act.ing / Y.ant.ing - 1) * 100 : null, cu = Y && Y.ant.util > 0 ? (Y.act.util / Y.ant.util - 1) * 100 : null;
+  function kp(k, v, s, cls) { return '<div class="ef-k"><div class="k">' + k + '</div><b class="num">' + v + '</b><small class="num ' + (cls || '') + '">' + s + '</small></div>'; }
+  h += '<div class="w ef-ks">' + kp('Ventas', eefMM(E, C.ing), cv == null ? '12 meses' : (cv >= 0 ? '▲ ' : '▼ ') + fmtDec(Math.abs(cv), 1) + '% ' + (Y ? Y.p : ''), cv == null ? '' : cv >= 0 ? 'up' : 'dn') +
+    (C.ebitda != null ? kp('EBITDA', eefMM(E, C.ebitda), 'margen ' + fmtDec(C.ebitda / C.ing * 100, 1) + '%') : kp('Resultado operacional', eefMM(E, C.ebit), 'margen ' + fmtDec(C.ebit / C.ing * 100, 1) + '%')) +
+    kp('Utilidad', eefMM(E, C.util), cu == null ? '12 meses' : (cu >= 0 ? '▲ ' : '▼ ') + fmtDec(Math.abs(cu), 1) + '% ' + (Y ? Y.p : ''), cu == null ? '' : cu >= 0 ? 'up' : 'dn') + '</div>';
+  /* 3. Estado de resultados */
+  var vista = S.eefVista || 'a', quien = S.eefQuien || 'ing';
+  if (vista === 't' && quien === 'ebitda' && !(E.trim || []).some(function (q) { return q.ebitda != null; })) quien = 'ing';
+  var op = EEF_VER_OP.filter(function (o) { return o[0] === quien; })[0];
+  h += '<div class="w"><div class="ef-h"><h3>Estado de resultados</h3><div class="seg ef-seg"><button type="button" class="' + (vista === 'a' ? 'on' : '') + '" data-efv="a">Años</button><button type="button" class="' + (vista === 't' ? 'on' : '') + '" data-efv="t">Trimestres</button></div></div>' +
+    '<div class="tk-dd ef-dd"><b>Ver:</b><span>' + op[1] + '</span><select data-efq aria-label="Qué cifra ver">' +
+    EEF_VER_OP.filter(function (o) { return !(vista === 't' && o[0] === 'ebitda' && !(E.trim || []).some(function (q) { return q.ebitda != null; })); }).map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === quien ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+    eefChart(E, eefSerie(E, vista, quien), { ml: op[2] }) +
+    (vista === 't' && E.notas && E.notas.trim ? '<p class="ef-nota">ⓘ ' + esc(E.notas.trim) + '</p>' : '') +
+    '<div class="lbl" style="margin-top:16px">De cada $100 que vende <small class="mut">· ' + esc(C.per) + '</small></div>' + eefCascada(C) + '</div>';
+  /* 4. Flujo de caja */
+  h += '<div class="w"><h3>Flujo de caja <small>' + esc(C.per) + '</small></h3>' + eefFlujo(E, C, B);
+  h += '<details class="tech" style="margin-top:10px"><summary>Flujo libre y dividendos por año ▾</summary>' +
+    eefChart(E, E.anual.map(function (a) { return { p: a.p, v: a.cfo - a.capex, m: a.cfo - a.capex > 0 ? (a.div + (a.recompra || 0)) / (a.cfo - a.capex) * 100 : null }; }), { ml: 'Reparte' }) +
+    '<p class="ef-nota">Barras: flujo libre (caja de la operación − inversión). Línea: qué parte de ese flujo se fue en dividendos y recompras.</p></details></div>';
+  /* 5. Balance */
+  h += '<div class="w"><h3>Balance <small>al ' + (B.fecha ? fFecha(B.fecha) : '31-12-' + B.p) + '</small></h3>' + eefBalance(E, C, B) + '</div>';
+  /* 6. Ratios */
+  h += '<div class="w"><h3>Ratios <small>toca cada uno</small></h3>' + eefRatios(tk, X) + '</div>';
+  /* 7. Fuentes y PDF propio */
+  h += '<div class="w"><details class="rel-src" style="margin:-4px -4px 0"><summary>ⓘ Fuentes y contraste</summary><p>' + esc(E.contraste || '') + '</p><p>' +
+    (E.fuentes || []).map(function (s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' · ') + '</p>' +
+    (E.notas && E.notas.ebitda ? '<p>' + esc(E.notas.ebitda) + '</p>' : '') + '</details>' +
+    '<details class="tech" style="margin-top:6px"' + ((S.eeff || {})[tk] ? '' : '') + '><summary>Tus EEFF en PDF ▾</summary>' + htmlEeff(tk) + '</details></div>';
+  return h;
+}
+function htmlEefResumen(L) {
+  var h = '<div class="w"><h3>¿Cómo están tus empresas?</h3><div class="ef-lis">';
+  L.forEach(function (tk) {
+    var X = eefCalc(tk), f = FUND[tk], ver = null, sub = '';
+    if (X) {
+      ver = X.ver;
+      var me = X.C.ebitda != null ? 'EBITDA ' + fmtDec(X.C.ebitda / X.C.ing * 100, 1) + '%' : 'Margen ' + fmtDec(X.C.ebit / X.C.ing * 100, 1) + '%';
+      var de = X.R.filter(function (r) { return r.id === 'de'; })[0];
+      sub = me + (de ? ' · Deuda ' + de.v : '') + ' · ROE ' + X.R.filter(function (r) { return r.id === 'roe'; })[0].v;
+    } else if (f) {
+      var c = { ok: 0, md: 0, ko: 0, nd: 0 }; f.ratios.forEach(function (r) { c[r.s]++; });
+      ver = c.ko ? 'ko' : c.md ? 'md' : 'ok'; sub = f.periodo;
+    } else sub = (S.eeff || {})[tk] ? 'Con tu PDF' : 'Sin datos aún';
+    h += '<button type="button" class="ef-li" data-efsel="' + esc(tk) + '"><i style="background:' + colorTk(tk) + '"></i><span><b>' + esc(tk) + '</b><small>' + esc(sub) + '</small></span>' +
+      (ver ? '<em class="ef-pill ' + ver + '">' + EEF_VER[ver] + '</em>' : '<em class="ef-pill nd">—</em>') + '<u>›</u></button>';
+  });
+  return h + '</div></div>';
+}
+function renderEeffTab() {
+  var L = eefTks(), sel = S.eefSel && L.indexOf(S.eefSel) >= 0 ? S.eefSel : 'todas';
+  var h = '<div class="dash">' + htmlDdTk('data-eefdd', sel, L, 'margin:2px 0 4px');
+  if (sel === 'todas') h += htmlEefResumen(L);
+  else h += htmlEefEmpresa(sel);
+  document.getElementById('eeff').innerHTML = h + '</div>';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-efv],[data-efsel],[data-ir-eeff]');
+  if (!b) return;
+  if (b.hasAttribute('data-efv')) { S.eefVista = b.getAttribute('data-efv'); render(); return; }
+  var tk = b.getAttribute('data-efsel') || b.getAttribute('data-ir-eeff');
+  S.eefSel = tk; if (b.hasAttribute('data-ir-eeff')) { S.tab = 'eeff'; S.animar = true; } render(); window.scrollTo(0, 0);
+});
+document.addEventListener('change', function (e) {
+  if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-efq')) { S.eefQuien = e.target.value; render(); }
+});
+
 /* Pestaña Empresas */
 /* ---------- Valoración: múltiplos y valor justo ----------
    Montos en millones de pesos (MM$). Lo reportado en US$ se pasa a pesos con VAL_FX.
@@ -2662,10 +3079,10 @@ function renderEstudio() {
         '<label>Beta<input type="number" step="any" inputmode="decimal" data-et="' + esc(tk) + '" data-ef="beta" value="' + esc(e.beta || 1) + '"></label></div>' +
         (e.precioMsg ? '<p class="expl">' + esc(e.precioMsg) + '</p>' : (e.precioFecha ? '<p class="expl">Precio de la Bolsa al ' + fFecha(e.precioFecha) + '.</p>' : '')) +
         '<button type="button" class="btn o" style="margin-top:8px" data-estact="precio|' + esc(tk) + '">Actualizar precio</button>';
-      if (!E) h += '<div class="banda md" style="margin-top:12px">Sube su EEFF para ver ratios, comentarios y valoración.</div>';
+      if (!E) h += '<div class="banda md" style="margin-top:12px">Sube su EEFF (en la pestaña EEFF) para ver ratios y valoración.</div>';
       else if (!num(e.acciones) || !num(e.precio)) h += '<div class="banda md" style="margin-top:12px">Falta ' + (!num(e.acciones) ? 'el número de acciones' : 'el precio') + ' para calcular la valoración.</div>';
       else h += htmlValor(D, num(e.precio), num(e.beta) || 1, tk);
-      h += htmlEeff(tk) + '<button type="button" class="btn o" style="margin-top:8px;color:var(--dn)" data-estact="quitar|' + esc(tk) + '">Quitar de la lista</button></div>';
+      h += '<button type="button" class="btn-eef" data-ir-eeff="' + esc(tk) + '">' + (E ? 'Estados financieros y ratios' : 'Subir sus EEFF') + ' <span>›</span></button><button type="button" class="btn o" style="margin-top:8px;color:var(--dn)" data-estact="quitar|' + esc(tk) + '">Quitar de la lista</button></div>';
     });
   } else {
     h += '<div class="w"><p class="expl">Aún no tienes empresas en estudio.</p></div>';
@@ -2691,14 +3108,14 @@ function htmlFiltroTk(estilo) {
 }
 function renderEmpresas(k) {
   var h = '', i, NOM = { ok: 'bien', md: 'atención', ko: 'mal', nd: 'sin dato' };
-  h += '<div class="dash"><div class="w"><h3>Salud de cada empresa <small>últimos datos públicos</small></h3><p class="expl" style="margin-top:6px">Ratios del último reporte trimestral de cada empresa, cada uno con su propio semáforo y la regla usada. Verde bien, amarillo atención, rojo mal, gris sin dato público.</p></div>';
+  h += '<div class="dash">';
   var sel = filtroTk();
   h += htmlFiltroTk();
   for (i = 0; i < S.posiciones.length; i++) {
     var p = S.posiciones[i], f = FUND[p.ticker];
     if (sel !== 'todas' && p.ticker !== sel) continue;
     var tc = colorTk(p.ticker);
-    if (!f) { h += '<div class="w s6 emp" style="--tc:' + tc + '"><div class="emp-hd"><b>' + esc(p.ticker) + '</b></div><p class="expl">Sin ficha pública cargada.</p>' + htmlEeff(p.ticker) + '</div>'; continue; }
+    if (!f) { h += '<div class="w s6 emp" style="--tc:' + tc + '"><div class="emp-hd"><b>' + esc(p.ticker) + '</b></div><p class="expl">Sin ficha pública cargada.</p><button type="button" class="btn-eef" data-ir-eeff="' + esc(p.ticker) + '">Estados financieros y ratios <span>›</span></button></div>'; continue; }
     var c = { ok: 0, md: 0, ko: 0, nd: 0 };
     f.ratios.forEach(function (r) { c[r.s]++; });
     var est = c.ko ? 'ko' : c.md ? 'md' : 'ok';
@@ -2706,12 +3123,7 @@ function renderEmpresas(k) {
     h += '<div class="w s6 emp" id="emp-' + esc(p.ticker) + '" style="--tc:' + tc + '"><div class="emp-hd"><span class="emp-tk">' + esc(p.ticker) + '</span><b>' + esc(p.nombre || p.ticker) + '</b>' + tagVer(veredictoTk(p.ticker, num(p.precio), num(p.beta) || 1)) + '<small>pesa ' + fmtPct(w, 1) + '</small></div>' +
       '<div class="emp-r"><span class="tag ' + est + '">' + (est === 'ok' ? 'Sólida' : est === 'md' ? 'Con puntos a vigilar' : 'Débil') + '</span><span class="mut" style="font-size:11.5px">' + esc(f.periodo) + '</span></div>' +
       '<p class="expl" style="margin-top:6px">' + esc(f.tipo) + '</p><div class="emp-vig">Vigilar: ' + esc(f.vigilar) + '</div>' + htmlValor(VAL[p.ticker], num(p.precio), num(p.beta) || 1, p.ticker) +
-      '<details class="tech" style="margin-top:4px"><summary>Ver ratios del último reporte (' + f.ratios.length + ') ▾</summary>' + htmlEeff(p.ticker) + '<div class="lbl" style="margin-top:14px">Datos públicos de prensa</div><div class="chk">';
-    f.ratios.forEach(function (r) {
-      h += '<div class="chk-r"><div class="ic ' + r.s + '" title="' + NOM[r.s] + '">' + (r.s === 'ok' ? '✓' : r.s === 'md' ? '!' : r.s === 'ko' ? '✕' : '–') + '</div><div class="tx">' + esc(r.k) + '<span>' + esc(r.r) + '</span></div><div class="vv num">' + esc(r.v) + '</div></div>';
-    });
-    h += '</div><p class="expl" style="font-size:11px">Fuentes: ' +
-      f.fuentes.map(function (s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' · ') + '</p></details></div>';
+      '<button type="button" class="btn-eef" data-ir-eeff="' + esc(p.ticker) + '">Estados financieros y ratios <span>›</span></button></div>';
   }
   h += '</div>';
   document.getElementById('empresas').innerHTML = h;
@@ -2967,7 +3379,7 @@ function cerrarEsfSel(ya) {
 document.addEventListener('click', function (e) {
   var dd = e.target.closest && e.target.closest('.tk-ddw .tk-dd');
   if (!dd) return;
-  var sel = dd.querySelector('select[data-empdd],select[data-estdd]');
+  var sel = dd.querySelector('select[data-empdd],select[data-estdd],select[data-eefdd]');
   if (!sel) return;
   e.preventDefault(); e.stopPropagation(); abrirEsfSel(sel);
 }, true);
@@ -4121,6 +4533,7 @@ function render() {
   else if (S.tab === 'papeles') renderPapeles(k);
   else if (S.tab === 'empresas') renderEmpresas(k);
   else if (S.tab === 'estudio') renderEstudio();
+  else if (S.tab === 'eeff') renderEeffTab();
   else if (S.tab === 'credito') renderCredito(k);
   else if (S.tab === 'test') renderTest(k);
   else if (S.tab === 'cartera') renderCartera(k);
@@ -4239,13 +4652,13 @@ function acciones(a) {
 }
 
 document.addEventListener('change', function (ev) {
-  var dd = ev.target && ev.target.getAttribute && (ev.target.hasAttribute('data-empdd') ? 'emp' : ev.target.hasAttribute('data-estdd') ? 'est' : '');
+  var dd = ev.target && ev.target.getAttribute && (ev.target.hasAttribute('data-empdd') ? 'emp' : ev.target.hasAttribute('data-estdd') ? 'est' : ev.target.hasAttribute('data-eefdd') ? 'eef' : '');
   if (dd) {
     /* El filtro no mueve la pantalla: el menú tocado queda en el mismo lugar. */
     var gr = Array.prototype.slice.call(document.querySelectorAll('.tk-ddw')), gi = gr.indexOf(ev.target.closest('.tk-ddw'));
     var antes = gi >= 0 ? gr[gi].getBoundingClientRect().top : null;
     var wr = document.querySelector('.wrap'); if (wr) wr.style.minHeight = document.documentElement.scrollHeight + 'px';
-    if (dd === 'emp') S.empSel = ev.target.value; else S.estSel = ev.target.value;
+    if (dd === 'emp') S.empSel = ev.target.value; else if (dd === 'eef') S.eefSel = ev.target.value; else S.estSel = ev.target.value;
     render();
     if (antes !== null) { var g2 = document.querySelectorAll('.tk-ddw')[gi]; if (g2) window.scrollBy(0, g2.getBoundingClientRect().top - antes); }
     return;
@@ -4933,7 +5346,7 @@ cargar();
 try { S.miUF = localStorage.getItem('cartera_miuf') === '1'; } catch (e) {}
 if (avanzarCredito() || S.migrado) guardar();
 render();
-if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias(); cargarAnalisis(); cargarDividendos(); setTimeout(vivoTick, 1500); vivoProgramar(); indCargar(); setTimeout(function () { indTick(true); }, 2500); indProgramar(); }
+if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias(); cargarAnalisis(); cargarEeffData(); cargarDividendos(); setTimeout(vivoTick, 1500); vivoProgramar(); indCargar(); setTimeout(function () { indTick(true); }, 2500); indProgramar(); }
 </script>
 <script>
 /* Deslizar por los gráficos: funciona con dedo o mouse. Vibración suave al cambiar de mes (iPhone con iOS 18+). */
