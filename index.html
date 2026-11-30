@@ -2325,7 +2325,8 @@ function divPagos(tk) {
     }
     L.push({ pago: d.pago, limite: d.limite || '', monto: num(d.monto), moneda: d.moneda === 'USD' ? 'USD' : 'CLP', clase: d.clase || '', src: src });
   }
-  (DIVB.tickers[tk] || []).forEach(function (d) { add(d, 'Bolsa'); });
+  var T = DIVB.tickers, base = String(tk).replace(/-[A-Z]$/, '');
+  (T[tk] || T[base] || T[base + '-B'] || []).forEach(function (d) { add(d, 'Bolsa'); });
   (NOT.items || []).forEach(function (it) {
     var dv = it.dividendo;
     if (it.ticker === tk && dv) add({ pago: dv.pago, limite: dv.registro, monto: dv.por_accion, moneda: dv.moneda, clase: dv.clase }, 'CMF');

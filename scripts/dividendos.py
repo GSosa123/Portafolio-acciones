@@ -18,6 +18,16 @@ SALIDA = RAIZ / "dividendos.json"
 CL = timezone(timedelta(hours=-3))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 BASE = "https://findata.cl/calendario/dividendos"
+# Nombre en findata -> nemotécnico de la Bolsa, cuando no coinciden (findata no siempre lo informa).
+ALIAS = {"aguas": "AGUAS-A", "latam": "LTM", "enel": "ENELCHILE", "enelgx": "ENELGXCH", "enelam": "ENELAM",
+         "conchaytoro": "CONCHATORO", "naturgy": "NTGCLGAS", "afphabitat": "HABITAT", "afpcapital": "CAPITAL",
+         "afpcuprum": "CUPRUM", "afpprovida": "PROVIDA", "afpplanvital": "PLANVITAL", "embonor": "EMBONOR-B",
+         "andina": "ANDINA-B", "andina_a": "ANDINA-A", "sqm": "SQM-B", "sqm_a": "SQM-A", "copec": "COPEC",
+         "cencosud": "CENCOSUD", "cencomall": "CENCOMALL", "parauco": "PARAUCO", "quinenco": "QUINENCO",
+         "santander": "BSANTANDER", "itau": "ITAUCL", "bci": "BCI", "bancochile": "CHILE", "smu": "SMU",
+         "salfacorp": "SALFACORP", "hites": "HITES", "ripley": "RIPLEY", "socovesa": "SOCOVESA", "sk": "SK",
+         "vapores": "VAPORES", "cmpc": "CMPC", "colbun": "COLBUN", "ecl": "ECL", "engie": "ECL", "iansa": "IANSA",
+         "concha": "CONCHATORO", "camanchaca": "CAMANCHACA", "masisa": "MASISA"}
 MESES = {m: i + 1 for i, m in enumerate(["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"])}
 
 
@@ -45,7 +55,9 @@ def empresas(html):
     """slug -> nemo, desde la lista de empresas que trae la página."""
     out = {}
     for m in re.finditer(r'\\"symbol\\":\\"([^"\\]+)\\",\\"name\\":\\"[^"\\]*\\",\\"nemo\\":(null|\\"([^"\\]+)\\")', html):
-        out[m.group(1)] = (m.group(3) or m.group(1)).upper()
+        out[m.group(1)] = ALIAS.get(m.group(1)) or (m.group(3) or m.group(1)).upper()
+    for k, v in ALIAS.items():
+        out.setdefault(k, v)
     return out
 
 
@@ -98,7 +110,7 @@ def leer(html, nemo_fijo=None, slugs=None):
             sl = re.search(r'href="/calendario/dividendos/([^"]+)"', li)
             if not sl:
                 continue
-            nemo = slugs.get(sl.group(1), sl.group(1).upper())
+            nemo = slugs.get(sl.group(1)) or ALIAS.get(sl.group(1)) or sl.group(1).upper()
         c = cls.lower().split("/")[0]
         out.append((nemo, {"pago": pago, "limite": limite, "monto": round(monto, 6), "moneda": mon, "clase": c}))
     return out
@@ -143,6 +155,10 @@ def main():
         except Exception:
             prev = {}
     tickers = prev.get("tickers", {})
+    for slug, nemo in ALIAS.items():  # corrige claves guardadas con el nombre de findata
+        if slug.upper() in tickers and slug.upper() != nemo:
+            for d in tickers.pop(slug.upper()):
+                sumar(tickers, nemo, d)
     cod, html = get(BASE)
     print("Mercado: HTTP", cod, len(html), "bytes")
     if cod != 200:
@@ -157,8 +173,6 @@ def main():
         inv.setdefault(n, s)
     for tk in sorted(cartera()):
         slug = inv.get(tk) or tk.lower()
-        if tk.endswith("-A") and tk not in inv:
-            slug = inv.get(tk[:-2] + "-B", tk[:-2].lower()) + "_a"
         cod, h = get(f"{BASE}/{slug}")
         if cod != 200:
             print(f"  {tk}: sin página ({cod})")
