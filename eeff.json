@@ -464,6 +464,407 @@
     ]
    ],
    "contraste": "Cifras en millones de dólares. 3T26 y 9M26 cuadran con el comunicado oficial de LATAM y con su 6-K en la SEC (vía StockTitan): utilidad US$ 441 MM en 3T26 y 1.142 MM en 9M26; deuda neta 6.366 MM. 2025 cuadra con los EEFF auditados (caja operacional 3.737 MM). Desde 2023: antes la empresa estaba en reorganización y las cifras no son comparables."
+  },
+  "COLBUN": {
+   "nombre": "Colbún",
+   "tipo": "empresa",
+   "moneda": "US$",
+   "unidad": "MM",
+   "ultimo": "3T26",
+   "anual": [
+    {
+     "p": "2022",
+     "ing": 1974.1,
+     "bruta": 904.7,
+     "ebit": 543.9,
+     "ebitda": 763.4,
+     "util": 295.9,
+     "gFin": 88.7
+    },
+    {
+     "p": "2023",
+     "ing": 2003.6,
+     "bruta": 873.5,
+     "ebit": 508.1,
+     "ebitda": 714.0,
+     "util": 393.4,
+     "gFin": 85.4
+    },
+    {
+     "p": "2024",
+     "ing": 1575.9,
+     "bruta": 803.8,
+     "ebit": 427.1,
+     "ebitda": 642.5,
+     "util": 252.4,
+     "gFin": 70.3,
+     "cfo": 465.2,
+     "capex": 236.0,
+     "div": 134.7,
+     "recompra": 0,
+     "activos": 6908.2,
+     "patrimonio": 3230.4,
+     "patCtrl": 3104.3
+    },
+    {
+     "p": "2025",
+     "ing": 1595.7,
+     "bruta": 788.0,
+     "ebit": 358.9,
+     "ebitda": 610.2,
+     "util": 187.3,
+     "gFin": 94.1,
+     "cfo": 476.9,
+     "capex": 343.0,
+     "div": 103.5,
+     "recompra": 0,
+     "activos": 7199.5,
+     "patrimonio": 3246.6,
+     "patCtrl": 3245.3,
+     "caja": 886.2,
+     "deuda": 2558.2,
+     "actCorr": 1414.0,
+     "pasCorr": 376.3,
+     "pasivos": 3952.9
+    }
+   ],
+   "trim": [
+    {
+     "p": "1T24",
+     "ing": 382.0,
+     "bruta": 185.6,
+     "ebit": 96.5,
+     "ebitda": 147.5,
+     "util": 58.6
+    },
+    {
+     "p": "2T24",
+     "ing": 425.5,
+     "bruta": 192.1,
+     "ebit": 100.8,
+     "ebitda": 152.5,
+     "util": 61.8
+    },
+    {
+     "p": "3T24",
+     "ing": 383.9,
+     "bruta": 211.3,
+     "ebit": 115.6,
+     "ebitda": 169.7,
+     "util": 79.0
+    },
+    {
+     "p": "4T24",
+     "ing": 384.5,
+     "bruta": 214.8,
+     "ebit": 114.2,
+     "ebitda": 172.8,
+     "util": 53.0
+    },
+    {
+     "p": "1T25",
+     "ing": 412.5,
+     "bruta": 221.2,
+     "ebit": 121.8,
+     "ebitda": 178.5,
+     "util": 78.8
+    },
+    {
+     "p": "2T25",
+     "ing": 402.6,
+     "bruta": 187.2,
+     "ebit": 82.7,
+     "ebitda": 140.6,
+     "util": 44.4
+    },
+    {
+     "p": "3T25",
+     "ing": 388.0,
+     "bruta": 168.7,
+     "ebit": 61.1,
+     "ebitda": 126.6,
+     "util": 32.9
+    },
+    {
+     "p": "4T25",
+     "ing": 392.6,
+     "bruta": 210.9,
+     "ebit": 93.3,
+     "ebitda": 164.5,
+     "util": 31.2
+    },
+    {
+     "p": "1T26",
+     "ing": 408.5,
+     "bruta": 176.7,
+     "ebit": 67.4,
+     "ebitda": 132.6,
+     "util": 24.4
+    },
+    {
+     "p": "2T26",
+     "ing": 449.2,
+     "bruta": 201.7,
+     "ebit": 89.5,
+     "ebitda": 156.9,
+     "util": 36.7
+    },
+    {
+     "p": "3T26",
+     "ing": 468.4,
+     "bruta": 239.4,
+     "ebit": 129.0,
+     "ebitda": 196.6,
+     "util": 72.5
+    }
+   ],
+   "ytd": {
+    "p": "9M26",
+    "pAnt": "9M25",
+    "act": {
+     "ing": 1326.1,
+     "ebit": 285.9,
+     "ebitda": 486.1,
+     "util": 133.6,
+     "gFin": 76.7,
+     "cfo": 424.7,
+     "capex": 151.1,
+     "div": 17.0,
+     "recompra": 0
+    },
+    "ant": {
+     "ing": 1203.1,
+     "ebit": 265.6,
+     "ebitda": 445.7,
+     "util": 156.1,
+     "gFin": 64.6,
+     "cfo": 346.5,
+     "capex": 251.1,
+     "div": 28.0,
+     "recompra": 0
+    }
+   },
+   "bal": {
+    "fecha": "2026-09-30",
+    "caja": 844.8,
+    "deuda": 2385.1,
+    "activos": 7124.3,
+    "pasivos": 3740.0,
+    "patrimonio": 3384.4,
+    "patCtrl": 3383.5,
+    "actCorr": 1272.3,
+    "pasCorr": 330.9
+   },
+   "empresaDice": {
+    "dnEbitda": 2.4,
+    "roe": 4.9
+   },
+   "notas": {
+    "ebitda": "EBITDA como lo informa Colbún: ingresos − materias primas − personal − otros gastos (antes de depreciación).",
+    "ing": "Ingresos de actividades ordinarias, incluye otros ingresos de operación (US$ 22 MM en 3T26).",
+    "ebit": "Resultado de operación como lo publica Colbún: excluye “otras ganancias (pérdidas)”, que en su caso no son del negocio.",
+    "deuda": "Caja = efectivo + depósitos a más de 90 días, como la cuenta Colbún. Deuda financiera bruta US$ 2.385 MM y neta 1.540 MM; Colbún publica 2,4x deuda neta/EBITDA."
+   },
+   "fuentes": [
+    [
+     "Planilla de datos financieros 3T26 (Colbún)",
+     "https://www.colbun.cl/docs/default-source/resultados-trimestrales-2026/colbun-financial-data-3q26.xlsx"
+    ],
+    [
+     "Análisis razonado 3T26",
+     "https://www.colbun.cl/docs/default-source/resultados-trimestrales-2026/analisis-razonado-3t26.pdf"
+    ],
+    [
+     "Estados financieros 3T26",
+     "https://www.colbun.cl/docs/default-source/resultados-trimestrales-2026/estados-financieros-3t26.pdf"
+    ],
+    [
+     "Estados financieros auditados 2025",
+     "https://colbun.cl/docs/default-source/documentos-inversionistas/resultados-trimestrales/2025/4t25/colbun-sa-estados-financieros.pdf"
+    ]
+   ],
+   "contraste": "Cifras en millones de dólares (Colbún reporta en dólares). Los trimestres de su planilla oficial suman exactamente lo informado en el análisis razonado 3T26: ventas 9M26 US$ 1.326,1 MM, EBITDA 486,1 MM, utilidad 133,6 MM. Prensa (Portal Minero, Reporte Minero) informa lo mismo. Flujos y balance 2025 desde los EEFF auditados; dividendo de mayo 2026 contrastado con Espabila."
+  },
+  "SCHWAGER": {
+   "nombre": "Schwager",
+   "tipo": "empresa",
+   "moneda": "$",
+   "unidad": "MM",
+   "ultimo": "3T26",
+   "anual": [
+    {
+     "p": "2023",
+     "ing": 81280,
+     "bruta": 13600,
+     "ebit": 6850,
+     "ebitda": 8943,
+     "util": 2080,
+     "gFin": 1900
+    },
+    {
+     "p": "2024",
+     "ing": 94110.9,
+     "bruta": 17501.4,
+     "ebit": 8174.0,
+     "ebitda": 10099.3,
+     "util": 2715.3,
+     "gFin": 1544.6,
+     "cfo": 12116.7,
+     "capex": 6085.8,
+     "arr": 1583.3,
+     "div": 1728.3,
+     "recompra": 0,
+     "activos": 67142.3,
+     "patrimonio": 29995.9,
+     "patCtrl": 26056.0
+    },
+    {
+     "p": "2025",
+     "ing": 112682.6,
+     "bruta": 19768.8,
+     "ebit": 8683.5,
+     "ebitda": 13128.2,
+     "util": 4074.3,
+     "gFin": 2253.2,
+     "cfo": 10558.4,
+     "capex": 10870.4,
+     "arr": 4282.8,
+     "div": 1776.4,
+     "recompra": 0,
+     "caja": 1777.4,
+     "deuda": 17720.7,
+     "activos": 86394.3,
+     "pasivos": 55389.7,
+     "patrimonio": 31004.6,
+     "patCtrl": 28951.9,
+     "actCorr": 34602.1,
+     "pasCorr": 34012.3
+    }
+   ],
+   "trim": [
+    {
+     "p": "1T25",
+     "ing": 21652.5,
+     "bruta": 4004.0,
+     "ebit": 1709.4,
+     "util": 914.7
+    },
+    {
+     "p": "2T25",
+     "ing": 25808.1,
+     "bruta": 4036.7,
+     "ebit": 1285.4,
+     "util": 909.5
+    },
+    {
+     "p": "3T25",
+     "ing": 28661.9,
+     "bruta": 5171.5,
+     "ebit": 2132.0,
+     "util": 840.9
+    },
+    {
+     "p": "4T25",
+     "ing": 36560.1,
+     "bruta": 6556.6,
+     "ebit": 3556.7,
+     "util": 1409.2
+    },
+    {
+     "p": "1T26",
+     "ing": 33904.6,
+     "bruta": 6146.3,
+     "ebit": 2981.8,
+     "util": 1292.3
+    },
+    {
+     "p": "2T26",
+     "ing": 33207.3,
+     "bruta": 5655.5,
+     "ebit": 2113.1,
+     "util": 1829.9
+    },
+    {
+     "p": "3T26",
+     "ing": 36974.3,
+     "bruta": 6162.0,
+     "ebit": 2862.0,
+     "util": 1418.5
+    }
+   ],
+   "ytd": {
+    "p": "9M26",
+    "pAnt": "9M25",
+    "act": {
+     "ing": 104086.2,
+     "ebit": 7956.9,
+     "ebitda": 12276.0,
+     "util": 4540.7,
+     "gFin": 2467.6,
+     "cfo": 6548.5,
+     "capex": 8197.6,
+     "arr": 4854.9,
+     "div": 2077.6,
+     "recompra": 0
+    },
+    "ant": {
+     "ing": 76122.5,
+     "ebit": 5126.8,
+     "ebitda": 8198.1,
+     "util": 2665.1,
+     "gFin": 1527.9,
+     "cfo": 10379.0,
+     "capex": 7572.1,
+     "arr": 4241.8,
+     "div": 1236.3,
+     "recompra": 0
+    }
+   },
+   "bal": {
+    "fecha": "2026-09-30",
+    "caja": 1183.6,
+    "deuda": 24059.5,
+    "activos": 96088.6,
+    "pasivos": 63850.0,
+    "patrimonio": 32238.6,
+    "patCtrl": 32243.6,
+    "actCorr": 37576.7,
+    "pasCorr": 40283.0
+   },
+   "empresaDice": {
+    "dnEbitda": 1.4
+   },
+   "notas": {
+    "ebitda": "EBITDA como lo informa Schwager: resultado operacional + depreciación y amortización. No publica EBITDA por trimestre.",
+    "ebit": "Resultado operacional = ganancia bruta + otros ingresos − administración − otros gastos. 2023 aproximado (Yahoo Finance y gráficos de la memoria).",
+    "arrLbl": "Pago de leasing y arriendos (equipos)",
+    "fcl": "Schwager compra gran parte de sus equipos con leasing: esas cuotas se restan como inversión. Por eso el flujo libre sale negativo mientras crece.",
+    "deuda": "Deuda financiera (incluye leasing de equipos) como la informa Schwager: $ 24.059 MM bruta y 22.876 MM neta. Schwager publica 1,4x deuda neta/EBITDA anualizado.",
+    "trim": "Trimestres calculados restando los acumulados publicados (marzo, junio, septiembre y año)."
+   },
+   "fuentes": [
+    [
+     "Análisis razonado sep-26",
+     "https://www.schwager.cl/wp-content/uploads/2026/11/ANALISIS-RAZONADO-09-2026-1.pdf"
+    ],
+    [
+     "Estados financieros sep-26",
+     "https://www.schwager.cl/wp-content/uploads/2026/11/2026-09-EEFF-Consolidados-Schwager-S.A-1.pdf"
+    ],
+    [
+     "Análisis razonado 2025 (auditado)",
+     "https://www.schwager.cl/wp-content/uploads/2026/07/ANALISIS-RAZONADO-12-2025.pdf"
+    ],
+    [
+     "Análisis razonado jun-26 y mar-26",
+     "https://www.schwager.cl/estados-financieros/"
+    ],
+    [
+     "Yahoo Finance (2023)",
+     "https://finance.yahoo.com/quote/SCHWAGER.SN/financials/"
+    ]
+   ],
+   "contraste": "Cifras en millones de pesos. 9M26 cuadra con el comunicado de Schwager y con Portal Minero: ventas $ 104.086 MM (+36,7%), EBITDA 12.276 MM (+49,7%), utilidad 4.532 MM. Ventas anuales 2023–2025 cuadran con Yahoo Finance (81,3 / 94,1 / 112,7 mil MM). La utilidad mostrada es la de los dueños de Schwager (controladora)."
   }
  }
 }
