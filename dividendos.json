@@ -1,21 +1,54 @@
 {
- "actualizado": "2026-11-29 23:59",
+ "actualizado": "2026-11-30 00:01",
  "fuente": "Registro de dividendos de la Bolsa de Santiago (vía findata.cl) + hechos esenciales CMF",
  "tickers": {
-  "AFPHABITAT": [
-   {
-    "pago": "2026-10-21",
-    "limite": "2026-10-15",
-    "monto": 20.0,
-    "moneda": "CLP",
-    "clase": "provisorio"
-   }
-  ],
-  "AGUAS": [
+  "AGUAS-A": [
    {
     "pago": "2026-12-11",
     "limite": "2026-12-04",
     "monto": 7.35,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-04-30",
+    "limite": "2026-04-24",
+    "monto": 10.27,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-12-02",
+    "limite": "2025-11-26",
+    "monto": 6.86,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-04-28",
+    "limite": "2025-04-22",
+    "monto": 7.92,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-01-10",
+    "limite": "2025-01-04",
+    "monto": 6.3,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2024-05-17",
+    "limite": "2024-05-11",
+    "monto": 14.47,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2023-12-15",
+    "limite": "2023-12-09",
+    "monto": 6.54,
     "moneda": "CLP",
     "clase": "provisorio"
    }
@@ -241,7 +274,7 @@
     "clase": "provisorio"
    }
   ],
-  "CONCHAYTORO": [
+  "CONCHATORO": [
    {
     "pago": "2027-03-30",
     "limite": "2027-03-22",
@@ -291,7 +324,7 @@
     "clase": "provisorio"
    }
   ],
-  "EMBONOR": [
+  "EMBONOR-B": [
    {
     "pago": "2026-11-19",
     "limite": "2026-11-13",
@@ -309,15 +342,6 @@
     "clase": "provisorio"
    }
   ],
-  "ENEL": [
-   {
-    "pago": "2027-01-22",
-    "limite": "2027-01-16",
-    "monto": 0.00084,
-    "moneda": "USD",
-    "clase": "provisorio"
-   }
-  ],
   "ENELAM": [
    {
     "pago": "2027-01-22",
@@ -327,12 +351,70 @@
     "clase": "provisorio"
    }
   ],
-  "ENELGX": [
+  "ENELCHILE": [
+   {
+    "pago": "2027-01-22",
+    "limite": "2027-01-16",
+    "monto": 0.00084,
+    "moneda": "USD",
+    "clase": "provisorio"
+   }
+  ],
+  "ENELGXCH": [
    {
     "pago": "2027-01-15",
     "limite": "2027-01-09",
     "monto": 0.0069,
     "moneda": "USD",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-05-15",
+    "limite": "2026-05-09",
+    "monto": 34.82,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2026-01-16",
+    "limite": "2026-01-10",
+    "monto": 6.31,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-05-16",
+    "limite": "2025-05-10",
+    "monto": 33.88,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-05-16",
+    "limite": "2025-05-10",
+    "monto": 14.07,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2025-01-17",
+    "limite": "2025-01-11",
+    "monto": 8.03,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2024-05-17",
+    "limite": "2024-05-11",
+    "monto": 32.12,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-01-19",
+    "limite": "2024-01-13",
+    "monto": 4.88,
+    "moneda": "CLP",
     "clase": "provisorio"
    }
   ],
@@ -379,6 +461,15 @@
     "clase": "adicional"
    }
   ],
+  "HABITAT": [
+   {
+    "pago": "2026-10-21",
+    "limite": "2026-10-15",
+    "monto": 20.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
   "IAM": [
    {
     "pago": "2026-12-16",
@@ -413,6 +504,13 @@
     "clase": "definitivo"
    },
    {
+    "pago": "2026-05-14",
+    "limite": "2026-05-08",
+    "monto": 0.06,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
     "pago": "2025-12-23",
     "limite": "2025-12-17",
     "monto": 0.64,
@@ -423,6 +521,13 @@
     "pago": "2025-04-22",
     "limite": "2025-04-14",
     "monto": 0.47,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2024-05-16",
+    "limite": "2024-05-10",
+    "monto": 0.27,
     "moneda": "CLP",
     "clase": "definitivo"
    }
@@ -445,7 +550,7 @@
     "clase": "provisorio"
    }
   ],
-  "NATURGY": [
+  "NTGCLGAS": [
    {
     "pago": "2026-12-16",
     "limite": "2026-12-10",
