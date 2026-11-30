@@ -35,7 +35,7 @@ jobs:
       - run: python scripts/noticias.py
         if: ${{ !inputs.solo_dividendos }}
       - name: Dividendos de toda la bolsa (Bolsa de Santiago)
-        run: python scripts/dividendos.py
+        run: python scripts/dividendos.py --sonda
         continue-on-error: true
       - name: Guardar si hay cambios
         run: |

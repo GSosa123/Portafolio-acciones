@@ -157,5 +157,18 @@ def main():
     print(f"{len(tickers)} acciones con dividendos entre {desde} y {hasta}")
 
 
+
+
+def sonda():
+    cod, txt = curl("https://findata.cl/calendario/dividendos")
+    print("findata HTTP", cod, len(txt))
+    for pat in ['"nemo', 'nemo\\"', 'ANDINA-B', 'colbun', '__NEXT_DATA__', 'self.__next_f']:
+        i = txt.find(pat)
+        print("==", pat, i, txt[max(0, i - 200):i + 400].replace("\n", " ") if i >= 0 else "")
+    cod, txt = curl("https://findata.cl/calendario/dividendos/colbun")
+    i = txt.find("0,00781"); j = txt.find("00781")
+    print("colbun HTTP", cod, i, j, txt[max(0, j - 600):j + 300].replace("\n", " ") if j >= 0 else "")
+
+
 if __name__ == "__main__":
-    main()
+    sonda() if "--sonda" in sys.argv else main()
