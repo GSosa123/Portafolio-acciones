@@ -34,8 +34,8 @@ jobs:
         run: sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y poppler-utils tesseract-ocr tesseract-ocr-spa >/dev/null
       - run: python scripts/noticias.py
         if: ${{ !inputs.solo_dividendos }}
-      - name: Dividendos de toda la bolsa (Bolsa de Santiago)
-        run: python scripts/dividendos.py --sonda
+      - name: Dividendos de toda la bolsa (registro de la Bolsa de Santiago)
+        run: python scripts/dividendos.py
         continue-on-error: true
       - name: Guardar si hay cambios
         run: |
