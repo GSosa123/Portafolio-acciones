@@ -2321,7 +2321,7 @@ function divPagos(tk) {
       var x = L[i];
       // El registro de la Bolsa manda; el hecho esencial solo se suma si la Bolsa aún no tiene ese pago.
       if (src === 'CMF' && x.pago === d.pago) { x.cmf = true; return; }
-      if (x.pago === d.pago && x.moneda === (d.moneda === 'USD' ? 'USD' : 'CLP') && Math.abs(num(x.monto) / num(d.monto) - 1) < 0.02) return;
+      if (x.pago === d.pago && x.moneda === (d.moneda === 'USD' ? 'USD' : 'CLP') && (Math.abs(num(x.monto) - num(d.monto)) <= 0.006 || Math.abs(num(x.monto) / num(d.monto) - 1) < 0.02)) return;
     }
     L.push({ pago: d.pago, limite: d.limite || '', monto: num(d.monto), moneda: d.moneda === 'USD' ? 'USD' : 'CLP', clase: d.clase || '', src: src });
   }

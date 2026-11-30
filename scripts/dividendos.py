@@ -120,7 +120,8 @@ def sumar(tickers, nemo, d):
     L = tickers.setdefault(nemo, [])
     for i, x in enumerate(L):
         if x["pago"] == d["pago"] and x["clase"] == d["clase"]:
-            if x["moneda"] == d["moneda"] and abs(x["monto"] / d["monto"] - 1) > 0.02:
+            dif = abs(x["monto"] - d["monto"])
+            if x["moneda"] == d["moneda"] and dif > 0.006 and dif / d["monto"] > 0.02:  # findata redondea a 2 decimales
                 continue  # dos dividendos distintos el mismo día
             if x["moneda"] == "USD" and d["moneda"] == "CLP":
                 L[i] = dict(d, usd=x["monto"])  # ya pagado: queda el monto en pesos que llegó a la cuenta
