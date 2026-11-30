@@ -684,6 +684,13 @@ i.ca{background:var(--up)}i.ac{background:color-mix(in srgb,var(--acc) 55%,trans
 .ef-bl div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ef-bl i{width:9px;height:9px;border-radius:3px;flex:none;animation:none}
 .ef-bl b{color:var(--tx);font-weight:800;margin-left:auto}
+.ef-cmp{margin-top:6px}.ef-cmp+.ef-cmp{margin-top:14px}
+.ef-cmh,.ef-cmr{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(var(--n,4),minmax(0,1fr));gap:6px;align-items:center}
+.ef-cmh{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding-bottom:6px;border-bottom:1px solid var(--line2)}
+.ef-cmh b{color:var(--tx)}.ef-cmh span,.ef-cmr span{text-align:right}.ef-cmh .ult{color:var(--tx)}
+.ef-cmr{font-size:12px;padding:8px 0;border-bottom:1px solid var(--line2)}.ef-cmr:last-child{border-bottom:0}
+.ef-cmr em{font-style:normal;color:var(--mut);line-height:1.2}.ef-cmr span{color:var(--mut);font-weight:600}.ef-cmr .ult{color:var(--tx);font-weight:800}
+.ef-cmr .up{color:var(--up);font-weight:800}.ef-cmr .dn{color:var(--dn);font-weight:800}
 .ef-dn{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2);font-size:13px;font-weight:700}
 .ef-dn small{color:var(--mut);font-weight:600;margin-left:4px}
 .ef-dn b{font-size:15px;font-weight:900}
@@ -2684,6 +2691,39 @@ function eefBalanceBanco(E, B) {
     '<div><i class="ot"></i>Depósitos y otros <b class="num">' + eefMM(E, B.pasivos) + '</b></div><div><i class="pa"></i>Patrimonio <b class="num">' + eefMM(E, B.patrimonio) + '</b></div></div></div>' +
     '<div class="ef-dn"><span>Capital propio <small>patrimonio ÷ activos</small></span><b class="num">' + fmtDec(B.patrimonio / a * 100, 1) + '%</b></div>';
 }
+/* Contra años anteriores: último trimestre y acumulado del año, frente a los mismos períodos de años previos. */
+function eefComp(E) {
+  var T = E.trim || [], Y = E.ytd, bk = E.tipo === 'banco';
+  if (!T.length || !Y) return '';
+  var last = T[T.length - 1], m = /^(\d)T(\d\d)$/.exec(last.p); if (!m) return '';
+  var qn = +m[1], yy = +m[2];
+  function q(n, y) { return T.filter(function (t) { return t.p === n + 'T' + (y < 10 ? '0' : '') + y; })[0]; }
+  function acc(y) { var o = {}, ok = true; for (var n = 1; n <= qn; n++) { var t = q(n, y); if (!t) { ok = false; break; } for (var k in t) if (typeof t[k] === 'number') o[k] = (o[k] || 0) + t[k]; } return ok ? o : null; }
+  var keys = bk ? [['ing', 'Ingresos'], ['nii', 'Margen de intereses'], ['util', 'Utilidad']] : [['ing', 'Ventas'], ['ebit', 'Resultado operacional'], ['util', 'Utilidad']];
+  var usd = /US/.test(E.moneda || ''), div = usd ? 1 : 1000;
+  function nf(x) { var a = Math.abs(x / div); return (x < 0 ? '−' : '') + (a >= 100 ? miles(Math.round(a)) : fmtDec(a, 1)); }
+  var mp = qn === 4 ? '12M' : (qn * 3) + 'M';
+  /* Trimestre: hasta 3 años del mismo trimestre */
+  var colsQ = [yy - 2, yy - 1, yy].map(function (y) { return { l: qn + 'T' + y, o: q(qn, y) }; }).filter(function (c) { return c.o; });
+  /* Acumulado: año actual y anterior desde ytd (cifra de la empresa); el de hace 2 años, sumando trimestres */
+  var colsA = [{ l: mp + (yy - 2), o: acc(yy - 2) }, { l: Y.pAnt, o: Y.ant }, { l: Y.p, o: Y.act }].filter(function (c) { return c.o; });
+  function tabla(tit, cols) {
+    if (cols.length < 2) return '';
+    var h = '<div class="ef-cmp" style="--n:' + (cols.length + 1) + '"><div class="ef-cmh"><b>' + tit + '</b>' + cols.map(function (c, i) { return '<span' + (i === cols.length - 1 ? ' class="ult"' : '') + '>' + esc(c.l) + '</span>'; }).join('') + '<span>Var.</span></div>';
+    keys.forEach(function (k) {
+      var a = cols[cols.length - 2].o[k[0]], b = cols[cols.length - 1].o[k[0]];
+      if (b == null || a == null) return;
+      var v = a ? (b / a - 1) * 100 : null, cls = v == null ? '' : v >= 0 ? 'up' : 'dn';
+      if (a < 0 || b < 0) v = null;
+      h += '<div class="ef-cmr"><em>' + k[1] + '</em>' + cols.map(function (c, i) { var x = c.o[k[0]]; return '<span class="num' + (i === cols.length - 1 ? ' ult' : '') + '">' + (x == null ? '—' : nf(x)) + '</span>'; }).join('') +
+        '<span class="num ' + cls + '">' + (v == null ? '—' : (v >= 0 ? '▲ ' : '▼ ') + fmtDec(Math.abs(v), 0) + '%') + '</span></div>';
+    });
+    return h + '</div>';
+  }
+  var h = tabla('Trimestre', colsQ) + tabla('Acumulado', colsA);
+  return h ? '<div class="w"><h3>Contra años anteriores <small>' + (usd ? 'US$ millones' : '$ miles de millones') + '</small></h3>' + h +
+    '<p class="ef-nota">ⓘ Var.: contra el mismo período del año anterior.</p></div>' : '';
+}
 function eefRatios(tk, X) {
   var id = 'efr-' + String(tk).replace(/[^A-Za-z0-9]/g, ''), SN = { ok: 'Favorable', md: 'Vigilar', ko: 'Desfavorable', nd: 'Referencia' };
   var h = '<div class="rel ef-rel" id="' + id + '"><div class="rel-g">';
@@ -2751,6 +2791,7 @@ function htmlEefEmpresa(tk) {
   h += '<div class="w ef-ks">' + kp(bk ? 'Ingresos' : 'Ventas', eefMM(E, C.ing), cv == null ? '12 meses' : (cv >= 0 ? '▲ ' : '▼ ') + fmtDec(Math.abs(cv), 1) + '% ' + (Y ? Y.p : ''), cv == null ? '' : cv >= 0 ? 'up' : 'dn') +
     (bk ? kp('Gastos', eefMM(E, C.gastos), 'eficiencia ' + fmtDec(C.gastos / C.ing * 100, 1) + '%') : C.ebitda != null ? kp('EBITDA', eefMM(E, C.ebitda), 'margen ' + fmtDec(C.ebitda / C.ing * 100, 1) + '%') : kp('Resultado operacional', eefMM(E, C.ebit), 'margen ' + fmtDec(C.ebit / C.ing * 100, 1) + '%')) +
     kp('Utilidad', eefMM(E, C.util), cu == null ? '12 meses' : (cu >= 0 ? '▲ ' : '▼ ') + fmtDec(Math.abs(cu), 1) + '% ' + (Y ? Y.p : ''), cu == null ? '' : cu >= 0 ? 'up' : 'dn') + '</div>';
+  h += eefComp(E);
   /* 3. Estado de resultados */
   var vista = S.eefVista || 'a', quien = S.eefQuien || 'ing';
   if (vista === 't' && quien === 'ebitda' && !(E.trim || []).some(function (q) { return q.ebitda != null; })) quien = 'ing';
