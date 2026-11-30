@@ -48,9 +48,49 @@ def cotizar(tk):
     hoy_bar = res.get("timestamp") and datetime.fromtimestamp(res["timestamp"][-1], timezone(timedelta(hours=-3))).strftime("%Y-%m-%d") == fecha
     ant = closes[-2] if hoy_bar and len(closes) > 1 else (closes[-1] if closes else 0)
     r2 = lambda v: round(float(v or 0), 4)
-    return {"precio": r2(precio), "min52": r2(min52), "fecha": fecha, "ts": int(ts),
-            "ant": r2(ant), "max": r2(m.get("regularMarketDayHigh")), "min": r2(m.get("regularMarketDayLow")),
-            "vol": int(m.get("regularMarketVolume") or 0), **historia(res, fecha, precio)}
+    out = {"precio": r2(precio), "min52": r2(min52), "fecha": fecha, "ts": int(ts),
+           "ant": r2(ant), "max": r2(m.get("regularMarketDayHigh")), "min": r2(m.get("regularMarketDayLow")),
+           "vol": int(m.get("regularMarketVolume") or 0), **historia(res, fecha, precio)}
+    if not tk.startswith("^"):
+        try:
+            intradia(sym, out)
+        except Exception as e:  # noqa: BLE001
+            print(f"{tk}: intradía no disponible ({e})", file=sys.stderr)
+    return out
+
+
+def intradia(sym, out):
+    """Precio del día (5 min) y cierre anterior oficial. La serie diaria de Yahoo a veces repite
+    un cierre viejo (ej. 27-nov = 25-nov); el cierre anterior del intradía sí viene bien.
+    Corrige ese cierre en la historia y guarda la curva del día en "i" para el gráfico."""
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(sym)
+           + "?range=1d&interval=5m")
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+        res = json.load(r)["chart"]["result"][0]
+    m = res["meta"]
+    p, ts = m.get("regularMarketPrice"), m.get("regularMarketTime")
+    if p and ts and ts >= out["ts"]:
+        out["precio"], out["ts"] = round(float(p), 4), int(ts)
+        out["fecha"] = datetime.fromtimestamp(ts, timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
+        for k, mk in (("max", "regularMarketDayHigh"), ("min", "regularMarketDayLow")):
+            if m.get(mk):
+                out[k] = round(float(m[mk]), 4)
+        if m.get("regularMarketVolume"):
+            out["vol"] = int(m["regularMarketVolume"])
+    ant = m.get("previousClose") or m.get("chartPreviousClose")
+    t, c = out["t"], out["c"]
+    if t and t[-1] < out["fecha"]:
+        t.append(out["fecha"]); c.append(out["precio"])
+    elif t and t[-1] == out["fecha"]:
+        c[-1] = out["precio"]
+    if ant and len(t) > 1 and t[-1] == out["fecha"]:
+        out["ant"] = round(float(ant), 4)
+        c[-2] = out["ant"]  # cierre anterior oficial (corrige días repetidos por Yahoo)
+    dia = datetime.fromtimestamp(ts or time.time(), timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
+    cl = (res.get("indicators", {}).get("quote", [{}])[0].get("close") or [])
+    tsi = res.get("timestamp") or []
+    out["i"] = [round(float(v), 4) for x, v in zip(tsi, cl)
+                if v and datetime.fromtimestamp(x, timezone(timedelta(hours=-3))).strftime("%Y-%m-%d") == dia]
 
 
 def historia(res, fecha=None, precio=None):
