@@ -4721,9 +4721,9 @@ function indContrasteX(k) {
   var cu = y.contrasteUF && y.contrasteUF.n ? ' Además, cada IPC se revisó contra la variación de la UF oficial: ' + (y.contrasteUF.maxDifPts < 0.05 ? 'coinciden.' : '⚠ diferencia máxima ' + fmtDec(y.contrasteUF.maxDifPts, 1) + ' pts.') : '';
   return (z.maxDifPts < 0.01 ? 'Contrastado con findic.cl: ' + z.n + ' valores, todos coinciden.' : '⚠ Contrastado con findic.cl: diferencia máxima de ' + fmtDec(z.maxDifPts, 2) + ' pts en ' + z.n + ' valores.') + (k === 'imacec' && z.maxDifPts >= 0.01 ? ' El Banco Central revisa el IMACEC de meses anteriores; la diferencia viene de esas revisiones.' : '') + cu;
 }
-function indOrmuzHtml() {
-  var L = IND.oz || []; if (!L.length) return '';
-  return '<div class="ix-sub">Estrecho de Ormuz</div><div class="ih-l ix-oz">' + L.map(function (n) {
+function indOrmuzHtml(max) {
+  var L = (IND.oz || []).slice(0, max || 6); if (!L.length) return '';
+  return '<div class="ix-sub">Estrecho de Ormuz' + (max ? ' · últimas noticias' : '') + '</div><div class="ix-oz">' + L.map(function (n) {
     return '<a class="ix-n" href="' + esc(n.url) + '" target="_blank" rel="noopener"><span>' + esc(n.titulo.replace(/\s+-\s+[^-]+$/, '')) + '</span><small>' + esc(n.fuente) + ' · ' + indFechaC(n.fecha) + '</small></a>';
   }).join('') + '</div>';
 }
@@ -4747,11 +4747,11 @@ function abrirIndX(k) {
     if (k === 'diesel' && IND.hm && IND.hm.jet && IND.hm.jet.c.length) { var J = IND.hm.jet, jn = J.c.length; jet = '<p><b>Combustible de avión oficial</b> (EIA, Golfo de EE.UU.): US$' + indNum(J.c[jn - 1], 2) + '/galón al ' + fFecha(J.t[jn - 1]) + '. La EIA lo publica con unos días de retraso.</p>'; }
     titulo = e.n; sub = (e.u ? 'Últimos ' + per : 'Últimos ' + per);
     cuerpo = '<div class="ih-v num">' + e.fx(e.u && IND.me[k] && IND.me[k].valor > 0 ? IND.me[k].valor : ult) + (e.u ? ' <small class="ix-u">' + e.u + '</small>' : '') + '</div>' +
-      '<div class="ih-d num">' + (e.u ? indVar(ult, ini) : indPts(ult, ini)) + ' en ' + per + (k === 'ipc' && x.anual && x.anual.valor != null ? ' · <b class="ix-an">' + fmtDec(x.anual.valor, 1) + '% en 12 meses</b>' : '') + (x ? ' · dato de ' + (k === 'tpm' ? 'hoy, vigente desde el ' + fFecha(x.desde) : indEtq(x.fecha, 1)) : '') + '</div>' +
+      '<div class="ih-d num">' + (k === 'ipc' ? '' : (e.u ? indVar(ult, ini) : indPts(ult, ini)) + ' en ' + per) + (k === 'ipc' && x.anual && x.anual.valor != null ? '<b class="ix-an">' + fmtDec(x.anual.valor, 1) + '% en 12 meses</b>' : '') + (x ? (k === 'ipc' ? ' · ' : ' · ') + 'dato de ' + (k === 'tpm' ? 'hoy, vigente desde el ' + fFecha(x.desde) : indEtq(x.fecha, 1)) : '') + '</div>' +
       svgIndHist(S0, cfg) +
       '<div class="ih-mm num"><span>Mín <b>' + e.fx(mn) + '</b></span><span>Máx <b>' + e.fx(mx) + '</b></span></div>' +
       '<div class="ix-por"><b>Por qué importa para tu cartera</b><p>' + e.por + '</p></div>' +
-      (k === 'brent' || k === 'diesel' ? indOrmuzHtml() : '') +
+      (k === 'brent' || k === 'diesel' ? indOrmuzHtml(2) : '') +
       '<div class="ih-l">' + filas + '</div>' +
       '<div class="ih-ft"><button type="button" class="nota-i ih-ni">' + e.src + (con && con.charAt(0) !== '⚠' ? ' · verificado' : '') + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>' +
       '<div class="ih-nt">' + (e.fq ? '<p>' + e.fq + '</p>' : '<p>Precio de mercado de Yahoo Finance, se actualiza cada pocos minutos con la app abierta. Histórico: cierres diarios.</p>') +
