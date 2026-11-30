@@ -1,7 +1,27 @@
 {
- "actualizado": "2026-11-29 16:12",
+ "actualizado": "2026-11-29 23:41",
  "usdclp": 1029.6,
  "items": [
+  {
+   "ticker": "LTM",
+   "fuente": "Diario Sustentable",
+   "tipo": "Noticia",
+   "fecha": "2026-11-29",
+   "titulo": "“Las niñas no pueden soñar con lo que no conocen”: Inspiring Girls en LATAM - Diario Sustentable",
+   "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNUGFES2g0VFQxWUxqalNXNW1wVExDdFg5UExGMTZ3VzdRUVVBZWoySXRmN2ljNU1xdFB0a01uUWFLcHd5OXEzZTI0QThaMVlmSXROdjIwV2Y1azk4TEFaSm9LckVYZHRnWTdVNzJ0bTVXQ3BTSTFxU0swLW1oRFB3LTZiZnJiOUJlNDNSbUROUklFamtIQzdIcTRGZ1ZUZjVhcFpBWFhYYzVydTd1QVBLMW5kNVVUbjVKLWxMRkpqcVUyRWtJczBraU53bGU2dDZVaXRSLVNMRTR2UlEtbTJ3ZU1fWmhROTMxTGxSV2VPWVU3bWlEcE1xR3ZTSnhMblQ3QXhmLWJlR0RpdUpjakg3cmRfUG5KUnZjUEtxMzJRdWx5LU5I?oc=5",
+   "importante": false,
+   "id": "LTM|Diario Sustentable|lasniñasnopuedensoñarconloquenoconoceninspiringgirlsenlatamdiariosustentable"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Chócale",
+   "tipo": "Noticia",
+   "fecha": "2026-11-29",
+   "titulo": "LATAM anuncia seis nuevas rutas y llegará a 73 destinos en Brasil - Chócale",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQOTRGVkxqZzI5TXlESjlmZXJNVkg2U18waHBuM2xUTDVXNUZqdjQ1LUdOcDNZTjlRMW5DZFc3S1FWMGdGaXhFZHQ0TlJlUHNrcFpuUzh6cmw3cE90cV9yZ3NhX3Y3TDZlTl9YZ0RTQ2k3UjJVdkRHZDF0bGVKcjFKWnNONTlEY3Nmbm51b05YV05MeFVfRWtocA?oc=5",
+   "importante": false,
+   "id": "LTM|Chócale|latamanunciaseisnuevasrutasyllegaráa73destinosenbrasilchócale"
+  },
   {
    "ticker": "CHILE",
    "fuente": "Publimicro",
@@ -31,6 +51,16 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSTlrbGNybFpHTzMwM1lkQ0o2eUVPZUJiVTdaNGRCa2J1em9FRF9PQUt1aHBNU183Z0FkaGZnUXpQS1JBU2YzVUgwSzkxMkYxVlUxVXR5Z21UUnJXOGZPUHdiY3ZTWTdRZFh4cmk1NU9ValF0QVFYMXJJN0VPX1h3Z0daSnRncG50N2lIRlIwSkpleVZKOGR3Z0FsNmZyZkhka2p1c3hqendEU216cTBzWTJqMA?oc=5",
    "importante": false,
    "id": "SCHWAGER|APWin|dóndeverlotaschwagervsrealsanjoaquínenvivo2811apwin"
+  },
+  {
+   "ticker": "SCHWAGER",
+   "fuente": "APWin",
+   "tipo": "Noticia",
+   "fecha": "2026-11-28",
+   "titulo": "Dónde Ver: Deportes Rengo vs Provincial Ovalle en vivo (29/11) - APWin",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSVN5YmRLeFRCTmRBc2VmRHpweTVXUVducG9lX2RmQ3podmhhNXdjY2pEYXBmMVVUVzZGLWxoX1ZPWjU5VThWVEJVX1AzblloQzdZOWYzbUhCRXhZakJwRXR1V0tXb0R0ZmlWOHN6M0JscEhDckVaYUVHdTh6SUFyM3pBbnBITU03T2RDT3RPXzdQQXVDYVV1NlQxeDZVa09pZTlqM1NPeXM1X1d5bDFlMy1SWlNWQlUtanZwdnJlMWxld2dKaUUzMEZB?oc=5",
+   "importante": false,
+   "id": "SCHWAGER|APWin|dóndeverdeportesrengovsprovincialovalleenvivo2911apwin"
   },
   {
    "ticker": "COLBUN",
@@ -201,6 +231,16 @@
    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZmVOams3T2l3NlNpVDVPNXBzalQ4Q1FwT0hheThDVUtFOEI2REpUSkgwRDM0UWJJcWVnYklnUEozb1RHU0VwcWF4NXRSaVZoRHNvanBWVW1ndTlNd0lIRjJYNDZvWXpsaVhkSlMtYVZlbDc0VXowRTBZU3ZLaHpJMFFkLUh4UdIBjgFBVV95cUxPUG1sRlNyVlFIdE82NDlyaXhUakF4a2NFX0VBMFhmWDRyT3JSOFBya2Q2M29GUUdOajh4OThoclppRVd1di1tOEo5WlVnUm9pb3ItRjJ0b1RuSWx3N3RoN1l6UzZoLUg4cWx5VWNiVHh0LU9hdE5fX3BxUE43UlZTNTFLMmV0d2pfNW5lVTln?oc=5",
    "importante": false,
    "id": "LTM|volavi|tráficointernacionaldelatamairlinescreció127enoctubrevolavi"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "G5noticias",
+   "tipo": "Noticia",
+   "fecha": "2026-11-27",
+   "titulo": "Más de 80 destinos en promoción y descuentos de hasta el 63% en pasajes este “Black Friday LATAM” - G5noticias",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZmw2b3YtNWNmdmp0OFFRazI2azJWYkxmQnhmN1JKci11aE5PWGRnTDJscEdaRlB2SVJFcVBJN1JkeFdmNXZueldMWVBWQUxfY005bGU2S0ZzRkNmNUJ6aXV1cnp5NGM5TS1wcWJkVGF2Z3BlZ2xCR3J6VWdPTHZVdWhTT2ZZcW11N1UzcTBrVEYwX01ZTEs4N1BYcWFnSU9fVlRUMFhUOWVhWmJEM0ZKSklGWGo0c05hZXRCemsyS3RzRHA3MWlJ?oc=5",
+   "importante": false,
+   "id": "LTM|G5noticias|másde80destinosenpromociónydescuentosdehastael63enpasajesesteblackfridaylatamg5n"
   },
   {
    "ticker": "ANDINA-B",
@@ -829,6 +869,26 @@
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOeFdQT01VWlpHM2F6Y0F1YnVSbHl3ZWs3X3MwYVMxR1l2M2p3dmdWUXRCZm1RejhWSjJ6U25RSWFMbm9kbEVTYXc0RXlONjh5eUl3MHl4Z0M2Q3pWZWx0a2RJVVV2TktFeE1oRXBMNHp3VlAxZ05NQXh6N1p6UU52MDVHQTFMR2MwUkxhYUwydDMzYjllZHRGZ1JjVGFITk9UM2hrRkY5YkkweVk?oc=5",
    "importante": false,
    "id": "SCHWAGER|AlAireLibre.cl|findelciclopalestinodespideafarréybuscalasudamericanacondosinterinosalairelibrec"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Entel",
+   "tipo": "Noticia",
+   "fecha": "2026-11-23",
+   "titulo": "Expertos coinciden en que el financiamiento sostenible entró en una etapa de mayor exigencia con foco en el impacto verificable - Entel",
+   "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOMms0dzdkX242TWJIWW1LdzBZSmxCdnFjUkVHZEZfZTBBZXdFSmQ3TkhnMXpBLThzTjFBNlhqa0pGLXZkY0k0VUZEdzVUTEdLU2NFbERBR1pvT0sySm44VjRiVDZPaXk3V2VReGJHdk11ZkNUcnRYZ1NlWkZXaUdZb0RCWXo3UHdRem05T2dlTkRfZDN3RTQ2Q0paSkhwa0EybHB1Y2VDT2kta0xsZlJpNmg0NXhrbWdaN0gydndpNEthcmNXZmgzdWtqQTl3enNrUGF2OUJJd0lmUGJHclFUMGpMUlR4dDRQUHcyTG8tNnhPQUV5T2tyQllJTTI3ZmR2dXJMQmRHc29LSkRGNmFqNHhhX0M0ZVND?oc=5",
+   "importante": false,
+   "id": "COLBUN|Entel|expertoscoincidenenqueelfinanciamientosostenibleentróenunaetapademayorexigenciac"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "El Ecosistema Startup",
+   "tipo": "Noticia",
+   "fecha": "2026-11-23",
+   "titulo": "Latam: Roberto Alvo recibe el premio BRAVO al CEO del Año - El Ecosistema Startup",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSGxVSEFFU1AxRndzd1JXaFdTVTVmdGZ0RHZqdUVWbUptY2pGR2ZORnFjV2UxSGl0dDA2cEdPc2Y5aWExWlZtdHFYYWtFNG9wekYxamtYV1VvY3p2R0VfMnZaQ1ZtM0hBMUF5NGYwd3gtVUdJSENvb0QydWlqSjJlNTlVMk50VGVqRkJkUl84WEY?oc=5",
+   "importante": false,
+   "id": "LTM|El Ecosistema Startup|latamrobertoalvorecibeelpremiobravoalceodelañoelecosistemastartup"
   },
   {
    "ticker": "COLBUN",
