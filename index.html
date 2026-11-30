@@ -281,6 +281,18 @@ svg[data-sc]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webki
 .ind-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
 .ind-r>span{color:var(--txt)}.ind-r>span small{color:var(--mut);font-size:11px;margin-left:4px}
 .ind-r b{font-weight:800;text-align:right}.ind-r b small{display:block;font-size:11px;font-weight:700}
+.ind-gt{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);padding:12px 0 4px}
+.ind-r[data-ix]{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s;border-radius:8px}
+.ind-r[data-ix]:active{background:var(--line)}
+.ind-r[data-ix]>b{position:relative;padding-right:14px}
+.ind-r[data-ix]>b::after{content:'';position:absolute;right:1px;top:50%;width:5px;height:5px;margin-top:-4px;border-top:1.5px solid var(--mut2);border-right:1.5px solid var(--mut2);transform:rotate(45deg);opacity:.7}
+.ind-oz{color:var(--warn,#e0a845)}
+.ix-u{font-size:13px;font-weight:700;color:var(--mut)}.ix-an{color:var(--txt);font-weight:800}
+.ix-por{margin-top:12px;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.45}
+.ix-por b{font-size:12px;color:var(--brand2)}.ix-por p{margin:4px 0 0;color:var(--txt)}.ix-por p b{font-size:inherit;color:var(--txt)}
+.ix-sub{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);margin-top:14px}
+.ix-n{display:block;padding:9px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--txt);font-size:13px;line-height:1.35}
+.ix-n small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
 .vv-ft{display:flex;justify-content:flex-end;border-top:1px solid var(--line);margin-top:2px;padding-top:4px}
 .nota-txt{margin:12px 0 6px;font-size:14px;line-height:1.5;color:var(--txt);max-height:50vh;overflow:auto}.nota-txt p{margin:0 0 10px}
 .giro-pista{position:absolute;left:50%;bottom:6px;width:54px;height:54px;margin-left:-27px;border-radius:50%;z-index:400;pointer-events:none;
@@ -4383,7 +4395,9 @@ var IND_MER = [
   { id: 'dolar', y: 'CLP=X', n: 'Dólar' }, { id: 'euro', y: 'EURCLP=X', n: 'Euro' },
   { id: 'libra', y: 'GBPCLP=X', n: 'Libra esterlina', mas: 1 }, { id: 'real', y: 'BRLCLP=X', n: 'Real brasileño', mas: 1 },
   { id: 'yuan', y: 'CNYCLP=X', n: 'Yuan chino', mas: 1 }, { id: 'yen', y: 'JPYCLP=X', n: 'Yen japonés', mas: 1 },
-  { id: 'cobre', y: 'HG=F', n: 'Cobre', u: 'US$/lb', usd: 1, mas: 1 }, { id: 'bitcoin', y: 'BTC-USD', n: 'Bitcoin', usd: 1, mas: 1 }
+  { id: 'cobre', y: 'HG=F', n: 'Cobre', u: 'US$/lb', usd: 1, mas: 1, g: 'mp' }, { id: 'bitcoin', y: 'BTC-USD', n: 'Bitcoin', usd: 1, mas: 1 },
+  { id: 'brent', y: 'BZ=F', n: 'Petróleo Brent', u: 'US$/barril', usd: 1, mas: 1, g: 'mp' }, { id: 'wti', y: 'CL=F', n: 'Petróleo WTI', u: 'US$/barril', usd: 1, mas: 1, g: 'mp' },
+  { id: 'diesel', y: 'HO=F', n: 'Diésel', u: 'US$/galón', usd: 1, mas: 1, g: 'mp' }, { id: 'ipsa', n: 'S&amp;P IPSA', u: 'puntos', pts: 1, mas: 1, g: 'bolsa' }
 ];
 var IND = { of: {}, me: {}, ts: 0, chk: 0, chkMas: 0, enCurso: false, prev: {}, fallas: 0, act: '' };
 /* Historia de la UF (2 años) para la rentabilidad real. */
@@ -4432,6 +4446,9 @@ function indCargar() {
   getJSON(IND_URL + '?t=' + Date.now(), 8000).catch(function () { return null; }).then(function (j) {
     if (j && j.oficial) IND.of = j.oficial;
     if (j && j.hist) IND.hist = j.hist;
+    if (j && j.macro) IND.macro = j.macro;
+    if (j && j.histMer) IND.hm = j.histMer;
+    if (j && j.ormuz) IND.oz = j.ormuz;
     if (j && j.ufHist && j.ufHist.t && j.ufHist.t.length > 30) { var nueva = !IND.ufH; IND.ufH = j.ufHist; if (nueva && S.miUF) { var y0 = window.scrollY; render(); window.scrollTo(0, y0); } }
     else if (S.miUF) indUfHist();
     if (j && j.mercado) for (var k in j.mercado) if (!IND.me[k] || !IND.me[k].vivo) IND.me[k] = j.mercado[k];
@@ -4452,7 +4469,7 @@ function indCargar() {
 function indTick(todo) {
   if (IND.enCurso) return;
   IND.enCurso = true;
-  var lista = IND_MER.filter(function (m) { return todo || !m.mas; }), prev = {};
+  var lista = IND_MER.filter(function (m) { return m.y && (todo || !m.mas); }), prev = {};
   for (var k in IND.me) prev[k] = IND.me[k].valor;
   Promise.all(lista.map(function (m) { return yahooSimbolo(m.y).then(function (x) { return [m, x]; }, function () { return [m, null]; }); })).then(function (rs) {
     var ok = 0;
@@ -4504,16 +4521,25 @@ function htmlIndIn(abierto) {
   h += tile('UF', O.uf ? O.uf.valor : 0, 2, O.uf ? O.uf.ant : 0, O.uf ? 'Hoy ' + indFechaC(O.uf.fecha) + ' · vs ayer' : 'sin datos', null, 'uf');
   h += tile('UTM', O.utm ? O.utm.valor : 0, 0, O.utm ? O.utm.ant : 0, O.utm ? MESES_C[+O.utm.fecha.slice(5, 7) - 1] + ' · vs mes anterior' : 'sin datos', null, 'utm');
   h += '</div>';
-  var filas = '';
+  var grp = { eco: '', mp: '', bolsa: '', mon: '' }, MC = IND.macro || {};
+  IND_ECO.forEach(function (k) {
+    var e = IND_X[k], x = indMacro(k); if (!x) return;
+    var an = k === 'ipc' && x.anual && x.anual.valor != null ? ' · ' + fmtDec(x.anual.valor, 1) + '% en 12 meses' : '';
+    grp.eco += '<div class="ind-r" data-ix="' + k + '" role="button" tabindex="0"><span>' + e.n + '<small>' + (k === 'tpm' ? 'vigente' : indEtq(x.fecha, 1).split(' ')[0] + an) + '</small></span><b class="num">' + fmtDec(x.valor, e.d) + '%<small>' + indPts(x.valor, x.ant) + '</small></b></div>';
+  });
   IND_MER.forEach(function (m) {
     if (!m.mas) return;
     var x = M[m.id];
     if (m.id === 'cobre' && !(x && x.valor > 0) && O.libra_cobre) x = { valor: O.libra_cobre.valor, ant: O.libra_cobre.ant };
+    if (m.id === 'ipsa' && !(x && x.valor > 0) && IND.hm && IND.hm.ipsa && IND.hm.ipsa.c.length > 1) { var Hi = IND.hm.ipsa.c; x = { valor: Hi[Hi.length - 1], ant: Hi[Hi.length - 2] }; }
     if (!x || !(x.valor > 0)) return;
-    var d = m.id === 'bitcoin' ? 0 : 2;
-    filas += '<div class="ind-r"><span>' + m.n + (m.u ? '<small>' + m.u + '</small>' : '') + '</span><b class="num">' + (m.usd ? 'US$' : '$') + indNum(x.valor, d) + '<small>' + indVar(x.valor, x.ant) + '</small></b></div>';
+    var d = m.id === 'bitcoin' ? 0 : 2, tap = IND_X[m.id] ? ' data-ix="' + m.id + '" role="button" tabindex="0"' : '';
+    grp[m.g || 'mon'] += '<div class="ind-r"' + tap + '><span>' + m.n + (m.u ? '<small>' + m.u + '</small>' : '') + '</span><b class="num">' + (m.pts ? '' : m.usd ? 'US$' : '$') + indNum(x.valor, d) + '<small>' + indVar(x.valor, x.ant) + '</small></b></div>';
+    if (m.id === 'diesel' && IND.oz && IND.oz.length) grp.mp += '<div class="ind-r" data-ix="ormuz" role="button" tabindex="0"><span>Estrecho de Ormuz<small>riesgo petróleo</small></span><b class="num ind-oz">' + IND.oz.length + ' noticias<small class="mut">' + indFechaC(IND.oz[0].fecha) + '</small></b></div>';
   });
-  if (filas) h += '<details class="ind-mas"' + (abierto ? ' open' : '') + '><summary>Más monedas<i class="ind-ch">▾</i></summary>' + filas + '</details>';
+  var filas = (grp.eco ? '<div class="ind-gt">Economía Chile</div>' + grp.eco : '') + (grp.mp ? '<div class="ind-gt">Materias primas</div>' + grp.mp : '') +
+    (grp.bolsa ? '<div class="ind-gt">Bolsa</div>' + grp.bolsa : '') + (grp.mon ? '<div class="ind-gt">Monedas</div>' + grp.mon : '');
+  if (filas) h += '<details class="ind-mas"' + (abierto ? ' open' : '') + '><summary>Más indicadores<i class="ind-ch">▾</i></summary>' + filas + '</details>';
   var cuando = IND.ts ? horaStgo(IND.ts) : '', con = [];
   ['dolar', 'euro', 'uf', 'utm'].forEach(function (c) {
     var o = O[c]; if (!o || !o.contraste) return;
@@ -4557,7 +4583,7 @@ function svgIndHist(S0, cfg) {
   var d = '', xs = [], ys = [], tx = [], fl = [];
   for (i = 0; i < n; i++) {
     d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(S0.c[i]).toFixed(1);
-    xs.push(X(i)); ys.push(Y(S0.c[i])); tx.push('$' + indNum(S0.c[i], cfg.d)); fl.push(cfg.mes ? indEtq(S0.t[i], 1) : fFecha(S0.t[i]));
+    xs.push(X(i)); ys.push(Y(S0.c[i])); tx.push(cfg.fx ? cfg.fx(S0.c[i]) : '$' + indNum(S0.c[i], cfg.d)); fl.push(cfg.mes ? indEtq(S0.t[i], 1) : fFecha(S0.t[i]));
   }
   var col = '#5f97e0', area = d + 'L' + X(n - 1).toFixed(1) + ' ' + (Hh - pb) + 'L' + X(0).toFixed(1) + ' ' + (Hh - pb) + 'Z';
   var id = scReg(W, Hh, xs, S0.t, [{ nom: cfg.n, col: col, ys: ys, tx: tx }]);
@@ -4614,6 +4640,141 @@ document.addEventListener('click', function (e) {
 document.addEventListener('keydown', function (e) {
   var t = e.target.closest && e.target.closest('[data-ih]');
   if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirIndHist(t.getAttribute('data-ih')); }
+});
+/* ---------- Más indicadores: economía chilena, materias primas e IPSA (al tocar, histórico + por qué importa) ---------- */
+var IND_ECO = ['ipc', 'imacec', 'desempleo', 'tpm'];
+function indPct(d) { return function (v) { return fmtDec(v, d) + '%'; }; }
+function indUsd(v) { return 'US$' + indNum(v, 2); }
+var IND_X = {
+  ipc: { n: 'Inflación (IPC)', d: 1, fx: indPct(1), src: 'INE', fq: 'Mensual. El INE lo publica cerca del día 8 del mes siguiente; no existe un dato oficial en tiempo real.',
+    por: 'Mide cuánto subieron los precios: en el mes y en 12 meses (esta última es la que el Banco Central compara con su meta de 3%). Si la inflación sube, el Banco Central tiende a mantener o subir la tasa, lo que encarece el crédito y suele pesar sobre la bolsa. <b>Banco de Chile</b> gana algo más con inflación alta, porque buena parte de sus préstamos están en UF.' },
+  imacec: { n: 'IMACEC', d: 1, fx: indPct(1), src: 'Banco Central', fq: 'Mensual. El Banco Central lo publica cerca del día 1 del segundo mes siguiente. Es la variación contra el mismo mes del año anterior.',
+    por: 'Es el "PIB del mes": si la economía crece. Más actividad significa más créditos para <b>Banco de Chile</b>, más consumo para <b>Andina</b>, más demanda de energía para <b>Colbún</b> y más viajes para <b>LATAM</b>.' },
+  desempleo: { n: 'Desempleo', d: 1, fx: indPct(1), src: 'INE', fq: 'Mensual, promedio de 3 meses (trimestre móvil). El INE lo publica a fin del mes siguiente.',
+    por: 'Más desempleo significa menos consumo (<b>Andina</b>, <b>LATAM</b>) y más deudas impagas para los bancos (<b>Banco de Chile</b> debe guardar más plata para pérdidas).' },
+  tpm: { n: 'Tasa del Banco Central (TPM)', d: 2, fx: indPct(2), src: 'Banco Central', fq: 'Cambia solo en las reuniones del Banco Central (8 al año). Se muestra el valor vigente.',
+    por: 'Es la tasa base de la economía. Si baja, el crédito se abarata y las acciones suelen subir (sus flujos futuros valen más). Si sube, pasa lo contrario. Para <b>Banco de Chile</b> también mueve cuánto gana por prestar.' },
+  cobre: { n: 'Cobre', fx: indUsd, u: 'US$/lb', src: 'Yahoo (COMEX)',
+    por: 'Es la principal exportación de Chile. Cobre alto trae más dólares al país: el dólar tiende a bajar y la economía crece, lo que ayuda a toda tu cartera. Ninguna de tus empresas es minera, el efecto es indirecto.' },
+  brent: { n: 'Petróleo Brent', fx: indUsd, u: 'US$/barril', src: 'Yahoo (futuro ICE)',
+    por: 'Referencia mundial del petróleo. Define el precio del combustible de avión, uno de los mayores costos de <b>LATAM</b>. También encarece la generación térmica (diésel y gas) que usa <b>Colbún</b>.' },
+  wti: { n: 'Petróleo WTI', fx: indUsd, u: 'US$/barril', src: 'Yahoo (futuro NYMEX)',
+    por: 'Petróleo de referencia en EE.UU. Se mueve casi igual que el Brent; la diferencia entre ambos muestra tensiones de oferta (por ejemplo, en Medio Oriente).' },
+  diesel: { n: 'Diésel', fx: indUsd, u: 'US$/galón', src: 'Yahoo (futuro NY Harbor)',
+    por: 'El combustible de avión (jet fuel) es casi el mismo producto que el diésel y sus precios se mueven juntos. Es uno de los mayores costos de <b>LATAM</b>: si sube y no lo traspasa a pasajes, gana menos.' },
+  ipsa: { n: 'S&amp;P IPSA', fx: function (v) { return indNum(v, 2); }, u: 'puntos', src: 'Bolsa de Santiago',
+    por: 'Las 30 acciones más grandes de la Bolsa de Santiago. Es tu punto de comparación: si tu cartera sube menos que el IPSA, te habría ido mejor en un fondo índice.' }
+};
+function indPts(v, ant) {
+  if (v == null || ant == null) return '<span class="mut">—</span>';
+  var p = v - ant, c = p > 0.0005 ? 'up' : p < -0.0005 ? 'dn' : 'mut';
+  return '<span class="' + c + '">' + (c === 'up' ? '▲ +' : c === 'dn' ? '▼ −' : '= ') + fmtDec(Math.abs(p), 2) + ' pts</span>';
+}
+function indMacro(k) {
+  var MC = IND.macro || {}, x;
+  x = MC[k === 'desempleo' ? 'tasa_desempleo' : k];
+  if (!x || !x.t || x.t.length < 2) return null;
+  if (k === 'tpm') { /* valor vigente y el anterior distinto */
+    var i = x.c.length - 1; while (i > 0 && x.c[i - 1] === x.valor) i--;
+    return { valor: x.valor, ant: i > 0 ? x.c[i - 1] : x.valor, fecha: x.fecha, desde: x.t[i], t: x.t, c: x.c, contraste: x.contraste };
+  }
+  return x;
+}
+function indSerieX(k) {
+  var t = [], c = [], i, hoy = indHoy();
+  if (IND_X[k] && IND_X[k].u) { /* mercado: diario ~6 meses */
+    var H = IND.hm && IND.hm[k]; if (!H || !H.t) return null;
+    t = H.t.slice(); c = H.c.slice();
+    var m = IND.me[k]; if (m && m.valor > 0 && t.length && hoy > t[t.length - 1]) { t.push(hoy); c.push(m.valor); }
+    return t.length >= 3 ? { t: t, c: c, mes: 0 } : null;
+  }
+  var x = indMacro(k); if (!x) return null;
+  if (k === 'tpm') { /* valor vigente a fin de cada mes, 24 meses */
+    var f = sumarMeses(hoy.slice(0, 8) + '01', -23), j = 0, v = null;
+    while (f < hoy.slice(0, 8) + '01') {
+      while (j < x.t.length && x.t[j] <= f) { v = x.c[j]; j++; }
+      if (v != null) { t.push(f); c.push(v); }
+      f = sumarMeses(f, 1);
+    }
+    t.push(hoy); c.push(x.valor);
+    return t.length >= 3 ? { t: t, c: c, mes: 1 } : null;
+  }
+  t = x.t.slice(-25); c = x.c.slice(-25);
+  return t.length >= 3 ? { t: t, c: c, mes: 1 } : null;
+}
+function indAnualTxt(x) {
+  var A = x && x.anual; if (!A) return '';
+  if (A.valor == null) return '<p>Inflación 12 meses: el INE aún no la informa en prensa para este mes; componiendo los 12 IPC mensuales da ≈' + fmtDec(A.compuesto, 1) + '%.</p>';
+  return '<p><b>Inflación 12 meses ' + fmtDec(A.valor, 1) + '%</b>: cifra del INE (calculada con el índice de precios), tomada de ' + A.nTitulares + ' titular' + (A.nTitulares > 1 ? 'es' : '') + ' de prensa' + (A.url ? ' (<a href="' + esc(A.url) + '" target="_blank" rel="noopener">' + esc(A.medio || 'ver') + '</a>)' : '') + '. Contraste: componer los 12 IPC mensuales da ' + fmtDec(A.compuesto, 1) + '%; la diferencia viene de que cada IPC mensual se publica redondeado.</p>';
+}
+function indContrasteX(k) {
+  var e = IND_X[k];
+  if (e.u) {
+    var H = IND.hm && IND.hm[k], x = H && H.contraste; if (!x || !x.n) return '';
+    var exp = k === 'cobre' ? ' Yahoo muestra el cobre de Nueva York (COMEX) y el Banco Central el de Londres, por eso difieren un poco.' :
+      k === 'ipsa' ? '' : ' Yahoo muestra el contrato futuro y la EIA el precio contado, por eso difieren un poco.';
+    var ok = k === 'ipsa' ? x.maxDifPct < 0.1 : x.medDifPct < 5;
+    return (ok ? '' : '⚠ ') + 'Contrastado con ' + x.fuente + ': ' + x.n + ' días, diferencia típica ' + fmtDec(x.medDifPct, 2) + '%.' + exp;
+  }
+  var y = indMacro(k), z = y && y.contraste;
+  if (!z || !z.n) return '';
+  var cu = y.contrasteUF && y.contrasteUF.n ? ' Además, cada IPC se revisó contra la variación de la UF oficial: ' + (y.contrasteUF.maxDifPts < 0.05 ? 'coinciden.' : '⚠ diferencia máxima ' + fmtDec(y.contrasteUF.maxDifPts, 1) + ' pts.') : '';
+  return (z.maxDifPts < 0.01 ? 'Contrastado con findic.cl: ' + z.n + ' valores, todos coinciden.' : '⚠ Contrastado con findic.cl: diferencia máxima de ' + fmtDec(z.maxDifPts, 2) + ' pts en ' + z.n + ' valores.') + (k === 'imacec' && z.maxDifPts >= 0.01 ? ' El Banco Central revisa el IMACEC de meses anteriores; la diferencia viene de esas revisiones.' : '') + cu;
+}
+function indOrmuzHtml(max) {
+  var L = (IND.oz || []).slice(0, max || 6); if (!L.length) return '';
+  return '<div class="ix-sub">Estrecho de Ormuz' + (max ? ' · últimas noticias' : '') + '</div><div class="ix-oz">' + L.map(function (n) {
+    return '<a class="ix-n" href="' + esc(n.url) + '" target="_blank" rel="noopener"><span>' + esc(n.titulo.replace(/\s+-\s+[^-]+$/, '')) + '</span><small>' + esc(n.fuente) + ' · ' + indFechaC(n.fecha) + '</small></a>';
+  }).join('') + '</div>';
+}
+function abrirIndX(k) {
+  var e = IND_X[k], d = document.createElement('div'), cuerpo = '', titulo, sub;
+  cerrarEsfSel(true);
+  if (k === 'ormuz') {
+    var b = IND.me.brent;
+    titulo = 'Estrecho de Ormuz'; sub = 'Últimos 10 días';
+    cuerpo = (b && b.valor > 0 ? '<div class="ih-v num">US$' + indNum(b.valor, 2) + '</div><div class="ih-d num">Petróleo Brent hoy · ' + indVar(b.valor, b.ant) + '</div>' : '') +
+      '<div class="ix-por"><b>Por qué importa</b><p>Por este paso entre Irán y Omán pasa cerca de una quinta parte del petróleo del mundo. Una amenaza de cierre o un ataque sube el petróleo en horas, y con él el combustible de avión: es el riesgo más directo para <b>LATAM</b>. También encarece la energía térmica (<b>Colbún</b>).</p></div>' +
+      indOrmuzHtml() +
+      '<div class="ih-nt ab"><p>Titulares de prensa en español (Google News) que mencionan Ormuz y el petróleo. Se revisan junto con los indicadores.</p></div>';
+  } else {
+    var S0 = indSerieX(k); if (!e || !S0) return;
+    var n = S0.c.length, ult = S0.c[n - 1], ini = S0.c[0], i, mn = Math.min.apply(null, S0.c), mx = Math.max.apply(null, S0.c);
+    var dias = (Date.parse(S0.t[n - 1]) - Date.parse(S0.t[0])) / 864e5, mm = Math.max(1, Math.round(dias / 30.4)), per = mm === 1 ? '1 mes' : mm + ' meses';
+    var cfg = { n: e.n, d: e.d || 2, mes: S0.mes, fx: e.fx }, x = e.u ? null : indMacro(k), filas = '';
+    for (i = n - 1; i >= 0; i--) filas += '<div class="ih-r"><span>' + (S0.mes ? indEtq(S0.t[i], 1) : fFecha(S0.t[i])) + '</span><b class="num">' + e.fx(S0.c[i]) + '<small>' + (i ? (e.u ? indVar(S0.c[i], S0.c[i - 1]) : indPts(S0.c[i], S0.c[i - 1])) : '') + '</small></b></div>';
+    var con = indContrasteX(k), jet = '';
+    if (k === 'diesel' && IND.hm && IND.hm.jet && IND.hm.jet.c.length) { var J = IND.hm.jet, jn = J.c.length; jet = '<p><b>Combustible de avión oficial</b> (EIA, Golfo de EE.UU.): US$' + indNum(J.c[jn - 1], 2) + '/galón al ' + fFecha(J.t[jn - 1]) + '. La EIA lo publica con unos días de retraso.</p>'; }
+    titulo = e.n; sub = (e.u ? 'Últimos ' + per : 'Últimos ' + per);
+    cuerpo = '<div class="ih-v num">' + e.fx(e.u && IND.me[k] && IND.me[k].valor > 0 ? IND.me[k].valor : ult) + (e.u ? ' <small class="ix-u">' + e.u + '</small>' : '') + '</div>' +
+      '<div class="ih-d num">' + (k === 'ipc' ? '' : (e.u ? indVar(ult, ini) : indPts(ult, ini)) + ' en ' + per) + (k === 'ipc' && x.anual && x.anual.valor != null ? '<b class="ix-an">' + fmtDec(x.anual.valor, 1) + '% en 12 meses</b>' : '') + (x ? (k === 'ipc' ? ' · ' : ' · ') + 'dato de ' + (k === 'tpm' ? 'hoy, vigente desde el ' + fFecha(x.desde) : indEtq(x.fecha, 1)) : '') + '</div>' +
+      svgIndHist(S0, cfg) +
+      '<div class="ih-mm num"><span>Mín <b>' + e.fx(mn) + '</b></span><span>Máx <b>' + e.fx(mx) + '</b></span></div>' +
+      '<div class="ix-por"><b>Por qué importa para tu cartera</b><p>' + e.por + '</p></div>' +
+      (k === 'brent' || k === 'diesel' ? indOrmuzHtml(2) : '') +
+      '<div class="ih-l">' + filas + '</div>' +
+      '<div class="ih-ft"><button type="button" class="nota-i ih-ni">' + e.src + (con && con.charAt(0) !== '⚠' ? ' · verificado' : '') + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>' +
+      '<div class="ih-nt">' + (e.fq ? '<p>' + e.fq + '</p>' : '<p>Precio de mercado de Yahoo Finance, se actualiza cada pocos minutos con la app abierta. Histórico: cierres diarios.</p>') +
+      (x ? '<p>Fuente: ' + (IND.macro[k === 'desempleo' ? 'tasa_desempleo' : k] || {}).fuente + '.</p>' : '') + (k === 'ipc' ? indAnualTxt(x) : '') + (con ? '<p>' + con + '</p>' : '') + jet +
+'</div>';
+  }
+  d.id = 'esfSel'; d.className = 'esfsel';
+  d.innerHTML = '<div class="esfsel-fondo"></div><div class="esfsel-hoja" role="dialog" aria-label="' + titulo + '"><div class="esfsel-asa"></div>' +
+    '<div class="esfsel-t"><b>' + titulo + '</b><span>' + sub + '</span></div>' + cuerpo +
+    '<button type="button" class="esfsel-todas on">Listo</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.esfsel-fondo').addEventListener('click', function () { cerrarEsfSel(); });
+  d.querySelector('.esfsel-todas').addEventListener('click', function () { cerrarEsfSel(); });
+  var ni = d.querySelector('.ih-ni'); if (ni) ni.addEventListener('click', function () { d.querySelector('.ih-nt').classList.toggle('ab'); });
+  requestAnimationFrame(function () { d.classList.add('ab'); });
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-ix]');
+  if (t) abrirIndX(t.getAttribute('data-ix'));
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target.closest && e.target.closest('[data-ix]');
+  if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirIndX(t.getAttribute('data-ix')); }
 });
 function htmlInd() { return '<div class="w ind" id="ind">' + htmlIndIn(false) + '</div>'; }
 
