@@ -1,0 +1,158 @@
+{
+ "actualizado": "2026-11-30 00:00",
+ "fuente": "Bolsa de Santiago (registro oficial de dividendos); carga inicial verificada con hechos esenciales CMF y cartolas",
+ "tickers": {
+  "ANDINA-B": [
+   {
+    "pago": "2026-12-17",
+    "limite": "2026-12-11",
+    "monto": 56.1,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-10-29",
+    "limite": "2026-10-23",
+    "monto": 40.15,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-08-27",
+    "limite": "2026-08-21",
+    "monto": 56.1,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-05-14",
+    "limite": "2026-05-08",
+    "monto": 83.49,
+    "moneda": "CLP",
+    "clase": "adicional"
+   },
+   {
+    "pago": "2026-05-14",
+    "limite": "2026-05-08",
+    "monto": 28.71,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-12-18",
+    "limite": "2025-12-12",
+    "monto": 22.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-10-23",
+    "limite": "2025-10-17",
+    "monto": 38.5,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "ANDINA-A": [
+   {
+    "pago": "2026-12-17",
+    "limite": "2026-12-11",
+    "monto": 51.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-10-29",
+    "limite": "2026-10-23",
+    "monto": 36.5,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "COLBUN": [
+   {
+    "pago": "2026-12-11",
+    "limite": "2026-12-04",
+    "monto": 0.00781,
+    "moneda": "USD",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-05-15",
+    "limite": "2026-05-09",
+    "monto": 0.8,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-12-12",
+    "limite": "2025-12-05",
+    "monto": 4.13,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "CHILE": [
+   {
+    "pago": "2026-03-26",
+    "limite": "2026-03-20",
+    "monto": 9.9975,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   }
+  ],
+  "LTM": [
+   {
+    "pago": "2026-05-14",
+    "limite": "2026-05-08",
+    "monto": 0.0587,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-12-23",
+    "limite": "2025-12-17",
+    "monto": 0.64,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-04-22",
+    "limite": "2025-04-14",
+    "monto": 0.47,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   }
+  ],
+  "SCHWAGER": [
+   {
+    "pago": "2026-11-20",
+    "limite": "2026-11-14",
+    "monto": 0.03,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2026-05-29",
+    "limite": "2026-05-23",
+    "monto": 0.07,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   },
+   {
+    "pago": "2025-12-17",
+    "limite": "2025-12-11",
+    "monto": 0.02,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
+   {
+    "pago": "2025-05-15",
+    "limite": "2025-05-09",
+    "monto": 0.03,
+    "moneda": "CLP",
+    "clase": "definitivo"
+   }
+  ]
+ }
+}
