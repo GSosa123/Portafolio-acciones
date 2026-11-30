@@ -4128,8 +4128,21 @@ function itemNoticia(it) {
       esc(String(dv.por_accion).replace('.', ',')) + ' por acción · fecha límite ' + fFecha(dv.registro) + ' · pago ' + fFecha(dv.pago) + '</div>' : '') +
     '<div class="nt-m">' + fFecha(it.fecha) + ' · ' + esc(it.fuente === 'CMF' ? 'Hecho esencial CMF' : it.fuente) + '</div></div></a>';
 }
+/* Hechos esenciales: resumen de una línea (leído del documento cuando el título es genérico), ⚠ si es de los que mueven la acción. */
+var HE_ALERTA = /dividend|utilidades|renuncia|gerente general|nombra|multa|sanci[oó]n|\bopa\b|oferta p[uú]blica|resultado|estados financieros|fusi[oó]n|adquisici|venta de|aumento de capital|junta|quiebra|reorganizaci|clasificaci/i;
+function esHecho(it) { return it.tipo === 'Hecho esencial' || it.fuente === 'CMF' || it.fuente === 'Bolsa'; }
+function itemHecho(it) {
+  var dv = it.dividendo, txt = it.resumen || it.titulo, alerta = HE_ALERTA.test(txt + ' ' + it.titulo);
+  return '<a class="nt' + (alerta ? ' cmf' : '') + '" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+    '<div style="flex:1;min-width:0"><div class="nt-m" style="margin:0 0 3px;display:flex;align-items:center;gap:6px">' +
+    (alerta ? '<b style="color:var(--gold)">⚠</b>' : '') + '<span class="tkn">' + dotTk(it.ticker) + esc(it.ticker) + '</span><span>· ' + fFecha(it.fecha) + '</span></div>' +
+    '<div class="nt-t">' + esc(txt) + '</div>' +
+    (dv ? '<div class="nt-m" style="color:var(--acc);font-weight:700">Dividendo ' + esc(dv.clase || '') + ' ' + (dv.moneda === 'USD' ? 'US$ ' : '$') +
+      esc(String(dv.por_accion).replace('.', ',')) + ' por acción · fecha límite ' + fFecha(dv.registro) + ' · pago ' + fFecha(dv.pago) + '</div>' : '') +
+    '<div class="nt-m">' + (it.fuente === 'Bolsa' ? 'Bolsa de Santiago' : 'CMF') + ' ↗</div></div></a>';
+}
 var NOTF = 'todo';
-var NOTF_OPC = [['todo', 'Todo'], ['cmf', 'Hechos CMF'], ['prensa', 'Prensa'], ['merc', 'Mercurio'], ['reco', 'Recomendaciones']];
+var NOTF_OPC = [['todo', 'Todo'], ['cmf', 'Hechos esenciales'], ['prensa', 'Prensa'], ['merc', 'Mercurio'], ['reco', 'Recomendaciones']];
 document.addEventListener('toggle', function (ev) { if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-crpar')) S.crParAb = ev.target.open; }, true);
 document.addEventListener('change', function (ev) {
   if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-dashver')) { var yd = window.scrollY; S.dashVer = ev.target.value; render(); window.scrollTo(0, yd); return; }
@@ -4242,7 +4255,7 @@ function renderNoticias() {
   for (i = 0; i < NOT.items.length; i++) {
     var it = NOT.items[i];
     if (!mias[it.ticker]) continue;
-    (it.fuente === 'CMF' ? cmf : it.importante ? imp : otras).push(it);
+    (esHecho(it) ? cmf : it.importante ? imp : otras).push(it);
   }
   h += '<div style="display:flex;align-items:center;gap:10px;margin:0 0 8px"><span class="lbl" style="margin:0">Ver</span>' +
     '<select id="notfSel" style="flex:1;min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--tx);font-size:14px;font-weight:700;text-transform:none;letter-spacing:0">' +
@@ -4250,8 +4263,12 @@ function renderNoticias() {
   var notAct = NOT.estado || haceCuanto(NOT.actualizado);
   if (notAct) h += '<p class="mini" style="margin:0 0 4px;text-align:right;opacity:.7;text-transform:none;letter-spacing:0">' + esc(notAct) + '</p>';
   if (NOTF === 'todo' || NOTF === 'cmf') {
-    h += '<div class="lbl" style="margin-top:6px">Hechos esenciales (CMF)</div>';
-    h += cmf.length ? cmf.slice(0, 25).map(itemNoticia).join('') : '<p class="i">Sin hechos esenciales recientes.</p>';
+    cmf.sort(function (a, b) { return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0; });
+    var dHe = new Date(); dHe.setDate(dHe.getDate() - 45);
+    var cHe = dHe.toISOString().slice(0, 10), heNuevos = cmf.filter(function (x) { return x.fecha >= cHe; }), heViejos = cmf.filter(function (x) { return x.fecha < cHe; });
+    h += '<div class="lbl" style="margin-top:6px">Hechos esenciales</div>';
+    h += heNuevos.length ? heNuevos.map(itemHecho).join('') : '<p class="i">Sin hechos esenciales en los últimos 45 días.</p>';
+    if (heViejos.length) h += '<details class="tech"' + (NOTF === 'cmf' ? ' open' : '') + '><summary>Anteriores (' + heViejos.length + ') ▾</summary><div style="display:flex;flex-direction:column;gap:8px">' + heViejos.slice(0, 40).map(itemHecho).join('') + '</div></details>';
   }
   if (NOTF === 'todo' || NOTF === 'prensa') {
     h += '<div class="lbl" style="margin-top:6px">Prensa relevante</div>';
@@ -5609,7 +5626,7 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
       var its = (typeof NOT !== 'undefined' && NOT.items) || [], nn = 0;
       for (i = 0; i < its.length && nn < 6; i++) {
         var it = its[i], sn = puntaje(q, [it.titulo, it.ticker]);
-        if (sn && it.url) { nn++; out.push({ g: 'Noticias', s: sn - 30, tipo: 'url', url: it.url, t: it.titulo, d: (it.ticker ? it.ticker + ' · ' : '') + (it.fuente === 'CMF' ? 'Hecho esencial CMF' : (it.fuente || '')) + (it.fecha ? ' · ' + fFecha(it.fecha) : '') }); }
+        if (sn && it.url) { nn++; out.push({ g: 'Noticias', s: sn - 30, tipo: 'url', url: it.url, t: it.resumen || it.titulo, d: (it.ticker ? it.ticker + ' · ' : '') + (esHecho(it) ? 'Hecho esencial' : (it.fuente || '')) + (it.fecha ? ' · ' + fFecha(it.fecha) : '') }); }
       }
     } else {
       out.push({ g: 'Ir a', s: 1, tipo: 'sec', tab: 'noticias', t: 'Noticias', d: 'Hechos esenciales y prensa' });

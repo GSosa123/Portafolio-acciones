@@ -24,12 +24,12 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 
 # RUT (sin DV) y cómo buscarla en prensa. Agrega aquí nuevas acciones de la cartera.
 EMPRESAS = {
-    "CHILE":    {"rut": "97004000", "nombre": "Banco de Chile", "q": '"Banco de Chile"'},
-    "ANDINA-B": {"rut": "91144000", "nombre": "Embotelladora Andina", "q": '"Embotelladora Andina" OR "Coca-Cola Andina"'},
-    "COLBUN":   {"rut": "96505760", "nombre": "Colbún", "q": 'Colbún'},
-    "LTM":      {"rut": "89862200", "nombre": "LATAM Airlines", "q": '"LATAM Airlines"'},
-    "SCHWAGER": {"rut": "96766600", "nombre": "Schwager", "q": 'Schwager'},
-    "AGUAS-A":  {"rut": "61808000", "nombre": "Aguas Andinas", "q": '"Aguas Andinas"'},
+    "CHILE":    {"rut": "97004000", "nemo": "CHILE", "nombre": "Banco de Chile", "q": '"Banco de Chile"'},
+    "ANDINA-B": {"rut": "91144000", "nemo": "ANDINA", "nombre": "Embotelladora Andina", "q": '"Embotelladora Andina" OR "Coca-Cola Andina"'},
+    "COLBUN":   {"rut": "96505760", "nemo": "COLBUN", "nombre": "Colbún", "q": 'Colbún'},
+    "LTM":      {"rut": "89862200", "nemo": "LTM", "nombre": "LATAM Airlines", "q": '"LATAM Airlines"'},
+    "SCHWAGER": {"rut": "96766600", "nemo": "SCHWAGER", "nombre": "Schwager", "q": 'Schwager'},
+    "AGUAS-A":  {"rut": "61808000", "nemo": "AGUAS-A", "nombre": "Aguas Andinas", "q": '"Aguas Andinas"'},
 }
 
 # Palabras que hacen "importante" una noticia de prensa (los hechos esenciales siempre lo son).
@@ -222,6 +222,59 @@ def leer_dividendo(texto, serie=""):
     return d if d.get("por_accion") else {}
 
 
+# ---------------------------------------------------------------- CMF: listado general (bancos)
+# Los BANCOS (Banco de Chile) no aparecen en la consulta por emisor de la CMF (tampoco su ficha de banco
+# tiene hechos esenciales). Sí aparecen en el listado general de la CMF con TODOS los hechos de los
+# últimos 7 días: se revisa ese listado y se toma lo de nuestras empresas. (La API de la Bolsa de
+# Santiago bloquea a los servidores automáticos con un captcha, así que no se usa.)
+CMF_PORTADA = "https://www.cmfchile.cl/institucional/hechos/hechos_portada.php"
+ENTIDADES = {"CHILE": "BANCO DE CHILE"}  # nombre exacto en el listado general (los demás vienen por RUT)
+GENERICO = re.compile(r"^(otros|hecho esencial)$", re.I)
+
+
+def hechos_cmf_portada():
+    h = decodificar(get(CMF_PORTADA))
+    out = []
+    print("Listado general CMF:", len(re.findall(r"ver_sgd\.php", h)), "hechos de los últimos 7 días")
+    for fila in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S | re.I):
+        celdas = re.findall(r"<td[^>]*>(.*?)</td>", fila, re.S | re.I)
+        if len(celdas) < 4:
+            continue
+        m = re.search(r"(\d{2})/(\d{2})/(\d{4})", limpio(celdas[0]))
+        link = re.search(r'href="([^"]+)"', celdas[1])
+        ent = limpio(celdas[2]).upper()
+        tk = next((t for t, n in ENTIDADES.items() if ent == n), None)
+        if not (m and link and tk):
+            continue
+        materia = " · ".join(x for x in (limpio(x) for x in re.split(r"<br\s*/?>", celdas[3], flags=re.I)) if x)
+        href = H.unescape(link.group(1))
+        if href.startswith("/"):
+            href = "https://www.cmfchile.cl" + href
+        out.append({"ticker": tk, "fuente": "CMF", "tipo": "Hecho esencial",
+                    "fecha": f"{m.group(3)}-{m.group(2)}-{m.group(1)}", "titulo": materia or "Hecho esencial",
+                    "url": href, "importante": True})
+    return out
+
+
+def resumir(texto):
+    """Una línea con lo que dice realmente el hecho esencial (para títulos genéricos)."""
+    t = re.sub(r"\s+", " ", texto or "")
+    m = re.search(r"(?:lo siguiente|Hecho Esencial(?: respecto de esta institución)?(?: lo siguiente)?)\s*[:,]?\s*(?:que\s+)?(.+?)(?:Saluda|Sin otro particular|Atentamente|$)", t, re.I)
+    cuerpo = (m.group(1) if m else t).strip()
+    b = re.search(r"Bonos? Serie ([A-Z0-9]+).{0,120}?monto total de (UF|US\$|\$)\s*([\d.]+(?:,\d+)?).{0,120}?tasa promedio de colocaci[óo]n de ([\d,]+%)", cuerpo, re.I)
+    if b:
+        series = re.findall(r"Bonos? Serie ([A-Z0-9]+)", cuerpo, re.I)
+        montos = re.findall(r"monto total de (UF|US\$|\$)\s*([\d.]+(?:,\d+)?)", cuerpo, re.I)
+        if len(series) > 1 and len(montos) == len(series):
+            return "Colocó bonos: " + "; ".join(f"Serie {s} por {mo} {v}" for s, (mo, v) in zip(series, montos))
+        return f"Colocó bonos Serie {b.group(1)} por {b.group(2)} {b.group(3)} a una tasa de {b.group(4)}"
+    cuerpo = re.sub(r"^(?:con fecha (?:de )?hoy,?\s*)?(?:\d{1,2} de [a-záéíóú]+ de \d{4},?\s*)?", "", cuerpo, flags=re.I)
+    frase = re.split(r"(?<=[a-záéíóú0-9)])\.\s", cuerpo)[0].strip()
+    if len(frase) > 220:
+        frase = frase[:217].rsplit(" ", 1)[0] + "…"
+    return frase[:1].upper() + frase[1:] if frase else ""
+
+
 # ---------------------------------------------------------------- Prensa
 def noticias_google(tk, emp, dias=7):
     q = f"{emp['q']} when:{dias}d"
@@ -245,7 +298,7 @@ def noticias_google(tk, emp, dias=7):
 # ---------------------------------------------------------------- Aviso ntfy
 def avisar(item, topic):
     titulo = f"{item['ticker']}: {item['tipo']}"
-    cuerpo = item["titulo"]
+    cuerpo = item.get("resumen") or item["titulo"]
     dv = item.get("dividendo")
     if dv:
         mon = "US$" if dv.get("moneda") == "USD" else "$"
@@ -254,8 +307,8 @@ def avisar(item, topic):
     req = urllib.request.Request("https://ntfy.sh/" + topic, data=cuerpo.encode("utf-8"), headers={
         "Title": titulo.encode("utf-8").decode("latin-1", "replace"),
         "Click": item.get("url") or "https://gsosa123.github.io/Portafolio-acciones/",
-        "Tags": "moneybag" if dv else ("loudspeaker" if item["fuente"] == "CMF" else "newspaper"),
-        "Priority": "high" if (dv or item["fuente"] == "CMF") else "default"})
+        "Tags": "moneybag" if dv else ("loudspeaker" if item["tipo"] == "Hecho esencial" else "newspaper"),
+        "Priority": "high" if (dv or item["tipo"] == "Hecho esencial") else "default"})
     try:
         urllib.request.urlopen(req, timeout=20).read()
         print("  aviso enviado:", titulo)
@@ -282,12 +335,14 @@ def tickers_cartera():
 
 def util(it, emp):
     """Descarta avisos sin contenido (p. ej. la materia es solo el nombre de la empresa)."""
-    t = re.sub(r"[\W_]+", " ", it["titulo"].lower()).strip()
+    t = re.sub(r"[\W_]+", " ", (it.get("resumen") or it["titulo"]).lower()).strip()
     nom = re.sub(r"[\W_]+", " ", (emp.get("razon") or emp["nombre"]).lower()).strip()
     return len(t) > 8 and t not in (nom, nom.replace(" s a", "").strip(), "hecho esencial")
 
 
 def clave(it):
+    if it.get("fuente") == "Bolsa" and it.get("doc"):
+        return it["ticker"] + "|Bolsa|" + it["doc"]
     return it["ticker"] + "|" + it["fuente"] + "|" + re.sub(r"\W+", "", it["titulo"].lower())[:80]
 
 
@@ -313,12 +368,18 @@ def main():
                 it["url_cmf"] = it["url"]
                 it["url"] = CMF_URL.format(rut=EMPRESAS[it["ticker"]]["rut"])
 
+    try:
+        portada = hechos_cmf_portada()
+    except Exception as e:
+        portada = []
+        errores.append(f"listado general CMF: {e}")
+
     for tk, emp in EMPRESAS.items():
         if tk not in vigentes:
             continue
         for fn in (hechos_cmf, noticias_google):
             try:
-                lista = fn(tk, emp)
+                lista = fn(tk, emp) + ([i for i in portada if i["ticker"] == tk] if fn is hechos_cmf else [])
             except Exception as e:
                 errores.append(f"{tk} {fn.__name__}: {e}")
                 continue
@@ -330,8 +391,10 @@ def main():
                     pdf = bajar_pdf(it["url"])
                     if pdf:
                         archivar(it, pdf)
-                    else:
+                    elif tk not in ENTIDADES:
                         it["url"] = CMF_URL.format(rut=emp["rut"])  # respaldo: listado de hechos de la empresa
+                    if pdf and (GENERICO.match(it["titulo"]) or tk in ENTIDADES):
+                        it["resumen"] = resumir(texto_pdf(pdf))
                     if pdf and re.search(r"dividend", it["titulo"], re.I):
                         dv = leer_dividendo(texto_pdf(pdf), tk.split("-")[1] if "-" in tk else "")
                         if dv:
@@ -375,7 +438,8 @@ def main():
         for it in nuevos:
             emp = EMPRESAS.get(it["ticker"], {"nombre": ""})
             k = it["ticker"] + "|" + it["fecha"] + "|" + it["titulo"].lower()
-            if it.get("importante") and it["ticker"] in vigentes and util(it, emp) and k not in enviados:
+            reciente = it["fuente"] != "Bolsa" or it["fecha"] >= (datetime.now(CL) - timedelta(days=3)).strftime("%Y-%m-%d")
+            if it.get("importante") and reciente and it["ticker"] in vigentes and util(it, emp) and k not in enviados:
                 enviados.add(k)
                 avisar(it, topic)
     elif topic and primera:

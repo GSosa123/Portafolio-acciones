@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-11-30 06:50",
- "usdclp": 1029.6,
+ "actualizado": "2026-11-30 11:30",
+ "usdclp": 1033.68,
  "items": [
   {
    "ticker": "COLBUN",
@@ -21,6 +21,36 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQmtJZncxVXBxVVk4RVpWbzRBdElnOW0yVWoteVFydDlRVXZHMG5LaUJDMGdRdG1iYnhzNl8takZsSjNzOVNud3R3R0JTc2xoaWxYM2MzdVl6TmNReC1oMC1OUkd5X2JYQXVtR3pQcFNBY0NxLVJnRFRyS19VMlZiWW5xa3N1TDY3TUFRMGUxdzc2WjAzTXVMdnBqV0VGWEloZk51S0NweXYzSkowNk5icE5WZ9IBuwFBVV95cUxNREZoZmpPQkw5X09EOHA5aUNmT2J1cWxTazZJV0tTUGk5dHlWTTJTWnVhWkRCR2ppeGdEQ1VnQzEwXy02VlJyalFsU25vbERpaUxHQTIwTF9scUJ1MmdlOTFCUkxtSzZFWkpGV2NYZFYzMzZVcVlKYWFxTWlxbkVhZ2NVcUNPNzBzZHhrRV9uejBWXzV0Vk1wNUZUcURrZEwxSWc5U3piUVJ5VXZ0ZHpxOGpJbG1xZ2gzaVdN?oc=5",
    "importante": false,
    "id": "SCHWAGER|Diario Concepción|renatoramosalfinaldabagustoverjugaraesteequipodiarioconcepción"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "BNamericas",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Concesión da impulso a los planes de 2,6GW de la chilena Colbún en Perú - BNamericas",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMk5MbjRHQy1pc3dCNkhWcEcxRUdnQlg2aTlldHZsenhpblV1NHpJUzQ1aEFtMFk0eWtrVUE5QXZJQVZHWnRRYjFycTVpWTdfbHJLRFY0VDE3WlR3NzdaOHBxYTlBekpVcll2clB1NWVPZ0Rzd0dENEhmN1FHZTdfZXF3VW54TWNnZGFvYXBRYTRfaGdlMHFGVGZZanVnZERrQmhYdFRiYXlhMnpSaXc?oc=5",
+   "importante": false,
+   "id": "COLBUN|BNamericas|concesióndaimpulsoalosplanesde26gwdelachilenacolbúnenperúbnamericas"
+  },
+  {
+   "ticker": "SCHWAGER",
+   "fuente": "www.aqua.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Camanchaca y Lota Schwager cerraron ciclo de clínicas deportivas con escolares de Coronel - www.aqua.cl",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNREc4aDhSazZsZWVBMWxBUmpNTmFCbGVpQjVwazBHaGdCYXBRUHRqa3JRRGtpbmRCSU4zd0NfaS1zbVg3SUMtNUNuenNfNERTRG53YTMwU1F4T3Q5V1pnNGdTSm83VkFGd1FzdUNPcWgwSDNkSXViUW5yRnMyQ2lFUjFOX0lzRzdjQWpqcVdrSF96RTF3X3p0Tk1nQUR5Z2tmdWNBbXVyRTlLTGpFdW1N?oc=5",
+   "importante": false,
+   "id": "SCHWAGER|www.aqua.cl|camanchacaylotaschwagercerraronciclodeclínicasdeportivasconescolaresdecoronelwww"
+  },
+  {
+   "ticker": "SCHWAGER",
+   "fuente": "Sala de Prensa",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Lota Schwager cerró el año de su retorno al profesionalismo con goleada al descendido Real San Joaquín - Sala de Prensa",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWlVDaXVlQUpBcnFlX1NKN0Jpdkp5R1RvSGhBVG9hVFZGLXVYVV94MFhGUks3S1IydlRiRzE1OTltSTR1VXJreFk4d0RJS2QyeWpUckJ3WGhMdWdCOXpqUTNRVXJzRUkzMnN0MWRJTlZsUTl2bmgybGNJb0VzSk1kQjN0eFN3eWNmaEpBV3F4NUdFMllRNE9GRUdhZlBpNHVJQS1tMEl0d3hLbDlaczZTaEZKUUlRSmpUVjFwV1Z2WDBiYnNkYTNjNjBOWQ?oc=5",
+   "importante": false,
+   "id": "SCHWAGER|Sala de Prensa|lotaschwagercerróelañodesuretornoalprofesionalismocongoleadaaldescendidorealsanj"
   },
   {
    "ticker": "LTM",
@@ -261,6 +291,16 @@
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZmw2b3YtNWNmdmp0OFFRazI2azJWYkxmQnhmN1JKci11aE5PWGRnTDJscEdaRlB2SVJFcVBJN1JkeFdmNXZueldMWVBWQUxfY005bGU2S0ZzRkNmNUJ6aXV1cnp5NGM5TS1wcWJkVGF2Z3BlZ2xCR3J6VWdPTHZVdWhTT2ZZcW11N1UzcTBrVEYwX01ZTEs4N1BYcWFnSU9fVlRUMFhUOWVhWmJEM0ZKSklGWGo0c05hZXRCemsyS3RzRHA3MWlJ?oc=5",
    "importante": false,
    "id": "LTM|G5noticias|másde80destinosenpromociónydescuentosdehastael63enpasajesesteblackfridaylatamg5n"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "El Repuertero",
+   "tipo": "Noticia",
+   "fecha": "2026-11-27",
+   "titulo": "¿Quieres viajar barato? LATAM lanza descuentos de hasta 63% en vuelos nacionales e internacionales - El Repuertero",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxONUpvcVRvZ2dmdG1Fa2U0a193aEFTOUV0RjJ3ZU1TMmFXRmtrV3AxVTNHeDZoX0tXakxEbGJBanlfLUY5NmNSRVJ3dXFLMGktV3ZuSjlmTlZPT3g0SGdtRUdxd1FzZmV2WllOamxWaHRIa29kU3M5MGhKTjVsTTBITTFJZU54RFNDN2RJLURUaEx1QlJPMWxZNzVjQml6RTd5MHFnTURtRXlXTUlFa094U2VZYmNUSjR1SUdpWVpldWxwUERXX1Vr?oc=5",
+   "importante": false,
+   "id": "LTM|El Repuertero|quieresviajarbaratolatamlanzadescuentosdehasta63envuelosnacionaleseinternacional"
   },
   {
    "ticker": "ANDINA-B",
@@ -941,6 +981,109 @@
    "id": "LTM|CMF|suscripciónorenegociacióndecréditos",
    "url_cmf": "https://www.cmfchile.cl/sitio/aplic/serdoc/ver_sgd.php?s567=c96cb869140fbbca5d25c6b0c6730116VFdwQmVVNXFSWGhOUkdONVQxUlpORTFSUFQwPQ==&secuencia=-1&t=1795835011",
    "archivo": "LTM_2026-11-18_4398abc9.pdf"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Bolsa",
+   "tipo": "Hecho esencial",
+   "fecha": "2026-11-02",
+   "titulo": "Hecho esencial",
+   "generico": true,
+   "url": "https://cibe.bolsadesantiago.com/Documentos/Noticias/Hechos%20Esenciales/hes_2026110701844.pdf",
+   "doc": "hes_2026110701844.pdf",
+   "importante": true,
+   "resumen": "Colocó bonos Serie FT por UF 684.000 a una tasa de 2,93% (vencen en octubre de 2032)",
+   "id": "CHILE|Bolsa|hes_2026110701844.pdf"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Bolsa",
+   "tipo": "Hecho esencial",
+   "fecha": "2026-10-29",
+   "titulo": "Renuncia del gerente general Eduardo Ebensperger, con efecto al 2 de abril de 2027",
+   "generico": false,
+   "url": "https://cibe.bolsadesantiago.com/Documentos/Noticias/Avisos%20Generales/HECESE__20261029171620_169090.pdf",
+   "doc": "HECESE__20261029171620_169090.pdf",
+   "importante": true,
+   "resumen": "Renuncia el gerente general Eduardo Ebensperger desde el 2 de abril de 2027; lo reemplaza Hernán Arellano Salas desde el 3 de abril de 2027",
+   "id": "CHILE|Bolsa|HECESE__20261029171620_169090.pdf"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Bolsa",
+   "tipo": "Hecho esencial",
+   "fecha": "2026-09-14",
+   "titulo": "Relacionado informa compra o venta de acciones (Art. 12)",
+   "generico": false,
+   "url": "https://cibe.bolsadesantiago.com/Documentos/Noticias/Hechos%20Esenciales/Valor_202609142963.html",
+   "doc": "Valor_202609142963.html",
+   "importante": true,
+   "id": "CHILE|Bolsa|Valor_202609142963.html"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Bolsa",
+   "tipo": "Hecho esencial",
+   "fecha": "2026-09-04",
+   "titulo": "Hecho esencial",
+   "generico": true,
+   "url": "https://cibe.bolsadesantiago.com/Documentos/Noticias/Hechos%20Esenciales/hes_2026090579796.pdf",
+   "doc": "hes_2026090579796.pdf",
+   "importante": true,
+   "resumen": "Colocó bonos: Serie FT por UF 466.000 (2,86%) y Serie HC por UF 900.000 (2,98%)",
+   "id": "CHILE|Bolsa|hes_2026090579796.pdf"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Bolsa",
+   "tipo": "Hecho esencial",
+   "fecha": "2026-09-03",
+   "titulo": "Hecho esencial",
+   "generico": true,
+   "url": "https://cibe.bolsadesantiago.com/Documentos/Noticias/Hechos%20Esenciales/hes_2026090576303.pdf",
+   "doc": "hes_2026090576303.pdf",
+   "importante": true,
+   "resumen": "Colocó bonos Serie FT por UF 400.000 a una tasa de 2,88%",
+   "id": "CHILE|Bolsa|hes_2026090576303.pdf"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Bolsa",
+   "tipo": "Hecho esencial",
+   "fecha": "2026-09-01",
+   "titulo": "CMF Resolución Exenta 8941 de 21 agosto 2026 – Aplica a Banco de Chile la sanción de multa, a beneficio fiscal, ascendente a 238,14 Unidades de Fomento por infracción a lo dispuesto en el artículo 28 de la Ley N°14.908.",
+   "generico": false,
+   "url": "https://cibe.bolsadesantiago.com/Documentos/Noticias/Avisos%20Generales/RESOLUCION%20EXENTA%208941%20CHILE%20MULTA%20CMF-01092026.pdf",
+   "doc": "RESOLUCION%20EXENTA%208941%20CHILE%20MULTA%20CMF-01092026.pdf",
+   "importante": true,
+   "resumen": "Multa de la CMF de 238,14 UF (Res. Exenta 8941) por infringir el art. 28 de la Ley 14.908",
+   "id": "CHILE|Bolsa|RESOLUCION%20EXENTA%208941%20CHILE%20MULTA%20CMF-01092026.pdf"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Bolsa",
+   "tipo": "Hecho esencial",
+   "fecha": "2026-08-27",
+   "titulo": "Hecho esencial",
+   "generico": true,
+   "url": "https://cibe.bolsadesantiago.com/Documentos/Noticias/Hechos%20Esenciales/hes_2026080558908.pdf",
+   "doc": "hes_2026080558908.pdf",
+   "importante": true,
+   "resumen": "Colocó bonos Serie FT por UF 1.100.000 a una tasa de 2,92%",
+   "id": "CHILE|Bolsa|hes_2026080558908.pdf"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Bolsa",
+   "tipo": "Hecho esencial",
+   "fecha": "2026-08-27",
+   "titulo": "Hecho esencial",
+   "generico": true,
+   "url": "https://cibe.bolsadesantiago.com/Documentos/Noticias/Hechos%20Esenciales/hes_2026080558840.pdf",
+   "doc": "hes_2026080558840.pdf",
+   "importante": true,
+   "resumen": "El directorio modificó la Política de Operaciones Habituales (operaciones con partes relacionadas)",
+   "id": "CHILE|Bolsa|hes_2026080558840.pdf"
   }
  ],
  "errores": []
