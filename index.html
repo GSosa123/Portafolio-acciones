@@ -2691,6 +2691,13 @@ function eefBalanceBanco(E, B) {
     '<div><i class="ot"></i>Depósitos y otros <b class="num">' + eefMM(E, B.pasivos) + '</b></div><div><i class="pa"></i>Patrimonio <b class="num">' + eefMM(E, B.patrimonio) + '</b></div></div></div>' +
     '<div class="ef-dn"><span>Capital propio <small>patrimonio ÷ activos</small></span><b class="num">' + fmtDec(B.patrimonio / a * 100, 1) + '%</b></div>';
 }
+/* Trimestres aún no publicados hasta el 4T del próximo año (más nuevo primero). Aparecen solos al llegar los datos. */
+function eefPend(T) {
+  var m = /^(\d)T(\d\d)$/.exec((T[T.length - 1] || {}).p || ''); if (!m) return [];
+  var q = +m[1], y = +m[2], fin = (new Date().getFullYear() + 1) % 100, out = [];
+  while (true) { q++; if (q > 4) { q = 1; y++; } if (y > fin) break; out.unshift(q + 'T' + (y < 10 ? '0' : '') + y); }
+  return out;
+}
 /* Contra años anteriores: último trimestre y acumulado del año, frente a los mismos períodos de años previos. */
 function eefComp(E, tk) {
   var T = E.trim || [], Y = E.ytd, bk = E.tipo === 'banco';
@@ -2710,6 +2717,7 @@ function eefComp(E, tk) {
   /* Acumulado: año actual y anterior desde ytd (cifra de la empresa); el de hace 2 años, sumando trimestres */
   var colsA = (esUlt ? [{ l: mp + (yy - 2), o: acc(yy - 2) }, { l: Y.pAnt, o: Y.ant }, { l: Y.p, o: Y.act }] : [yy - 2, yy - 1, yy].map(function (y) { return { l: (qn === 4 ? '' : mp) + (qn === 4 ? '20' : '') + y, o: acc(y) }; })).filter(function (c) { return c.o; });
   var dd = '<div class="tk-dd ef-dd"><b>Trimestre:</b><span>' + esc(last.p) + '</span><select data-efc="' + esc(tk) + '" aria-label="Trimestre a comparar">' +
+    eefPend(T).map(function (p) { return '<option disabled>' + p + ' · pendiente</option>'; }).join('') +
     T.slice().reverse().map(function (t) { return '<option value="' + esc(t.p) + '"' + (t === last ? ' selected' : '') + '>' + esc(t.p) + '</option>'; }).join('') + '</select></div>';
   function tabla(tit, cols) {
     if (cols.length < 2) return '';
