@@ -4690,8 +4690,8 @@ function indSerieX(k) {
   }
   var x = indMacro(k); if (!x) return null;
   if (k === 'tpm') { /* valor vigente a fin de cada mes, 24 meses */
-    var f = sumarMeses(hoy.slice(0, 8) + '01', -24), j = 0, v = null;
-    while (f <= hoy) {
+    var f = sumarMeses(hoy.slice(0, 8) + '01', -23), j = 0, v = null;
+    while (f < hoy.slice(0, 8) + '01') {
       while (j < x.t.length && x.t[j] <= f) { v = x.c[j]; j++; }
       if (v != null) { t.push(f); c.push(v); }
       f = sumarMeses(f, 1);
