@@ -4944,7 +4944,7 @@ function aplicarPrecios(q, fuente, manual) {
   }
   if (ult) {
     var d = new Date(ult);
-    S.preciosMsg = 'Precios al ' + fFecha(S.cfg.hoy) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) +
+    S.preciosMsg = 'Precios al ' + fFecha(new Date(ult - 3 * 3600000).toISOString().slice(0, 10)) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) +
       '.';
   }
   return n;
@@ -5046,9 +5046,19 @@ function vivoTick() {
   VIVO.enCurso = true;
   var prev = {}, cambio = false;
   S.posiciones.forEach(function (p) { prev[p.ticker] = p.precio; });
-  Promise.all(S.posiciones.map(function (p) {
-    return yahooIntra(p.ticker).then(function (x) { return [p, x]; }, function () { return [p, null]; });
-  })).then(function (rs) {
+  /* 1) precios.json (GitHub, cada 15 min, confiable). 2) Yahoo vía proxy solo si ese dato tiene más de 20 min. */
+  getJSON(PRECIOS_URL + '?t=' + Date.now(), 8000).catch(function () { return null; }).then(function (j) {
+    var q = (j && j.precios) || {};
+    return Promise.all(S.posiciones.map(function (p) {
+      var g = q[p.ticker], gx = null;
+      if (g && g.precio > 0) {
+        var gts = g.ts ? (g.ts < 1e12 ? g.ts * 1000 : g.ts) : tsCorte(g.fecha);
+        gx = { precio: g.precio, ts: gts, ant: num(g.ant), max: num(g.max), min: num(g.min), vol: num(g.vol), c: g.i || VIVO.intra[p.ticker], fecha: g.fecha };
+      }
+      if (gx && Date.now() - Date.parse(j.actualizado) < 20 * 60000) return [p, gx];
+      return yahooIntra(p.ticker).then(function (x) { return [p, gx && gx.ts > x.ts ? gx : x]; }, function () { return [p, gx]; });
+    }));
+  }).then(function (rs) {
     var ok = 0;
     rs.forEach(function (r) {
       var p = r[0], x = r[1]; if (!x) return; ok++;
