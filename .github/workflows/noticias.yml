@@ -2,9 +2,8 @@ name: Hechos esenciales y noticias
 
 on:
   schedule:
-    # Cada 2 horas entre ~8:00 y ~22:00 de Chile, todos los días
-    - cron: "10 11-23/2 * * *"
-    - cron: "10 1 * * *"
+    # Una vez al día, 17:37 de Chile (horario de verano, UTC-3), después del cierre de la bolsa
+    - cron: "37 20 * * *"
   workflow_dispatch:
     inputs:
       solo_dividendos:
