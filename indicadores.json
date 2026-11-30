@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30T02:17:14Z",
+ "actualizado": "2026-11-30T02:19:16Z",
  "oficial": {
   "dolar": {
    "valor": 1037.91,
@@ -459,9 +459,9 @@
    "simbolo": "JPYCLP=X"
   },
   "cobre": {
-   "valor": 5.592,
+   "valor": 5.598,
    "ant": 5.6005,
-   "ts": 1796004374,
+   "ts": 1796004503,
    "c": [
     5.6235,
     5.633,
@@ -498,15 +498,15 @@
     5.6055,
     5.6025,
     5.5975,
-    5.5975,
-    5.592
+    5.5965,
+    5.598
    ],
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 59902.33,
+   "valor": 59846.14,
    "ant": 59953.656,
-   "ts": 1796004982,
+   "ts": 1796005108,
    "c": [
     59891.238281,
     59951.871094,
@@ -535,15 +535,15 @@
     59832.269531,
     59815.039062,
     59882.300781,
-    59936.101562,
-    59902.328125
+    59814.679688,
+    59846.140625
    ],
    "simbolo": "BTC-USD"
   },
   "brent": {
-   "valor": 91.11,
+   "valor": 91.09,
    "ant": 90.84,
-   "ts": 1796004358,
+   "ts": 1796004430,
    "c": [
     90.529999,
     90.639999,
@@ -575,15 +575,15 @@
     91.080002,
     91.040001,
     91.199997,
-    91.110001,
-    91.110001
+    91.089996,
+    91.089996
    ],
    "simbolo": "BZ=F"
   },
   "wti": {
-   "valor": 83.48,
+   "valor": 83.39,
    "ant": 83.08,
-   "ts": 1796004387,
+   "ts": 1796004500,
    "c": [
     83.120003,
     83.269997,
@@ -620,8 +620,8 @@
     83.440002,
     83.480003,
     83.489998,
-    83.470001,
-    83.480003
+    83.360001,
+    83.389999
    ],
    "simbolo": "CL=F"
   },
@@ -2664,38 +2664,77 @@
      3.75,
      4.48,
      3.76,
-     3.96,
-     4.17,
-     4.27,
+     3.97,
+     4.18,
+     4.28,
      4.59,
-     4.79,
-     4.17,
-     4.79,
-     4.27,
+     4.8,
+     4.18,
+     4.8,
+     4.28,
      4.59,
-     5.0,
-     4.79,
+     5.01,
+     4.8,
      4.9,
-     4.58,
-     4.48,
-     4.17,
-     4.37,
-     4.06,
-     4.37,
-     3.34,
-     3.44,
-     3.44,
-     2.73,
-     2.32,
-     2.83,
-     3.96,
-     3.96,
-     4.37,
-     3.55,
-     4.17,
-     4.17,
-     4.69
-    ]
+     4.59,
+     4.49,
+     4.18,
+     4.39,
+     4.08,
+     4.39,
+     3.36,
+     3.46,
+     3.46,
+     2.74,
+     2.33,
+     2.84,
+     3.97,
+     3.97,
+     4.39,
+     3.56,
+     4.18,
+     4.18,
+     4.7
+    ],
+    "aprox": [
+     "2023-12-01",
+     "2024-01-01",
+     "2024-02-01",
+     "2024-03-01",
+     "2024-04-01",
+     "2024-05-01",
+     "2024-06-01",
+     "2024-07-01",
+     "2024-08-01",
+     "2024-09-01",
+     "2024-10-01",
+     "2024-11-01",
+     "2024-12-01",
+     "2025-01-01",
+     "2025-02-01",
+     "2025-03-01",
+     "2025-04-01",
+     "2025-05-01",
+     "2025-06-01",
+     "2025-07-01",
+     "2025-08-01",
+     "2025-09-01",
+     "2025-10-01",
+     "2025-11-01",
+     "2025-12-01",
+     "2026-01-01",
+     "2026-02-01",
+     "2026-03-01",
+     "2026-04-01",
+     "2026-05-01",
+     "2026-06-01",
+     "2026-07-01",
+     "2026-08-01",
+     "2026-09-01",
+     "2026-10-01"
+    ],
+    "fuenteOficial": "OCDE con datos del INE (vía FRED)",
+    "ultOficial": ""
    },
    "contraste": {
     "fuente": "findic.cl",
@@ -3502,7 +3541,7 @@
     91.4,
     94.61,
     95.44,
-    91.14
+    91.05
    ],
    "simbolo": "BZ=F",
    "contraste": {
@@ -3772,7 +3811,7 @@
     82.05,
     83.68,
     83.08,
-    83.43
+    83.39
    ],
    "simbolo": "CL=F",
    "contraste": {
@@ -4042,7 +4081,7 @@
     3.703,
     3.7025,
     3.7145,
-    3.7019
+    3.6998
    ],
    "simbolo": "HO=F",
    "contraste": {
@@ -4617,6 +4656,12 @@
    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPQW9NREM3dUhEaWp1WDlDbFhra2twenNLZTRDbGp2TEowZk1wVGo4TFN5QUFjQ3N0RDI1NW1IZ0hzeU5PV0xFYmMzbkxiVURHVGM1NVdsbWtyNGdjMnlLTGE4RXpZdW5SSVhxaVpabDkyLTZXbUd4Y19fZzI1SHREWFE2MUFFRTcteUdPMHhHUTkyZV9MQnJrNDlqWXhFRkJiTHJOMzVudVlxUTJpZTBpcVhZMWNhOFR6SmFfLXJjUFdHMy1MOTZZMy1WOHVBM3AtUnpZR0xUWlpNMlA3N0tvcGdBaUVoRUFIaEJ4Y0lNc2xNeHgzSktja0V5T2s4UVXSAZoCQVVfeXFMUEhMbERnNjNOS0FUamFOQjNFWmtCUkdhWVZWdzhvUDBIV1M5a0FTXzdkS3o0enpHNVhFenA5S1lwek1CSUtWX25yNUYtT24wZmJKUWtEUFI4OUpXQml5Y1FjQVBZU3JwSjljTHNaZklfbTFac2VFMzdKNDF3MTBGUWd6MzIyLVpYWmVzemF0RDB5Z1JjOWZIblg1QlpiRXljdTdWZ1VoWVgzN1dWNV9WdzY5WWh3ZEhCdjVHaWNmcW1DM19qa052WjBsMGpydExOYlNuSmZwcG0xTVIxMC1CeGR0SlpxZDJoS19rV0ZLaEZwbUZNNFhuMnJMOXJVTEVQTnhSMHg1a1BzcG5fSnN1b042bThPbGhQMmV3?oc=5"
   },
   {
+   "titulo": "Dos petroleros arden tras chocar contra minas en el estrecho de Ormuz - The Objective",
+   "fuente": "The Objective",
+   "fecha": "2026-11-29",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdUFyNGs0bVEyUjZ2WGEwUHhlbzFVT3hCN3h4ZTVxeWZ1TG5Lb1dLUjhUNjkxbkk2aHl4eEtGR1A2ejRyM0Y3U2NQRWNlNTA3S0QxcTdtUzNjMHBCRE90alBVcnZaSTljcndQaDBMdVhKUE4zd2lGTmFyeG5aaTBBQXczTGl2ZzhGQzNRMXZKanh5eFRiTURR0gGXAUFVX3lxTE11QXI0azRtUTJSNnZYYTBQeGVvMVVPeEI3eHhlNXF5ZnVMbktvV0tSOFQ2OTFuSTZoeXh4S0ZHUDZ6NHIzRjdTY1BFY2U1MDdLRDFxN21TM2MwcEJET3RqUFVydlpJOWNyd1BoMEx1WEpQTjN3aUZOYXJ4blppMEFBdzNMaXZnOEZDM1ExdkpqeHl4VGJNRFE?oc=5"
+  },
+  {
    "titulo": "Dos petroleros incendiados tras chocar contra minas en el estrecho de Ormuz - Crónica de Xalapa",
    "fuente": "Crónica de Xalapa",
    "fecha": "2026-11-29",
@@ -4633,12 +4678,6 @@
    "fuente": "MONCLOA.COM",
    "fecha": "2026-11-29",
    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQczdta3dzNl9mQnpKNnVmb2xXUjd6UDFrOXNoZi12djZSUWQ1eVdTanpVQzIxRXFacDFHTjZ1aXZWa1NCdnRHS0l2bkhueHBGUFJ3T3V5OVR3NENIOWZUUF90OHRvb09zeGlBOUdMUXJDSG4zNjBWYmJ2UXk5b2pUcVl3?oc=5"
-  },
-  {
-   "titulo": "Dos petroleros incendiados en el estrecho de Ormuz tras chocar con minas - Uruguay Al Día",
-   "fuente": "Uruguay Al Día",
-   "fecha": "2026-11-29",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORjgzUTIxQm9wdmVIOXJXYUQwSE14dkJLZTVDenlsaF9Td1Iwa1lfbDl6b1JrVXc4dWdHV3JRX05FaEFWQmc5ZDRVV3dYMGNsaE0wb0NKVFVXWnozTHU0dHJtUVhDTl9abnB4SXVkT0FFU1VMVXRaQmk5anRJb0d0bV9mM3pjUlNjdGszTjFQZEhIRUJBVWdzbTJ4S2hXWTloclRj?oc=5"
   }
  ]
 }
