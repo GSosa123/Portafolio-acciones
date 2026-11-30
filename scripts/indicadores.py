@@ -5,8 +5,10 @@ Valores oficiales (Banco Central de Chile) vía mindicador.cl, contrastados con 
 Valores de mercado (cambian durante el día) vía Yahoo Finance.
 Solo usa la biblioteca estándar.
 """
-import json, sys, time, urllib.request, urllib.parse
-from datetime import datetime, timezone
+import csv, io, json, re, sys, time, urllib.request, urllib.parse
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -14,7 +16,15 @@ UA = {"User-Agent": "Mozilla/5.0 (indicadores-cartera)"}
 OFICIALES = ["dolar", "euro", "uf", "utm", "libra_cobre"]
 # código interno -> símbolo Yahoo
 MERCADO = {"dolar": "CLP=X", "euro": "EURCLP=X", "libra": "GBPCLP=X", "real": "BRLCLP=X",
-           "yuan": "CNYCLP=X", "yen": "JPYCLP=X", "cobre": "HG=F", "bitcoin": "BTC-USD"}
+           "yuan": "CNYCLP=X", "yen": "JPYCLP=X", "cobre": "HG=F", "bitcoin": "BTC-USD",
+           "ipsa": "^IPSA", "brent": "BZ=F", "wti": "CL=F", "diesel": "HO=F"}
+# Economía chilena (mensual o por reunión), Banco Central / INE vía mindicador.cl, contraste findic.cl
+MACRO = ["ipc", "imacec", "tasa_desempleo", "tpm"]
+# Histórico diario de mercado (Yahoo) y su contraste con una fuente independiente
+HIST_MER = {"cobre": ("HG=F", "cobre"), "ipsa": ("^IPSA", "ipsa"), "brent": ("BZ=F", "fred:DCOILBRENTEU"),
+            "wti": ("CL=F", "fred:DCOILWTICO"), "diesel": ("HO=F", "fred:DDFUELNYH")}
+# Combustible de aviación oficial (EIA, Golfo de EE.UU.), referencia para LATAM
+JET = "DJFUELUSGULF"
 
 
 def leer(url):
@@ -96,6 +106,148 @@ def mercado(sym):
             "ts": int(m.get("regularMarketTime") or time.time()), "c": [round(x, 6) for x in cl[-80:]], "simbolo": sym}
 
 
+def macro(cod):
+    """Serie mensual (o diaria, la TPM) de los últimos ~3 años, con contraste findic.cl."""
+    a = datetime.now(timezone.utc).year
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    m = {}
+    for y in (a - 3, a - 2, a - 1, a):
+        try:
+            m.update(dict(serie(f"https://mindicador.cl/api/{cod}", str(y))))
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(0.4)
+    t = [f for f in sorted(m) if f <= hoy]
+    if len(t) < 6:
+        raise ValueError("pocos datos")
+    if cod == "tpm":  # diaria: un punto por cambio (más el último día)
+        tt = [f for i, f in enumerate(t) if i == 0 or m[f] != m[t[i - 1]]]
+        if tt[-1] != t[-1]:
+            tt.append(t[-1])
+        t = tt
+    out = {"valor": m[t[-1]], "fecha": t[-1], "ant": m[t[-2]], "fechaAnt": t[-2], "t": t, "c": [m[f] for f in t],
+           "fuente": ("INE" if cod in ("ipc", "tasa_desempleo") else "Banco Central de Chile") + " (vía mindicador.cl)"}
+    if cod == "ipc":  # inflación 12 meses: compone los 12 IPC mensuales
+        t12, c12 = [], []
+        for i in range(11, len(t)):
+            v = 1.0
+            for f in t[i - 11:i + 1]:
+                v *= 1 + m[f] / 100
+            t12.append(t[i]); c12.append(round((v - 1) * 100, 2))
+        out["anual"] = {"t": t12, "c": c12}
+    s2 = {}
+    for y in (a - 1, a):
+        try:
+            s2.update(dict(serie(f"https://findic.cl/api/{cod}", str(y))))
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(0.4)
+    if not s2:
+        try:
+            s2 = dict(serie("https://findic.cl/api", cod))
+        except Exception:  # noqa: BLE001
+            s2 = {}
+    # por mes (las fechas pueden venir con distinto día)
+    mm = {f[:7]: m[f] for f in t}
+    s2m = {f[:7]: v for f, v in s2.items()} if cod != "tpm" else s2
+    base = mm if cod != "tpm" else {f: m[f] for f in m}
+    com = [k for k in base if k in s2m]
+    if com:
+        dif = max(abs(s2m[k] - base[k]) for k in com)  # puntos (son tasas en %)
+        out["contraste"] = {"fuente": "findic.cl", "n": len(com), "maxDifPts": round(dif, 4), "hasta": max(com)}
+    else:
+        out["contraste"] = {"fuente": "findic.cl", "n": 0}
+    return out
+
+
+def yahoo_hist(sym, rango="6mo"):
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(sym)
+           + f"?range={rango}&interval=1d")
+    res = leer(url)["chart"]["result"][0]
+    ts = res.get("timestamp") or []
+    cl = (res.get("indicators", {}).get("quote") or [{}])[0].get("close") or []
+    tz = res.get("meta", {}).get("gmtoffset", 0)
+    d = {}
+    for x, c in zip(ts, cl):
+        if c:
+            d[datetime.fromtimestamp(x + tz, timezone.utc).strftime("%Y-%m-%d")] = round(float(c), 4)
+    return d
+
+
+def fred(sid, dias=200):
+    desde = (datetime.now(timezone.utc) - timedelta(days=dias)).strftime("%Y-%m-%d")
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={desde}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        txt = r.read().decode("utf-8", "replace")
+    d = {}
+    for row in csv.reader(io.StringIO(txt)):
+        if len(row) >= 2 and re.match(r"\d{4}-\d\d-\d\d$", row[0]):
+            try:
+                d[row[0]] = float(row[1])
+            except ValueError:
+                pass
+    return d
+
+
+def findic_ipsa():
+    a = datetime.now(timezone.utc).year
+    d = {}
+    for y in (a - 1, a):
+        try:
+            d.update(dict(serie("https://findic.cl/api/ipsa", str(y))))
+        except Exception:  # noqa: BLE001
+            pass
+    return d
+
+
+def hist_mercado(sym, ref):
+    y = yahoo_hist(sym)
+    t = sorted(y)
+    if len(t) < 20:
+        raise ValueError("historia corta")
+    out = {"t": t, "c": [y[f] for f in t], "simbolo": sym}
+    try:
+        if ref == "ipsa":
+            s2, nom = findic_ipsa(), "findic.cl (cierre Bolsa de Santiago)"
+        elif ref == "cobre":
+            s2, nom = dict(serie("https://mindicador.cl/api", "libra_cobre")), "Banco Central (precio Bolsa de Metales de Londres)"
+        else:
+            s2, nom = fred(ref[5:]), "EIA, gobierno de EE.UU. (vía FRED)"
+        com = [f for f in t if f in s2 and s2[f]]
+        if com:
+            difs = sorted(abs(y[f] / s2[f] - 1) * 100 for f in com)
+            out["contraste"] = {"fuente": nom, "n": len(com), "maxDifPct": round(difs[-1], 3),
+                                "medDifPct": round(difs[len(difs) // 2], 3), "hasta": max(com)}
+        else:
+            out["contraste"] = {"fuente": nom, "n": 0}
+    except Exception as e:  # noqa: BLE001
+        out["contraste"] = {"fuente": ref, "n": 0, "error": str(e)[:80]}
+    return out
+
+
+def ormuz(dias=10):
+    """Titulares recientes sobre el estrecho de Ormuz y el petróleo (Google News, prensa en español)."""
+    q = f'(Ormuz OR "estrecho de Ormuz") petróleo when:{dias}d'
+    url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q) + "&hl=es-419&gl=CL&ceid=CL:es-419"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        raiz = ET.fromstring(r.read())
+    out, vistos = [], set()
+    for it in raiz.iter("item"):
+        tit = re.sub(r"\s+", " ", it.findtext("title") or "").strip()
+        k = re.sub(r"\W", "", tit.lower())[:60]
+        if not tit or k in vistos:
+            continue
+        vistos.add(k)
+        try:
+            f = parsedate_to_datetime(it.findtext("pubDate")).strftime("%Y-%m-%d")
+        except Exception:  # noqa: BLE001
+            continue
+        out.append({"titulo": tit, "fuente": (it.findtext("source") or "Prensa").strip(), "fecha": f,
+                    "url": it.findtext("link") or ""})
+    out.sort(key=lambda x: x["fecha"], reverse=True)
+    return out[:6]
+
+
 def main():
     ruta = RAIZ / "indicadores.json"
     previo = {}
@@ -139,15 +291,42 @@ def main():
             hi[c] = historia(c)
         except Exception as e:  # noqa: BLE001
             err.append(f"hist {c}: {e}")
+    ma = dict(previo.get("macro") or {})
+    for c in MACRO:
+        try:
+            ma[c] = macro(c)
+        except Exception as e:  # noqa: BLE001
+            err.append(f"macro {c}: {e}")
+    hm = dict(previo.get("histMer") or {})
+    for c, (sym, ref) in HIST_MER.items():
+        try:
+            hm[c] = hist_mercado(sym, ref)
+        except Exception as e:  # noqa: BLE001
+            err.append(f"histMer {c}: {e}")
+        time.sleep(0.4)
+    try:
+        j = fred(JET)
+        if len(j) > 10:
+            t = sorted(j)
+            hm["jet"] = {"t": t, "c": [j[f] for f in t], "fuente": "EIA, gobierno de EE.UU. (vía FRED)"}
+    except Exception as e:  # noqa: BLE001
+        err.append(f"jet: {e}")
+    oz = previo.get("ormuz") or []
+    try:
+        oz = ormuz() or oz
+    except Exception as e:  # noqa: BLE001
+        err.append(f"ormuz: {e}")
     if not of and not me:
         print("Sin datos:", *err, sep="\n", file=sys.stderr)
         return 1
-    if of == previo.get("oficial") and me == previo.get("mercado") and uh == previo.get("ufHist") and hi == previo.get("hist"):
+    if (of == previo.get("oficial") and me == previo.get("mercado") and uh == previo.get("ufHist") and hi == previo.get("hist")
+            and ma == previo.get("macro") and hm == previo.get("histMer") and oz == previo.get("ormuz")):
         print("Sin cambios.")
         return 0
     ruta.write_text(json.dumps({
         "actualizado": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "oficial": of, "mercado": me, "ufHist": uh, "hist": hi,
+        "macro": ma, "histMer": hm, "ormuz": oz,
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(of)} oficiales, {len(me)} de mercado.", *err, sep="\n")
     return 0
