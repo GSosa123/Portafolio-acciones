@@ -1,242 +1,242 @@
 {
- "actualizado": "2026-11-29",
- "nota": "Modelos de valoración (Excel), consenso de analistas, revisión de resultados y próximos eventos. Lo actualiza la revisión automática de resultados.",
- "tickers": {
-  "CHILE": {
-   "modelo": {
-    "metodo": "Ingreso residual",
-    "bajista": 94.38,
-    "base": 125.11,
-    "alcista": 152.36,
-    "ke": 0.118,
-    "fecha": "2026-11-29",
-    "nota": "Con la tasa de la app (Ke 11,8%) el banco sale caro: hoy transa a 3,4x su valor libro. El mercado le exige una tasa cercana a 9,5%."
-   },
-   "analistas": {
-    "rating": "Mantener",
-    "n": 9,
-    "po": 187.9,
-    "rango": "$98 – 212",
-    "fuente": "S&P Global vía StockAnalysis",
-    "fecha": "2026-11-10",
-    "contraste": "TradingView, 10 analistas: $196,65 ($166 – 216)"
-   },
-   "resultados": [
-    {
-     "periodo": "3T26",
-     "fecha": "2026-10",
-     "veredicto": "peor",
-     "resumen": "Utilidad por acción del trimestre $2,91 vs. $3,12 que esperaban los analistas (−6,7%, según TradingView). En 12 meses a junio la utilidad sube 2% y el ROE ronda 21%.",
-     "fuentes": [
-      "TradingView (estimado vs. real)",
-      "S&P Global vía StockAnalysis"
-     ]
+  "actualizado": "2026-11-30",
+  "nota": "Modelos de valoración (Excel), consenso de analistas, revisión de resultados y próximos eventos. Lo actualiza la revisión automática de resultados.",
+  "tickers": {
+    "CHILE": {
+      "modelo": {
+        "metodo": "Ingreso residual",
+        "bajista": 94.38,
+        "base": 125.11,
+        "alcista": 152.36,
+        "ke": 0.118,
+        "fecha": "2026-11-29",
+        "nota": "Con la tasa de la app (Ke 11,8%) el banco sale caro: hoy transa a 3,4x su valor libro. El mercado le exige una tasa cercana a 9,5%."
+      },
+      "analistas": {
+        "rating": "Mantener",
+        "n": 9,
+        "po": 187.9,
+        "rango": "$98 – 212",
+        "fuente": "S&P Global vía StockAnalysis",
+        "fecha": "2026-11-10",
+        "contraste": "TradingView, 10 analistas: $196,65 ($166 – 216)"
+      },
+      "resultados": [
+        {
+          "periodo": "3T26",
+          "fecha": "2026-10",
+          "veredicto": "peor",
+          "resumen": "Utilidad por acción del trimestre $2,91 vs. $3,12 que esperaban los analistas (−6,7%, según TradingView). En 12 meses a junio la utilidad sube 2% y el ROE ronda 21%.",
+          "fuentes": [
+            "TradingView (estimado vs. real)",
+            "S&P Global vía StockAnalysis"
+          ]
+        }
+      ]
+    },
+    "ANDINA-B": {
+      "modelo": {
+        "metodo": "Flujo de caja descontado",
+        "bajista": 1705.4,
+        "base": 3406.78,
+        "alcista": 5829.59,
+        "wacc": 0.107,
+        "fecha": "2026-11-29",
+        "nota": "El modelo base pide 10,7% de retorno; los analistas usan tasas menores y llegan a $5.162."
+      },
+      "analistas": {
+        "rating": "Comprar",
+        "n": 11,
+        "po": 5162,
+        "rango": "$4.000 – 5.720",
+        "fuente": "S&P Global vía StockAnalysis",
+        "fecha": "2026-11-13"
+      },
+      "resultados": [
+        {
+          "periodo": "3T26",
+          "fecha": "2026-10-28",
+          "veredicto": "mejor",
+          "resumen": "En 12 meses a septiembre, contra el año 2025: ventas +8%, EBITDA +11% ($685.292 MM) y utilidad +11% ($297.477 MM).",
+          "fuentes": [
+            "Coca-Cola Andina vía Infobae",
+            "S&P Global vía StockAnalysis"
+          ]
+        }
+      ]
+    },
+    "COLBUN": {
+      "modelo": {
+        "metodo": "Flujo de caja descontado (US$)",
+        "bajista": 93.15,
+        "base": 233.82,
+        "alcista": 421.37,
+        "wacc": 0.074,
+        "fecha": "2026-11-29",
+        "nota": "Muy sensible a la tasa: con beta 0,95 sale cara; con 0,8 sale barata. Ver tabla de sensibilidad del Excel."
+      },
+      "analistas": {
+        "rating": "Comprar",
+        "n": 6,
+        "po": 174.78,
+        "rango": "BCI $170",
+        "fuente": "S&P Global vía StockAnalysis",
+        "fecha": "2026-11-23"
+      },
+      "resultados": [
+        {
+          "periodo": "3T26",
+          "fecha": "2026-10",
+          "veredicto": "en línea",
+          "resumen": "EBITDA de 12 meses US$651 MM, sobre los US$609 MM de 2025 (+7%). La utilidad de 12 meses baja a US$165 MM (2025: US$187 MM).",
+          "fuentes": [
+            "Colbún, informe 3T26",
+            "S&P Global vía StockAnalysis"
+          ]
+        }
+      ]
+    },
+    "LTM": {
+      "modelo": {
+        "metodo": "Flujo de caja descontado (US$)",
+        "bajista": 12.26,
+        "base": 36.38,
+        "alcista": 65.08,
+        "wacc": 0.094,
+        "fecha": "2026-11-29",
+        "nota": "Aerolínea: el valor depende mucho del margen (combustible). Base con margen EBITDA 25%."
+      },
+      "analistas": {
+        "rating": "Compra fuerte",
+        "n": 7,
+        "po": 35.35,
+        "rango": "$33 – 37",
+        "fuente": "Investing.com (7 de 7 recomiendan comprar)",
+        "fecha": "2026-11-27",
+        "contraste": "MarketScreener, 7 analistas: US$0,0343 por acción (≈ $35,5)"
+      },
+      "resultados": [
+        {
+          "periodo": "3T26",
+          "fecha": "2026-11",
+          "veredicto": "en línea",
+          "resumen": "Ventas de 12 meses US$16.560 MM (+16% vs. 2025) y utilidad US$1.626 MM (+11%). El margen EBITDA baja de 28% a 26% por combustible más caro.",
+          "fuentes": [
+            "LATAM 3T26 (SEC)",
+            "S&P Global vía StockAnalysis"
+          ]
+        }
+      ]
+    },
+    "SCHWAGER": {
+      "modelo": {
+        "metodo": "Flujo de caja descontado",
+        "bajista": 0.22,
+        "base": 1.55,
+        "alcista": 3.3,
+        "wacc": 0.125,
+        "fecha": "2026-11-29",
+        "nota": "El precio de hoy supone que siga creciendo fuerte varios años. El modelo incluye prima extra por ser pequeña y poco líquida."
+      },
+      "analistas": {
+        "rating": "Sin cobertura",
+        "n": 0,
+        "po": null,
+        "rango": "",
+        "fuente": "Ninguna corredora la cubre públicamente",
+        "fecha": "2026-11-29"
+      },
+      "resultados": [
+        {
+          "periodo": "3T26",
+          "fecha": "2026-11-25",
+          "veredicto": "mejor",
+          "resumen": "A septiembre: ventas +36,7%, EBITDA +49,7% (margen 11,8%) y utilidad de la controladora +70%. Contratos mineros por $395.779 MM hasta 2032.",
+          "fuentes": [
+            "Schwager vía Guía Minera (25-nov-2026)",
+            "S&P Global vía StockAnalysis (hasta jun-26)"
+          ]
+        }
+      ]
     }
-   ]
   },
-  "ANDINA-B": {
-   "modelo": {
-    "metodo": "Flujo de caja descontado",
-    "bajista": 1705.4,
-    "base": 3406.78,
-    "alcista": 5829.59,
-    "wacc": 0.107,
-    "fecha": "2026-11-29",
-    "nota": "El modelo base pide 10,7% de retorno; los analistas usan tasas menores y llegan a $5.162."
-   },
-   "analistas": {
-    "rating": "Comprar",
-    "n": 11,
-    "po": 5162,
-    "rango": "$4.000 – 5.720",
-    "fuente": "S&P Global vía StockAnalysis",
-    "fecha": "2026-11-13"
-   },
-   "resultados": [
+  "eventos": [
     {
-     "periodo": "3T26",
-     "fecha": "2026-10-28",
-     "veredicto": "mejor",
-     "resumen": "En 12 meses a septiembre, contra el año 2025: ventas +8%, EBITDA +11% ($685.292 MM) y utilidad +11% ($297.477 MM).",
-     "fuentes": [
-      "Coca-Cola Andina vía Infobae",
-      "S&P Global vía StockAnalysis"
-     ]
-    }
-   ]
-  },
-  "COLBUN": {
-   "modelo": {
-    "metodo": "Flujo de caja descontado (US$)",
-    "bajista": 93.15,
-    "base": 233.82,
-    "alcista": 421.37,
-    "wacc": 0.074,
-    "fecha": "2026-11-29",
-    "nota": "Muy sensible a la tasa: con beta 0,95 sale cara; con 0,8 sale barata. Ver tabla de sensibilidad del Excel."
-   },
-   "analistas": {
-    "rating": "Comprar",
-    "n": 6,
-    "po": 174.78,
-    "rango": "BCI $170",
-    "fuente": "S&P Global vía StockAnalysis",
-    "fecha": "2026-11-23"
-   },
-   "resultados": [
+      "fecha": "2026-12-22",
+      "ticker": "LTM",
+      "tipo": "Dividendo",
+      "txt": "LTM: posible dividendo provisorio (pagó en dic-25)",
+      "estimado": true
+    },
     {
-     "periodo": "3T26",
-     "fecha": "2026-10",
-     "veredicto": "en línea",
-     "resumen": "EBITDA de 12 meses US$651 MM, sobre los US$609 MM de 2025 (+7%). La utilidad de 12 meses baja a US$165 MM (2025: US$187 MM).",
-     "fuentes": [
-      "Colbún, informe 3T26",
-      "S&P Global vía StockAnalysis"
-     ]
-    }
-   ]
-  },
-  "LTM": {
-   "modelo": {
-    "metodo": "Flujo de caja descontado (US$)",
-    "bajista": 12.26,
-    "base": 36.38,
-    "alcista": 65.08,
-    "wacc": 0.094,
-    "fecha": "2026-11-29",
-    "nota": "Aerolínea: el valor depende mucho del margen (combustible). Base con margen EBITDA 25%."
-   },
-   "analistas": {
-    "rating": "Compra fuerte",
-    "n": 7,
-    "po": 30.91,
-    "rango": "ADR US$65 – 80",
-    "fuente": "S&P Global vía StockAnalysis",
-    "fecha": "2026-08-31",
-    "contraste": "ADR en Nueva York: 10 analistas, objetivo US$73,86 (+50%)"
-   },
-   "resultados": [
+      "fecha": "2027-01-27",
+      "ticker": "ANDINA-B",
+      "tipo": "Resultados",
+      "txt": "ANDINA-B: resultados 4T26",
+      "estimado": true
+    },
     {
-     "periodo": "3T26",
-     "fecha": "2026-11",
-     "veredicto": "en línea",
-     "resumen": "Ventas de 12 meses US$16.560 MM (+16% vs. 2025) y utilidad US$1.626 MM (+11%). El margen EBITDA baja de 28% a 26% por combustible más caro.",
-     "fuentes": [
-      "LATAM 3T26 (SEC)",
-      "S&P Global vía StockAnalysis"
-     ]
-    }
-   ]
-  },
-  "SCHWAGER": {
-   "modelo": {
-    "metodo": "Flujo de caja descontado",
-    "bajista": 0.22,
-    "base": 1.55,
-    "alcista": 3.3,
-    "wacc": 0.125,
-    "fecha": "2026-11-29",
-    "nota": "El precio de hoy supone que siga creciendo fuerte varios años. El modelo incluye prima extra por ser pequeña y poco líquida."
-   },
-   "analistas": {
-    "rating": "Sin cobertura",
-    "n": 0,
-    "po": null,
-    "rango": "",
-    "fuente": "Ninguna corredora la cubre públicamente",
-    "fecha": "2026-11-29"
-   },
-   "resultados": [
+      "fecha": "2027-01-28",
+      "ticker": "COLBUN",
+      "tipo": "Resultados",
+      "txt": "COLBUN: resultados 4T26",
+      "estimado": true
+    },
     {
-     "periodo": "3T26",
-     "fecha": "2026-11-25",
-     "veredicto": "mejor",
-     "resumen": "A septiembre: ventas +36,7%, EBITDA +49,7% (margen 11,8%) y utilidad de la controladora +70%. Contratos mineros por $395.779 MM hasta 2032.",
-     "fuentes": [
-      "Schwager vía Guía Minera (25-nov-2026)",
-      "S&P Global vía StockAnalysis (hasta jun-26)"
-     ]
+      "fecha": "2027-01-29",
+      "ticker": "CHILE",
+      "tipo": "Resultados",
+      "txt": "CHILE: resultados 4T26",
+      "estimado": true
+    },
+    {
+      "fecha": "2027-02-02",
+      "ticker": "LTM",
+      "tipo": "Resultados",
+      "txt": "LTM: resultados 4T26",
+      "estimado": true
+    },
+    {
+      "fecha": "2027-03-15",
+      "ticker": "SCHWAGER",
+      "tipo": "Resultados",
+      "txt": "SCHWAGER: resultados 2026",
+      "estimado": true
+    },
+    {
+      "fecha": "2027-03-25",
+      "ticker": "CHILE",
+      "tipo": "Junta",
+      "txt": "CHILE: junta y dividendo anual (2026: $9,99 por acción)",
+      "estimado": true
+    },
+    {
+      "fecha": "2027-04-15",
+      "ticker": "ANDINA-B",
+      "tipo": "Junta",
+      "txt": "ANDINA-B: junta de accionistas",
+      "estimado": true
+    },
+    {
+      "fecha": "2027-04-22",
+      "ticker": "COLBUN",
+      "tipo": "Junta",
+      "txt": "COLBUN: junta y dividendo definitivo",
+      "estimado": true
+    },
+    {
+      "fecha": "2027-04-22",
+      "ticker": "LTM",
+      "tipo": "Junta",
+      "txt": "LTM: junta y dividendo mínimo",
+      "estimado": true
+    },
+    {
+      "fecha": "2027-04-28",
+      "ticker": "SCHWAGER",
+      "tipo": "Junta",
+      "txt": "SCHWAGER: junta y dividendo",
+      "estimado": true
     }
-   ]
-  }
- },
- "eventos": [
-  {
-   "fecha": "2026-12-22",
-   "ticker": "LTM",
-   "tipo": "Dividendo",
-   "txt": "LTM: posible dividendo provisorio (pagó en dic-25)",
-   "estimado": true
-  },
-  {
-   "fecha": "2027-01-27",
-   "ticker": "ANDINA-B",
-   "tipo": "Resultados",
-   "txt": "ANDINA-B: resultados 4T26",
-   "estimado": true
-  },
-  {
-   "fecha": "2027-01-28",
-   "ticker": "COLBUN",
-   "tipo": "Resultados",
-   "txt": "COLBUN: resultados 4T26",
-   "estimado": true
-  },
-  {
-   "fecha": "2027-01-29",
-   "ticker": "CHILE",
-   "tipo": "Resultados",
-   "txt": "CHILE: resultados 4T26",
-   "estimado": true
-  },
-  {
-   "fecha": "2027-02-02",
-   "ticker": "LTM",
-   "tipo": "Resultados",
-   "txt": "LTM: resultados 4T26",
-   "estimado": true
-  },
-  {
-   "fecha": "2027-03-15",
-   "ticker": "SCHWAGER",
-   "tipo": "Resultados",
-   "txt": "SCHWAGER: resultados 2026",
-   "estimado": true
-  },
-  {
-   "fecha": "2027-03-25",
-   "ticker": "CHILE",
-   "tipo": "Junta",
-   "txt": "CHILE: junta y dividendo anual (2026: $9,99 por acción)",
-   "estimado": true
-  },
-  {
-   "fecha": "2027-04-15",
-   "ticker": "ANDINA-B",
-   "tipo": "Junta",
-   "txt": "ANDINA-B: junta de accionistas",
-   "estimado": true
-  },
-  {
-   "fecha": "2027-04-22",
-   "ticker": "COLBUN",
-   "tipo": "Junta",
-   "txt": "COLBUN: junta y dividendo definitivo",
-   "estimado": true
-  },
-  {
-   "fecha": "2027-04-22",
-   "ticker": "LTM",
-   "tipo": "Junta",
-   "txt": "LTM: junta y dividendo mínimo",
-   "estimado": true
-  },
-  {
-   "fecha": "2027-04-28",
-   "ticker": "SCHWAGER",
-   "tipo": "Junta",
-   "txt": "SCHWAGER: junta y dividendo",
-   "estimado": true
-  }
- ]
+  ]
 }
