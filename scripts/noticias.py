@@ -27,8 +27,8 @@ EMPRESAS = {
     "CHILE":    {"rut": "97004000", "nemo": "CHILE", "nombre": "Banco de Chile", "q": '"Banco de Chile"'},
     "ANDINA-B": {"rut": "91144000", "nemo": "ANDINA", "nombre": "Embotelladora Andina", "q": '"Embotelladora Andina" OR "Coca-Cola Andina"'},
     "COLBUN":   {"rut": "96505760", "nemo": "COLBUN", "nombre": "Colbún", "q": 'Colbún'},
-    "LTM":      {"rut": "89862200", "nemo": "LTM", "nombre": "LATAM Airlines", "q": '"LATAM Airlines"'},
-    "SCHWAGER": {"rut": "96766600", "nemo": "SCHWAGER", "nombre": "Schwager", "q": 'Schwager'},
+    "LTM":      {"rut": "89862200", "nemo": "LTM", "nombre": "LATAM Airlines", "q": '"LATAM Airlines" OR "aerolínea LATAM"'},
+    "SCHWAGER": {"rut": "96766600", "nemo": "SCHWAGER", "nombre": "Schwager", "q": 'Schwager -"Lota Schwager" -fútbol'},
     "AGUAS-A":  {"rut": "61808000", "nemo": "AGUAS-A", "nombre": "Aguas Andinas", "q": '"Aguas Andinas"'},
 }
 
@@ -38,7 +38,46 @@ CLAVE = re.compile(
     r"\bopa\b|aumento de capital|colocaci|emisi[óo]n de|bono|renuncia|gerente general|directorio|"
     r"junta de accionistas|clasificaci|rating|multa|sanci[óo]n|cmf|quiebra|reorganizaci|chapter|"
     r"huelga|licitaci|contrato|deterioro|provisi[óo]n|guidance|proyecci", re.I)
-DESCARTE = re.compile(r"tradingview|investing\.com|precio objetivo|cotizaci[óo]n|gr[áa]fico", re.I)
+DESCARTE = re.compile(r"tradingview|investing\.com|precio objetivo|cotizaci[óo]n|gr[áa]fico|flightradar|track my flight", re.I)
+
+# Filtro de prensa: el titular debe nombrar a la empresa (Google trae notas que solo la mencionan
+# en el cuerpo) y no ser de otra cosa con el mismo nombre (club Lota Schwager, "Latam" = región,
+# comuna de Colbún). "contexto": además exige una palabra del negocio cuando el nombre es ambiguo.
+FUTBOL = (r"f[úu]tbol|partido|\bgol|goleada|club|deportiv|campeonato|segunda divisi|primera b|torneo|"
+          r"liguilla|entrenador|t[ée]cnico|\bvs\.?\b|d[óo]nde ver|en vivo|hinchas|estadio|plantel|fichaje")
+FILTRO = {
+    "CHILE":    {"nombre": r"banco de chile|banchile|\bbanco chile\b"},
+    "ANDINA-B": {"nombre": r"embotelladora andina|coca[- ]cola andina|andina[- ]b\b|koandina"},
+    "COLBUN":   {"nombre": r"colb[úu]n",
+                 "excluir": r"comuna de colb|municipalidad de colb|alcald|concejo|carabiner|bomberos|"
+                            r"accidente|lago colb|turis|vecinos de colb"},
+    "LTM":      {"nombre": r"latam",
+                 "contexto": r"latam airlines|aerol[íi]nea|vuelo|\bruta|destino|pasaje|pasajer|avi[óo]n|aviones|"
+                             r"aeronave|embraer|boeing|airbus|tripulaci|tr[áa]fico|aeropuerto|aviaci|piloto|"
+                             r"\bltm\b|alvo|acci[óo]n|acciones|bolsa|resultado|utilidad|ganancia|bono|deuda|"
+                             r"dividend|nyse|tarifa|flota|carga|cabina|chapter",
+                 "excluir": r"latam gremial|regi[óo]n|am[ée]rica latina|latinoam[ée]ric|directo latam|"
+                            r"banca de latam|de latam\b(?! airlines)|en latam\b(?! airlines)|latam de "},
+    "SCHWAGER": {"nombre": r"schwager", "excluir": r"lota schwager|" + FUTBOL},
+    "AGUAS-A":  {"nombre": r"aguas andinas"},
+}
+
+
+def es_de_la_empresa(tk, titulo, fuente=""):
+    """True si el titular de prensa es de verdad sobre la empresa (y no sobre otra cosa homónima)."""
+    t = titulo
+    if fuente and t.endswith(" - " + fuente):
+        t = t[: -len(fuente) - 3]  # Google agrega " - medio" al final: no cuenta como mención
+    f = FILTRO.get(tk)
+    if not f:
+        return True
+    if not re.search(f["nombre"], t, re.I):
+        return False
+    if f.get("excluir") and re.search(f["excluir"], t, re.I):
+        return False
+    if f.get("contexto") and not re.search(f["contexto"], t, re.I):
+        return False
+    return True
 
 MESES = {m: i + 1 for i, m in enumerate(
     "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split())}
@@ -283,13 +322,14 @@ def noticias_google(tk, emp, dias=7):
     out = []
     for it in raiz.iter("item"):
         titulo = limpio(it.findtext("title"))
-        if not titulo or DESCARTE.search(titulo):
+        fuente = limpio(it.findtext("source")) or "Prensa"
+        if not titulo or DESCARTE.search(titulo) or not es_de_la_empresa(tk, titulo, fuente):
             continue
         try:
             f = parsedate_to_datetime(it.findtext("pubDate")).astimezone(CL)
         except Exception:
             continue
-        out.append({"ticker": tk, "fuente": limpio(it.findtext("source")) or "Prensa", "tipo": "Noticia",
+        out.append({"ticker": tk, "fuente": fuente, "tipo": "Noticia",
                     "fecha": f.strftime("%Y-%m-%d"), "titulo": titulo, "url": it.findtext("link") or "",
                     "importante": bool(CLAVE.search(titulo))})
     return out[:12]
@@ -352,6 +392,9 @@ def main():
     for it in prev.get("items", []):
         it["titulo"] = arreglar(it["titulo"])
         it["id"] = clave(it)  # recalcula con el título corregido para no repetir avisos
+        if it.get("tipo") == "Noticia" and it["fuente"] not in ("CMF", "Bolsa") and (
+                DESCARTE.search(it["titulo"]) or not es_de_la_empresa(it["ticker"], it["titulo"], it["fuente"])):
+            continue  # prensa guardada antes del filtro que no es de la empresa
         vistos[it["id"]] = it
     vigentes = tickers_cartera()
     print("Acciones vigentes:", ", ".join(vigentes))

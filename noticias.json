@@ -4,26 +4,6 @@
  "items": [
   {
    "ticker": "COLBUN",
-   "fuente": "La Tercera",
-   "tipo": "Noticia",
-   "fecha": "2026-11-30",
-   "titulo": "Entel convocó el primer encuentro de finanzas sostenibles - La Tercera",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVDV4dTBWNzJNMTBuUF9fQUxxRGxYXzFPYmY1bFhjWllRUnBFRkpEWS1GUGJ3YzBtYWNtdGJ2LVRnME84NjRNRTJuUElmN1JNd2ItM1pjaHJrREk1MGpCVnRqR0hTc3dnVVFHZ3JpWi1xZHlBNWJ6Y3JMYmVQZ21qMWZYd0J5ZEJqNFd6eDAwRVNzcV9KLWc3SDl6WHZtN2l3eVBj0gHEAUFVX3lxTE1nNVJiLTB3NzAwRTJWM0NkZVFrUTN4ZXJscklaQi1YLThnNm1NbnRuNEV2V2k3ZTVpUlBwNXJ4V1lXc0JXUTFESXZkcjlYaFhYN2lxQk9va19JdTR1dy00MmdVVUdFVFpYMlJJSXFZNVhfWFhlYmpOVzhNTXlhcWcyZVd5YzhkaE1ZTURJNXBlQ2NZcFJ4dlc3Q0p4QnB5cTdzNXp3SWxVdzkzRHE2YV9GS3IxSXNDbmRaWGZMa0pkT2tBY0c?oc=5",
-   "importante": false,
-   "id": "COLBUN|La Tercera|entelconvocóelprimerencuentrodefinanzassostenibleslatercera"
-  },
-  {
-   "ticker": "SCHWAGER",
-   "fuente": "Diario Concepción",
-   "tipo": "Noticia",
-   "fecha": "2026-11-30",
-   "titulo": "Renato Ramos: “Al final daba gusto ver jugar a este equipo” - Diario Concepción",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQmtJZncxVXBxVVk4RVpWbzRBdElnOW0yVWoteVFydDlRVXZHMG5LaUJDMGdRdG1iYnhzNl8takZsSjNzOVNud3R3R0JTc2xoaWxYM2MzdVl6TmNReC1oMC1OUkd5X2JYQXVtR3pQcFNBY0NxLVJnRFRyS19VMlZiWW5xa3N1TDY3TUFRMGUxdzc2WjAzTXVMdnBqV0VGWEloZk51S0NweXYzSkowNk5icE5WZ9IBuwFBVV95cUxNREZoZmpPQkw5X09EOHA5aUNmT2J1cWxTazZJV0tTUGk5dHlWTTJTWnVhWkRCR2ppeGdEQ1VnQzEwXy02VlJyalFsU25vbERpaUxHQTIwTF9scUJ1MmdlOTFCUkxtSzZFWkpGV2NYZFYzMzZVcVlKYWFxTWlxbkVhZ2NVcUNPNzBzZHhrRV9uejBWXzV0Vk1wNUZUcURrZEwxSWc5U3piUVJ5VXZ0ZHpxOGpJbG1xZ2gzaVdN?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|Diario Concepción|renatoramosalfinaldabagustoverjugaraesteequipodiarioconcepción"
-  },
-  {
-   "ticker": "COLBUN",
    "fuente": "BNamericas",
    "tipo": "Noticia",
    "fecha": "2026-11-30",
@@ -31,36 +11,6 @@
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMk5MbjRHQy1pc3dCNkhWcEcxRUdnQlg2aTlldHZsenhpblV1NHpJUzQ1aEFtMFk0eWtrVUE5QXZJQVZHWnRRYjFycTVpWTdfbHJLRFY0VDE3WlR3NzdaOHBxYTlBekpVcll2clB1NWVPZ0Rzd0dENEhmN1FHZTdfZXF3VW54TWNnZGFvYXBRYTRfaGdlMHFGVGZZanVnZERrQmhYdFRiYXlhMnpSaXc?oc=5",
    "importante": false,
    "id": "COLBUN|BNamericas|concesióndaimpulsoalosplanesde26gwdelachilenacolbúnenperúbnamericas"
-  },
-  {
-   "ticker": "SCHWAGER",
-   "fuente": "www.aqua.cl",
-   "tipo": "Noticia",
-   "fecha": "2026-11-30",
-   "titulo": "Camanchaca y Lota Schwager cerraron ciclo de clínicas deportivas con escolares de Coronel - www.aqua.cl",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNREc4aDhSazZsZWVBMWxBUmpNTmFCbGVpQjVwazBHaGdCYXBRUHRqa3JRRGtpbmRCSU4zd0NfaS1zbVg3SUMtNUNuenNfNERTRG53YTMwU1F4T3Q5V1pnNGdTSm83VkFGd1FzdUNPcWgwSDNkSXViUW5yRnMyQ2lFUjFOX0lzRzdjQWpqcVdrSF96RTF3X3p0Tk1nQUR5Z2tmdWNBbXVyRTlLTGpFdW1N?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|www.aqua.cl|camanchacaylotaschwagercerraronciclodeclínicasdeportivasconescolaresdecoronelwww"
-  },
-  {
-   "ticker": "SCHWAGER",
-   "fuente": "Sala de Prensa",
-   "tipo": "Noticia",
-   "fecha": "2026-11-30",
-   "titulo": "Lota Schwager cerró el año de su retorno al profesionalismo con goleada al descendido Real San Joaquín - Sala de Prensa",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWlVDaXVlQUpBcnFlX1NKN0Jpdkp5R1RvSGhBVG9hVFZGLXVYVV94MFhGUks3S1IydlRiRzE1OTltSTR1VXJreFk4d0RJS2QyeWpUckJ3WGhMdWdCOXpqUTNRVXJzRUkzMnN0MWRJTlZsUTl2bmgybGNJb0VzSk1kQjN0eFN3eWNmaEpBV3F4NUdFMllRNE9GRUdhZlBpNHVJQS1tMEl0d3hLbDlaczZTaEZKUUlRSmpUVjFwV1Z2WDBiYnNkYTNjNjBOWQ?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|Sala de Prensa|lotaschwagercerróelañodesuretornoalprofesionalismocongoleadaaldescendidorealsanj"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "Diario Sustentable",
-   "tipo": "Noticia",
-   "fecha": "2026-11-29",
-   "titulo": "“Las niñas no pueden soñar con lo que no conocen”: Inspiring Girls en LATAM - Diario Sustentable",
-   "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNUGFES2g0VFQxWUxqalNXNW1wVExDdFg5UExGMTZ3VzdRUVVBZWoySXRmN2ljNU1xdFB0a01uUWFLcHd5OXEzZTI0QThaMVlmSXROdjIwV2Y1azk4TEFaSm9LckVYZHRnWTdVNzJ0bTVXQ3BTSTFxU0swLW1oRFB3LTZiZnJiOUJlNDNSbUROUklFamtIQzdIcTRGZ1ZUZjVhcFpBWFhYYzVydTd1QVBLMW5kNVVUbjVKLWxMRkpqcVUyRWtJczBraU53bGU2dDZVaXRSLVNMRTR2UlEtbTJ3ZU1fWmhROTMxTGxSV2VPWVU3bWlEcE1xR3ZTSnhMblQ3QXhmLWJlR0RpdUpjakg3cmRfUG5KUnZjUEtxMzJRdWx5LU5I?oc=5",
-   "importante": false,
-   "id": "LTM|Diario Sustentable|lasniñasnopuedensoñarconloquenoconoceninspiringgirlsenlatamdiariosustentable"
   },
   {
    "ticker": "LTM",
@@ -83,36 +33,6 @@
    "id": "CHILE|Publimicro|quiñencoaumentasusgananciasa580milmillonesimpulsadoporbancodechileyenexpublimicr"
   },
   {
-   "ticker": "SCHWAGER",
-   "fuente": "ADN Radio",
-   "tipo": "Noticia",
-   "fecha": "2026-11-28",
-   "titulo": "Partidos del fútbol chileno hoy 28 de noviembre: ¿qué duelos se juegan y dónde ver en vivo, por TV y online? - ADN Radio",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMWZQY045bmpiZTNqXzg1cFFacWxYU01ydTJFMl9STHJNSVY2U3ZMb2NEVFIyX1NLVVZMcWdEWXpGdzZIeXl5RlpxMjY3bmo0TWFLQVZ6YVBhS2MtU0hUVzlCbm1kMWtIdmFwMjhWdEc3RWZYZVJBU0ZLcU9NSml3VndfV2l2NjZNc0xKQ1ZlSXdaMXdOenVzUnB5WWZRZGx6T1gyaWx3RThXOVZJME5HMDFGd2s4T0JGbXM3a1lDTFl5OVlnYzNDNG14ZDNMTFltaXRzQjlMc9IB6wFBVV95cUxQZVFKemdfdzRzT1VFLVZHeHpWdWI0cFRia3ZPUVBPamlNMDR5aGhhUlRTSlVOcVZDXzRuMXZrdUpPU1E5MTAydGVfWXhDRkx6ODRuS25Fb3dGMHVWM2s2d3RxdDF2TlQycXdRMExmQ0J2dzNHUFA2QkcwYlJjSnVhMWFfZGc0TmdFMFZNLTk2YXVGR0JxRTBMRVBPclR0Z3V6NWxhOW5VRDdrWmU1M05VSDV6OTM1RjlXejhMLXNJZElaZkNEUTZjbkFVcXBnempxY3BNV2h4U1lfN3hTVmtjWDJRUkdlQ200QnVr?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|ADN Radio|partidosdelfútbolchilenohoy28denoviembrequéduelossejueganydóndeverenvivoportvyon"
-  },
-  {
-   "ticker": "SCHWAGER",
-   "fuente": "APWin",
-   "tipo": "Noticia",
-   "fecha": "2026-11-28",
-   "titulo": "Dónde Ver: Lota Schwager vs Real San Joaquín en vivo (28/11) - APWin",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSTlrbGNybFpHTzMwM1lkQ0o2eUVPZUJiVTdaNGRCa2J1em9FRF9PQUt1aHBNU183Z0FkaGZnUXpQS1JBU2YzVUgwSzkxMkYxVlUxVXR5Z21UUnJXOGZPUHdiY3ZTWTdRZFh4cmk1NU9ValF0QVFYMXJJN0VPX1h3Z0daSnRncG50N2lIRlIwSkpleVZKOGR3Z0FsNmZyZkhka2p1c3hqendEU216cTBzWTJqMA?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|APWin|dóndeverlotaschwagervsrealsanjoaquínenvivo2811apwin"
-  },
-  {
-   "ticker": "SCHWAGER",
-   "fuente": "APWin",
-   "tipo": "Noticia",
-   "fecha": "2026-11-28",
-   "titulo": "Dónde Ver: Deportes Rengo vs Provincial Ovalle en vivo (29/11) - APWin",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSVN5YmRLeFRCTmRBc2VmRHpweTVXUVducG9lX2RmQ3podmhhNXdjY2pEYXBmMVVUVzZGLWxoX1ZPWjU5VThWVEJVX1AzblloQzdZOWYzbUhCRXhZakJwRXR1V0tXb0R0ZmlWOHN6M0JscEhDckVaYUVHdTh6SUFyM3pBbnBITU03T2RDT3RPXzdQQXVDYVV1NlQxeDZVa09pZTlqM1NPeXM1X1d5bDFlMy1SWlNWQlUtanZwdnJlMWxld2dKaUUzMEZB?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|APWin|dóndeverdeportesrengovsprovincialovalleenvivo2911apwin"
-  },
-  {
    "ticker": "COLBUN",
    "fuente": "Sabes.cl",
    "tipo": "Noticia",
@@ -131,66 +51,6 @@
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTUppeC02UlBWUVppNWxYME50UkFwX1R2RjJwN0N1c3lVUDlOOUM5LU1MNklCcGoxeHBkMGttSWJ6Z0ZJZm5xX001OWtFaFFSbmt2WHJUNndWZW1TSC04Wkw2cUR3TVBXZXBNT3duTkpxSEF3dnBaRmI1SkhnM05JMm5IMXNKN1hFZWIxVk9NRFBsNkJxQkZ2cG9QTk5Rbl9Ccll2WEExd1JNWDd6ZDFlRFdoTHd4dDhWM3FWM3BR?oc=5",
    "importante": false,
    "id": "COLBUN|Publimicro|colbúnsacelebra40añosdehistoriaconfestivalquereunióamásde9milpersonasenelmaulepu"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "El Ecosistema Startup",
-   "tipo": "Noticia",
-   "fecha": "2026-11-27",
-   "titulo": "Agentes de IA en la banca de LATAM: 500.000 minutos al mes - El Ecosistema Startup",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRjF6Q2RPQVJWWFRZcHdrbDVVeURXZnRwb2dvRnhQX3dwcEdlaUpxNE9OQmJadzlsNWtaeVNKTEhuMk84TFpMUDFiOUhMR2pmOVp1ZU5UWkJBUUItM2Q5VFFEamRCVmZQcWo4SWF3Y2pJYk4xZk1rbnhXZ0c5bTJfSEt6aERFcUZKMmQwTEtUcDhqdw?oc=5",
-   "importante": false,
-   "id": "LTM|El Ecosistema Startup|agentesdeiaenlabancadelatam500000minutosalmeselecosistemastartup"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "Report News",
-   "tipo": "Noticia",
-   "fecha": "2026-11-27",
-   "titulo": "Yelitza Guerrero lidera el programa de fidelización Latam de Wyndham - Report News",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPRV8yYlpnNWxxbFNYcS1zT1Y1Z3pjTDVjTWhUQi1YNk9wNmI2QVNad25aUzFzRUJ6U3BjU2hydTlqdTlMUEZ3QUhvTVpmallGaVcxSklLX0FYbVN4ZzVJMl9xdURPTXhKNWx1cHlSVHZtV1g2ZHR3Zkd1YzJEM2Z4Y1AtUWptMGh0ZDJtRy13dUZSc2lPakxFeWJIQTFBd05NMzdTNC0xWi0xcGc?oc=5",
-   "importante": false,
-   "id": "LTM|Report News|yelitzaguerrerolideraelprogramadefidelizaciónlatamdewyndhamreportnews"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "XTB.com",
-   "tipo": "Noticia",
-   "fecha": "2026-11-27",
-   "titulo": "Las acciones de chips moderan sus alzas tras la apertura de Wall Street - XTB.com",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOV2s2RS1kWjlMcVFnZTRRcmNLd191LVdkaS14QW5uNlFLajFpNmVJSHBLQnd1N1BiWmVpUmZaTGlrYVg2SHJJM252WnJJSFB1VGNURnppQUo2cVpxWjVtdjg1aEpyT25hMnVscmUyVXF5Q012Y1BJOWZNOEN3dkZnamI4eWVLM2E1dm5PZVJnSDZqdUpmbHl2elBSczh1S1VlaWZaWHFmODdvVDAxTHVmS0dPa3FQVWkyUkhoQnVha1UyY0lfVl9VQk5QdzFxZzA?oc=5",
-   "importante": false,
-   "id": "LTM|XTB.com|lasaccionesdechipsmoderansusalzastraslaaperturadewallstreetxtbcom"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "Meganoticias",
-   "tipo": "Noticia",
-   "fecha": "2026-11-27",
-   "titulo": "Black Friday: Aerolínea ofrece vuelos y paquetes de viaje con hasta 63% de descuento en más de 80 destinos - Meganoticias",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZkstZXZsUWZrVDZGR0pPaUZhV1h2cWhnekMzTTZOb1dfbEVZMTRCbkluaUF4NC1oV2VablpObGVuRXh0bDBNcWxwUF8tOG51MkExQV9MemhmekZjRjZJR0c5WW9wbExKcVJjdVd4OElmRU5jSFZQLXI5T0h2NlROdENWcUFVdVU1VHBGOTZXLS1vSlNDMkppYjk3SHcwa1FCMnZmLU5pYzBGMURwNmJ4LUl1T1A5S0RWRnfSAboBQVVfeXFMTWZLLWV2bFFma1Q2RkdKT2lGYVdYdnFoZ3pDM002Tm9XX2xFWTE0Qm5JbmlBeDQtaFdlWm5aTmxlbkV4dGwwTXFscFBfLThudTJBMUFfTHpoZnpGY0Y2SUdHOVlvcGxMSnFSY3VXeDhJZkVOY0hWUC1yOU9IdjZUTnRDVnFBVXVVNVRwRjk2Vy0tb0pTQzJKaWI5N0h3MGtRQjJ2Zi1OaWMwRjFEcDZieC1JdU9QOUtEVkZ3?oc=5",
-   "importante": false,
-   "id": "LTM|Meganoticias|blackfridayaerolíneaofrecevuelosypaquetesdeviajeconhasta63dedescuentoenmásde80de"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "IGN Latinoamérica",
-   "tipo": "Noticia",
-   "fecha": "2026-11-27",
-   "titulo": "GTA 6 corre en PC con multijugador y chat de proximidad mediante versión no oficial - IGN Latinoamérica",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZVVjV25QQW5hYXgtcXJJSWw5NTJlZmFsbzlMemVOd3o4NThMSmNIYnFtMnJyd2Q4UGFjZG1DSnJRN2F5TGFFWE1Sd0hhN1oyN0tjcUE3aUpCRFRTZ2RvMGdKeWRoN3JNUUwtMXhRS3JNWXRXZUV5OEJSMmc3X1pDYjNIclNmQW1QVUpxcF81RGxfVFdRekJQaWI2WndLTEdDMDJZaw?oc=5",
-   "importante": false,
-   "id": "LTM|IGN Latinoamérica|gta6correenpcconmultijugadorychatdeproximidadmedianteversiónnooficialignlatinoam"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "Latam Gremial",
-   "tipo": "Noticia",
-   "fecha": "2026-11-27",
-   "titulo": "Sindicatos brasileños llevaron la prevención del estrés térmico a más de 15.000 trabajadores - Latam Gremial",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQaXdoZ3FBMmpvWk5hVUtqdGdlNXU4U2pwRUVSWkN5OEFxZVEzTUpsT3BydlU0VExuLTJSSXluSUFRbWROMXdpckVuaTFpSXRRVWl2NjV6LWhrQWlYRjhyWGJoUk0zUFhwQUQwTGVjZXhhWGNxTjFqRFgtc3hFMEt1MkN4VS00c0lyOTdHaHBOUTVHX3Y0ZDN6ZTJQMlBwc1d2SmpzUnF2UFZqMjBDNzRZZnJkQjdTdWUtcEE?oc=5",
-   "importante": false,
-   "id": "LTM|Latam Gremial|sindicatosbrasileñosllevaronlaprevencióndelestréstérmicoamásde15000trabajadoresl"
   },
   {
    "ticker": "CHILE",
@@ -213,26 +73,6 @@
    "id": "CHILE|LatinSpots.com|entrevistaamaríabeatrizparodibancodechileelojo2026latinspotscom"
   },
   {
-   "ticker": "CHILE",
-   "fuente": "DUPLOS.CL",
-   "tipo": "Noticia",
-   "fecha": "2026-11-27",
-   "titulo": "Premio Mujeres que Inspiran 2026 reconoce a 30 líderes de 12 regiones: revisa quiénes fueron las ganadoras - DUPLOS.CL",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdFRiOHhrZFM5SFBCZUNQaFN1VjRsRGVPNjBWcmZPVFMwUTJZN1ZLOWFxcXdaM3VZdWFBU0U1WFhNSXVzTGJyVjlhMi1PN1IxOGNmLWFmdEg4MHB6RWhTV0hQYmpIYjJLWlFaUncyMUJ4VlF2dmNndXJ2Rlh5SXpYdG9wcFRHZW12dFJ2aUs3Z0g1Szl3eW5SeUhTUU44Sks1b1RFS25rTFktSnhpclI4M0NQVks?oc=5",
-   "importante": false,
-   "id": "CHILE|DUPLOS.CL|premiomujeresqueinspiran2026reconocea30líderesde12regionesrevisaquiénesfueronlas"
-  },
-  {
-   "ticker": "CHILE",
-   "fuente": "G5noticias",
-   "tipo": "Noticia",
-   "fecha": "2026-11-27",
-   "titulo": "Rabat supera a Quiroz y Chomali juntos en cobertura de prensa - G5noticias",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZnB3RW9nbVlZUG9yOEhnOGl3ZHV0em1CUURSbVJxUjBQU3FMOFpEYlQxYUlPZnRlSFRIS2h6c1BqbUJGcDdTdm52Z2ZUbXZpbHpMV254cm1XX2R3bkVuQndQNEs4bjAwTVZGZUpOeTkxZmlGdEdYNWEyNS1lby00aER4QlF4bk40MTVSdHJrZFAwdDIyVFpEM1dqaw?oc=5",
-   "importante": false,
-   "id": "CHILE|G5noticias|rabatsuperaaquirozychomalijuntosencoberturadeprensag5noticias"
-  },
-  {
    "ticker": "LTM",
    "fuente": "El Observatodo",
    "tipo": "Noticia",
@@ -251,26 +91,6 @@
    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQd2NzaDVUTWtPY3d5RW9NYll6YVJOWVYyakdYWUs3ZnJzZVdPcXpBbUVUemxyQ0tKTUFBVHl0QkpkWEpvNlNEb2xTVVdiNVNxUkVickpjSGQ3SWNXWVZEcjdJWDV4SU1HT1pxc0ItTl9uZkZsdlFuTFM3UEY2bUx6NFVObWxYbEk?oc=5",
    "importante": false,
    "id": "LTM|TallyHo|latamanuncianuevasrutasyllegaráa73destinosenbrasiltallyho"
-  },
-  {
-   "ticker": "CHILE",
-   "fuente": "La Tercera",
-   "tipo": "Noticia",
-   "fecha": "2026-11-27",
-   "titulo": "Quiñenco, del grupo Luksic, anota alza en sus ganancias ante positivo aporte de su filial de combustibles - La Tercera",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPR3d0ODByOV9zazBlX1E1azgwQ0h5X2owQTcteHpxaHl4Y1A4a2FuOW1WQ3ZzMkVWLVktSWNaZXY3dGgwd3pqcGhzaTRtQ0dhN3pxNk9zMGZSUmxOWWFGMHZNWHIzZENNdjVnYXF6bGxaXzg2UVBFVF9yanZPQTJIVEU3LW56NTdEc3FNeG45VjVVdV9LWTFSc2NGcTI0Rl93NlZ0bjh5MXRQbmc1R25qRlFLZHpQY0M4RDJKZGRHc1JxM2lzMnVRVk1uRUU5ZHJGSzV5X2piUlpVbkx60gH-AUFVX3lxTFBjYlZGa2wyX1NEaDJWNTVIeUlpZndDQmtUZGtaVGZnbXQ0VkE5MDFaQ0tsZHRXa09iRm80RTk0YzNaTHdscWJ0NTJORHc2TFRxTUdkZndVYlZTLTRBT19iLTRhNHRkeUl6SEJZNHhGQ2wtZF9aOHBvcC1Eb1BfazVGdS1TbEtZekdBRWFERFluc1RwLU1RTTV3TGU0SzBPdlluWmpXSmE3WEpCcWpEOE9ndVZvNDQ1ZVdpZzZYSXBDQlFXYWR5d0xRUE9yMlFSUXZuOE1tSGFqMWoxN1ZzbkJUalhRbjloellPdFdKeTh0ZWJMd2VrUVRxN3FGQVh3?oc=5",
-   "importante": true,
-   "id": "CHILE|La Tercera|quiñencodelgrupoluksicanotaalzaensusgananciasantepositivoaportedesufilialdecombu"
-  },
-  {
-   "ticker": "COLBUN",
-   "fuente": "Andes on line",
-   "tipo": "Noticia",
-   "fecha": "2026-11-27",
-   "titulo": "Dirigentes sociales de camino internacional fortalecen su liderazgo comunitario - Andes on line",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOeUxHWVFwWUNlRGktSHN2S0ZjUmlpY081NDE2dnA2QXo3RnExQVNNQ3RuRi1pcktoYnZSeERBcHFxY3lpSmU2TXhmb1BhaVZUVjVXbm11YUhiaE9iTi1SVnJLVElLUTlOVmhnQkJZY0VKbmx2d2VLRTJSd29OUHZmMEREd1Y4b0NvVk9wQ0dtZFZjNXRNOXM1d0IzV2dHUHBFeGZlanN3LXJsWU1nOWZLZHFpMmxYNWlQOVJYVXdXazdjVnc?oc=5",
-   "importante": false,
-   "id": "COLBUN|Andes on line|dirigentessocialesdecaminointernacionalfortalecensuliderazgocomunitarioandesonli"
   },
   {
    "ticker": "LTM",
@@ -323,16 +143,6 @@
    "id": "ANDINA-B|La Voz del Interior|cocacolaandinaargentinafuedistinguidaporsucompromisoconeldesarrollodelacomunidad"
   },
   {
-   "ticker": "ANDINA-B",
-   "fuente": "Punto a Punto",
-   "tipo": "Noticia",
-   "fecha": "2026-11-26",
-   "titulo": "Empresario 2026: conocé a los nominados a las «Empresa Sustentable» - Punto a Punto",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPWHdST1VTaWtPaU5uVHFSMVRzQ093UXg3YXRvc293eURfM3l5dkZBeXFjNWtwcnB5V1BvaEI2R2w1cmZvMVVKanYtaGFFYmcxRmNLZTlTMHFsM0F5bGdsRWplOWkyaUoxZXZMLUw4UmJ0YWRiUENaeFcwS080ZUJHUEd5dVpaX1lWYUdtRlB6OThISWJ0OXpn?oc=5",
-   "importante": false,
-   "id": "ANDINA-B|Punto a Punto|empresario2026conocéalosnominadosalasempresasustentablepuntoapunto"
-  },
-  {
    "ticker": "COLBUN",
    "fuente": "Portal Minero",
    "tipo": "Noticia",
@@ -341,26 +151,6 @@
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOcHJMczNzY0lNajlxRUQwaG9ocXFYRWxNM01zX2ZPTExfaFU3OF93azFta1BuemdaSHdFVEk0UWhTVWZTR2JtQWhsM0dRaTFKSmp1aEkyT0VsM3BqQllVY0dQQVEyN0xZckF0VTU0cHB4OTRZVGF5Um4yZTJXbml6TTZvTlJnNHBPUTRXZjlfQ3h2aWJyMHhmRkp4SXBSUWg1RVVQVEFhMFV0WEFxTVQyQzlaZG9GSW1OSjBjcjdfbGhxeTFqODItdjJyUUxRdw?oc=5",
    "importante": false,
    "id": "COLBUN|Portal Minero|colbúncelebró40añosconfestivalparalacomunidadyaperturadenuevocentrodevisitantesp"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "BNamericas",
-   "tipo": "Noticia",
-   "fecha": "2026-11-26",
-   "titulo": "Del avión a la mina: cómo el arancel de EEUU a Embraer (Brasil) amenaza a la minería de LatAm - BNamericas",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZE5SRWpsQi1VeUZ1eUlKM2lsYno1VWMyOTFIOWh4Y0g3OGpKTHhFVDVFOGNlREh3NmhaeGRxQUtOSUtYd2IwLTdIWGRjajFnOG0yVTI5VzhFblVvWGJkQWdSbzMtMkFSSS1QYkFwMXEwWGo2aFRQS1Q1SmxVeWJOTm1PTTZVcUZTX2cyaWFpcm5DZTZGYXczZnhZVDVWeTh6QTVZY2xCcXBlRkh6VjViSmNfN2w0NjBfcEN4Qmo4eFUzZGJzemRqXw?oc=5",
-   "importante": false,
-   "id": "LTM|BNamericas|delaviónalaminacómoelaranceldeeeuuaembraerbrasilamenazaalamineríadelatambnameric"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "France 24",
-   "tipo": "Noticia",
-   "fecha": "2026-11-26",
-   "titulo": "Directo Latam y los ataques de grupos armados que agravan la inseguridad en Colombia - France 24",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOMU96dVlnRUlFRmZvalMtbGVpcEN1cnZnZHYtdG42QU5lWTFNRjFOWmR4eVlEcG13SW90OFNQZXktczJoUF9DMXFYZHl3eW40V1o3UzJrUVhFY2FzVHlUYkpNb1dlRnoyUkxKUnhtLXRNVkdvSFpDSGQxbnhxdjZEdWJnTktMaFczTkxJd2ZSNnBXdnQ4ZXNNSENkd0JXT2NmZlZzYjZGUVBTckVDLWFWdWxNMUdyU3kyS0xNQXJ0Z1NTbF9NQUE?oc=5",
-   "importante": false,
-   "id": "LTM|France 24|directolatamylosataquesdegruposarmadosqueagravanlainseguridadencolombiafrance24"
   },
   {
    "ticker": "CHILE",
@@ -404,16 +194,6 @@
   },
   {
    "ticker": "LTM",
-   "fuente": "Flightradar24",
-   "tipo": "Noticia",
-   "fecha": "2026-11-26",
-   "titulo": "I'm flying to Santiago. Track my flight on Flightradar24 - Flightradar24",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5LUkwzemhWcm9VOHlkSDMzMW9YZnpwX2cycmVHcDBXWjY2eGI5WjhkWmdGMEp0V2lQSGRKT2hMRFl1X2ZiMkZkWk1CWDVYcFhFaGtGeTRTTFptcVl6VUExZUxOTGNwZjl2Q1hFZTkxR1djelFLdTRZ?oc=5",
-   "importante": false,
-   "id": "LTM|Flightradar24|imflyingtosantiagotrackmyflightonflightradar24flightradar24"
-  },
-  {
-   "ticker": "LTM",
    "fuente": "Chócale",
    "tipo": "Noticia",
    "fecha": "2026-11-26",
@@ -453,16 +233,6 @@
    "id": "LTM|Aviacionline|conociendoelinteriordelosembraerdelatamairlinesaviacionline"
   },
   {
-   "ticker": "SCHWAGER",
-   "fuente": "Primera B Chile",
-   "tipo": "Noticia",
-   "fecha": "2026-11-26",
-   "titulo": "Programación: así se jugará la fecha 14 de las liguillas de la Segunda División - Primera B Chile",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNc0RvOGJxd3dxU3FHNm4tLUN6MzhoM1hqWFY0eDFveHY0MUxBS2toVm5PZ0hRUzR3dVZkWHVWaExjUGdpWEg0SnJyLXVmRHluUVoyeE5xMDhoWm90NzVCdFBMX0F1QnJNNkZmekVSdGxGWm8wTlJlZ0hLN0hTVjNIRlZlRUR0NmttdVFROGtEM2ZlaWZsYXNmblJ2a1Z5Nm9zNUJFTXdlWQ?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|Primera B Chile|programaciónasísejugarálafecha14delasliguillasdelasegundadivisiónprimerabchile"
-  },
-  {
    "ticker": "LTM",
    "fuente": "Aviación al Día",
    "tipo": "Noticia",
@@ -471,36 +241,6 @@
    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNcDhlYVBDby0xdVIyYnRGLXRRd0FKc0czMGszSTZMWTF2eVpqRmU1VWNLaTVFWnB6Mno0bFl2LVM4Vy1wNVFRQnRhcjhvMXBBcy1JZzU0R2l2OEdwck5KelU0V0ZRaXZuOWF3MlZpSzNXS1hSN3k5bGp4eTZFMEh6Xzg3Q0lwZGdIWEd2UVdGeFFVcDAyeVFmb0Z5UUpNYlFPSHZvejFILVdRWTZxMGNwVXlsWlRYcjJwU1I0c3ZPREZaemtKUXFlVVRqZTVjTGPSAdQBQVVfeXFMT0liS3NQMS1wZWhuZnhBWVNPRzlEcTZGbV9OdS1uMVVhRGd4Wi15bWd2MzRMVWRnLTUtVVMtZ0lNQWdLazRJcDRUT21RUHBqU1lZeVQ5R2hocElxRjFsQ1dOWFFjVUFZSm4xR1VFVU42WFlfN0dHbVlLVExndXhZbEh0dFFJVXhId2FYSmtjQXVuU0JVYlVJcE92S0s4RkQtSElxWFZGU05YS2h0V0R5emhsSjV5T3NURzJtVE9IY25RcGxBeUZuX1BOT2tJNVZhM3JNOUw?oc=5",
    "importante": false,
    "id": "LTM|Aviación al Día|latamairlinesbrasilanunciaseisnuevasrutasyalcanzaráunrécordde73destinosenelpaísa"
-  },
-  {
-   "ticker": "COLBUN",
-   "fuente": "Reporte Minero",
-   "tipo": "Noticia",
-   "fecha": "2026-11-26",
-   "titulo": "Aguas Pacífico inaugura planta desalinizadora Aurora para minería y energía en Valparaíso - Reporte Minero",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNTHRhM09pM2F5VTNOLUhwTE52eUZkWmd0NVBrVUFMLWFPQzI1aV9RbnNCM1hSNUFwaEx5MlhXY0UxZy04Q2RaTXExOVc2emFrSGZySnNaVnEtNVM0TmdVcmtIZXdJcm92dmNxUWpNQUxkblpERFRGSEltOEZNUW1Ncm9tLXRMLTZYbjVqMnlqaWZUWFV6LXRXZ1ZwRXk3QjhoVFBfLW9iUk9jUUJYZVJSckZ2NlA5WDFYbFI1Tl9SNEdFLWdz?oc=5",
-   "importante": false,
-   "id": "COLBUN|Reporte Minero|aguaspacíficoinauguraplantadesalinizadoraauroraparamineríayenergíaenvalparaísore"
-  },
-  {
-   "ticker": "CHILE",
-   "fuente": "- CIPER Chile",
-   "tipo": "Noticia",
-   "fecha": "2026-11-26",
-   "titulo": "Tesorería va a la justicia para forzar a hija de Pinochet a pagar impuestos a la herencia; TC despeja postergación de los SLEP, y senadora Campillai se querella contra exalto mando de Carabineros - - CIPER Chile",
-   "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxOelBrUDZTTUxPOGlZYjhDRVZxaEVuQTRROUdWY0VaM3I3bEFuR2ZXTUNfS09fTnphN3dkbHVhakNuSjJmZEZFWGtoWHNBYjBQZTFSSURHY0pjUm9sWTY5V2xaWkwyRVpZYmhzQjZJbDRrV1FiRVlDYTBOSnRmSmxPelRzRElKaHlKSVRFRDBucXRVZU5pREl3V1N0aXRRNy1ySkZOUmZzeVd0eHU4RV9xXzZPMDJ1LTNYTy1RcnJtTUQ0bkZadTBZdFk4Vjh0RjBqWFVLbU5GbjdBVTZ0Sk9CNzhTNXJDNjRiNTc1QTlmck8yc1Rkd0FnMjR0WEdIX0tBaXBUYjZDZlU2WGN5MWNIaURpdVRpczBFbEdqSW5nVlhxWnlFYVdsVXJGSVZZWlJlU2VYZnExTWRwZlBKaDdMYW9BZXY?oc=5",
-   "importante": false,
-   "id": "CHILE|- CIPER Chile|tesoreríavaalajusticiaparaforzarahijadepinochetapagarimpuestosalaherenciatcdespe"
-  },
-  {
-   "ticker": "COLBUN",
-   "fuente": "PressLatam",
-   "tipo": "Noticia",
-   "fecha": "2026-11-26",
-   "titulo": "26 emprendedoras de Taltal se gradúan de programa que busca fortalecer sus negocios y abrir nuevas oportunidades - PressLatam",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQTjE3MVBob1FsVlNhUHlSeEZ5c3FiWkVWbnQxQkRjcG1fVkxteC1sQ3ludGdPcjF3X2owclFWTVc5ejBtV3dNZktucEpYUUxKXzJHUHVXUnloMEV0ZjcwdnZEN2FOSy1lN3RhYnQ2Zk1lenYtUm0wNDZsN3MwZmhJM1dKSjVHZUFQWklRRDRKOWVPWHdIbkZ6ZFpKY2RHZW9jc2ZZQVA3NDdRckx0NXYta055Qm9Xa0R4NlA1enVLZUVjNFVzVEp3ckJOUWNhamg1NDFySDJ1bWR5czTSAdsBQVVfeXFMUE4xNzFQaG9RbFZTYVB5UnhGeXNxYlpFVm50MUJEY3BtX1ZMbXgtbEN5bnRnT3Ixd19qMHJRVk1XOXowbVd3TWZLbnBKWFFMSl8yR1B1V1J5aDBFdGY3MHZ2RDdhTkstZTd0YWJ0NmZNZXp2LVJtMDQ2bDdzMGZoSTNXSko1R2VBUFpJUUQ0SjllT1h3SG5GemRaSmNkR2VvY3NmWUFQNzQ3UXJMdDV2LWtOeUJvV2tEeDZQNXp1S2VFYzRVc1RKd3JCTlFjYWpoNTQxckgydW1keXM0?oc=5",
-   "importante": false,
-   "id": "COLBUN|PressLatam|26emprendedorasdetaltalsegradúandeprogramaquebuscafortalecersusnegociosyabrirnue"
   },
   {
    "ticker": "ANDINA-B",
@@ -571,16 +311,6 @@
    "id": "COLBUN|Será Noticia|colbúnconmemorócuatrodécadasdetrayectoriajuntoamilesdepersonasenunagrancelebraci"
   },
   {
-   "ticker": "LTM",
-   "fuente": "Yahoo",
-   "tipo": "Noticia",
-   "fecha": "2026-11-25",
-   "titulo": "SpaceX y Musk donarán acciones a cada 'Cuenta Trump' de inversión para menores - Yahoo",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNLWRQNmpuaUJ2b1J5MXVoeWgyd0dnWW95Si0wY2haUEt4cnhKeW50Yy1EWTZvV0ZrM3RvdjBnbUc5bVIzbFN0bkZ6MklaakZYUFlBTnBHZEZmSi1UNGNZUnRrQkJyVWdpNnp2TUhJQ0tMN2p0bWJ4UzFZX0dOQWxsbjNnSVk1TVFoU2ZWcThZMEo?oc=5",
-   "importante": false,
-   "id": "LTM|Yahoo|spacexymuskdonaránaccionesacadacuentatrumpdeinversiónparamenoresyahoo"
-  },
-  {
    "ticker": "SCHWAGER",
    "fuente": "Portal Minero",
    "tipo": "Noticia",
@@ -589,16 +319,6 @@
    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOVHZYY1dFcURqeEZZUmE0REFkZlJjSG44b1VWcDRfWHBsZEJmZmd5dzBhS2FEakZzcjY1eU1zd0FzRnE3bUt3X24tOUxyRFBidXFMNGJlejJ4X3hUaXlEQzNiSGNicVJ4QjZIeFBvVVdSZ1lyZjg2bm1KTUlBa09HOFVsS3hRS3BPTWdVcW43YUR0RXN2aHJBSFM3M3ZCSzBxc1lkVUp1QVFNNEtpU2RxY0NKNjJhektwMGI4TU9SNnZjWDZlTklqODd5cHRlcGhyYTBYZndPN1VPR2Ey?oc=5",
    "importante": true,
    "id": "SCHWAGER|Portal Minero|schwagermultiplicópormásde8vecessusingresosenonceañosytienecontratosmineroscompr"
-  },
-  {
-   "ticker": "SCHWAGER",
-   "fuente": "APWin",
-   "tipo": "Noticia",
-   "fecha": "2026-11-25",
-   "titulo": "Dónde Ver: Colina vs General Velásquez en vivo (26/11) - APWin",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRHZrRkZUeV8yOEwtREItN29meUp1MHRPMXdQOWlVbzRSRnAwcU1TR25Tc1R1cUxiczZyUThWS1Y0M0hsSnFwZWk5Q3gzZHJWSGt2SXNmb1VzNktKb0VhVHF6eG5qZG5LbGI3OHhVMTM2SXVJd0poa21sRjUzMU1XQUFjUU5kRHB6aUlrUnFzUTJMYWZlQXZ5UDU1TlFWMmZ2LTFLZXllZXlrR00?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|APWin|dóndevercolinavsgeneralvelásquezenvivo2611apwin"
   },
   {
    "ticker": "CHILE",
@@ -641,16 +361,6 @@
    "id": "LTM|Aviacionline|latamairlinespresentalatripulacióndesuhistóricoprimervueloconunembraeraviacionli"
   },
   {
-   "ticker": "CHILE",
-   "fuente": "FinteChile",
-   "tipo": "Noticia",
-   "fecha": "2026-11-25",
-   "titulo": "Koywe: cómo la fintech chilena se mete en el negocio donde los bancos mueven la plata del mundo - FinteChile",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNeHI0Q09wZ0RNV28xZ3hiZzdDSTBiejFIZVN1S0VETFh5YnotYW5qQkIySmQ1UWpXc1FzSkRXNFFYbk5WRlJ6Yk43TWJkNjBlVTBEeXhrLUJxNFBTOTZseGNta3BFZEJyX0VabktLQlY2Ry1nUFB2QnFQSGFkcndjRHFwV2lvSkZlbVdrQ05SUXlnSFRHUHRHeHFwYmx0WHNBd1RLT0NScGUwTUdDWFVMZnVoT2ZIMjdYVU92NkZCdUtFUElpYU5Bd1hB?oc=5",
-   "importante": false,
-   "id": "CHILE|FinteChile|koywecómolafintechchilenasemeteenelnegociodondelosbancosmuevenlaplatadelmundofin"
-  },
-  {
    "ticker": "SCHWAGER",
    "fuente": "CNN Chile",
    "tipo": "Noticia",
@@ -659,36 +369,6 @@
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxORTJTRFJjR1o2UmlTdTNjMkhWcTZqdFZ4TlJmbXhkSDJraDdmMXllZ2N5UzQ3UmlKa0hzbzRWUFk2RDBvc3BuTzNZU3FFT1hhNGdSY1JId3MybndtTWcxRGt2VVo3TGlTdTVkblkzRnZtc3R1Yjd4bEN0QUNkdVNLeVplOFQ5WnJuS1I4SnJuZHpCV09LVXlUTnNUWjg3Vy1TTUZrQ0FTS2VkQk0wLW05TC1mOTE3NU0wTjlQTUlabWFFRWh0Njlz?oc=5",
    "importante": true,
    "id": "SCHWAGER|CNN Chile|schwagermultiplicapor85susingresosdesde2015ymantienecontratosmineroshasta2032cnn"
-  },
-  {
-   "ticker": "COLBUN",
-   "fuente": "www.cne.cl",
-   "tipo": "Noticia",
-   "fecha": "2026-11-25",
-   "titulo": "CNE participa en instancia de diálogo sobre gobernanza y desarrollo del sector eléctrico - www.cne.cl",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPdFdBMmxlT0VEMWZrU1llWlZickF5NzBLbHBoV2N3RkE4VENYWFdzTEhsSkxOYUkybHZXVW9XTmp5MUtOYXZmdklXRW5fcWttZEhGLUE5SU1yUF9HN1dzNVdzUXdwMEVrX3czR2RmM0JzTVF0clpIWkhfbzd6RnpJak1aTC1Ec3ZuZUliTF9NbDJDN3pxVVZYLVcwUjI2NVp3bFVxWC14aDZ5Q243dWd6MnJ2Rlh6alcxeVRwd29BTlRZbmVhX3hBYjNlaXBQRUdETm44RXJjNV9lLVBDa2c?oc=5",
-   "importante": false,
-   "id": "COLBUN|www.cne.cl|cneparticipaeninstanciadediálogosobregobernanzaydesarrollodelsectoreléctricowwwc"
-  },
-  {
-   "ticker": "ANDINA-B",
-   "fuente": "Godoy Cruz - Municipalidad",
-   "tipo": "Noticia",
-   "fecha": "2026-11-24",
-   "titulo": "Curso práctico de Inteligencia Artificial para negocios y emprendedores - Godoy Cruz - Municipalidad",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUkZjRGY3SVBPWmc5R21xc3k2WUt2RmxRZFB2UFFBQUE3VkRmZWd1dm9Jbkc4dWZBLTBsXzduMG9oNXJUbmdmSlh2bGRLTXpUZ2liSGRrU3h3Tmdibmx4dVhTREdweEFqYk1VQU5CZ1dmVlZVWThwdGs4b0pLazN2NkxSSGtuTzR2WE1EUQ?oc=5",
-   "importante": false,
-   "id": "ANDINA-B|Godoy Cruz - Municipalidad|cursoprácticodeinteligenciaartificialparanegociosyemprendedoresgodoycruzmunicipa"
-  },
-  {
-   "ticker": "ANDINA-B",
-   "fuente": "InfoNegocios",
-   "tipo": "Noticia",
-   "fecha": "2026-11-24",
-   "titulo": "Junior Achievement entregó sus reconocimientos y María José Jardón es la Superheroína 2026 (una gala que reunió a 300 personas) - InfoNegocios",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOTkJpU0dPQVVEQ3ZqX3pnSnVxdThoVVhSMUs5cmQxUU95cEhBanllSDJXdmZmRFo3aC1yZk1WWG1RSFJuZW44emhJRE56TDZ1UVYtN08yWlJuYVRHRUxsMXhpdm9KODZUeFQyNndXRm9hOTJvMkxYbFdvN2pnRWMxZVhnMjR4dzJLMDhNdU04YWxoZDVvcG1sbFRhU19ma0J5d05NcFBlN00zOWRMOWRhVUVmSTFQQWtBcGJfUUtZanpTaTBkcHFuOVAwaVpfc2VqRXNFVEU1VUxqcVRNSm1xVHo5RW9DSFVtT2pVUDU2X0doUdIB9wFBVV95cUxPR1o3akJPX1g1RGpveEV2RVZyX04ydDhyVlQwRkluV2M3QW5SU2tyOUlwRXU3YV90cnoxRlU1V1dyXzV2T3ZlSFdvSEtyV3A4bGM3Mmo4M0Y4OVJBOEpsYlA3MU9nMGtUa3dSUFhsQ2U0djhYSXNRT0FpTndyeUU2VHZKMVlMWWFLOGtFbmVfOGMxMHFlRXBqSlA4RHE2X3h2OF9XbHlfbW4yQTg3eFlpSkFuNFRLM1dGbjhmSWVCTVN0eGltTG9VSU5CdmdHalc3QUJBNV9sUkZkTHVCajVBSVc2Zm9WR1pXTWFCLWdCZFFEN0REUlMw?oc=5",
-   "importante": false,
-   "id": "ANDINA-B|InfoNegocios|juniorachievemententregósusreconocimientosymaríajoséjardóneslasuperheroína2026un"
   },
   {
    "ticker": "COLBUN",
@@ -701,46 +381,6 @@
    "id": "COLBUN|Septima Pagina|colbúnsacelebró40añosconinauguracióndelanuevacasadelaenergíayunfestivalquereunió"
   },
   {
-   "ticker": "COLBUN",
-   "fuente": "El Mostrador",
-   "tipo": "Noticia",
-   "fecha": "2026-11-24",
-   "titulo": "Hallazgo de 206 nidos de golondrina de mar negra llevó a rediseñar proyecto energético - El Mostrador",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNjd4QXR3dFpKRlNiRWZ0ZDd4MllZNXdlLUdmMXNIZ01UQnZWb1pCckdJVGUzU3o4YUE5czJGMHFrNkxxNHdoSFlReVgzVUZxOWo0MkZtTGpaaGVaVUEzUW5HYlprT1dqNF9hRER6R29Eb1RwcXVpRkl1c280TzZyTnF5b2lXZUl1LXI3YWExT0ZFQVJ1YzdOaGtIRmVsQl9Tc25OTHctMWhEQ2dlWDF6WVExNzU3UmprX25zRDFuT3E0cEM5NDFwWUVTRGJkZzRKdUR3cg?oc=5",
-   "importante": false,
-   "id": "COLBUN|El Mostrador|hallazgode206nidosdegolondrinademarnegrallevóarediseñarproyectoenergéticoelmostr"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "Latam Gremial",
-   "tipo": "Noticia",
-   "fecha": "2026-11-24",
-   "titulo": "Amazon: huelgas y protestas en más de 20 países durante el Black Friday y el Cyber Monday - Latam Gremial",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd2FDUEstZXdYUjVPN1Z4bHFqQ1JFN29OeFQtQ2diSTEyc2FfYVh0QUpKTENnenFFUnhoR1NsdjJYQ0tiX0VkM3YxZG44QVJCSFZkbFlyekp5ZmFIbzhZQmxZaGNoUm41elRZZzRMVW1KcUJVd0J0V2pvVWpMLTZPLWo3R3ZDVFpMSDVxc1JudTRsRWtvWWVNdDlhOHkxVEFHWjFQM3I4N3h1RDdWQk5QWWdYNDE?oc=5",
-   "importante": true,
-   "id": "LTM|Latam Gremial|amazonhuelgasyprotestasenmásde20paísesduranteelblackfridayyelcybermondaylatamgre"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "Yahoo",
-   "tipo": "Noticia",
-   "fecha": "2026-11-24",
-   "titulo": "EEUU prevé el mayor tráfico aéreo en 16 años durante Acción de Gracias en medio de fallos - Yahoo",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUFVjaWdKTEM1VV82SzFRRlo0eGt4S29FcE5KUzVnRWh6VXRSaGJiQ0dGQ1B5ZmhraFQ3UnpVZVN6dVRLOG9NbHdPQl9KOVhaeDNqS3BOcWF6ZXlPWmVSS1h2WE9vbG5idFFwLWhPZ0xDWENHajlDRm9mWEpRcDk2aWtoOGZfTnN3THZfRnR6dWdjNHpH?oc=5",
-   "importante": false,
-   "id": "LTM|Yahoo|eeuuprevéelmayortráficoaéreoen16añosduranteaccióndegraciasenmediodefallosyahoo"
-  },
-  {
-   "ticker": "SCHWAGER",
-   "fuente": "Canal Showsport",
-   "tipo": "Noticia",
-   "fecha": "2026-11-24",
-   "titulo": "Guillermo Farré dejó de ser el entrenador de Palestino noviembre 2026 - Canal Showsport",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdDRHT2V5WlpKQWo3SkJLbjZkcnVSTzJrY19OMnk5R0dhWmJnQVpWOC11SFpaa3YwczRXRDVMYXRwbElvWXZxSnJVTENJXzNkaUxZcjBfX1VaU0dJZTVkWFMwdHNjaWFUZkV3ZHJUc19ISFlac25BS19WZnIzRXNnSm9WTjZhTkJYOW9aaS1R?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|Canal Showsport|guillermofarrédejódeserelentrenadordepalestinonoviembre2026canalshowsport"
-  },
-  {
    "ticker": "LTM",
    "fuente": "LATAM Airlines",
    "tipo": "Noticia",
@@ -749,36 +389,6 @@
    "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNSmZvcktIZk41SFB3NjFOS0luMG56clhvT2RqQkpRT3g2dTh4dGlmaXFfd2VHYThJQWFDTGVpUktSN3NqQXBxOVZabUlHakpHRE9kT3NaZlVmTlZwcUEydVc3eEZCYi0xd3AxTEhpUXVrN2NpR2UwN053WFgyOXB6YnNkSUpNQ0E1OEx3ZFI1QmlyWm1BSU93b1FZY2pqVnF1aXZWNG8yenE1dmFBSFR5VGlESHRGRnlSbndmYTFVMGpwOHhDdHZ2eTlYYWJXVTFnRW9GQ2ZZZldNNkVmWjAyQmNDdWlMRFBnTzJjX3FzYkVwMnBRZmhFRjlubzZielVoSUxHZmtrVnZsUmROUlFkWjFIckt2VFBDbHc?oc=5",
    "importante": false,
    "id": "LTM|LATAM Airlines|latamairlinescolombiaanunciadescuentosdehastael63envuelosnacionaleseinternaciona"
-  },
-  {
-   "ticker": "LTM",
-   "fuente": "Flightradar24",
-   "tipo": "Noticia",
-   "fecha": "2026-11-24",
-   "titulo": "I'm flying to Iquique. Track my flight on Flightradar24 - Flightradar24",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBDYmIwUEdmN191VXpZODJwam9pbEhybEpqcExTZjAwNm5VSGY5ZVgzZHcwc3VpTWVXalZfUXFmSWdnM2lvMEZRYzQ4eExfRE1jc1BWTHJPYTNDaVRtdnFZQWVBdWN0Z1VIdFNlenBKSF80LWM2YXhSeg?oc=5",
-   "importante": false,
-   "id": "LTM|Flightradar24|imflyingtoiquiquetrackmyflightonflightradar24flightradar24"
-  },
-  {
-   "ticker": "CHILE",
-   "fuente": "BioBioChile",
-   "tipo": "Noticia",
-   "fecha": "2026-11-24",
-   "titulo": "Amplio operativo policial en Santiago por presencia de personas en el techo de un banco - BioBioChile",
-   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNZkxMVzR6QWRMLTZZOVFQeHlmYXV5dmw0LTRTbm9QZnFKa1pCRmZVVEdQMHFwUy1kYXE0WHNjTEt6b1gwX2lSc0VPTmQyTk1Qcjg0Rm9iUk1zUzZzZXptd01ieGl0QWtpY1NrMVprTWlYa3F4RWQ2c2pQUFdhYk1OZHk2UDU2dW5mVTdodm8xUlh0UUhjU2xqLUxqRjRsR2tyeFl0WXduZUg0YUJjelNXbUVDc1JsWlBFZ05SbTZuZ0F2TXY5bXFTZ09fTGFadnphZVNrS2wxVzVGc2xLXzRSSTBuOEJBZ2RMUVlmZjNVUlhJNDd6RzE2UENtYkVQNWs?oc=5",
-   "importante": false,
-   "id": "CHILE|BioBioChile|ampliooperativopolicialensantiagoporpresenciadepersonaseneltechodeunbancobiobioc"
-  },
-  {
-   "ticker": "SCHWAGER",
-   "fuente": "La Pelota es Mía",
-   "tipo": "Noticia",
-   "fecha": "2026-11-24",
-   "titulo": "Octogonal del Biobío confirma su sexta edición la que se disputará en febrero de 2027 - La Pelota es Mía",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOaUZEbjdSZHdJVWx4ZjV0MkV4T1h4M0VJUnhWUDdvdFl3emIwSTQ0c2oxMHJlSzhER2t6NTg5UktGeE14X2NqWVVBeWFTbldBeXVBeWpNMXNianE3QkZaM0FBXzRDMGVIVDZ2UzRjVUJDZHozdWpnX1BldXVUNzRQejNKLXJBY0NjRGNGWnhVeTZRSTRrUXZ0NHNDUVA0aEZzMTNRaEdyUXZ0eWJXYkx5Zg?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|La Pelota es Mía|octogonaldelbiobíoconfirmasusextaediciónlaquesedisputaráenfebrerode2027lapelotae"
   },
   {
    "ticker": "COLBUN",
@@ -801,16 +411,6 @@
    "id": "COLBUN|G5noticias|mesasocialcaminointernacionalcolbúnrealizaconvivenciaanualconpresentaciónde21pro"
   },
   {
-   "ticker": "COLBUN",
-   "fuente": "EntrepreNerd",
-   "tipo": "Noticia",
-   "fecha": "2026-11-23",
-   "titulo": "Desde turismo hasta reciclaje: 18 emprendimientos del Maule reciben capital para potenciar sus negocios - EntrepreNerd",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPd1V3VEpKU0VDSjFEN2hPQ1I3VDExUk5EcVQ4SVpEZjRkYTdDTXBhMmFOWFFuM2J4a3lVb0dHQU1vLU9YQzVNclQxR0FoLVFKaFRDay1JU2Rub0t1Q1NETl9leHdXUmQzb2VOREVaanZEX0FOdkI0WC1FbGxwcGxTTnRmRUp1NXg2dXNzRFpXOWoyX2J0U01sOFBHOVdFcFhrblBYLVJPLWhUczBIUHJBTG5KX2lwWUJuWlpGdFJRYnRoY3dUeGc?oc=5",
-   "importante": false,
-   "id": "COLBUN|EntrepreNerd|desdeturismohastareciclaje18emprendimientosdelmaulerecibencapitalparapotenciarsu"
-  },
-  {
    "ticker": "LTM",
    "fuente": "Simply Wall St",
    "tipo": "Noticia",
@@ -819,16 +419,6 @@
    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPYTQ5YkRaczhyUk9HYTVIZ3RyZHdHZ3FWTkM4NWdQYmozR3RqTHgwamczakdORk1wcDRvWmp5VXUtcXJmSzhHWlgxWEtCY1VRSW1mYnREdTBZN3NuOEVQR0FGYzVXZmZGMHpfZnVobE5nTHMzTzN3QWRPNjVmdnFUWEkxalFyUXNxTXZUaDhMNA?oc=5",
    "importante": false,
    "id": "LTM|Simply Wall St|latamairlinesgroupnyseltmprevisióndelasaccionesyestimacionesdeanalistassimplywal"
-  },
-  {
-   "ticker": "SCHWAGER",
-   "fuente": "https://estapasando.cl/",
-   "tipo": "Noticia",
-   "fecha": "2026-11-23",
-   "titulo": "Últimas fechas del torneo: Palestino confirma cambio de entrenador - https://estapasando.cl/",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZFB5ZTZXUm5oS05YaEQwb3dVSEEyclhvbm5Wczh0TWlObHZERXpUYWdMbndzdXQyUGVlSWN4T1kzMkF0U0pfaGJfOU4tYkxuN2tldGl0Q18tWlgzbTBXdmEteFFycGJ0cDZ2MmZsS2NoLVVrTGp0bmFsWFE2MEE2Yk9pSHQ0SFota2hEM25INnJ1SHIzcVFzV2JLOE5MU2s?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|https://estapasando.cl/|últimasfechasdeltorneopalestinoconfirmacambiodeentrenadorhttpsestapasandocl"
   },
   {
    "ticker": "SCHWAGER",
@@ -841,26 +431,6 @@
    "id": "SCHWAGER|MarketScreener España|schwagersapresentasusresultadosdeltercertrimestreydelosnueveprimerosmesescerrado"
   },
   {
-   "ticker": "SCHWAGER",
-   "fuente": "dsports",
-   "tipo": "Noticia",
-   "fecha": "2026-11-23",
-   "titulo": "Palestino desvinculó a Guillermo Farré a dos fechas del final y en plena pelea por las copas - dsports",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOREFVNDlRYXd0TmxrQmFkaGlaZUtmQ2xvNHhJT0tiYjRpbWc3NEVSUTBleXNHbW5jelZLUjFGOFRDeUFNNnpFWVQ4MXlWaS1XR09CYWlmWWhVRG5DRDVlNHFWa21RNFdCR0F3TE02WFoydzRaanpsS3pURXNCVzJOZXhLVlprem54MUtMczdmbDlhdGRoMGpoMTdrQzZMRmJKMmxFNHNONEptSEc1SjR4ejRaTUw3VTVtaXVjbnNsLTlETlQ2Y1lBMnE3eUhEcWgzamNnYVZwMnFRUnpwNHFwYmVn0gHnAUFVX3lxTFBMZTJHc1NETmtnbTZrSjhyRkxzWmw1ODU3aEFUNHhYRWxXQmNaNDRkV2lLQ29va1lpem9GN2czeFRkZ19XZ2FhQ0g2S1VBa2hWcHcxU3dfRnpQeXdtSkU0a2lfMDFaQmlwdGN3d1BZUDFldjJqMUJ4Y3FWWjdpZ3BjZ1ItbHYxWU9xd1lBR0t0RHdXYkk1TDRRdl80dGRuMTIxcWFYbkU0Qi1CZ2hGZFpWZFpaYk9hQmduVlA1ZTFKd0tSRTJ6c1FvQ0RCYy1EZ0VicG0xck1hQXdCME5rMi12NmpBanlzVQ?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|dsports|palestinodesvinculóaguillermofarréadosfechasdelfinalyenplenapeleaporlascopasdspo"
-  },
-  {
-   "ticker": "CHILE",
-   "fuente": "Ministerio de Economía, Fomento y Turismo",
-   "tipo": "Noticia",
-   "fecha": "2026-11-23",
-   "titulo": "Garantías Corfo alcanzan cifras récord y movilizan más de $1,3 billones en financiamiento para empresas al cierre de octubre - Ministerio de Economía, Fomento y Turismo",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQLXdEY1paOXBLOTJOT2hVYkxncXF2M0p6anpBSXlVNkcxOGJ1ZE5qamctYklQSFc5S2kwdVdiWnpDMEREN0wxLThtMFZaV09KbUFRWjF3YWpuV3JHaEN0WHo3aDFZNDZOWFJLel83anQ3RzJSYjF2WkRyN2RUdU1mRWlmWGFpQlNLVXFBdEN6NUo0bWtxaEdyUmlHRmdObHZLNll6dEoxcFJXSHBxV1cyZjJMNTVIY2hiWlRwbFFjVU1aSEozZUVXTzdYVktWcmJ2X0ZyYlUwOEVlNExxeE1jMTkyVnI2WDRXOHctb18tWW9lQ0VZNUFzYg?oc=5",
-   "importante": false,
-   "id": "CHILE|Ministerio de Economía, Fomento y Turismo|garantíascorfoalcanzancifrasrécordymovilizanmásde13billonesenfinanciamientoparae"
-  },
-  {
    "ticker": "LTM",
    "fuente": "Aviacionline",
    "tipo": "Noticia",
@@ -869,26 +439,6 @@
    "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPVE5KY09FRHJMMldudU9mNndPUkZMU2JCc1NtajNOMGhvNE5heGRQQnJjRkZjcmIwWmJvWUdORlR1dmtZSnhpd2JFSFFOWlBUSzdPeDF6cm1UX2l5UTZuQ1JfTXVpQ29QS1ZGVE02TEJWVGMwNUl3dlkxb3hVeG1laGt4ZUJZZ2dlVUVfYWxBNjNfU0tFdG85THMxSllZVm83R1NyZWhoRDdJTTJmMUNYUHdVV1U1c1lJaGcwcjhqbjVUNDlzRDZJSk5yMnI4SnBMbjA4aGdqdE5FVnJTaGJkeGZZYWxON0lNZ2J0N0hWcnhpcTBZYVY4WS1mUzZxcXpjYmQ3ZS1WWEd3anZJTmJhbEZfQ05NblRPVXlxOHVqZXB3el90Z01Sdk9oYWFyQQ?oc=5",
    "importante": false,
    "id": "LTM|Aviacionline|elprimervuelocomercialdelatamairlinesconunaviónembraerunirásãopauloyvitóriaaviac"
-  },
-  {
-   "ticker": "CHILE",
-   "fuente": "La Tercera",
-   "tipo": "Noticia",
-   "fecha": "2026-11-23",
-   "titulo": "Banca y sector estatal concentran la mayor superficie en el mapa de oficinas corporativas en la Región Metropolitana - La Tercera",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQWlM3WnZmeW9UVGtjVVBYRnRnNkJwN2lmNk41ZmRCR2xRWTMtSHJIQ1h2bm15eW9XN0ZyVklBZ3pVTktpaVV4UjV3aTBJTFN3c25JNEptazhYWE1uWEV2OGlKOFU5R29PamYxSGJHMlBiY21XZHMyLWpULXBnMnphRDMySFpreHNsSlliTXBveFk5RjdoUlVSVWtSRjZCNVNDejBsSDVNMXF4eGF5WVJvU1liNzlUa2RNeVJmZjZqZTNfeXpzRnJrZVZBX0F3MTVhZG5MNFBMbFNMY1JqaUNvUC1JLTA1UDktOG12SVdR0gGPAkFVX3lxTE80YlBZNHlmMVU2MERzOTlqbGJOWEZVYXBnVmJGMDRnTldwc1NUN2p3Rk1jX05hTV94cXdjcEtYU2hSOGcyYlBDSDd2OEV1QUFJWElScGlWV3JERE9ZcmNwczFXbnNQTE9uRTJmcV82ZXpfdmVzbms3cjYyUkhaMkNza3ZtX3ltZk5hR3JxeFhCU2x2M0dybGNWUXV5cHlwMWhRRFhfeFlMMC1OTWpfTWJFX2V1TEhQOHFmUjhpNGtYTExURmxMcTNYMUVKNnljNTJvQ1FNcXFlT0RVTnBkc19uWEdnT1Y2ZXdCVVFtMFd0OC1kTnpKaTdmSFlzTmtfQWU3X2xSLU9UUmNSSHUyeXM?oc=5",
-   "importante": false,
-   "id": "CHILE|La Tercera|bancaysectorestatalconcentranlamayorsuperficieenelmapadeoficinascorporativasenla"
-  },
-  {
-   "ticker": "CHILE",
-   "fuente": "DUPLOS.CL",
-   "tipo": "Noticia",
-   "fecha": "2026-11-23",
-   "titulo": "Faith No More abre su preventa en Chile: precios y descuento bancario - DUPLOS.CL",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMUwtSGxnYjZBNVFvM1VnNTRTT2lFT3ZfQW5jVWljRlJ5ZFRjWkdVTll2Wm53bE11V0tRdWR3TkhEckY0SXA1WHJpc1RzWXFrV2xHUlZJOVNMcUN6M25WQUliX3ctaHAyaW4waUN5bWhUbm9yNmtPZVg4OXc1SS1TZkFPUzE3WXljcm0tby13WHFUN09QWXJIWjJoUUd6TkJhSVdHNTNSYmFmRVRsTDRDMHR4MFRRZDN4bUNsOXQ3RThLZTQ?oc=5",
-   "importante": false,
-   "id": "CHILE|DUPLOS.CL|faithnomoreabresupreventaenchilepreciosydescuentobancarioduploscl"
   },
   {
    "ticker": "COLBUN",
@@ -901,46 +451,6 @@
    "id": "COLBUN|Revista Electricidad|colbúnfirmacontratosparaabastecerconenergíarenovableagrupofalabellaymallplazarev"
   },
   {
-   "ticker": "SCHWAGER",
-   "fuente": "TVN",
-   "tipo": "Noticia",
-   "fecha": "2026-11-23",
-   "titulo": "\"Desvinculado de sus funciones\": sorpresivo despido a dos fechas del término del Campeonato Nacional - TVN",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQllUTml5QlR0R2xVWVdWYl8yZHhzQkQzejZzNE1wOXRUSVNyM3JVVjNld1p0b29HSHBBeWIyRmdBR2dacVNLeFFmaGVWRkhLcWZMakotMEk2a3hDdUVyMUNrS1lFLWdFV1NCVW5UOWVjWXZ0Q3BCOEtuajNCdzdVNnJXUFhoOWtCTUcybnRrbWViQU1xNnBQNVRodzlwaS1ackViYWhWQWtsOHBURmhtNFhqZjY1end4dDJ3d1RWc0NSM0NPM1HSAcsBQVVfeXFMT0lxOU9wZzBoY1AxSnVUX3FlV0VDN3hUdlZVM3VDTHNQT0JxXzBnRlFNQkFLMXc2b1NvZWtqWGdrUXpRSWZPQm9nYV9ROGxzeGtJWDgxejd4b29aWENvaUJ4bG10ZkR6Y0ttWWNWODFxRnN6RVlFMXJoN3cwQXhqVkFLeDFjbEFiRzB6X0gyak5sam5OMDVTdXE0eGFvdnkwOTlQcC1uYmZqeEh0SzZDLXVnbmxvbU9iSXFFNHRpbnlwcS1GRmxqUXU0RTg?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|TVN|desvinculadodesusfuncionessorpresivodespidoadosfechasdeltérminodelcampeonatonaci"
-  },
-  {
-   "ticker": "CHILE",
-   "fuente": "Universidad de Chile",
-   "tipo": "Noticia",
-   "fecha": "2026-11-23",
-   "titulo": "FEN U. de Chile se convierte en la primera institución de educación superior del país en establecer una alianza institucional con la Academy of Management - Universidad de Chile",
-   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPTXlkcDZtdDAyS1NjU2NkQm5ubFpfcVBvd3NDMGgwOC1sU2dDODEyZHhNVG9kV3ZfNklyQ1RNY2FzSUR6MkJMY3hGVDNwZGJQeVplUXRfczJYTDhtMmsxdkN2aTBuVlpxMk9zOGh6TFJnbURESmRjb2ZOd05XdjY1WHUyQThWWEp3ZTBLNHJjMjl3aU9tUTB2VlB3UllKTGdpVFF6MlNmQTFNcHNPTzhZN05Bak44LXE3UGRocUF3SEJiLVNGZ2NFZE8tZkJZUlI4MTR2SzlsbktGRnZOclVzX3NDOEdPaUk5cVpsUThzTUNrQ2pkZ3NxVFlkRmFwNU9ueDlVbkViWQ?oc=5",
-   "importante": false,
-   "id": "CHILE|Universidad de Chile|fenudechileseconvierteenlaprimerainstitucióndeeducaciónsuperiordelpaísenestablec"
-  },
-  {
-   "ticker": "SCHWAGER",
-   "fuente": "AlAireLibre.cl",
-   "tipo": "Noticia",
-   "fecha": "2026-11-23",
-   "titulo": "Fin del ciclo: Palestino despide a Farré y busca la Sudamericana con dos interinos - AlAireLibre.cl",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOeFdQT01VWlpHM2F6Y0F1YnVSbHl3ZWs3X3MwYVMxR1l2M2p3dmdWUXRCZm1RejhWSjJ6U25RSWFMbm9kbEVTYXc0RXlONjh5eUl3MHl4Z0M2Q3pWZWx0a2RJVVV2TktFeE1oRXBMNHp3VlAxZ05NQXh6N1p6UU52MDVHQTFMR2MwUkxhYUwydDMzYjllZHRGZ1JjVGFITk9UM2hrRkY5YkkweVk?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|AlAireLibre.cl|findelciclopalestinodespideafarréybuscalasudamericanacondosinterinosalairelibrec"
-  },
-  {
-   "ticker": "COLBUN",
-   "fuente": "Entel",
-   "tipo": "Noticia",
-   "fecha": "2026-11-23",
-   "titulo": "Expertos coinciden en que el financiamiento sostenible entró en una etapa de mayor exigencia con foco en el impacto verificable - Entel",
-   "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOMms0dzdkX242TWJIWW1LdzBZSmxCdnFjUkVHZEZfZTBBZXdFSmQ3TkhnMXpBLThzTjFBNlhqa0pGLXZkY0k0VUZEdzVUTEdLU2NFbERBR1pvT0sySm44VjRiVDZPaXk3V2VReGJHdk11ZkNUcnRYZ1NlWkZXaUdZb0RCWXo3UHdRem05T2dlTkRfZDN3RTQ2Q0paSkhwa0EybHB1Y2VDT2kta0xsZlJpNmg0NXhrbWdaN0gydndpNEthcmNXZmgzdWtqQTl3enNrUGF2OUJJd0lmUGJHclFUMGpMUlR4dDRQUHcyTG8tNnhPQUV5T2tyQllJTTI3ZmR2dXJMQmRHc29LSkRGNmFqNHhhX0M0ZVND?oc=5",
-   "importante": false,
-   "id": "COLBUN|Entel|expertoscoincidenenqueelfinanciamientosostenibleentróenunaetapademayorexigenciac"
-  },
-  {
    "ticker": "LTM",
    "fuente": "El Ecosistema Startup",
    "tipo": "Noticia",
@@ -949,26 +459,6 @@
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSGxVSEFFU1AxRndzd1JXaFdTVTVmdGZ0RHZqdUVWbUptY2pGR2ZORnFjV2UxSGl0dDA2cEdPc2Y5aWExWlZtdHFYYWtFNG9wekYxamtYV1VvY3p2R0VfMnZaQ1ZtM0hBMUF5NGYwd3gtVUdJSENvb0QydWlqSjJlNTlVMk50VGVqRkJkUl84WEY?oc=5",
    "importante": false,
    "id": "LTM|El Ecosistema Startup|latamrobertoalvorecibeelpremiobravoalceodelañoelecosistemastartup"
-  },
-  {
-   "ticker": "COLBUN",
-   "fuente": "RadioGennesis",
-   "tipo": "Noticia",
-   "fecha": "2026-11-21",
-   "titulo": "Estudiantes de Carrizalillo exploran la biodiversidad en la segunda versión de la Escuela de Verano - RadioGennesis",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPTTBOVC1nVm41Q2ppb2RHNW1PYnRQMFVoeHo3cGZwZFJfYnNlVi1Ca3lxN3A5MGUwTUJJcHo3c1I5MkRtRGM4RHFSODJRa1Zycms5OTd0SVdMb3REbjVyRl9fRnpieVhoYXQ4d0duZ2J2ZVBtajlqVVFudVk4UURLclU1WWNkZFk3Vm9IaF8yWHRpUXd1WGNHQ1VIN0ZsZ0ZyakJpdjlYRVJuU2VuMnFRcDVWMmo5dXQzeG1XUDlJcnZTVVZKWDZiNVBnODlIdmg1UHMxU1c1WQ?oc=5",
-   "importante": false,
-   "id": "COLBUN|RadioGennesis|estudiantesdecarrizalilloexploranlabiodiversidadenlasegundaversióndelaescueladev"
-  },
-  {
-   "ticker": "SCHWAGER",
-   "fuente": "El Día",
-   "tipo": "Noticia",
-   "fecha": "2026-11-21",
-   "titulo": "Provincial Ovalle asegura su permanencia en Segunda - El Día",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSFNjcmczZ3JZMlVwTGRaUWc4N3MzWWUzaGJzSlkyQVpFQkxYS3lIMU1DblQ2N2FidW56THozRUgwZ0pNbjFwQlZVU0hRN3Z1OVI2Qk4tQnY1Q01Dbkg0blFQN2xZcDNXYm5HSHBpTHRmaWxwNkRBUXB4Z3Q3RDNNNmJfRDEwYklnQjFQaFNMV292N01majRVT2h2TW5SM0pMcFZWRkZVcGY?oc=5",
-   "importante": false,
-   "id": "SCHWAGER|El Día|provincialovalleasegurasupermanenciaensegundaeldía"
   },
   {
    "ticker": "LTM",
