@@ -95,6 +95,24 @@ def intradia(sym, out):
                 if v and datetime.fromtimestamp(x, timezone(timedelta(hours=-3))).strftime("%Y-%m-%d") == dia]
 
 
+def conservar_cierres(nuevo, viejo):
+    """Yahoo a veces "borra" un cierre ya corregido y vuelve a repetir el del día anterior
+    (ej. 27-nov = 25-nov). Si en la serie nueva un día repite el cierre previo y en el archivo
+    anterior ese día tenía otro valor (ya corregido), se conserva el guardado. El cierre
+    anterior ("ant") se toma de la serie así corregida, aunque el papel aún no transe hoy."""
+    t, c = nuevo.get("t") or [], nuevo.get("c") or []
+    guardado = dict(zip(viejo.get("t") or [], viejo.get("c") or []))
+    orig = list(c)
+    for i in range(1, len(t) - 1):  # el último es el precio vivo: no se toca
+        g = guardado.get(t[i])
+        if g and orig[i] == orig[i - 1] and abs(g - orig[i]) > 1e-9:
+            c[i] = g
+    f = nuevo.get("fecha")
+    if f in t and t.index(f) > 0:
+        nuevo["ant"] = c[t.index(f) - 1]
+    return nuevo
+
+
 def historia(res, fecha=None, precio=None):
     """Cierres diarios desde DESDE: {"t": [fechas], "c": [cierres]} (para IPSA, Sharpe, caída máxima)."""
     ts = res.get("timestamp") or []
@@ -223,6 +241,10 @@ def main():
             previo = json.loads(ruta.read_text(encoding="utf-8")).get("precios", {})
         except ValueError:
             pass
+    # conserva los cierres ya corregidos que Yahoo volvió a dañar (solo acciones)
+    for tk, v in out.items():
+        if not tk.startswith("^") and isinstance(previo.get(tk), dict):
+            conservar_cierres(v, previo[tk])
     # conserva el último precio conocido de los que fallaron
     for tk, v in previo.items():
         if tk in lista:
