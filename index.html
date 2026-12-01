@@ -33,7 +33,7 @@ a{color:var(--brand)}
 .hd-t{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hd h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1;background:linear-gradient(90deg,#c0d7f6,#4e87d2 60%,#2d61a5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kick{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:4px}
-.maq{flex:none;min-height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);transition:all .2s}
+.maq{flex:none;min-height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
 .maq.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 #alertas{display:none}
 #alertasP{display:flex;flex-direction:column;gap:6px}
@@ -45,7 +45,7 @@ a{color:var(--brand)}
 .al-more{align-self:flex-start;min-height:30px;color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:0 4px}
 nav{position:sticky;top:env(safe-area-inset-top);z-index:5;display:grid;gap:4px;overflow:hidden;padding:8px;margin:0 -4px 16px;background:rgba(8,8,8,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav button{min-width:0;min-height:36px;padding:0 6px;overflow:hidden;text-overflow:ellipsis;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;color:var(--mut);transition:all .2s}
+nav button{min-width:0;min-height:36px;padding:0 6px;overflow:hidden;text-overflow:ellipsis;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;color:var(--mut);transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
 nav button.on{background:linear-gradient(135deg,#8db8f0,#3372c5);color:#0d1015;box-shadow:0 4px 16px rgba(78,135,210,.35)}
 .pane{display:none}
 .pane.on{display:block;animation:fadeUp .35s ease both}
@@ -55,7 +55,7 @@ nav button.on{background:linear-gradient(135deg,#8db8f0,#3372c5);color:#0d1015;b
 .card{background:var(--panel);border:1px solid var(--line);padding:16px;box-shadow:var(--sh)}
 .card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .lbl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;line-height:1.4;color:var(--mut)}
-.fbtn{flex:none;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);line-height:1.4}
+.fbtn{flex:none;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);line-height:1.4;padding:8px 10px;margin:-8px -10px;min-height:30px}
 .big{margin-top:7px;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .big.s{font-size:22px}
 .sub{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--mut)}
@@ -1027,6 +1027,12 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+/* Solo enlaces web (http/https); bloquea "javascript:" u otros esquemas venidos de feeds externos. */
+function escUrl(u) {
+  u = String(u == null ? '' : u).trim();
+  return /^https?:\/\//i.test(u) ? esc(u) : '#';
+}
+
 /* ============================================================
    Datos maestros: cartolas Banchile oct–nov 2026, corte 26/11/2026
    ============================================================ */
@@ -1866,32 +1872,6 @@ function svgRent(xs, vs) {
     '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '" style="stroke:var(--mut2)" stroke-dasharray="4 4"/>' + ej +
     '<path d="' + area + '" fill="url(#gmi)"/><path d="' + d + '" fill="none" stroke="#5f97e0" stroke-width="3" stroke-linejoin="round"/>' +
     '<circle cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(vs[n - 1]).toFixed(1) + '" r="6" fill="' + col + '"/>' + mes + scCapa(sid) + '</svg><div class="sc-tip"></div></div>';
-}
-function svgLinea(m) {
-  var W = 640, Hh = 220, pl = 6, pr = 6, pt = 12, pb = 22;
-  var all = m.idx.concat(m.ipx), mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
-  var pad = (mx - mn) * 0.1 || 1; mn -= pad; mx += pad;
-  var n = m.idx.length;
-  function X(i) { return pl + i / (n - 1) * (W - pl - pr); }
-  function Y(v) { return pt + (1 - (v - mn) / (mx - mn)) * (Hh - pt - pb); }
-  function path(a) { var d = '', i; for (i = 0; i < a.length; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(a[i]).toFixed(1); return d; }
-  var pc = path(m.idx), pi = path(m.ipx);
-  var area = pc + 'L' + X(n - 1).toFixed(1) + ' ' + (Hh - pb) + 'L' + X(0).toFixed(1) + ' ' + (Hh - pb) + 'Z';
-  var y100 = Y(100).toFixed(1);
-  var lbl = '<text x="' + pl + '" y="' + (Hh - 6) + '" style="fill:var(--mut2)" font-size="11">' + fFecha(m.fechas[0]) + '</text>' +
-    '<text x="' + (W - pr) + '" y="' + (Hh - 6) + '" style="fill:var(--mut2)" font-size="11" text-anchor="end">' + fFecha(m.fechas[n - 1]) + '</text>';
-  var colC = '#5f97e0';
-  var scx = [], c1 = [], c2 = [], t1 = [], t2 = [], k;
-  for (k = 0; k < n; k++) { scx.push(X(k)); c1.push(Y(m.idx[k])); c2.push(Y(m.ipx[k])); t1.push(pp(m.idx[k] - 100)); t2.push(pp(m.ipx[k] - 100)); }
-  var sid = scReg(W, Hh, scx, m.fechas, [{ nom: 'Tu cartera', col: colC, ys: c1, tx: t1 }, { nom: 'Mercado', col: '#6596d7', ys: c2, tx: t2 }]);
-  return '<div class="sc-w"><svg data-sc="' + sid + '" viewBox="0 0 ' + W + ' ' + Hh + '" width="100%" style="display:block;margin-top:10px" role="img" aria-label="Cartera vs mercado chileno">' +
-    '<defs><filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + colC + '" stop-opacity=".28"/><stop offset="1" stop-color="' + colC + '" stop-opacity="0"/></linearGradient></defs>' +
-    '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y100 + '" y2="' + y100 + '" style="stroke:var(--mut2)" stroke-dasharray="4 4"/>' +
-    '<path class="fadein" d="' + area + '" fill="url(#ga)"/>' +
-    '<path class="draw" style="--len:3000" d="' + pi + '" fill="none" stroke="#6596d7" stroke-width="2" stroke-opacity=".85"/>' +
-    '<path class="draw" style="--len:3000" d="' + pc + '" fill="none" stroke="' + colC + '" stroke-width="2.6" stroke-linejoin="round" filter="url(#glow)"/>' +
-    '<circle class="fadein" cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(m.idx[n - 1]).toFixed(1) + '" r="4.5" fill="' + colC + '"/>' +
-    lbl + scCapa(sid) + '</svg><div class="sc-tip"></div></div>';
 }
 function svgDonut(items, total, centro, sub) {
   var R = 58, C = 2 * Math.PI * R, off = 0, h = '', i;
@@ -2831,7 +2811,7 @@ function htmlEefEmpresa(tk) {
       h += '<div class="ef-ver ' + est + '"><i></i><b>' + EEF_VER[est] + '</b><span class="mut">' + esc(f.periodo) + '</span></div><p class="expl" style="margin-top:6px">' + esc(f.tipo) + '</p><div class="emp-vig">⚠ ' + esc(f.vigilar) + '</div>';
       h += '<div class="lbl" style="margin-top:14px">Ratios del último reporte</div><div class="chk">';
       f.ratios.forEach(function (r) { h += '<div class="chk-r"><div class="ic ' + r.s + '">' + (r.s === 'ok' ? '✓' : r.s === 'md' ? '!' : r.s === 'ko' ? '✕' : '–') + '</div><div class="tx">' + esc(r.k) + '<span>' + esc(r.r) + '</span></div><div class="vv num">' + esc(r.v) + '</div></div>'; });
-      h += '</div><details class="rel-src"><summary>ⓘ Fuentes · histórico en la próxima etapa</summary><p>' + f.fuentes.map(function (s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' · ') + '</p></details>';
+      h += '</div><details class="rel-src"><summary>ⓘ Fuentes · histórico en la próxima etapa</summary><p>' + f.fuentes.map(function (s) { return '<a href="' + escUrl(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' · ') + '</p></details>';
     } else h += '<p class="expl">Sube sus estados financieros en PDF para ver sus ratios.</p>';
     h += '</div>';
     h += '<div class="w"><details class="tech"' + ((S.eeff || {})[tk] ? ' open' : '') + '><summary>Tus EEFF en PDF ▾</summary>' + htmlEeff(tk) + '</details></div>';
@@ -2875,7 +2855,7 @@ function htmlEefEmpresa(tk) {
   h += '<div class="w"><h3>Ratios <small>toca cada uno</small></h3>' + eefRatios(tk, X) + '</div>';
   /* 7. Fuentes y PDF propio */
   h += '<div class="w"><details class="rel-src" style="margin:-4px -4px 0"><summary>ⓘ Fuentes y contraste</summary><p>' + esc(E.contraste || '') + '</p><p>' +
-    (E.fuentes || []).map(function (s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' · ') + '</p>' +
+    (E.fuentes || []).map(function (s) { return '<a href="' + escUrl(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' · ') + '</p>' +
     (E.notas && E.notas.ebitda ? '<p>' + esc(E.notas.ebitda) + '</p>' : '') + '</details>' +
     (E.auto ? '' : '<details class="tech" style="margin-top:6px"><summary>Tus EEFF en PDF ▾</summary>' + htmlEeff(tk) + '</details>') + '</div>';
   return h;
@@ -3277,7 +3257,7 @@ function htmlValor(D, precio, beta, tk) {
     if (D.hist) h += '<p class="expl" style="margin-top:6px"><b>Referencia:</b> ' + esc(D.hist) + '</p>';
     var dvT = divNota(D.div);
     if (D.notas || dvT) h += '<p class="expl" style="margin-top:6px"><b>⚠️ Atención:</b> ' + dvT + (dvT && D.notas ? ' ' : '') + esc(D.notas || '') + '</p>';
-    h += '<p class="expl" style="margin-top:6px;font-size:11px">Cifras ' + esc(D.fecha || '') + (D.fuentes ? '. Fuentes: ' + D.fuentes.map(function (f) { return '<a href="' + esc(f[1]) + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a>'; }).join(' · ') : '') + '. No es recomendación de inversión.</p></div></details>';
+    h += '<p class="expl" style="margin-top:6px;font-size:11px">Cifras ' + esc(D.fecha || '') + (D.fuentes ? '. Fuentes: ' + D.fuentes.map(function (f) { return '<a href="' + escUrl(f[1]) + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a>'; }).join(' · ') : '') + '. No es recomendación de inversión.</p></div></details>';
   }
   return h + '</details></div>';
 }
@@ -4383,7 +4363,7 @@ function cargarNoticias() {
 }
 function itemMerc(it) {
   var tks = (it.tickers || []).map(function (t) { return dotTk(t) + '<b>' + esc(t) + '</b> · '; }).join('');
-  return '<a class="nt" href="' + esc(it.url) + '" target="_blank" rel="noopener"><div style="flex:1;min-width:0">' +
+  return '<a class="nt" href="' + escUrl(it.url) + '" target="_blank" rel="noopener"><div style="flex:1;min-width:0">' +
     '<div class="nt-t">' + tks + esc(it.titulo) + '</div><div class="nt-m">' + fFecha(it.fecha) + ' · El Mercurio Inversiones' +
     (it.recomendacion ? ' · <b style="color:var(--acc)">Recomendación</b>' : '') + '</div></div></a>';
 }
@@ -4428,7 +4408,7 @@ function dividendosDetectados(existentes) {
 }
 function itemNoticia(it) {
   var dv = it.dividendo;
-  return '<a class="nt' + (it.fuente === 'CMF' ? ' cmf' : '') + '" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+  return '<a class="nt' + (it.fuente === 'CMF' ? ' cmf' : '') + '" href="' + escUrl(it.url) + '" target="_blank" rel="noopener">' +
     '<div style="flex:1;min-width:0"><div class="nt-t">' + dotTk(it.ticker) + '<b>' + esc(it.ticker) + '</b> · ' + esc(it.titulo) + '</div>' +
     (dv ? '<div class="nt-m" style="color:var(--acc);font-weight:700">Dividendo ' + esc(dv.clase || '') + ' ' + (dv.moneda === 'USD' ? 'US$ ' : '$') +
       esc(String(dv.por_accion).replace('.', ',')) + ' por acción · fecha límite ' + fFecha(dv.registro) + ' · pago ' + fFecha(dv.pago) + '</div>' : '') +
@@ -4439,7 +4419,7 @@ var HE_ALERTA = /dividend|utilidades|renuncia|gerente general|nombra|multa|sanci
 function esHecho(it) { return it.tipo === 'Hecho esencial' || it.fuente === 'CMF' || it.fuente === 'Bolsa'; }
 function itemHecho(it) {
   var dv = it.dividendo, txt = it.resumen || it.titulo, alerta = HE_ALERTA.test(txt + ' ' + it.titulo);
-  return '<a class="nt' + (alerta ? ' cmf' : '') + '" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+  return '<a class="nt' + (alerta ? ' cmf' : '') + '" href="' + escUrl(it.url) + '" target="_blank" rel="noopener">' +
     '<div style="flex:1;min-width:0"><div class="nt-m" style="margin:0 0 3px;display:flex;align-items:center;gap:6px">' +
     (alerta ? '<b style="color:var(--gold)">⚠</b>' : '') + '<span class="tkn">' + dotTk(it.ticker) + esc(it.ticker) + '</span><span>· ' + fFecha(it.fecha) + '</span></div>' +
     '<div class="nt-t">' + esc(txt) + '</div>' +
@@ -4462,7 +4442,7 @@ function itemReco(it, mias) {
   var p = it.postura || 'Cambio de visión', cls = /^Comprar/.test(p) ? 'up' : /^Vender/.test(p) ? 'dn' : 'acc', esMia = false, j;
   for (j = 0; j < (it.tickers || []).length; j++) if (mias[it.tickers[j]]) esMia = true;
   var tks = (it.tickers || []).map(function (t) { return dotTk(t) + '<b>' + esc(t) + '</b>'; }).join(' ');
-  return '<a class="nt' + (esMia ? ' cmf' : '') + '" href="' + esc(it.url) + '" target="_blank" rel="noopener"><div style="flex:1;min-width:0">' +
+  return '<a class="nt' + (esMia ? ' cmf' : '') + '" href="' + escUrl(it.url) + '" target="_blank" rel="noopener"><div style="flex:1;min-width:0">' +
     '<div class="nt-m" style="margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">' +
     '<span class="chip ' + cls + '">' + esc(p) + '</span>' + (tks ? '<span>' + tks + '</span>' : '') +
     (it.corredora ? '<span>· ' + esc(it.corredora) + '</span>' : '') + (esMia ? '<b style="color:var(--gold)">· tu acción</b>' : '') + '</div>' +
@@ -5949,7 +5929,7 @@ function indSerieX(k) {
 function indAnualTxt(x) {
   var A = x && x.anual; if (!A) return '';
   if (A.valor == null) return '<p>Inflación 12 meses: el INE aún no la informa en prensa para este mes; componiendo los 12 IPC mensuales da ≈' + fmtDec(A.compuesto, 1) + '%.</p>';
-  return '<p><b>Inflación 12 meses ' + fmtDec(A.valor, 1) + '%</b>: cifra del INE (calculada con el índice de precios), tomada de ' + A.nTitulares + ' titular' + (A.nTitulares > 1 ? 'es' : '') + ' de prensa' + (A.url ? ' (<a href="' + esc(A.url) + '" target="_blank" rel="noopener">' + esc(A.medio || 'ver') + '</a>)' : '') + '. Contraste: componer los 12 IPC mensuales da ' + fmtDec(A.compuesto, 1) + '%; la diferencia viene de que cada IPC mensual se publica redondeado.</p>';
+  return '<p><b>Inflación 12 meses ' + fmtDec(A.valor, 1) + '%</b>: cifra del INE (calculada con el índice de precios), tomada de ' + A.nTitulares + ' titular' + (A.nTitulares > 1 ? 'es' : '') + ' de prensa' + (A.url ? ' (<a href="' + escUrl(A.url) + '" target="_blank" rel="noopener">' + esc(A.medio || 'ver') + '</a>)' : '') + '. Contraste: componer los 12 IPC mensuales da ' + fmtDec(A.compuesto, 1) + '%; la diferencia viene de que cada IPC mensual se publica redondeado.</p>';
 }
 function indContrasteX(k) {
   var e = IND_X[k];
@@ -5968,7 +5948,7 @@ function indContrasteX(k) {
 function indOrmuzHtml(max) {
   var L = (IND.oz || []).slice(0, max || 6); if (!L.length) return '';
   return '<div class="ix-sub">Estrecho de Ormuz' + (max ? ' · últimas noticias' : '') + '</div><div class="ix-oz">' + L.map(function (n) {
-    return '<a class="ix-n" href="' + esc(n.url) + '" target="_blank" rel="noopener"><span>' + esc(n.titulo.replace(/\s+-\s+[^-]+$/, '')) + '</span><small>' + esc(n.fuente) + ' · ' + indFechaC(n.fecha) + '</small></a>';
+    return '<a class="ix-n" href="' + escUrl(n.url) + '" target="_blank" rel="noopener"><span>' + esc(n.titulo.replace(/\s+-\s+[^-]+$/, '')) + '</span><small>' + esc(n.fuente) + ' · ' + indFechaC(n.fecha) + '</small></a>';
   }).join('') + '</div>';
 }
 function abrirIndX(k) {
@@ -6032,7 +6012,6 @@ function lmCargar() {
 }
 function lmPintar() { var el = document.getElementById('lm'); if (el) el.innerHTML = htmlLmIn(); }
 function lmS(k) { return LM && LM.senales && LM.senales[k] || null; }
-function lmPct(v, d) { return (v < 0 ? '−' : '+') + fmtDec(Math.abs(v), d == null ? 1 : d) + '%'; }
 var LM_VER = { calma: ['Calma', 'ok'], precaucion: ['Precaución', 'md'], alerta: ['Alerta', 'ko'] };
 /* Cambio de un spread o tasa: si sube es malo (rojo), si baja es bueno (verde). */
 function lmPtsMal(ch) {
@@ -6135,7 +6114,7 @@ function abrirLm(k) {
   c += '<div class="ix-sub">Seguros de impago (CDS) de tecnológicas</div>';
   var cds = (LM.cds || []).slice(0, 5);
   if (cds.length) c += '<div class="ix-oz">' + cds.map(function (n) {
-    return '<a class="ix-n" href="' + esc(n.url) + '" target="_blank" rel="noopener"><span>' + esc(String(n.titulo || '').replace(/\s+-\s+[^-]+$/, '')) + '</span><small>' + esc(n.fuente || '') + ' · ' + indFechaC(n.fecha) + (n.idioma === 'en' ? ' · (inglés)' : '') + '</small></a>';
+    return '<a class="ix-n" href="' + escUrl(n.url) + '" target="_blank" rel="noopener"><span>' + esc(String(n.titulo || '').replace(/\s+-\s+[^-]+$/, '')) + '</span><small>' + esc(n.fuente || '') + ' · ' + indFechaC(n.fecha) + (n.idioma === 'en' ? ' · (inglés)' : '') + '</small></a>';
   }).join('') + '</div>';
   else c += '<div class="lm-nt">Sin titulares recientes.</div>';
   c += '<div class="lm-nt">Los CDS de cada empresa (Nvidia, Oracle, Meta) son datos de pago; aquí van titulares de prensa y, como medida general, los spreads de bonos.</div>';
@@ -6345,7 +6324,7 @@ if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias()
         var vd = x.p ? varDia(x.p) : null;
         if (vd) v = '<span class="bq-v ' + (vd.pct >= 0 ? 'up' : 'dn') + '">' + (vd.pct >= 0 ? '+' : '') + fmtDec(vd.pct, 1) + '%</span>';
       } else ic = '<span class="bq-ic">' + (x.tipo === 'sec' ? IC.sec : x.g === 'Web' ? IC.web : IC.not) + '</span>';
-      var tag = x.tipo === 'url' ? 'a' : 'button', at = x.tipo === 'url' ? ' href="' + esc(x.url) + '" target="_blank" rel="noopener"' : ' type="button"';
+      var tag = x.tipo === 'url' ? 'a' : 'button', at = x.tipo === 'url' ? ' href="' + escUrl(x.url) + '" target="_blank" rel="noopener"' : ' type="button"';
       h += '<' + tag + at + ' class="bq-it' + (i === sel && r.q ? ' sel' : '') + '" data-bq="' + i + '">' + ic +
         '<span class="bq-t"><b>' + marca(x.t, r.q) + '</b>' + (x.d ? '<span>' + marca(x.d, r.q) + '</span>' : '') + '</span>' + v + '</' + tag + '>';
     }

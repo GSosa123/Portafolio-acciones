@@ -22,9 +22,9 @@ jobs:
   noticias:
     runs-on: ubuntu-latest
     env:
-      # Canal privado de avisos al celular (ntfy). Se toma del secreto NTFY_TOPIC del repositorio;
-      # mientras no exista, usa el canal actual para no cortar los avisos.
-      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC || 'cartera-gsosa-7k3q9xw2' }}
+      # Canal privado de avisos al celular (ntfy). Solo desde el secreto NTFY_TOPIC del repositorio;
+      # nunca se escribe aquí porque el repositorio es público.
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
