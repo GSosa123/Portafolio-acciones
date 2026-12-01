@@ -4387,6 +4387,9 @@ function itemMerc(it) {
     '<div class="nt-t">' + tks + esc(it.titulo) + '</div><div class="nt-m">' + fFecha(it.fecha) + ' · El Mercurio Inversiones' +
     (it.recomendacion ? ' · <b style="color:var(--acc)">Recomendación</b>' : '') + '</div></div></a>';
 }
+function mercMias(mias) {
+  return NOT.merc.filter(function (it) { return (it.tickers || []).some(function (t) { return mias[t]; }); });
+}
 function seccionMercurio(mias) {
   var h = '<div class="lbl" style="margin-top:6px">El Mercurio Inversiones</div><div class="sec">' +
     '<div style="display:flex;flex-wrap:wrap;gap:6px">' + MERC_LINKS.map(function (l) {
@@ -4398,7 +4401,7 @@ function seccionMercurio(mias) {
     for (j = 0; j < (it.tickers || []).length; j++) if (mias[it.tickers[j]]) esMia = true;
     (esMia ? mi : it.recomendacion ? reco : otros).push(it);
   }
-  if (mi.length) h += '<div class="lbl" style="margin-top:4px">Sobre tus acciones</div>' + mi.slice(0, 15).map(itemMerc).join('');
+  if (mi.length && NOTF === 'merc') h += '<div class="lbl" style="margin-top:4px">Sobre tus acciones</div>' + mi.slice(0, 15).map(itemMerc).join('');
   if (reco.length) h += '<div class="lbl" style="margin-top:4px">Recomendaciones de corredoras</div>' + reco.slice(0, 15).map(itemMerc).join('');
   if (otros.length) h += '<details class="tech"><summary>Otros titulares de Mercurio (' + otros.length + ') ▾</summary><div style="display:flex;flex-direction:column;gap:8px">' + otros.slice(0, 40).map(itemMerc).join('') + '</div></details>';
   if (!NOT.merc.length) h += '<p class="i">Aún no hay titulares de El Mercurio.</p>';
@@ -4572,6 +4575,11 @@ function renderNoticias() {
     h += '<div class="lbl" style="margin-top:6px">Hechos esenciales</div>';
     h += heNuevos.length ? heNuevos.map(itemHecho).join('') : '<p class="i">Sin hechos esenciales en los últimos 45 días.</p>';
     if (heViejos.length) h += '<details class="tech"' + (NOTF === 'cmf' ? ' open' : '') + '><summary>Anteriores (' + heViejos.length + ') ▾</summary><div style="display:flex;flex-direction:column;gap:8px">' + heViejos.slice(0, 40).map(itemHecho).join('') + '</div></details>';
+  }
+  if (NOTF === 'todo') {
+    var mm = mercMias(mias);
+    h += '<div class="lbl" style="margin-top:6px">El Mercurio Inversiones · tus acciones</div>';
+    h += mm.length ? mm.slice(0, 8).map(itemMerc).join('') : '<p class="i">Sin titulares recientes sobre tus acciones.</p>';
   }
   if (NOTF === 'todo' || NOTF === 'prensa') {
     h += '<div class="lbl" style="margin-top:6px">Prensa relevante</div>';

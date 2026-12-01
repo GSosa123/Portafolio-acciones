@@ -43,9 +43,15 @@ RECO = re.compile(r"recomien|favorit|cartera (recomendada|de acciones)|top picks
 NO = re.compile(r"the economist|columnas|ingrese al portal|anularme|suscrib|twitter|instagram|linkedin", re.I)
 
 
+def tickers_de(low):
+    """Acciones nombradas en el titular (palabra completa: 'Aguas Andinas' no es Andina)."""
+    return [tk for tk, al in ALIAS.items()
+            if any(re.search(r"(?<!\w)" + re.escape(a.strip()) + r"(?!\w)", low) for a in al)]
+
+
 def limpiar(t):
     t = re.sub(r"^[-\s]+", "", t).rstrip(", ")
-    t = re.sub(r"\b(de|su|sus)([A-ZÁÉÍÓÚ]{2,}|cartera)", r"\1 \2", t)
+    t = re.sub(r"\b(de|su|sus)([A-ZÁÉÍÓÚ]{2,}|[A-Z][a-z]{1,3}\b|cartera)", r"\1 \2", t)
     return t.replace("suscarteras", "sus carteras")
 
 
@@ -117,9 +123,9 @@ def main(args):
         for t, u in titulares(texto):
             if u in items:
                 continue
-            low = " " + t.lower() + " "
-            tks = [tk for tk, al in ALIAS.items() if any(a in low for a in al)]
             t = limpiar(t)
+            low = " " + t.lower() + " "
+            tks = tickers_de(low)
             reco = es_reco(t, tks)
             mf = re.search(r"/(\d{4})/(\d{2})/(\d{2})/", u)
             items[u] = {"fecha": "-".join(mf.groups()) if mf else fecha, "titulo": t, "url": u, "tickers": tks,
@@ -131,10 +137,10 @@ def main(args):
     items = {u: x for u, x in items.items() if "buscador" not in u}
     if recalcular:  # vuelve a clasificar lo ya guardado (tras mejorar reglas)
         for x in items.values():
-            low = " " + x["titulo"].lower() + " "
-            x["tickers"] = [tk for tk, al in ALIAS.items() if any(a in low for a in al)]
-            x["mia"] = any(tk in mias for tk in x["tickers"])
             x["titulo"] = limpiar(x["titulo"])
+            low = " " + x["titulo"].lower() + " "
+            x["tickers"] = tickers_de(low)
+            x["mia"] = any(tk in mias for tk in x["tickers"])
             x["recomendacion"] = es_reco(x["titulo"], x["tickers"])
             x.pop("corredora", None); x.pop("postura", None)
             if x["recomendacion"]:
