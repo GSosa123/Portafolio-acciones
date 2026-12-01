@@ -1,0 +1,34 @@
+name: Lectura del mercado
+
+on:
+  schedule:
+    # Lun–Vie 4 veces al día (hora Chile aprox.): 9:40, 12:40, 15:40, 18:40. FRED publica los spreads cada mañana.
+    - cron: "40 12,15,18,21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mercado
+  cancel-in-progress: false
+
+jobs:
+  mercado:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/mercado.py
+      - name: Commit si hay cambios
+        run: |
+          if [ -n "$(git status --porcelain mercado.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+            git add mercado.json
+            git commit -m "Mercado $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase -q || true
+            git push
+          fi
