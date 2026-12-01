@@ -708,6 +708,17 @@ i.ca{background:var(--up)}i.ac{background:color-mix(in srgb,var(--acc) 55%,trans
 .ef-dn b{font-size:15px;font-weight:900}
 .ef-rel{margin-top:10px}
 .ef-lis{display:flex;flex-direction:column;margin-top:8px}
+.cmf-top{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+.cmf-q{position:relative;display:flex;align-items:center}
+.cmf-q svg{position:absolute;left:12px;width:16px;height:16px;color:var(--mut);pointer-events:none}
+.cmf-q input{width:100%;min-height:38px;padding:8px 12px 8px 36px;border-radius:999px;border:1px solid var(--line2);background:color-mix(in srgb,var(--tx) 5%,transparent);color:var(--tx);font-size:14px;-webkit-appearance:none;appearance:none}
+.cmf-q input:focus{outline:none;border-color:var(--acc,#4e87d2)}
+.cmf-res{margin-top:2px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--tx) 3%,transparent)}
+.cmf-nd{margin:0;padding:12px 0;font-size:12.5px;color:var(--mut)}
+.cmf-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 6px}
+.cmf-back{font-size:14px;font-weight:700;color:var(--acc,#4e87d2);padding:6px 2px}
+.cmf-star{font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--tx)}
+.cmf-star.on{border-color:var(--warn);color:var(--warn)}
 .ef-li{display:flex;align-items:center;gap:12px;width:100%;padding:12px 2px;border-bottom:1px solid var(--line);text-align:left}
 .ef-li:last-child{border-bottom:0}
 .ef-li>i{width:10px;height:10px;border-radius:3px;flex:none}
@@ -2463,7 +2474,7 @@ function eefCalc(tk) {
   function ttm(k) { return Y && Y.act[k] != null && Y.ant[k] != null && U[k] != null ? U[k] - Y.ant[k] + Y.act[k] : U[k]; }
   ['ing', 'ebit', 'ebitda', 'util', 'gFin', 'cfo', 'capex', 'arr', 'intPag', 'div', 'recompra'].forEach(function (k) { C[k] = ttm(k); });
   var T = E.trim || [], t4 = T.slice(-4);
-  C.bruta = t4.length === 4 ? t4.reduce(function (s, q) { return s + q.bruta; }, 0) : U.bruta;
+  C.bruta = t4.length === 4 && t4.every(function (q) { return q.bruta != null; }) ? t4.reduce(function (s, q) { return s + q.bruta; }, 0) : U.bruta;
   C.ingT = t4.length === 4 ? t4.reduce(function (s, q) { return s + q.ing; }, 0) : U.ing;
   C.per = Y ? '12 meses a ' + eefMesFin(B.fecha || '') : 'año ' + U.p;
   C.fcl = C.cfo - C.capex - (C.arr || 0) - (C.intPag || 0);
@@ -2476,6 +2487,7 @@ function eefCalc(tk) {
   function add(o) { R.push(o); }
   function f1(x) { return fmtDec(x, 1); }
   function mm(x) { return eefMM(E, x); }
+  if (!Y && A.length > 1) Y = { p: U.p, pAnt: A[A.length - 2].p, act: U, ant: A[A.length - 2] }; // sin acumulado: año contra año
   var cv = Y ? (Y.act.ing / Y.ant.ing - 1) * 100 : null;
   if (cv != null) add({ id: 'cv', g: 'Crecimiento', k: 'Ventas', v: (cv >= 0 ? '+' : '') + f1(cv) + '%', s: cv >= 3 ? 'ok' : cv >= 0 ? 'md' : 'ko', f: 'Ventas ' + Y.p + ' ÷ ventas ' + Y.pAnt + ' − 1', ap: E.notas && E.notas.ing,
     c: mm(Y.act.ing) + ' ÷ ' + mm(Y.ant.ing) + ' − 1 = <b>' + f1(cv) + '%</b>.', sig: 'Verde si crece 3% o más (sobre la inflación); ámbar entre 0 y 3%; rojo si cae.',
@@ -2484,8 +2496,8 @@ function eefCalc(tk) {
   if (cu != null) add({ id: 'cu', g: 'Crecimiento', k: 'Utilidad', v: (cu >= 0 ? '+' : '') + f1(cu) + '%', s: cu >= 0 ? 'ok' : cu >= -10 ? 'md' : 'ko', f: 'Utilidad ' + Y.p + ' ÷ utilidad ' + Y.pAnt + ' − 1',
     c: mm(Y.act.util) + ' ÷ ' + mm(Y.ant.util) + ' − 1 = <b>' + f1(cu) + '%</b>.', sig: 'Verde si crece; ámbar si cae hasta 10%; rojo si cae más.',
     bien: 'La utilidad sube ' + f1(cu) + '%', mal: 'La utilidad cae ' + f1(-cu) + '%' });
-  var mb = C.bruta / C.ingT * 100, hb = avg(function (a) { return a.bruta / a.ing * 100; });
-  add({ id: 'mb', g: 'Márgenes', k: 'Margen bruto', v: f1(mb) + '%', s: tend(mb, hb), f: '(Ventas − costo de ventas) ÷ ventas',
+  var mb = C.bruta / C.ingT * 100, hb = avg(function (a) { return a.bruta != null ? a.bruta / a.ing * 100 : null; });
+  if (C.bruta != null && !isNaN(mb)) add({ id: 'mb', g: 'Márgenes', k: 'Margen bruto', v: f1(mb) + '%', s: tend(mb, hb), f: '(Ventas − costo de ventas) ÷ ventas',
     c: mm(C.bruta) + ' ÷ ' + mm(C.ingT) + ' = <b>' + f1(mb) + '%</b> (últimos 4 trimestres).', sig: 'De cada $100 que vende, le quedan $' + f1(mb) + ' después de fabricar. Promedio ' + A[0].p + '–' + U.p + ': ' + f1(hb) + '%. Verde si está a 1 punto o menos de su promedio.',
     bien: 'Margen bruto firme (' + f1(mb) + '%)', mal: 'El margen bruto baja a ' + f1(mb) + '% (promedio ' + f1(hb) + '%)' });
   if (C.ebitda != null) {
@@ -2494,8 +2506,8 @@ function eefCalc(tk) {
       c: mm(C.ebitda) + ' ÷ ' + mm(C.ing) + ' = <b>' + f1(me) + '%</b>.', sig: 'Caja que genera el negocio por cada $100 de ventas, antes de intereses, impuestos e inversión. Promedio histórico ' + f1(he) + '%.',
       bien: 'Margen EBITDA de ' + f1(me) + '%, sobre su promedio (' + f1(he) + '%)', mal: 'Margen EBITDA ' + f1(me) + '%, bajo su promedio (' + f1(he) + '%)' });
   }
-  var mo = C.ebit / C.ing * 100, ho = avg(function (a) { return a.ebit / a.ing * 100; });
-  add({ id: 'mo', g: 'Márgenes', k: 'Margen operacional', v: f1(mo) + '%', s: tend(mo, ho), f: 'Resultado operacional ÷ ventas', ap: E.notas && E.notas.ebit,
+  var mo = C.ebit / C.ing * 100, ho = avg(function (a) { return a.ebit != null ? a.ebit / a.ing * 100 : null; });
+  if (C.ebit != null) add({ id: 'mo', g: 'Márgenes', k: 'Margen operacional', v: f1(mo) + '%', s: tend(mo, ho), f: 'Resultado operacional ÷ ventas', ap: E.notas && E.notas.ebit,
     c: mm(C.ebit) + ' ÷ ' + mm(C.ing) + ' = <b>' + f1(mo) + '%</b>.', sig: 'Lo que gana el negocio en sí, después de todos sus gastos y antes de intereses e impuestos. Promedio ' + f1(ho) + '%.',
     bien: 'Margen operacional sano (' + f1(mo) + '%)', mal: 'El margen operacional baja a ' + f1(mo) + '%' });
   var mn = C.util / C.ing * 100, hn = avg(function (a) { return a.util / a.ing * 100; });
@@ -2512,7 +2524,7 @@ function eefCalc(tk) {
     c: mm(C.util) + ' ÷ ' + mm(am) + ' = <b>' + f1(roa) + '%</b>.', sig: 'Rentabilidad de todo lo que la empresa tiene, sin importar cómo lo financió. Verde desde 6%; ámbar 3–6%.',
     bien: 'ROA de ' + f1(roa) + '%', mal: 'ROA bajo (' + f1(roa) + '%)' });
   var pcL = B.pasCorr - (B.anticipos || 0), lq = B.actCorr / pcL;
-  add({ id: 'lq', g: 'Solvencia', k: 'Liquidez corriente', v: fmtDec(lq, 2) + 'x', s: lq >= 1.2 ? 'ok' : lq >= 1 ? 'md' : 'ko', f: B.anticipos ? 'Activo corriente ÷ (pasivo corriente − pasajes vendidos por adelantado)' : 'Activo corriente ÷ pasivo corriente', ap: B.anticipos && E.notas && E.notas.liq,
+  if (isFinite(lq) && lq > 0) add({ id: 'lq', g: 'Solvencia', k: 'Liquidez corriente', v: fmtDec(lq, 2) + 'x', s: lq >= 1.2 ? 'ok' : lq >= 1 ? 'md' : 'ko', f: B.anticipos ? 'Activo corriente ÷ (pasivo corriente − pasajes vendidos por adelantado)' : 'Activo corriente ÷ pasivo corriente', ap: B.anticipos && E.notas && E.notas.liq,
     c: mm(B.actCorr) + ' ÷ ' + (B.anticipos ? '(' + mm(B.pasCorr) + ' − ' + mm(B.anticipos) + ')' : mm(B.pasCorr)) + ' = <b>' + fmtDec(lq, 2) + ' veces</b>.', sig: 'Si puede pagar lo que vence en un año con lo que tiene a mano. Verde desde 1,2.',
     bien: 'Liquidez holgada (' + fmtDec(lq, 2) + 'x)', mal: 'Liquidez justa (' + fmtDec(lq, 2) + 'x)' });
   var dp = C.dn / B.patrimonio;
@@ -2534,7 +2546,7 @@ function eefCalc(tk) {
       bien: 'Paga sus intereses ' + fmtDec(co, 1) + ' veces', mal: 'Cobertura de intereses ajustada (' + fmtDec(co, 1) + 'x)' });
   }
   var pc = C.fcl > 0 ? (C.div + (C.recompra || 0)) / C.fcl * 100 : null;
-  add({ id: 'fc', g: 'Caja', k: 'Dividendos / flujo libre', v: pc == null ? 'Negativo' : fmtDec(pc, 0) + '%', s: C.fcl <= 0 ? 'ko' : pc <= 100 ? 'ok' : 'md', f: '(Dividendos + recompras) ÷ (caja de la operación − inversión' + (C.arr ? ' − arriendos' : '') + (C.intPag ? ' − intereses' : '') + ')', ap: C.arr ? E.notas && E.notas.fcl : null,
+  if (C.cfo != null) add({ id: 'fc', g: 'Caja', k: 'Dividendos / flujo libre', v: pc == null ? 'Negativo' : fmtDec(pc, 0) + '%', s: C.fcl <= 0 ? 'ko' : pc <= 100 ? 'ok' : 'md', f: '(Dividendos + recompras) ÷ (caja de la operación − inversión' + (C.arr ? ' − arriendos' : '') + (C.intPag ? ' − intereses' : '') + ')', ap: C.arr ? E.notas && E.notas.fcl : null,
     c: 'Flujo libre = ' + mm(C.cfo) + ' − ' + mm(C.capex) + (C.arr ? ' − ' + mm(C.arr) : '') + (C.intPag ? ' − ' + mm(C.intPag) : '') + ' = ' + mm(C.fcl) + '.<br>' + mm(C.div + (C.recompra || 0)) + ' ÷ ' + mm(C.fcl) + ' = <b>' + (pc == null ? '—' : fmtDec(pc, 0) + '%') + '</b>.',
     sig: 'Si lo que reparte al accionista sale de la caja que genera. Sobre 100% lo paga con caja guardada o deuda.',
     bien: 'El flujo libre cubre los dividendos (' + (pc == null ? '' : fmtDec(pc, 0) + '%') + ')', mal: C.fcl <= 0 ? 'No genera flujo libre' : 'Reparte más de lo que genera (' + fmtDec(pc, 0) + '%)' });
@@ -2604,6 +2616,7 @@ var EEF_VER = { ok: 'Sólida', md: 'Atención', ko: 'Débil' };
 var EEF_CH = 0;
 function eefChart(E, pts, opt) {
   /* pts: [{p, v, m}] v = monto (barra), m = % (línea, opcional) */
+  if (!pts.length) return '<p class="ef-nota">Sin datos para este período.</p>';
   var id = 'efc' + (++EEF_CH), n = pts.length, W = 320, H = 150, top = 16, bot = 22, ph = H - top - bot;
   var mx = Math.max.apply(null, pts.map(function (q) { return Math.abs(q.v || 0); })) || 1;
   var hasM = pts.some(function (q) { return q.m != null; });
@@ -2647,7 +2660,8 @@ function eefChart(E, pts, opt) {
 /* "De cada $100 de ventas": cascada horizontal del estado de resultados. */
 function eefCascada(C) {
   var b = C.bruta / C.ingT * 100, o = C.ebit / C.ing * 100, n = C.util / C.ing * 100;
-  var F = [['Ventas', 100, 'tot'], ['Costo de ventas', -(100 - b), 'neg'], ['Margen bruto', b, 'sub'], ['Gastos del negocio', -(b - o), 'neg'], ['Resultado operacional', o, 'sub'], ['Intereses, impuestos y otros', -(o - n), 'neg'], ['Utilidad', n, 'fin']];
+  var F = C.bruta == null || isNaN(b) ? [['Ventas', 100, 'tot'], ['Costos y gastos del negocio', -(100 - o), 'neg'], ['Resultado operacional', o, 'sub'], ['Intereses, impuestos y otros', -(o - n), 'neg'], ['Utilidad', n, 'fin']]
+    : [['Ventas', 100, 'tot'], ['Costo de ventas', -(100 - b), 'neg'], ['Margen bruto', b, 'sub'], ['Gastos del negocio', -(b - o), 'neg'], ['Resultado operacional', o, 'sub'], ['Intereses, impuestos y otros', -(o - n), 'neg'], ['Utilidad', n, 'fin']];
   var h = '<div class="ef-cas">', acc = 0;
   F.forEach(function (f, i) {
     var w = Math.abs(f[1]), left = f[2] === 'neg' ? acc - w : 0;
@@ -2722,7 +2736,7 @@ function eefPend(T) {
 /* Contra años anteriores: último trimestre y acumulado del año, frente a los mismos períodos de años previos. */
 function eefComp(E, tk) {
   var T = E.trim || [], Y = E.ytd, bk = E.tipo === 'banco';
-  if (!T.length || !Y) return '';
+  if (!T.length) return '';
   var sel = (S.eefCmpQ || {})[tk], last = T.filter(function (t) { return t.p === sel; })[0] || T[T.length - 1], esUlt = last === T[T.length - 1], m = /^(\d)T(\d\d)$/.exec(last.p); if (!m) return '';
   var qn = +m[1], yy = +m[2];
   function q(n, y) { return T.filter(function (t) { return t.p === n + 'T' + (y < 10 ? '0' : '') + y; })[0]; }
@@ -2736,7 +2750,7 @@ function eefComp(E, tk) {
   /* Trimestre: hasta 3 años del mismo trimestre */
   var colsQ = [yy - 2, yy - 1, yy].map(function (y) { return { l: qn + 'T' + y, o: q(qn, y) }; }).filter(function (c) { return c.o; });
   /* Acumulado: año actual y anterior desde ytd (cifra de la empresa); el de hace 2 años, sumando trimestres */
-  var colsA = (esUlt ? [{ l: mp + (yy - 2), o: acc(yy - 2) }, { l: Y.pAnt, o: Y.ant }, { l: Y.p, o: Y.act }] : [yy - 2, yy - 1, yy].map(function (y) { return { l: (qn === 4 ? '' : mp) + (qn === 4 ? '20' : '') + y, o: acc(y) }; })).filter(function (c) { return c.o; });
+  var colsA = (esUlt && Y && qn < 4 ? [{ l: mp + (yy - 2), o: acc(yy - 2) }, { l: Y.pAnt, o: Y.ant }, { l: Y.p, o: Y.act }] : [yy - 2, yy - 1, yy].map(function (y) { return { l: (qn === 4 ? '' : mp) + (qn === 4 ? '20' : '') + y, o: acc(y) }; })).filter(function (c) { return c.o; });
   var dd = '<div class="tk-dd ef-dd"><b>Trimestre:</b><span>' + esc(last.p) + '</span><select data-efc="' + esc(tk) + '" aria-label="Trimestre a comparar">' +
     eefPend(T).map(function (p) { return '<option disabled>' + p + ' · pendiente</option>'; }).join('') +
     T.slice().reverse().map(function (t) { return '<option value="' + esc(t.p) + '"' + (t === last ? ' selected' : '') + '>' + esc(t.p) + '</option>'; }).join('') + '</select></div>';
@@ -2781,13 +2795,13 @@ function eefSerie(E, vista, quien) {
   }
   if (vista === 'a') {
     A.forEach(function (a) {
-      var m = { ing: [a.ing, a.bruta / a.ing], ebit: [a.ebit, a.ebit / a.ing], ebitda: [a.ebitda, a.ebitda != null ? a.ebitda / a.ing : null], util: [a.util, a.util / a.ing] }[quien];
+      var m = { ing: [a.ing, a.bruta != null ? a.bruta / a.ing : null], ebit: [a.ebit, a.ebit / a.ing], ebitda: [a.ebitda, a.ebitda != null ? a.ebitda / a.ing : null], util: [a.util, a.util / a.ing] }[quien];
       pts.push({ p: a.p, v: m[0], m: m[1] == null ? null : m[1] * 100 });
     });
     if (Y && Y.act[quien] != null) pts.push({ p: Y.p, v: Y.act[quien], m: quien === 'ing' ? null : Y.act[quien] / Y.act.ing * 100 });
   } else {
     T.slice(-8).forEach(function (q) {
-      var m = { ing: [q.ing, q.bruta / q.ing], ebit: [q.ebit, q.ebit / q.ing], util: [q.util, q.util / q.ing], ebitda: [q.ebitda, q.ebitda != null ? q.ebitda / q.ing : null] }[quien];
+      var m = { ing: [q.ing, q.bruta != null ? q.bruta / q.ing : null], ebit: [q.ebit, q.ebit != null ? q.ebit / q.ing : null], util: [q.util, q.util / q.ing], ebitda: [q.ebitda, q.ebitda != null ? q.ebitda / q.ing : null] }[quien];
       pts.push({ p: q.p, v: m[0], m: m[1] == null ? null : m[1] * 100 });
     });
   }
@@ -2814,7 +2828,7 @@ function htmlEefEmpresa(tk) {
   }
   var E = X.E, C = X.C, B = E.bal || E.anual[E.anual.length - 1], Y = E.ytd, bk = E.tipo === 'banco', OPS = bk ? EEF_VER_OP_B : EEF_VER_OP;
   /* 1. Veredicto */
-  h += '<div class="w ef-hero" style="--tc:' + tc + '"><div class="emp-hd"><span class="emp-tk">' + esc(tk) + '</span><b>' + esc(E.nombre || tk) + '</b><small>' + esc(C.per) + '</small></div>' +
+  h += '<div class="w ef-hero" style="--tc:' + tc + '"><div class="emp-hd"><span class="emp-tk">' + esc(E.corto || tk) + '</span><b>' + esc(E.nombre || tk) + '</b><small>' + esc(C.per) + (E.auto ? ' · RUT ' + esc(cmfRut(E.rut)) : '') + '</small></div>' +
     '<div class="ef-ver ' + X.ver + '"><i></i><b>' + EEF_VER[X.ver] + '</b><span class="ef-cnt" title="Ratios en verde, ámbar y rojo"><em class="ok">' + X.cuenta.ok + '</em><em class="md">' + X.cuenta.md + '</em><em class="ko">' + X.cuenta.ko + '</em></span></div><ul class="ef-raz">' +
     X.razones.map(function (r) { return '<li class="' + r.s + '">' + esc(r.t) + '</li>'; }).join('') + '</ul>' +
     '<details class="rel-src"><summary>ⓘ Cómo se decide</summary><p>Se miran ' + X.R.length + ' ratios, cada uno con su semáforo (tócalos abajo). Sólida: ninguno en rojo y como máximo uno en ámbar. Débil: dos o más en rojo. Atención: el resto. ' + (bk ? 'Al ser banco se mide distinto: eficiencia, costo de riesgo y capital propio en vez de márgenes y deuda' : 'Los márgenes se comparan con el propio promedio de la empresa desde ' + E.anual[0].p) + '; el ROE, con lo que exige su riesgo (' + fmtDec(X.ke, 1) + '%).</p></details></div>';
@@ -2852,7 +2866,7 @@ function htmlEefEmpresa(tk) {
   h += '<div class="w"><details class="rel-src" style="margin:-4px -4px 0"><summary>ⓘ Fuentes y contraste</summary><p>' + esc(E.contraste || '') + '</p><p>' +
     (E.fuentes || []).map(function (s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' · ') + '</p>' +
     (E.notas && E.notas.ebitda ? '<p>' + esc(E.notas.ebitda) + '</p>' : '') + '</details>' +
-    '<details class="tech" style="margin-top:6px"' + ((S.eeff || {})[tk] ? '' : '') + '><summary>Tus EEFF en PDF ▾</summary>' + htmlEeff(tk) + '</details></div>';
+    (E.auto ? '' : '<details class="tech" style="margin-top:6px"><summary>Tus EEFF en PDF ▾</summary>' + htmlEeff(tk) + '</details>') + '</div>';
   return h;
 }
 function htmlEefResumen(L) {
@@ -2874,12 +2888,101 @@ function htmlEefResumen(L) {
   return h + '</div></div>';
 }
 function renderEeffTab() {
-  var L = eefTks(), sel = S.eefSel && L.indexOf(S.eefSel) >= 0 ? S.eefSel : 'todas';
-  var h = '<div class="dash">' + htmlDdTk('data-eefdd', sel, L, 'margin:2px 0 4px');
-  if (sel === 'todas') h += htmlEefResumen(L);
-  else h += htmlEefEmpresa(sel);
+  var L = eefTks(), cmfSel = /^R\d+$/.test(S.eefSel || '') && EEF.emp[S.eefSel], sel = S.eefSel && L.indexOf(S.eefSel) >= 0 ? S.eefSel : 'todas';
+  var h = '<div class="dash">';
+  if (cmfSel) {
+    var en = radarTiene(S.eefSel.slice(1));
+    h += '<div class="cmf-bar"><button type="button" class="cmf-back" data-efsel="todas">‹ Mis empresas</button><button type="button" class="cmf-star' + (en ? ' on' : '') + '" data-radar="' + esc(S.eefSel.slice(1)) + '">' + (en ? '★ En mi radar' : '☆ Agregar a mi radar') + '</button></div>';
+    h += htmlEefEmpresa(S.eefSel);
+  } else {
+    h += '<div class="cmf-top">' + htmlDdTk('data-eefdd', sel, L, 'margin:2px 0 4px') + htmlCmfBusca() + '</div>';
+    if (sel === 'todas') h += htmlEefResumen(L) + htmlRadar();
+    else h += htmlEefEmpresa(sel);
+  }
   document.getElementById('eeff').innerHTML = h + '</div>';
+  cmfIdx(); radarCargar();
 }
+/* ---------- Buscador CMF: cualquier empresa por RUT o nombre ----------
+   cmf/ lo deja listo cada noche scripts/cmf_eeff.py con los EEFF que publica la CMF (todas las sociedades IFRS).
+   La app solo lee esos archivos: búsqueda instantánea, sin costo. "Mi radar" se guarda solo en este teléfono. */
+var CMF_BASE = 'https://raw.githubusercontent.com/GSosa123/Portafolio-acciones/main/cmf/';
+var CMF = { idx: null, carg: 0, err: 0, q: '', pend: {} };
+var RADAR_KEY = 'cartera_radar';
+function cmfRut(r) { r = String(r || ''); return r.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function radar() { try { return JSON.parse(localStorage.getItem(RADAR_KEY) || '[]') || []; } catch (e) { return []; } }
+function radarGuardar(l) { try { localStorage.setItem(RADAR_KEY, JSON.stringify(l)); } catch (e) {} }
+function radarTiene(r) { return radar().some(function (x) { return x.r === r; }); }
+function cmfIdx() {
+  if (CMF.idx || CMF.carg) return;
+  CMF.carg = 1;
+  getJSON(CMF_BASE + 'indice.json?t=' + Math.floor(Date.now() / 36e5), 15000).then(function (j) { CMF.idx = j; CMF.carg = 0; cmfPinta(); }, function () { CMF.err = 1; CMF.carg = 0; cmfPinta(); });
+}
+function cmfCargar(r) {
+  var k = 'R' + r;
+  if (EEF.emp[k]) return Promise.resolve(EEF.emp[k]);
+  if (CMF.pend[r]) return CMF.pend[r];
+  return (CMF.pend[r] = getJSON(CMF_BASE + 'e/' + r + '.json?t=' + Math.floor(Date.now() / 36e5), 15000).then(function (j) { EEF.emp[k] = j; delete CMF.pend[r]; return j; }, function (e) { delete CMF.pend[r]; throw e; }));
+}
+function radarCargar() {
+  radar().forEach(function (x) { if (!EEF.emp['R' + x.r] && !CMF.pend[x.r]) cmfCargar(x.r).then(function () { if (S.tab === 'eeff' && !/^R\d+$/.test(S.eefSel || '')) render(); }, function () {}); });
+}
+function cmfNorm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function cmfBuscar(q) {
+  var E = (CMF.idx || {}).empresas || [], d = q.replace(/[^0-9kK]/g, ''), soloRut = /^[\d.\s-]+[kK]?$/.test(q.trim()) && d.length >= 3;
+  if (soloRut) { d = d.replace(/[kK]$/, ''); if (d.length >= 8 && /[-\s]/.test(q)) d = d.slice(0, 8); return E.filter(function (e) { return e.r.indexOf(d) === 0 || (d.length > 7 && d.indexOf(e.r) === 0); }).slice(0, 8); }
+  var w = cmfNorm(q).split(/\s+/).filter(Boolean);
+  if (!w.length || q.trim().length < 2) return [];
+  return E.filter(function (e) { var n = cmfNorm(e.n); return w.every(function (x) { return n.indexOf(x) >= 0; }); }).slice(0, 8);
+}
+function htmlCmfRes() {
+  var q = CMF.q.trim();
+  if (!q) return '';
+  if (!CMF.idx) return '<div class="cmf-res"><p class="cmf-nd">' + (CMF.err ? 'No se pudo leer la base de la CMF. Intenta en un rato.' : 'Cargando empresas…') + '</p></div>';
+  var R = cmfBuscar(q);
+  if (!R.length) return '<div class="cmf-res"><p class="cmf-nd">No disponible en la base de la CMF <span title="La CMF publica aquí los EEFF IFRS de sociedades anónimas. Bancos y aseguradoras reportan por otra vía y no aparecen.">ⓘ</span></p></div>';
+  return '<div class="cmf-res">' + R.map(function (e) {
+    return '<button type="button" class="ef-li" data-cmf="' + esc(e.r) + '"><i style="background:' + colorTk('R' + e.r) + '"></i><span><b>' + esc(e.n) + '</b><small>RUT ' + esc(cmfRut(e.r)) + ' · último ' + esc(e.u) + '</small></span>' + (CMF.pend[e.r] ? '<em class="ef-pill nd">…</em>' : '') + '<u>›</u></button>';
+  }).join('') + '</div>';
+}
+function htmlCmfBusca() {
+  return '<div class="cmf-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>' +
+    '<input type="search" id="cmfq" value="' + esc(CMF.q) + '" placeholder="Buscar empresa: RUT o nombre" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar empresa por RUT o nombre"></div><div id="cmfres">' + htmlCmfRes() + '</div>';
+}
+function cmfPinta() { var el = document.getElementById('cmfres'); if (el) el.innerHTML = htmlCmfRes(); }
+function htmlRadar() {
+  var L = radar();
+  if (!L.length) return '';
+  var h = '<div class="w"><h3>Mi radar <small>' + L.length + '</small></h3><div class="ef-lis">';
+  L.forEach(function (x) {
+    var k = 'R' + x.r, E = EEF.emp[k], X = E ? eefCalc(k) : null, sub = 'Cargando…', ver = null;
+    if (X) {
+      ver = X.ver;
+      var de = X.R.filter(function (r) { return r.id === 'de'; })[0], ro = X.R.filter(function (r) { return r.id === 'roe'; })[0];
+      sub = (X.C.ebitda != null ? 'EBITDA ' + fmtDec(X.C.ebitda / X.C.ing * 100, 1) + '%' : 'Margen op. ' + fmtDec(X.C.ebit / X.C.ing * 100, 1) + '%') + (de ? ' · Deuda ' + de.v : '') + (ro ? ' · ROE ' + ro.v : '') + ' · ' + E.ultimo;
+    } else if (E) sub = 'Sin datos suficientes';
+    h += '<button type="button" class="ef-li" data-cmf="' + esc(x.r) + '"><i style="background:' + colorTk(k) + '"></i><span><b>' + esc((E && E.corto) || x.n) + '</b><small>' + esc(sub) + '</small></span>' +
+      (ver ? '<em class="ef-pill ' + ver + '">' + EEF_VER[ver] + '</em>' : '<em class="ef-pill nd">—</em>') + '<u>›</u></button>';
+  });
+  return h + '</div><p class="ef-nota">ⓘ Cálculo automático con datos de la CMF. Guardado solo en este teléfono.</p></div>';
+}
+document.addEventListener('input', function (e) {
+  if (e.target && e.target.id === 'cmfq') { CMF.q = e.target.value; cmfIdx(); cmfPinta(); }
+});
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-cmf],[data-radar]');
+  if (!b) return;
+  if (b.hasAttribute('data-radar')) {
+    var r = b.getAttribute('data-radar'), L = radar(), E = EEF.emp['R' + r] || {};
+    if (radarTiene(r)) L = L.filter(function (x) { return x.r !== r; }); else L.push({ r: r, n: E.corto || E.nombre || r });
+    radarGuardar(L); render(); return;
+  }
+  var rut = b.getAttribute('data-cmf');
+  cmfCargar(rut).then(function (E) {
+    if (!E || !eefCalc('R' + rut)) { var el = document.getElementById('cmfres'); if (el) el.innerHTML = '<div class="cmf-res"><p class="cmf-nd">Esta empresa no tiene datos suficientes para el análisis.</p></div>'; return; }
+    S.eefSel = 'R' + rut; render(); window.scrollTo(0, 0);
+  }, function () { var el = document.getElementById('cmfres'); if (el) el.innerHTML = '<div class="cmf-res"><p class="cmf-nd">No se pudo cargar. Intenta de nuevo.</p></div>'; });
+  cmfPinta();
+});
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-efv],[data-efsel],[data-ir-eeff]');
   if (!b) return;
