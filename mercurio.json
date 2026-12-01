@@ -1,6 +1,129 @@
 {
- "actualizado": "2026-11-29 03:18",
+ "actualizado": "2026-12-01 04:12",
  "items": [
+  {
+   "fecha": "2026-11-30",
+   "titulo": "BofA inicia cobertura de la acción de LATAM Airlines",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074677/bofa-inicia-cobertura-latam-airlines.aspx",
+   "tickers": [
+    "LTM"
+   ],
+   "mia": true,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "La bonanza de las AGF no alcanza para todas: 13 terminaron el último trimestre con pérdidas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074672/resultados-administradoras-fondos-tercer-trimestre.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Accionistas de Almendral aprueban venta de Entel Perú a Millicom",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074671/accionistas-almendral-aprueban-venta-entelperu.aspx",
+   "tickers": [
+    "ENTEL"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Tras diez años y 600 permisos, Patria Investments inaugura desaladora de US$ 1.300 millones",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074657/patria-investments-inaugura-desaladora.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Comercio e industria retroceden en octubre, mientras servicios y ventas online muestran mayor dinamismo",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074668/actividad-economica-dispar-en-octubre.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Traders ven subida de tasas en bonos nominales tras débil peso",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074675/traders-ven-subida-tasas.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Por qué el IPSA rebotó 6% en noviembre y qué enfrenta a los analistas sobre diciembre",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074688/ipsa-reboto-noviembre-condiciones-diciembre.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "El juego especulativo del momento: toneladas de cobre cruzando el Pacífico",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074689/juego-especulativo-del-momento.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Entel aprueba la salida de Perú y el mega dividendo con un 86% de respaldo",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074682/junta-de-accionistas-entel.aspx",
+   "tickers": [
+    "ENTEL"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Nvidia refuerza controles de exportación antes del testimonio de Jensen Huang",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074686/nvidia-refuerza-controles.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Gerente general de nuam compra acciones de la compañía",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074678/gerente-general-nuam-compra-acciones.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Nvidia recibe otro espaldarazo de Trump, pero la acción cae",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074683/nvidia-espaldarazo-trump-accion-cae.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-29",
+   "titulo": "Lo que el mercado vio en LATAM y no en Enel Américas tras la llegada de Trabuco",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/29/1074653/efecto-nuevo-ministro-lula.aspx",
+   "tickers": [
+    "LTM"
+   ],
+   "mia": true,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-27",
+   "titulo": "El problema de Aguas Andinas no es el agua",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/27/1074627/aguas-andinas-analisis.aspx",
+   "tickers": [
+    "ANDINA-B",
+    "AGUAS-A"
+   ],
+   "mia": true,
+   "recomendacion": false
+  },
   {
    "fecha": "2026-11-27",
    "titulo": "Jefferies mantiene apuesta por ILC y el envejecimiento de Chile",
@@ -128,6 +251,25 @@
    "titulo": "Codelco pierde a su gerente comercial, que se va a Trafigura, en un nuevo cambio en la administración",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/27/1074617/codelco-pierde-gerente-comercial.aspx",
    "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-27",
+   "titulo": "Alertas por norma de MK4: las AGF podrán delegar inversiones y diluir su responsabilidad",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/27/1074625/alerta-mk4-fondos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-27",
+   "titulo": "Mayor retiro de apuestas en contra de Copec desde que hay registros contrasta con presión bajista sobre Enel Chile",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/27/1074632/ventas-cortas-simultaneas-bolsa-santiago.aspx",
+   "tickers": [
+    "COPEC",
+    "ENELCHILE"
+   ],
    "mia": false,
    "recomendacion": false
   },
@@ -1371,28 +1513,6 @@
    ],
    "mia": false,
    "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-01",
-   "titulo": "Los múltiples cambios que impulsó Credicorp Capital en sus carteras recomendadas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/01/1072521/multiples-cambios-credicorp-carteras-recomendadas.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "Credicorp Capital",
-   "postura": "Cartera recomendada"
-  },
-  {
-   "fecha": "2026-09-30",
-   "titulo": "Itaú BBA subió el precio objetivo de Falabella",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/09/30/1072480/mallplaza-falabella-itau-bba.aspx",
-   "tickers": [
-    "FALABELLA"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "Itaú BBA",
-   "postura": "Comprar / sube"
   }
  ]
 }
