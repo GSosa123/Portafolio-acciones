@@ -116,9 +116,13 @@ def vencimientos(hoy):
     return {"mensual": men.isoformat(), "trimestral": tri.isoformat()}
 
 
+TEMA = re.compile(r"\bCDS\b|impago|default swap|cr[eé]dit|deuda|debt|bono|bond|spread|rating|calificaci", re.I)
+EMPRESA = re.compile(r"nvidia|oracle|meta\b|microsoft|alphabet|google|amazon|softbank|coreweave|hyperscal|hiperescal|\bAI\b|\bIA\b|inteligencia artificial|tecnol", re.I)
+
+
 def titulares():
     """Prensa reciente sobre seguros de impago (CDS) y crédito de tecnológicas / IA."""
-    qs = [('(CDS OR "seguros de impago") (Nvidia OR Oracle OR Meta OR "inteligencia artificial") when:14d', "es-419", "CL", "CL:es-419"),
+    qs = [('("seguros de impago" OR "credit default swaps" OR "CDS de" OR "riesgo crediticio") (Nvidia OR Oracle OR Meta OR Microsoft OR SoftBank OR CoreWeave OR "inteligencia artificial") when:14d', "es-419", "CL", "CL:es-419"),
           ('"credit default swaps" (Nvidia OR Oracle OR Meta OR hyperscalers OR AI) when:14d', "en-US", "US", "US:en")]
     out, vistos = [], set()
     for q, hl, gl, ceid in qs:
@@ -130,7 +134,7 @@ def titulares():
         for it in raiz.iter("item"):
             tit = re.sub(r"\s+", " ", it.findtext("title") or "").strip()
             k = re.sub(r"\W", "", tit.lower())[:60]
-            if not tit or k in vistos:
+            if not tit or k in vistos or not TEMA.search(tit) or not EMPRESA.search(tit):
                 continue
             vistos.add(k)
             try:
@@ -154,7 +158,9 @@ def senales(F, Y):
     if "hy" in F:
         f, v = ult(F["hy"]); a = hace(F["hy"], 30)
         ch = round(v - a, 2) if a is not None else 0
-        est = "ko" if v >= 5 or ch >= 0.75 else "md" if v >= 4 or ch >= 0.35 else "ok"
+        pc = percentil(F["hy"], v)
+        # Umbral absoluto (historia larga) o relativo: más alto que el 90% de los días de los últimos 3 años
+        est = "ko" if v >= 5 or ch >= 0.75 else "md" if v >= 4 or ch >= 0.35 or pc >= 90 else "ok"
         put("hy", est, v=v, ch1m=ch, fecha=f, pct=percentil(F["hy"], v), min=min(F["hy"].values()), max=max(F["hy"].values()))
     if "ig" in F:
         f, v = ult(F["ig"]); a = hace(F["ig"], 30)
