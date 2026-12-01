@@ -4,9 +4,6 @@ on:
   schedule:
     # Lun–Vie 4 veces al día (hora Chile aprox.): 9:40, 12:40, 15:40, 18:40. FRED publica los spreads cada mañana.
     - cron: "40 12,15,18,21 * * 1-5"
-  push:
-    branches: [claude/project-thread-8sj65s]
-    paths: [scripts/mercado.py, .github/workflows/mercado.yml]
   workflow_dispatch:
 
 permissions:

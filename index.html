@@ -292,6 +292,13 @@ svg[data-sc]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webki
 .ix-u{font-size:13px;font-weight:700;color:var(--mut)}.ix-an{color:var(--txt);font-weight:800}
 .ix-por{margin-top:12px;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.45}
 .ix-por b{font-size:12px;color:var(--brand2)}.ix-por p{margin:4px 0 0;color:var(--txt)}.ix-por p b{font-size:inherit;color:var(--txt)}
+.lm-ld{padding:14px 0 6px;font-size:13px;color:var(--mut)}.lm-fr{font-size:13.5px;line-height:1.4;margin:2px 0 6px}.lm-fr2{font-weight:600}
+.lm-d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--mut2);vertical-align:1px;flex:none}
+.lm-d.ok,.lm-p.ok i{background:var(--up)}.lm-d.md,.lm-p.md i{background:var(--warn)}.lm-d.ko,.lm-p.ko i{background:var(--dn)}
+.lm-p.ok{color:var(--up)}.lm-p.md{color:var(--warn)}.lm-p.ko{color:var(--dn)}
+.lm-s{display:flex;gap:2px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}.lm-s .lm-d{margin-top:6px}.lm-s b{font-weight:700}.lm-s small{display:block;color:var(--mut);font-size:12px;line-height:1.4;margin-top:2px}
+.lm-hoja{max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.lm-nt{font-size:12px;line-height:1.45;color:var(--mut);margin-top:8px}
 .ix-sub{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);margin-top:14px}
 .ix-n{display:block;padding:9px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--txt);font-size:13px;line-height:1.35}
 .ix-n small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
@@ -3569,6 +3576,7 @@ function renderDash(k) {
   h += htmlOrbe(k);
   h += htmlVivo();
   h += htmlInd();
+  h += htmlLm();
   h += htmlMisInv(k);
   h += '<label class="w subir-bar"><span><b>¿Llegó tu cartola nueva?</b> Súbela y la cartera se actualiza al instante.</span><span class="btn">Subir PDF</span><input type="file" accept="application/pdf,.pdf" id="pdfIn2" style="display:none"></label>';
   // KPIs
@@ -5428,6 +5436,7 @@ function indCargar() {
   }).then(indPintar, indPintar);
 }
 function indTick(todo) {
+  if (typeof lmCargar === 'function') lmCargar();
   if (IND.enCurso) return;
   IND.enCurso = true;
   var lista = IND_MER.filter(function (m) { return m.y && (todo || !m.mas); }), prev = {};
@@ -5738,6 +5747,176 @@ document.addEventListener('keydown', function (e) {
   if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirIndX(t.getAttribute('data-ix')); }
 });
 function htmlInd() { return '<div class="w ind" id="ind">' + htmlIndIn(false) + '</div>'; }
+/* ---------- Lectura del mercado (Inicio): crédito y bolsa de EE.UU. frente al dólar y tu cartera ---------- */
+var LM_URL = 'https://raw.githubusercontent.com/GSosa123/Portafolio-acciones/main/mercado.json';
+var LM = null, LM_TS = 0, LM_CARGANDO = false;
+function lmCargar() {
+  if (LM_CARGANDO || (LM && Date.now() - LM_TS < 30 * 60000)) return;
+  LM_CARGANDO = true;
+  getJSON(LM_URL + '?t=' + Date.now(), 9000).then(function (j) { if (j && j.senales) { LM = j; LM_TS = Date.now(); } }, function () {})
+    .then(function () { LM_CARGANDO = false; lmPintar(); });
+}
+function lmPintar() { var el = document.getElementById('lm'); if (el) el.innerHTML = htmlLmIn(); }
+function lmS(k) { return LM && LM.senales && LM.senales[k] || null; }
+function lmPct(v, d) { return (v < 0 ? '−' : '+') + fmtDec(Math.abs(v), d == null ? 1 : d) + '%'; }
+var LM_VER = { calma: ['Calma', 'ok'], precaucion: ['Precaución', 'md'], alerta: ['Alerta', 'ko'] };
+/* Cambio de un spread o tasa: si sube es malo (rojo), si baja es bueno (verde). */
+function lmPtsMal(ch) {
+  if (ch == null) return '<span class="mut">—</span>';
+  var c = ch > 0.004 ? 'dn' : ch < -0.004 ? 'up' : 'mut';
+  return '<span class="' + c + '">' + (c === 'dn' ? '▲ +' : c === 'up' ? '▼ −' : '= ') + fmtDec(Math.abs(ch), 2) + ' pts</span>';
+}
+function lmVarBolsa(p) {
+  if (p == null) return '<span class="mut">—</span>';
+  var c = p > 0.04 ? 'up' : p < -0.04 ? 'dn' : 'mut';
+  return '<span class="' + c + '">' + (c === 'up' ? '▲ +' : c === 'dn' ? '▼ −' : '= ') + fmtDec(Math.abs(p), 1) + '%</span>';
+}
+function lmFrase() {
+  var dv = lmS('div'), v = LM.veredicto;
+  if (dv && dv.tipo === 'bolsa_ignora') return 'La bolsa está cerca de máximos, pero el crédito se está encareciendo.';
+  if (dv && dv.tipo === 'bolsa_exagera') return 'La bolsa cae más de lo que justifica el crédito.';
+  if (v === 'calma') return 'Bolsa y crédito van en la misma dirección: sin señales de estrés.';
+  if (v === 'alerta') return 'Varias señales de estrés a la vez: conviene mirar con atención.';
+  return 'Hay algunas señales de tensión, aunque nada extremo.';
+}
+function htmlLmIn() {
+  if (!LM) return '<div class="vv-hd"><h3>Lectura del mercado</h3></div><div class="lm-ld">Cargando…</div>';
+  var ver = LM_VER[LM.veredicto] || ['Sin dato', 'nd'], sp = lmS('sp'), hy = lmS('hy'), vx = lmS('vix'), h = '';
+  h += '<div class="vv-hd"><h3>Lectura del mercado</h3><span class="vv-est lm-p ' + ver[1] + '"><i></i>' + ver[0] + '</span></div>';
+  h += '<div class="lm-fr">' + lmFrase() + '</div>';
+  if (sp && sp.ddPct != null) h += '<div class="ind-r" data-lm="sp" role="button" tabindex="0"><span>Bolsa EE.UU. <small>S&amp;P 500</small></span><b class="num">' + (sp.ddPct > -0.05 ? 'En máximos' : fmtDec(Math.abs(sp.ddPct), 1) + '% bajo su máximo').replace(/^(\d)/, '−$1') + '<small>' + lmVarBolsa(sp.ch1mPct) + ' en 1 mes</small></b></div>';
+  if (hy && hy.v != null) h += '<div class="ind-r" data-lm="hy" role="button" tabindex="0"><span><i class="lm-d ' + hy.est + '"></i>Crédito de empresas</span><b class="num">' + fmtDec(hy.v, 2) + '%<small>' + lmPtsMal(hy.ch1m) + ' en 1 mes</small></b></div>';
+  if (vx && vx.v != null) h += '<div class="ind-r" data-lm="vix" role="button" tabindex="0"><span><i class="lm-d ' + vx.est + '"></i>Miedo <small>VIX</small></span><b class="num">' + fmtDec(vx.v, 1) + '<small class="mut">' + (vx.v >= 30 ? 'alto' : vx.v >= 20 ? 'elevado' : 'normal') + '</small></b></div>';
+  var f = [sp, hy, vx].reduce(function (m, x) { return x && x.fecha && x.fecha > m ? x.fecha : m; }, '');
+  h += '<div class="vv-ft">' + htmlNota('FRED · Yahoo' + (f ? ' · ' + indFechaC(f) : ''), 'Lectura del mercado',
+    '<p>Mira si la bolsa de EE.UU. y el mercado de bonos de empresas (el crédito) cuentan la misma historia. Lo que pasa allá suele llegar a Chile por el dólar, el cobre y el ánimo de los inversionistas.</p>' +
+    '<p><b>Crédito de empresas:</b> la tasa extra que pagan las empresas de mayor riesgo por sobre el Tesoro (spread high yield). Si sube, el crédito se encarece y los inversionistas ven más riesgo.</p>' +
+    '<p><b>Miedo (VIX):</b> mide cuánto movimiento espera el mercado en el S&amp;P 500. Bajo 20 es normal; sobre 30, tensión alta.</p>' +
+    '<p><b>Cómo se decide el veredicto:</b> cada señal tiene un semáforo. Alerta si el crédito, el crédito grado de inversión, el VIX o la divergencia entre bolsa y crédito están en rojo, o si hay muchas en amarillo. Precaución si hay algunas en amarillo. Calma en el resto.</p>' +
+    '<p>Fuentes: FRED (Reserva Federal de St. Louis) y Yahoo Finance, con datos al cierre del último día hábil' + (f ? ' (' + fFecha(f) + ')' : '') + (LM.actualizado ? '. Revisado el ' + fFecha(String(LM.actualizado).slice(0, 10)) : '') + '.</p>') + '</div>';
+  return h;
+}
+function htmlLm() { return '<div class="w ind lm" id="lm">' + htmlLmIn() + '</div>'; }
+/* ---- Hoja de detalle ---- */
+function lmFila(est, nombre, linea) {
+  return '<div class="lm-s"><i class="lm-d ' + (est || 'nd') + '"></i><div><b>' + nombre + '</b><small>' + linea + '</small></div></div>';
+}
+function lmPb(v) { return Math.round(Math.abs(v) * 100) + ' pb'; }
+function lmPctTxt(s) { return s && s.pct != null ? ' Más alto que el ' + s.pct + '% de los días de los últimos 3 años.' : ''; }
+function lmSpread(s, nombre, ex) {
+  if (!s || s.v == null) return '';
+  var ch = s.ch1m == null ? '' : (s.ch1m > 0.004 ? ' · subió ' : s.ch1m < -0.004 ? ' · bajó ' : ' · sin cambio ') + (Math.abs(s.ch1m) > 0.004 ? fmtDec(Math.abs(s.ch1m), 2) + ' pts (' + lmPb(s.ch1m) + ') en 1 mes' : 'en 1 mes');
+  return lmFila(s.est, nombre, fmtDec(s.v, 2) + '% (' + lmPb(s.v) + ')' + ch + '.' + (ex ? ' ' + ex : '') + lmPctTxt(s));
+}
+function lmCambio1m(H) {
+  if (!H || !H.t || !H.c || H.t.length < 5) return null;
+  var n = H.t.length, u = H.c[n - 1], lim = new Date(Date.parse(H.t[n - 1] + 'T12:00:00') - 30 * 864e5).toISOString().slice(0, 10), i = n - 1;
+  while (i > 0 && H.t[i] > lim) i--;
+  return H.c[i] > 0 && u > 0 && H.t[i] <= lim ? (u / H.c[i] - 1) * 100 : null;
+}
+function lmDias(f) {
+  var d = Math.round((Date.parse(f + 'T12:00:00') - Date.parse(indHoy() + 'T12:00:00')) / 864e5);
+  return d <= 0 ? 'hoy' : d === 1 ? 'mañana' : 'en ' + d + ' días';
+}
+function lmGraf(H, cfg, tit) {
+  if (!H || !H.t || !H.c || H.c.length < 20 || H.t.length !== H.c.length) return '';
+  var S0 = { t: H.t.slice(-130), c: H.c.slice(-130), mes: 0 };
+  return '<div class="ix-sub">' + tit + ' · 6 meses</div>' + svgIndHist(S0, cfg);
+}
+function abrirLm(k) {
+  if (!LM) return;
+  var d = document.createElement('div'), c = '', S = LM.senales || {}, ver = LM_VER[LM.veredicto] || ['Sin dato', 'nd'];
+  cerrarEsfSel(true);
+  var sp = S.sp, hy = S.hy, ig = S.ig, ccc = S.ccc, vx = S.vix, cu = S.curva, nf = S.nfci, ta = S.tasas, dv = S.div, nv = S.nvda;
+  /* 1. Veredicto y por qué */
+  c += '<div class="ih-v"><span class="vv-est lm-p ' + ver[1] + '" style="font-size:14px"><i></i>' + ver[0] + '</span></div><div class="ih-d lm-fr2">' + lmFrase() + '</div>';
+  c += '<div class="ix-sub">Por qué</div>';
+  c += lmSpread(hy, 'Crédito de empresas (high yield)', 'Lo que pagan de más las empresas más riesgosas.');
+  c += lmSpread(ig, 'Empresas de grado de inversión', 'Las más sólidas; si esto sube, el estrés es más serio.');
+  c += lmSpread(ccc, 'CCC (las empresas más riesgosas)', 'Es el termómetro más sensible.');
+  if (vx && vx.v != null) c += lmFila(vx.est, 'Miedo (VIX)', fmtDec(vx.v, 1) + (vx.vix3m_dif > 0 ? '. El miedo de corto plazo supera al de 3 meses: tensión inmediata.' : vx.vix3m_dif != null ? '. El miedo de corto plazo está bajo el de 3 meses: sin urgencia.' : '.'));
+  if (cu && cu.v != null) c += lmFila(cu.est, 'Curva de tasas 10a − 2a', (cu.v < 0 ? '−' : '') + fmtDec(Math.abs(cu.v), 2) + ' pts. ' + (cu.v < 0 ? 'Está invertida: históricamente anticipa recesión.' : 'Normal (positiva).'));
+  if (nf && nf.v != null) c += lmFila(nf.est, 'Condiciones financieras (NFCI)', (nf.v < 0 ? '−' : '') + fmtDec(Math.abs(nf.v), 2) + '. ' + (nf.v > 0 ? 'Más estrictas que el promedio.' : 'Más holgadas que el promedio.'));
+  /* 2. Bolsa o crédito */
+  c += '<div class="ix-sub">¿Bolsa o crédito: quién dice la verdad?</div>';
+  if (sp && sp.ddPct != null) {
+    var cr = [hy, ig].filter(function (x) { return x && x.ch1m != null; }).map(function (x) { return x.ch1m; });
+    c += '<div class="ih-r"><span>S&amp;P 500 vs su máximo de 12 meses' + (sp.fechaMax ? ' (' + indFechaC(sp.fechaMax) + ')' : '') + '</span><b class="num">' + (sp.ddPct > -0.05 ? '0%' : '−' + fmtDec(Math.abs(sp.ddPct), 1) + '%') + '</b></div>';
+    if (hy && hy.ch1m != null) c += '<div class="ih-r"><span>Spread high yield en 1 mes</span><b class="num">' + lmPtsMal(hy.ch1m) + '</b></div>';
+    if (ig && ig.ch1m != null) c += '<div class="ih-r"><span>Spread grado de inversión en 1 mes</span><b class="num">' + lmPtsMal(ig.ch1m) + '</b></div>';
+  }
+  var veredDiv = !dv ? '' : dv.tipo === 'bolsa_ignora' ? 'Hoy los datos apoyan al crédito: la bolsa está cerca de máximos, pero los bonos de empresas se encarecen. Suele ser una señal de cautela.' :
+    dv.tipo === 'bolsa_exagera' ? 'Hoy la bolsa cae más de lo que muestra el crédito, que sigue tranquilo. Puede ser más susto que problema de fondo.' : 'Hoy bolsa y crédito cuentan la misma historia.';
+  c += '<div class="ix-por"><b>Cuál creerle</b><p>El mercado de bonos se mueve menos por apuestas con opciones y flujos de corto plazo, así que suele ser un mejor termómetro de la economía real. ' + veredDiv + '</p></div>';
+  c += lmGraf(LM.hist && LM.hist.sp, { n: 'S&P 500', d: 0, mes: 0, fx: function (v) { return indNum(v, 0); } }, 'S&P 500');
+  c += lmGraf(LM.hist && LM.hist.hy, { n: 'Spread high yield', d: 2, mes: 0, fx: function (v) { return fmtDec(v, 2) + '%'; } }, 'Crédito de empresas (spread)');
+  /* 3. Flujos o economía */
+  var vc = LM.venc || {};
+  c += '<div class="ix-sub">¿Flujos o economía?</div>';
+  if (vc.trimestral) c += '<div class="ih-r"><span>Vencimiento trimestral de opciones</span><b class="num">' + fFecha(vc.trimestral) + '<small>' + lmDias(vc.trimestral) + '</small></b></div>';
+  if (vc.mensual && vc.mensual !== vc.trimestral) c += '<div class="ih-r"><span>Vencimiento mensual</span><b class="num">' + fFecha(vc.mensual) + '<small>' + lmDias(vc.mensual) + '</small></b></div>';
+  c += '<div class="ix-por"><p>Los vencimientos grandes (marzo, junio, septiembre y diciembre; el de diciembre suele ser el mayor del año) pueden mover los precios por la cobertura de quienes venden opciones, sin que cambie la economía. Pasado el vencimiento, ese apoyo puede desaparecer.</p></div>';
+  c += '<div class="lm-nt">El posicionamiento exacto en opciones (gamma), los CTAs y el rebalanceo de fondos de pensiones no son datos públicos gratuitos; se usan el VIX y su curva como aproximación.</div>';
+  /* 4. CDS */
+  c += '<div class="ix-sub">Seguros de impago (CDS) de tecnológicas</div>';
+  var cds = (LM.cds || []).slice(0, 5);
+  if (cds.length) c += '<div class="ix-oz">' + cds.map(function (n) {
+    return '<a class="ix-n" href="' + esc(n.url) + '" target="_blank" rel="noopener"><span>' + esc(String(n.titulo || '').replace(/\s+-\s+[^-]+$/, '')) + '</span><small>' + esc(n.fuente || '') + ' · ' + indFechaC(n.fecha) + (n.idioma === 'en' ? ' · (inglés)' : '') + '</small></a>';
+  }).join('') + '</div>';
+  else c += '<div class="lm-nt">Sin titulares recientes.</div>';
+  c += '<div class="lm-nt">Los CDS de cada empresa (Nvidia, Oracle, Meta) son datos de pago; aquí van titulares de prensa y, como medida general, los spreads de bonos.</div>';
+  if (nv && nv.v != null) c += '<div class="ih-r"><span>Nvidia (acción)</span><b class="num">US$' + indNum(nv.v, 2) + '<small>' + (nv.ddPct != null ? (nv.ddPct > -0.05 ? 'en máximos' : '−' + fmtDec(Math.abs(nv.ddPct), 1) + '% bajo máx.') : '') + '</small></b></div>' +
+    '<div class="ih-r"><span>Nvidia en 1 mes</span><b class="num">' + lmVarBolsa(nv.ch1mPct) + '</b></div>';
+  /* 5. Tasas */
+  if (ta && ta.t10 != null) {
+    c += '<div class="ix-sub">Tasas del Tesoro de EE.UU.</div>';
+    c += '<div class="ih-r"><span>A 2 años</span><b class="num">' + fmtDec(ta.t2, 2) + '%<small>' + (ta.t2ch1m != null ? (ta.t2ch1m >= 0 ? '+' : '−') + fmtDec(Math.abs(ta.t2ch1m), 2) + ' pts' : '') + '</small></b></div>';
+    c += '<div class="ih-r"><span>A 10 años</span><b class="num">' + fmtDec(ta.t10, 2) + '%<small>' + (ta.t10ch1m != null ? (ta.t10ch1m >= 0 ? '+' : '−') + fmtDec(Math.abs(ta.t10ch1m), 2) + ' pts' : '') + '</small></b></div>';
+    if (cu && cu.v != null) c += '<div class="ih-r"><span>Curva (10 años − 2 años)</span><b class="num">' + (cu.v < 0 ? '−' : '') + fmtDec(Math.abs(cu.v), 2) + ' pts</b></div>';
+    c += '<div class="lm-nt">Cambios en 1 mes. Tasas altas o al alza encarecen el crédito y suelen presionar a las bolsas y a las monedas emergentes.</div>';
+  }
+  /* 6. Cartera */
+  var txtC = {
+    calma: 'Entorno tranquilo para la bolsa chilena: el riesgo viene más de cada empresa que del mercado.',
+    precaucion: 'Si el crédito sigue encareciéndose, lo usual es que suba el dólar y baje el cobre. Lo más sensible en tu cartera: LATAM (ciclo y deuda) y Schwager (pequeña, poca liquidez). Más defensivas: Banco de Chile y Andina. Colbún depende más de lluvias y contratos.',
+    alerta: 'Si el crédito sigue encareciéndose, lo usual es que suba el dólar y baje el cobre. Lo más sensible en tu cartera: LATAM (ciclo y deuda) y Schwager (pequeña, poca liquidez). Más defensivas: Banco de Chile y Andina. Colbún depende más de lluvias y contratos. Es momento de revisar cuánto riesgo tienes, no de vender por pánico.'
+  }[LM.veredicto] || '';
+  c += '<div class="ix-sub">Qué significa para tu cartera</div><div class="ix-por"><p>' + txtC + '</p></div>';
+  var ctx = [['Dólar', lmCambio1m(IND.hist && IND.hist.dolar)], ['Cobre', lmCambio1m(IND.hm && IND.hm.cobre)], ['IPSA', lmCambio1m(IND.hm && IND.hm.ipsa)]].filter(function (x) { return x[1] != null; });
+  ctx.forEach(function (x) { c += '<div class="ih-r"><span>' + x[0] + ' en 1 mes</span><b class="num">' + lmVarBolsa(x[1]) + '</b></div>'; });
+  /* 7. Fuentes */
+  var CN = LM.contraste || {}, con = [];
+  [['sp', 'S&amp;P 500 (Yahoo vs FRED)'], ['vix', 'VIX (Yahoo vs FRED)'], ['t10', 'Tasa a 10 años (Yahoo vs FRED)']].forEach(function (p) {
+    var x = CN[p[0]]; if (x && x.n) con.push((x.medDifPct > 2 ? '⚠ ' : '') + p[1] + ': diferencia típica ' + fmtDec(x.medDifPct, 2) + '%');
+  });
+  function fe(s) { return s && s.fecha ? fFecha(s.fecha) : '—'; }
+  c += '<div class="ih-ft"><button type="button" class="nota-i ih-ni">FRED · Yahoo · Google News<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>' +
+    '<div class="ih-nt"><p>Fuentes: FRED (spreads ICE BofA, Tesoro, VIXCLS, SP500 y NFCI de la Fed de Chicago), Yahoo Finance y Google News.</p>' +
+    '<p>Datos al: spreads ' + fe(hy) + ' · VIX ' + fe(vx) + ' · S&amp;P 500 ' + fe(sp) + ' · tasas ' + fe(ta) + ' · NFCI ' + fe(nf) + '.</p>' +
+    (con.length ? '<p>Contraste: ' + con.join(' · ') + '.</p>' : '') +
+    '<p>Veredicto: Alerta si el crédito, el grado de inversión, el VIX o la divergencia están en rojo, o si hay muchas señales en amarillo. Precaución si hay algunas en amarillo. Calma en el resto.</p>' +
+    '<p>Es una lectura con datos, no una recomendación. Las opiniones de analistas se contrastan con estos datos.</p></div>';
+  d.id = 'esfSel'; d.className = 'esfsel';
+  d.innerHTML = '<div class="esfsel-fondo"></div><div class="esfsel-hoja lm-hoja" role="dialog" aria-label="Lectura del mercado"><div class="esfsel-asa"></div>' +
+    '<div class="esfsel-t"><b>Lectura del mercado</b><span>Crédito, bolsa y tasas de EE.UU.</span></div>' + c +
+    '<button type="button" class="esfsel-todas on">Listo</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.esfsel-fondo').addEventListener('click', function () { cerrarEsfSel(); });
+  d.querySelector('.esfsel-todas').addEventListener('click', function () { cerrarEsfSel(); });
+  var ni = d.querySelector('.ih-ni'); if (ni) ni.addEventListener('click', function () { d.querySelector('.ih-nt').classList.toggle('ab'); });
+  requestAnimationFrame(function () {
+    d.classList.add('ab');
+    var tg = k && d.querySelector('.esfsel-hoja'); if (tg) tg.scrollTop = 0;
+  });
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-lm]');
+  if (t) abrirLm(t.getAttribute('data-lm'));
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target.closest && e.target.closest('[data-lm]');
+  if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirLm(t.getAttribute('data-lm')); }
+});
 
 var estatico = document.getElementById('estatico');
 if (estatico && estatico.parentNode) estatico.parentNode.removeChild(estatico);
@@ -5745,7 +5924,7 @@ cargar();
 try { S.miUF = localStorage.getItem('cartera_miuf') === '1'; } catch (e) {}
 if (avanzarCredito() || S.migrado) guardar();
 render();
-if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias(); cargarAnalisis(); cargarEeffData(); cargarDividendos(); setTimeout(vivoTick, 1500); vivoProgramar(); indCargar(); setTimeout(function () { indTick(true); }, 2500); indProgramar(); }
+if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias(); cargarAnalisis(); cargarEeffData(); cargarDividendos(); setTimeout(vivoTick, 1500); vivoProgramar(); indCargar(); lmCargar(); setTimeout(function () { indTick(true); }, 2500); indProgramar(); }
 </script>
 <script>
 /* Deslizar por los gráficos: funciona con dedo o mouse. Vibración suave al cambiar de mes (iPhone con iOS 18+). */
