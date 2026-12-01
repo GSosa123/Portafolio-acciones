@@ -570,6 +570,10 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .tk-dd:after{content:'';position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .tk-dd select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
 .tk-ddw{display:block}
+.cmp-ddw{margin:8px 0 0}.cmp-tip{padding:5px 9px}.cmp-tip b{font-size:13px;line-height:1.3}.cmp-dd{font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.cmp-leg{flex-wrap:wrap;gap:6px 14px}.cmp-leg span{white-space:nowrap}.cmp-leg b{font-weight:800}
+.cmp-op{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--mut);font-weight:700}
+.sl-f b small{font-weight:600;font-size:12px;color:var(--mut);margin-left:4px}
 .emp-sel button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);font-size:12px;font-weight:800;color:var(--mut)}
 .emp-sel button i{width:9px;height:9px;border-radius:3px;background:var(--tc)}
 .emp-sel button.on{color:var(--tx);border-color:var(--tc,var(--gold));background:color-mix(in srgb,var(--tc,#4e87d2) 22%,transparent)}
@@ -3654,6 +3658,182 @@ document.addEventListener('click', function (e) {
   if (!sel) return;
   e.preventDefault(); e.stopPropagation(); abrirEsfSel(sel);
 }, true);
+/* ============================================================
+   Comparador: tu cartera contra índices (estilo Investing).
+   Todas las líneas parten en 0% el mismo día y son solo precio (sin dividendos), igual que la línea
+   de la cartera. Índices de EE.UU. y cobre se pasan a pesos con el dólar observado de cada día
+   (lo que habría ganado un inversionista chileno), o se ven en su moneda.
+   ============================================================ */
+var CMP_REFS = [
+  { k: '^IPSA', nom: 'IPSA', sub: 'Bolsa de Santiago', col: '#e9b949', usd: false },
+  { k: '^GSPC', nom: 'S&P 500', sub: 'EE.UU.', col: '#9aa5b1', usd: true },
+  { k: '^IXIC', nom: 'Nasdaq', sub: 'EE.UU. · tecnología', col: '#8db8f0', usd: true },
+  { k: '^USDCLP', nom: 'Dólar', sub: 'observado', col: '#c98a2e', usd: false },
+  { k: '^COBRE', nom: 'Cobre', sub: 'COMEX', col: '#d77a52', usd: true }
+];
+var CMP_RANGOS = [['ini', 'Inicio'], ['1m', '1M'], ['6m', '6M'], ['1a', '1A']];
+var CMP = { sel: ['^IPSA'], rango: 'ini', mon: 'clp', m: null, ex: null };
+try { var cmp0 = JSON.parse(localStorage.getItem('cartera_comp') || 'null'); if (cmp0 && cmp0.sel) { CMP.sel = cmp0.sel; CMP.rango = cmp0.rango || 'ini'; CMP.mon = cmp0.mon || 'clp'; } } catch (e) {}
+function cmpGuardar() { try { localStorage.setItem('cartera_comp', JSON.stringify({ sel: CMP.sel, rango: CMP.rango, mon: CMP.mon })); } catch (e) {} }
+function cmpRef(k) { return CMP_REFS.filter(function (r) { return r.k === k; })[0]; }
+function cmpHay(k) { var h = (S.hist || {})[k]; return !!(h && h.t && h.t.length > 20); }
+/* Valor de la referencia en cada fecha (último cierre conocido a esa fecha: feriados distintos en Chile y EE.UU.). */
+function cmpSerie(k, F, mon) {
+  var H = S.hist || {}, h = H[k], r = cmpRef(k), out = [], i = 0, j, v = null;
+  if (!h || !h.t) return null;
+  var fx = mon === 'clp' && r.usd ? H['^USDCLP'] : null, fi = 0, fv = null;
+  if (mon === 'clp' && r.usd && !(fx && fx.t && fx.t.length)) return null;
+  for (j = 0; j < F.length; j++) {
+    while (i < h.t.length && h.t[i] <= F[j]) { v = h.c[i]; i++; }
+    if (fx) { while (fi < fx.t.length && fx.t[fi] <= F[j]) { fv = fx.c[fi]; fi++; } }
+    out.push(v == null || (fx && fv == null) ? null : v * (fx ? fv : 1));
+  }
+  return out;
+}
+function cmpCorte(F, rango) {
+  if (rango === 'ini') return 0;
+  var z = F[F.length - 1], d = new Date(z + 'T12:00:00Z');
+  if (rango === '1m') d.setUTCMonth(d.getUTCMonth() - 1); else if (rango === '6m') d.setUTCMonth(d.getUTCMonth() - 6); else d.setUTCFullYear(d.getUTCFullYear() - 1);
+  var c = d.toISOString().slice(0, 10), j = 0;
+  while (j < F.length - 1 && F[j] < c) j++;
+  return j;
+}
+function cmpDatos(m) {
+  var j0 = cmpCorte(m.fechas, CMP.rango), F = m.fechas.slice(j0), b = m.idx[j0];
+  var L = [{ nom: 'Tu cartera', col: '#5f97e0', v: m.idx.slice(j0).map(function (x) { return (x / b - 1) * 100; }), main: true }];
+  CMP.sel.forEach(function (k) {
+    var r = cmpRef(k), s = r && cmpSerie(k, m.fechas, CMP.mon);
+    if (!s) return;
+    s = s.slice(j0);
+    var p = 0; while (p < s.length && s[p] == null) p++;
+    if (p > 0 || !s.length) return; // sin dato el día de partida: no se compara
+    L.push({ k: k, nom: r.nom, col: r.col, usd: r.usd, v: s.map(function (x, q) { return x == null ? null : (x / s[0] - 1) * 100; }) });
+  });
+  return { F: F, L: L, j0: j0 };
+}
+function svgComp(D) {
+  var W = 640, Hh = 270, pl = 6, pr = 70, pt = 14, pb = 34, n = D.F.length, all = [0];
+  D.L.forEach(function (l) { l.v.forEach(function (x) { if (x != null) all.push(x); }); });
+  var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all), pad = (mx - mn) * 0.1 || 1; mn -= pad; mx += pad;
+  function X(i) { return pl + (n > 1 ? i / (n - 1) : 0) * (W - pl - pr); }
+  function Y(v) { return pt + (1 - (v - mn) / (mx - mn)) * (Hh - pt - pb); }
+  var paso = [1, 2, 2.5, 5, 10, 20, 25, 50, 100].filter(function (s) { return (mx - mn) / s <= 5; })[0] || 100, ej = '', t;
+  for (t = Math.ceil(mn / paso) * paso; t <= mx; t += paso) {
+    var yy = Y(t).toFixed(1);
+    ej += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" style="stroke:var(--line)"' + (Math.abs(t) < 1e-9 ? ' stroke-dasharray="4 4" stroke-width="1.5"' : '') + '/>' +
+      '<text x="' + (W - 4) + '" y="' + (+yy + 7) + '" text-anchor="end" font-size="20" style="fill:var(--mut2)">' + (t > 0 ? '+' : t < 0 ? '−' : '') + fmtDec(Math.abs(t), paso < 5 && paso % 1 ? 1 : 0) + '%</text>';
+  }
+  var lbl = '<text x="' + pl + '" y="' + (Hh - 8) + '" style="fill:var(--mut2)" font-size="20">' + fFecha(D.F[0]) + '</text>' +
+    '<text x="' + (W - pr) + '" y="' + (Hh - 8) + '" style="fill:var(--mut2)" font-size="20" text-anchor="end">' + fFecha(D.F[n - 1]) + '</text>';
+  var lineas = '', scx = [], ser = [], k;
+  for (k = 0; k < n; k++) scx.push(X(k));
+  D.L.slice().reverse().forEach(function (l) {
+    var d = '', ys = [], tx = [], i, ult = null;
+    for (i = 0; i < n; i++) {
+      var v = l.v[i] == null ? ult : l.v[i]; ult = v;
+      d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); ys.push(Y(v)); tx.push(pp(v));
+    }
+    lineas += '<path class="draw" style="--len:3000" d="' + d + '" fill="none" stroke="' + l.col + '" stroke-width="' + (l.main ? 2.8 : 2) + '" stroke-linejoin="round"' + (l.main ? ' filter="url(#glow)"' : ' stroke-opacity=".9"') + '/>' +
+      '<circle class="fadein" cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(ult).toFixed(1) + '" r="' + (l.main ? 5 : 4) + '" fill="' + l.col + '"/>';
+    ser.unshift({ nom: l.nom, col: l.col, ys: ys, tx: tx });
+  });
+  var sid = scReg(W, Hh, scx, D.F, ser);
+  return '<div class="sc-w"><svg data-sc="' + sid + '" viewBox="0 0 ' + W + ' ' + Hh + '" width="100%" style="display:block;margin-top:10px" role="img" aria-label="Tu cartera comparada con índices">' +
+    '<defs><filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
+    ej + lineas + lbl + scCapa(sid) + '</svg><div class="sc-tip cmp-tip"></div></div>';
+}
+function cmpEtiqueta() {
+  var ns = CMP.sel.filter(function (k) { return cmpRef(k) && cmpHay(k); }).map(function (k) { return cmpRef(k).nom; });
+  return ns.length ? (ns.length > 2 ? ns[0] + ' +' + (ns.length - 1) : ns.join(', ')) : 'Nada';
+}
+function htmlComp(m, MW, r9) {
+  var D = cmpDatos(m), cart = D.L[0], fin = function (l) { var v = null; l.v.forEach(function (x) { if (x != null) v = x; }); return v; };
+  var cf = fin(cart), ref1 = D.L[1], rf = ref1 ? fin(ref1) : null, alfa = ref1 ? cf - rf : null;
+  var conUsd = D.L.some(function (l) { return l.usd; }), soloIpsa = D.L.length === 2 && ref1.k === '^IPSA';
+  var desde = CMP.rango === 'ini' ? 'desde ' + fFecha(D.F[0]) : { '1m': 'último mes', '6m': 'últimos 6 meses', '1a': 'último año' }[CMP.rango];
+  var titulo = D.L.length === 1 ? 'Tu cartera' : soloIpsa ? 'Tu cartera vs. IPSA' : 'Tu cartera vs. índices';
+  var leg = D.L.map(function (l) { var v = fin(l); return '<span><i style="background:' + l.col + '"></i>' + esc(l.nom) + ' <b class="' + (v >= 0 ? 'up' : 'dn') + '">' + pp(v) + '</b></span>'; }).join('');
+  var nMon = conUsd ? htmlNota(CMP.mon === 'clp' ? 'Índices de EE.UU. en pesos' : 'Índices de EE.UU. en dólares', 'Moneda de la comparación',
+    CMP.mon === 'clp'
+      ? '<p>El S&amp;P 500, el Nasdaq y el cobre se pasan a pesos con el <b>dólar observado</b> del Banco Central de cada día. Así ves lo que habría ganado un inversionista chileno: el movimiento del índice más el del dólar.</p><p>Puedes verlos en dólares (como en Investing) en <b>Comparar</b>. Tu cartera siempre va en pesos.</p>'
+      : '<p>El S&amp;P 500, el Nasdaq y el cobre se ven en dólares, igual que en Investing. Tu cartera va en pesos, así que la diferencia también incluye lo que se movió el dólar en el período.</p><p>Para compararlos parejo con tu cartera, elige <b>Pesos</b> en Comparar.</p>') : '';
+  var nIni = htmlNota('Cómo se compara', 'Cómo se compara',
+    '<p>Todas las líneas parten en <b>0%</b> el ' + fFecha(D.F[0]) + ' y muestran cuánto subió o bajó cada una desde ese día.</p>' +
+    '<p><b>Tu cartera:</b> rentabilidad ponderada por tiempo (TWR), con comisiones y solo precio, desde tu primera compra en las cartolas de Banchile (también las acciones ya vendidas).</p>' +
+    '<p><b>Índices:</b> todos son de precio, sin dividendos, igual que tu cartera acá. IPSA: cierre oficial de la Bolsa de Santiago (findic.cl). S&amp;P 500 y Nasdaq: Yahoo Finance, revisado contra la Reserva Federal de St. Louis (FRED). Dólar: observado del Banco Central. Cobre: COMEX, Yahoo Finance.</p>' +
+    (MW && CMP.rango === 'ini' ? '<p><b>Con tu plata real:</b> rentabilidad ponderada por montos (Dietz modificado). Se compara con el IPSA haciendo las mismas compras y ventas en las mismas fechas. Hoy tus acciones valen ' + clp(MW.v) + '; la misma plata en el IPSA valdría ' + clp(MW.vi) + '.</p>' : '') +
+    '<p>En 2025 la cartera era chica y la comisión fija (~$5.600 por compra) pesaba mucho; la mayor parte de tu plata entró en febrero de 2026.</p>');
+  var verIpsa = CMP.sel.indexOf('^IPSA') >= 0 && CMP.rango === 'ini';
+  return '<div class="flip s8" id="cmpCard" data-flip><div class="flip-in"><div class="w flip-f"><h3>' + titulo + ' <small>' + desde + '</small></h3>' +
+    '<div class="tk-ddw cmp-ddw"><button type="button" class="tk-dd cmp-dd" data-cmp style="--tc:' + (ref1 ? ref1.col : '#4e87d2') + '"><i></i><b>Comparar:</b><span>' + esc(cmpEtiqueta()) + '</span></button></div>' +
+    svgComp(D) +
+    '<div class="leg cmp-leg">' + leg + '</div>' +
+    (ref1 ? '<div class="leg"><span class="chip ' + (alfa >= 0 ? 'up' : 'dn') + '">' + (alfa >= 0 ? 'Le ganas al ' : 'Pierdes contra el ') + esc(ref1.nom) + ' por ' + fmtDec(Math.abs(alfa), 2) + ' pp</span></div>' : '') +
+    (MW && verIpsa ? '<div class="leg"><span>Con tu plata real ' + pp(MW.r) + ' vs IPSA ' + pp(MW.rI) + '</span><span class="chip ' + (MW.dif >= 0 ? 'up' : 'dn') + '">' + clpS(MW.dif) + '</span></div>' : '') +
+    '<div class="leg">' + nIni + nMon + '</div>' +
+    '<div class="flip-hint">↻</div></div>' +
+    '<div class="w flip-b"><h3>¿De dónde sale esto?</h3><ul class="flip-l">' +
+    (ref1 ? '<li><b>Ventaja:</b> ' + pp(cf) + ' − (' + pp(rf) + ') = ' + fmtDec(alfa, 2) + ' pp contra el ' + esc(ref1.nom) + ', ' + desde + '.</li>' : '') +
+    '<li><b>Tu cartera (' + pp(cf) + '):</b> rentabilidad ponderada por tiempo (TWR) de todas tus operaciones, incluidas las acciones ya vendidas, con comisiones. Solo precio: sin dividendos, para comparar parejo con los índices.</li>' +
+    D.L.slice(1).map(function (l) {
+      var t = { '^IPSA': 'S&amp;P IPSA, cierre oficial de cada día de la Bolsa de Santiago (findic.cl, revisado contra la prensa). Índice de precio, sin dividendos.',
+        '^GSPC': 'S&amp;P 500, las 500 empresas más grandes de EE.UU. Índice de precio, sin dividendos (Yahoo Finance, cuadrado contra FRED).',
+        '^IXIC': 'Nasdaq Composite, bolsa tecnológica de EE.UU. Índice de precio, sin dividendos (Yahoo Finance, cuadrado contra FRED).',
+        '^USDCLP': 'Dólar observado del Banco Central de Chile: cuánto habrías ganado o perdido teniendo dólares.',
+        '^COBRE': 'Cobre COMEX (dólares por libra), principal exportación de Chile.' }[l.k] || '';
+      return '<li><b>' + esc(l.nom) + ' (' + pp(fin(l)) + '):</b> ' + t + (l.usd ? (CMP.mon === 'clp' ? ' Pasado a pesos con el dólar observado de cada día.' : ' En dólares.') : '') + '</li>';
+    }).join('') +
+    (CMP.rango === 'ini' ? '<li><b>Desde ' + fFecha(m.inicioR) + ':</b> tu cartera ' + pp(m.retTotR) + ' vs IPSA ' + pp(m.retIR) + '.</li>' : '') +
+    (MW && verIpsa ? '<li><b>Con tu plata real (' + pp(MW.r) + '):</b> ponderada por montos, solo precio. Las mismas compras y ventas hechas en el IPSA darían ' + pp(MW.rI) + '. Diferencia hoy: ' + clpS(MW.dif) + '.</li>' : '') +
+    (r9 != null ? '<li><b>¿Por qué Inicio dice ' + fmtPct(r9) + ' en ' + String(S.cfg.hoy).slice(0, 4) + '?</b> Allá se suman dividendos y ventas cerradas y se parte del precio real de compra con comisión. Acá es solo precio, para comparar parejo con el índice.</li>' : '') +
+    '</ul><div class="flip-hint">↻</div></div></div></div>';
+}
+function cmpRepintar() {
+  var c = document.getElementById('cmpCard'); if (!c || !CMP.m) return;
+  var t = document.createElement('div'); t.innerHTML = htmlComp(CMP.m, CMP.ex.MW, CMP.ex.r9);
+  c.parentNode.replaceChild(t.firstChild, c);
+}
+function abrirComp() {
+  cerrarEsfSel(true);
+  if (!CMP.m) return;
+  var d = document.createElement('div');
+  d.id = 'esfSel'; d.className = 'esfsel';
+  function filas() {
+    var j0 = cmpCorte(CMP.m.fechas, CMP.rango);
+    return CMP_REFS.filter(function (r) { return cmpHay(r.k); }).map(function (r) {
+      var s = cmpSerie(r.k, CMP.m.fechas, CMP.mon), v = null, on = CMP.sel.indexOf(r.k) >= 0;
+      if (s && s[j0] != null && s[s.length - 1] != null) v = (s[s.length - 1] / s[j0] - 1) * 100;
+      return '<button type="button" class="sl-f' + (on ? ' on' : '') + '" data-ck="' + r.k + '"><i style="background:' + r.col + '"></i><b>' + r.nom + ' <small>' + r.sub + '</small></b>' +
+        (v != null ? '<span class="' + (v >= 0 ? 'up' : 'dn') + '">' + pp(v, 1) + '</span>' : '<span></span>') + '<em>' + (on ? '✓' : '') + '</em></button>';
+    }).join('');
+  }
+  function seg(attr, ops, act) { return '<div class="seg">' + ops.map(function (o) { return '<button type="button" ' + attr + '="' + o[0] + '"' + (o[0] === act ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div>'; }
+  function pintar() {
+    var usd = CMP_REFS.some(function (r) { return r.usd && cmpHay(r.k); });
+    d.querySelector('.cmp-cuerpo').innerHTML = '<div class="sl">' + filas() + '</div>' +
+      '<div class="cmp-op"><span>Período</span>' + seg('data-cr', CMP_RANGOS, CMP.rango) + '</div>' +
+      (usd ? '<div class="cmp-op"><span>EE.UU. y cobre</span>' + seg('data-cm', [['clp', 'Pesos'], ['usd', 'Dólares']], CMP.mon) + '</div>' : '');
+  }
+  d.innerHTML = '<div class="esfsel-fondo"></div><div class="esfsel-hoja" role="dialog" aria-label="Comparar con"><div class="esfsel-asa"></div>' +
+    '<div class="esfsel-t"><b>Comparar con</b></div><div class="cmp-cuerpo"></div><button type="button" class="esfsel-todas on">Listo</button></div>';
+  document.body.appendChild(d);
+  pintar();
+  d.querySelector('.cmp-cuerpo').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.getAttribute('data-ck'), r = b.getAttribute('data-cr'), mo = b.getAttribute('data-cm');
+    if (k) { var i = CMP.sel.indexOf(k); if (i >= 0) CMP.sel.splice(i, 1); else CMP.sel.push(k); }
+    else if (r) CMP.rango = r; else if (mo) CMP.mon = mo; else return;
+    cmpGuardar(); pintar(); cmpRepintar();
+  });
+  d.querySelector('.esfsel-fondo').addEventListener('click', function () { cerrarEsfSel(); });
+  d.querySelector('.esfsel-todas').addEventListener('click', function () { cerrarEsfSel(); });
+  requestAnimationFrame(function () { d.classList.add('ab'); });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-cmp]');
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation(); abrirComp();
+}, true);
 function renderDash(k) {
   var cfg = S.cfg, cr = S.credito, m = metricas(), sem = semaforo(k, m), h = '', i;
   var HC = { ok: 'var(--up)', md: 'var(--warn)', ko: 'var(--dn)' };
@@ -3695,26 +3875,9 @@ function renderDash(k) {
   // Cartera vs IPSA
   if (m) {
     var Tq = serieTWR(), r9 = Tq ? retDesde(Tq, String(S.cfg.hoy).slice(0, 4) + '-01-01').r : null;
-    var MW = m.mw, nIni = htmlNota('Desde tu primera compra', 'Desde cuándo se compara',
-      '<p>La comparación parte el <b>' + fFecha(m.fechas[0]) + '</b>, tu primera compra registrada en las cartolas de Banchile, e incluye todas las acciones que tuviste (también las que ya vendiste), cada una en sus fechas reales.</p>' +
-      '<p><b>Línea de tu cartera:</b> rentabilidad ponderada por tiempo (TWR), con comisiones y solo precio. Es la forma estándar de comparar con un índice: mide cuánto rindió cada peso, sin importar cuánto pusiste y cuándo.</p>' +
-      (MW ? '<p><b>Con tu plata real:</b> es la rentabilidad ponderada por montos (Dietz modificado). Se compara con el IPSA haciendo las mismas compras y ventas en las mismas fechas. Hoy tus acciones valen ' + clp(MW.v) + '; la misma plata en el IPSA valdría ' + clp(MW.vi) + '.</p>' : '') +
-      '<p>Las dos cifras pueden no coincidir: en 2025 la cartera era chica y la comisión fija (~$5.600 por compra) pesaba mucho, justo cuando el IPSA subía fuerte. La mayor parte de tu plata entró en febrero de 2026.</p>');
-    h += '<div class="flip s8" data-flip><div class="flip-in"><div class="w flip-f"><h3>Tu cartera vs. IPSA <small>base 100 · desde ' + fFecha(m.fechas[0]) + '</small></h3>' + svgLinea(m) +
-      '<div class="leg"><span><i style="background:' + '#5f97e0' + '"></i>Tu cartera ' + pp(m.retTot) + '</span><span><i style="background:#6596d7"></i>IPSA ' + pp(m.retI) + '</span>' +
-      '<span class="chip ' + (m.alfa >= 0 ? 'up' : 'dn') + '">' + (m.alfa >= 0 ? 'Le ganas por ' : 'Pierdes por ') + fmtDec(Math.abs(m.alfa), 2) + ' pp</span></div>' +
-      (MW ? '<div class="leg"><span>Con tu plata real ' + pp(MW.r) + ' vs IPSA ' + pp(MW.rI) + '</span><span class="chip ' + (MW.dif >= 0 ? 'up' : 'dn') + '">' + clpS(MW.dif) + '</span></div>' : '') +
-      '<div class="leg">' + nIni + '</div>' +
-      '<div class="flip-hint">↻</div></div>' +
-      '<div class="w flip-b"><h3>¿De dónde sale esto?</h3><ul class="flip-l">' +
-      '<li><b>Ventaja:</b> ' + pp(m.retTot) + ' − (' + pp(m.retI) + ') = ' + fmtDec(m.alfa, 2) + ' pp.</li>' +
-      '<li><b>Tu cartera (' + pp(m.retTot) + '):</b> rentabilidad ponderada por tiempo (TWR) de todas tus operaciones desde la primera compra, incluidas las acciones ya vendidas, con comisiones. Solo precio: sin dividendos, para comparar parejo con el índice.</li>' +
-      '<li><b>IPSA (' + pp(m.retI) + '):</b> S&amp;P IPSA, cierre oficial de cada día de la Bolsa de Santiago (fuente findic.cl, revisado contra la prensa). Es un índice de precio: no suma dividendos, igual que tu cartera acá.</li>' +
-      '<li><b>Desde ' + fFecha(m.fechas[0]) + ':</b> tu primera compra según las cartolas.</li>' +
-      '<li><b>Desde ' + fFecha(m.inicioR) + ':</b> tu cartera ' + pp(m.retTotR) + ' vs IPSA ' + pp(m.retIR) + '.</li>' +
-      (MW ? '<li><b>Con tu plata real (' + pp(MW.r) + '):</b> ponderada por montos, solo precio. Las mismas compras y ventas hechas en el IPSA darían ' + pp(MW.rI) + '. Diferencia hoy: ' + clpS(MW.dif) + '.</li>' : '') +
-      (r9 != null ? '<li><b>¿Por qué Inicio dice ' + fmtPct(r9) + ' en ' + String(S.cfg.hoy).slice(0, 4) + '?</b> Allá se suman dividendos y ventas cerradas y se parte del precio real de compra con comisión. Acá es solo precio, para comparar parejo con el índice.</li>' : '') +
-      '</ul><div class="flip-hint">↻</div></div></div></div>';
+    var MW = m.mw;
+    CMP.m = m; CMP.ex = { MW: MW, r9: r9 };
+    h += htmlComp(m, MW, r9);
     ini();
     h += '<div class="w s4"><h3>Riesgo de mercado</h3><div class="minis">' +
       '<div><div class="k">Sharpe</div><div class="v num ' + (m.sharpe >= 0.5 ? 'up' : m.sharpe >= 0 ? 'acc' : 'dn') + '">' + cuenta(m.sharpe, 'dec') + '</div><div class="n">mercado ' + fmtDec(m.sharpeI, 2) + '</div></div>' +

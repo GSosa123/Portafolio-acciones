@@ -114,6 +114,64 @@ def historia(res, fecha=None, precio=None):
     return {"t": t, "c": c}
 
 
+# Referencias para el comparador de la app (índices de precio, sin dividendos, igual que la línea de la cartera).
+REFERENCIAS = {
+    "^GSPC": ("^GSPC", "S&P 500 (EE.UU., USD)"),
+    "^IXIC": ("^IXIC", "Nasdaq Composite (EE.UU., USD)"),
+    "^USDCLP": ("CLP=X", "Dólar observado (Banco Central de Chile, vía mindicador.cl)"),
+    "^COBRE": ("HG=F", "Cobre COMEX (USD/libra)"),
+}
+
+
+def referencia(tk):
+    """Cierres diarios de un índice/moneda de Yahoo. Las fechas se calculan con la zona horaria
+    del propio mercado (gmtoffset): el dólar cierra a medianoche de Londres y con la hora de Chile
+    quedaría corrido un día."""
+    sym, nombre = REFERENCIAS[tk]
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(sym)
+           + f"?period1={int(DESDE.timestamp())}&period2={int(time.time())}&interval=1d")
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+        res = json.load(r)["chart"]["result"][0]
+    m = res["meta"]
+    tz = timezone(timedelta(seconds=int(m.get("gmtoffset") or 0)))
+    cl = (res.get("indicators", {}).get("quote", [{}])[0].get("close") or [])
+    serie = {}
+    for x, v in zip(res.get("timestamp") or [], cl):
+        if v:
+            serie[datetime.fromtimestamp(x, tz).strftime("%Y-%m-%d")] = round(float(v), 4)
+    p, ts = m.get("regularMarketPrice"), m.get("regularMarketTime")
+    if p and ts:
+        serie[datetime.fromtimestamp(ts, tz).strftime("%Y-%m-%d")] = round(float(p), 4)
+    t = sorted(serie)
+    if len(t) < 50:
+        raise ValueError("muy pocos datos")
+    c = [serie[f] for f in t]
+    return {"precio": c[-1], "ant": c[-2], "min52": min(c[-250:]), "fecha": t[-1],
+            "ts": int(ts or time.time()), "max": 0, "min": 0, "vol": 0, "t": t, "c": c,
+            "nombre": ("Dólar USD/CLP" if tk == "^USDCLP" else nombre) + " · Yahoo Finance"}
+
+
+def dolar_observado():
+    """Dólar observado oficial del Banco Central (mindicador.cl). El USD/CLP de Yahoo trae saltos falsos
+    (ej. 23-nov-2026: 990 vs 1.017 oficial), por eso solo se usa si este falla."""
+    hoy = datetime.now(timezone(timedelta(hours=-3)))
+    serie = {}
+    for anio in range(DESDE.year, hoy.year + 1):
+        with urllib.request.urlopen(urllib.request.Request(f"https://mindicador.cl/api/dolar/{anio}", headers=UA),
+                                    timeout=30) as r:
+            for x in json.load(r).get("serie", []):
+                v = float(x.get("valor") or 0)
+                if v > 0 and str(x["fecha"])[:10] >= DESDE.strftime("%Y-%m-%d"):
+                    serie[str(x["fecha"])[:10]] = round(v, 2)
+        time.sleep(1)
+    t = sorted(serie)
+    if len(t) < 50:
+        raise ValueError("dólar: muy pocos datos")
+    c = [serie[f] for f in t]
+    return {"precio": c[-1], "ant": c[-2], "min52": min(c[-250:]), "fecha": t[-1], "ts": int(time.time()),
+            "max": 0, "min": 0, "vol": 0, "t": t, "c": c, "nombre": REFERENCIAS["^USDCLP"][1]}
+
+
 def mercado_chile():
     """Referencia de mercado: S&P IPSA, cierre oficial diario de la Bolsa de Santiago, desde findic.cl
     (gratis, sin clave). Se piden todos los años desde DESDE (primera compra) hasta hoy.
@@ -140,10 +198,18 @@ def mercado_chile():
 
 def main():
     out, err = {}, []
-    lista = tickers()
+    lista = tickers() + list(REFERENCIAS)
     for tk in lista:
         try:
-            out[tk] = mercado_chile() if tk == "^IPSA" else cotizar(tk)
+            if tk == "^USDCLP":
+                try:
+                    out[tk] = dolar_observado()
+                except Exception as e:  # noqa: BLE001
+                    print(f"dólar observado no disponible ({e}); se usa Yahoo", file=sys.stderr)
+                    out[tk] = referencia(tk)
+            else:
+                out[tk] = (mercado_chile() if tk == "^IPSA" else referencia(tk) if tk in REFERENCIAS
+                           else cotizar(tk))
         except Exception as e:  # noqa: BLE001
             err.append(f"{tk}: {e}")
         time.sleep(1)
