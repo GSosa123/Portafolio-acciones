@@ -5,9 +5,6 @@ on:
     # Todos los días ~03:40 de Chile. Los trimestres antiguos quedan guardados; solo se refrescan los recientes.
     - cron: "41 6 * * *"
   workflow_dispatch:
-  push:
-    branches: ["claude/project-thread-ptp52s"]
-    paths: ["scripts/cmf_eeff.py", ".github/workflows/cmf-eeff.yml"]
 
 permissions:
   contents: write
