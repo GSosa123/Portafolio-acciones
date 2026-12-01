@@ -289,6 +289,7 @@ def armar(rut, por_periodo, periodos):
         notas["ebit"] = "No informa resultado operacional: se usa utilidad antes de impuestos + costos financieros − ingresos financieros."
     if anual[-1].get("bruta") is None:
         notas["bruta"] = "Presenta sus resultados por naturaleza: no informa margen bruto."
+    notas["trim"] = "Trimestre = acumulado del año menos el acumulado anterior (así publica la CMF). Puede diferir del que informa la empresa si reexpresa cifras (ej. por Argentina)."
     notas["deuda"] = "Deuda financiera = otros pasivos financieros corrientes y no corrientes (CMF)."
     if anual[-1].get("ebitda") is not None:
         notas["ebitda"] = "EBITDA = resultado operacional + depreciación y amortización (cálculo propio; puede diferir del que publica la empresa)."
@@ -355,12 +356,6 @@ def main():
         t = textos.get(p) or descargar(p, reciente=p in recientes)
         emp = parsear(t, p)
         print(f"  {len(emp)} empresas")
-        import os
-        for dr in os.environ.get("CMF_DEBUG", "").split():
-            if dr in emp:
-                for e, cta, v in emp[dr]["filas"]:
-                    if any(w in cta for w in ("depreci", "amortiz", "ingresos de actividades", "ebitda")):
-                        print(f"DBG {dr} {p} {e} | {cta} | {v}")
         for r, d in emp.items():
             datos.setdefault(r, {})[p] = {"nombre": d["nombre"], "moneda": d["moneda"], "c": cifras(d["filas"])}
         del t

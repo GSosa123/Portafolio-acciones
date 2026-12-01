@@ -34,8 +34,6 @@ jobs:
           key: cmf-${{ github.run_id }}
           restore-keys: cmf-
       - run: python scripts/cmf_eeff.py
-        env:
-          CMF_DEBUG: "91144000 89862200"
       - name: Guardar si hay cambios
         run: |
           if [ -n "$(git status --porcelain cmf)" ]; then
