@@ -217,7 +217,10 @@ def corto(nombre):
     t = re.sub(r"\b(S\.?A\.?A?|SOCIEDAD ANONIMA|Y FILIALES|S\.?P\.?A\.?)\b\.?", "", nombre.upper())
     t = re.sub(r"[^A-Z0-9ÁÉÍÓÚÑ\- ]", " ", t)
     pal = [p for p in t.split() if p]
-    return " ".join(pal[:2])[:16] or nombre[:16]
+    if not pal:
+        return nombre[:14]
+    dos = " ".join(pal[:2])
+    return dos if len(dos) <= 14 else pal[0][:14]
 
 
 def armar(rut, por_periodo, periodos):
@@ -352,6 +355,12 @@ def main():
         t = textos.get(p) or descargar(p, reciente=p in recientes)
         emp = parsear(t, p)
         print(f"  {len(emp)} empresas")
+        import os
+        for dr in os.environ.get("CMF_DEBUG", "").split():
+            if dr in emp:
+                for e, cta, v in emp[dr]["filas"]:
+                    if any(w in cta for w in ("depreci", "amortiz", "ingresos de actividades", "ebitda")):
+                        print(f"DBG {dr} {p} {e} | {cta} | {v}")
         for r, d in emp.items():
             datos.setdefault(r, {})[p] = {"nombre": d["nombre"], "moneda": d["moneda"], "c": cifras(d["filas"])}
         del t
