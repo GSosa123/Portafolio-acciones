@@ -1,0 +1,45 @@
+name: EEFF de todas las empresas (CMF)
+
+on:
+  schedule:
+    # Todos los días ~03:40 de Chile. Los trimestres antiguos quedan guardados; solo se refrescan los recientes.
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-ptp52s"]
+    paths: ["scripts/cmf_eeff.py", ".github/workflows/cmf-eeff.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cmf-eeff
+  cancel-in-progress: false
+
+jobs:
+  cmf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: America/Santiago
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - uses: actions/cache@v4
+        with:
+          path: .cache_cmf
+          key: cmf-${{ github.run_id }}
+          restore-keys: cmf-
+      - run: python scripts/cmf_eeff.py
+      - name: Guardar si hay cambios
+        run: |
+          if [ -n "$(git status --porcelain cmf)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+            git add cmf
+            git commit -q -m "EEFF CMF $(date -u +%Y-%m-%d)"
+            for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+          fi
