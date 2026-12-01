@@ -118,7 +118,7 @@ def historia(res, fecha=None, precio=None):
 REFERENCIAS = {
     "^GSPC": ("^GSPC", "S&P 500 (EE.UU., USD)"),
     "^IXIC": ("^IXIC", "Nasdaq Composite (EE.UU., USD)"),
-    "^USDCLP": ("CLP=X", "Dólar en pesos (USD/CLP)"),
+    "^USDCLP": ("CLP=X", "Dólar observado (Banco Central de Chile, vía mindicador.cl)"),
     "^COBRE": ("HG=F", "Cobre COMEX (USD/libra)"),
 }
 
@@ -148,7 +148,28 @@ def referencia(tk):
     c = [serie[f] for f in t]
     return {"precio": c[-1], "ant": c[-2], "min52": min(c[-250:]), "fecha": t[-1],
             "ts": int(ts or time.time()), "max": 0, "min": 0, "vol": 0, "t": t, "c": c,
-            "nombre": nombre + " · Yahoo Finance"}
+            "nombre": ("Dólar USD/CLP" if tk == "^USDCLP" else nombre) + " · Yahoo Finance"}
+
+
+def dolar_observado():
+    """Dólar observado oficial del Banco Central (mindicador.cl). El USD/CLP de Yahoo trae saltos falsos
+    (ej. 23-nov-2026: 990 vs 1.017 oficial), por eso solo se usa si este falla."""
+    hoy = datetime.now(timezone(timedelta(hours=-3)))
+    serie = {}
+    for anio in range(DESDE.year, hoy.year + 1):
+        with urllib.request.urlopen(urllib.request.Request(f"https://mindicador.cl/api/dolar/{anio}", headers=UA),
+                                    timeout=30) as r:
+            for x in json.load(r).get("serie", []):
+                v = float(x.get("valor") or 0)
+                if v > 0 and str(x["fecha"])[:10] >= DESDE.strftime("%Y-%m-%d"):
+                    serie[str(x["fecha"])[:10]] = round(v, 2)
+        time.sleep(1)
+    t = sorted(serie)
+    if len(t) < 50:
+        raise ValueError("dólar: muy pocos datos")
+    c = [serie[f] for f in t]
+    return {"precio": c[-1], "ant": c[-2], "min52": min(c[-250:]), "fecha": t[-1], "ts": int(time.time()),
+            "max": 0, "min": 0, "vol": 0, "t": t, "c": c, "nombre": REFERENCIAS["^USDCLP"][1]}
 
 
 def mercado_chile():
@@ -180,8 +201,15 @@ def main():
     lista = tickers() + list(REFERENCIAS)
     for tk in lista:
         try:
-            out[tk] = (mercado_chile() if tk == "^IPSA" else referencia(tk) if tk in REFERENCIAS
-                       else cotizar(tk))
+            if tk == "^USDCLP":
+                try:
+                    out[tk] = dolar_observado()
+                except Exception as e:  # noqa: BLE001
+                    print(f"dólar observado no disponible ({e}); se usa Yahoo", file=sys.stderr)
+                    out[tk] = referencia(tk)
+            else:
+                out[tk] = (mercado_chile() if tk == "^IPSA" else referencia(tk) if tk in REFERENCIAS
+                           else cotizar(tk))
         except Exception as e:  # noqa: BLE001
             err.append(f"{tk}: {e}")
         time.sleep(1)
