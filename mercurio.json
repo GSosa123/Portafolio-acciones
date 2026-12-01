@@ -1,6 +1,44 @@
 {
- "actualizado": "2026-12-01 04:12",
+ "actualizado": "2026-12-01 20:02",
  "items": [
+  {
+   "fecha": "2026-12-01",
+   "titulo": "JP Morgan ajusta precio objetivo de LATAM Airlines",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074709/jp-morgan-ajusta-precios-objetivo.aspx",
+   "tickers": [
+    "LTM"
+   ],
+   "mia": true,
+   "recomendacion": true,
+   "corredora": "J.P. Morgan",
+   "postura": "Cambio de visión"
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "Los nuevos dueños de bosques en Chile tras las últimas millonarias compras a Arauco y CMPC",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074705/nuevos-duenos-bosques-arauco-cmpc.aspx",
+   "tickers": [
+    "CMPC"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "Socovesa inicia road show por aumento de capital: anticipa millonarios planes",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074703/socovesa-road-show-aumento-capital.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "La medida que le otorga a EE.UU. ventaja sobre China",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074706/medida-otorga-ventaja-eeuu-china.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
   {
    "fecha": "2026-11-30",
    "titulo": "BofA inicia cobertura de la acción de LATAM Airlines",
@@ -10,6 +48,18 @@
    ],
    "mia": true,
    "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "MBI Corredores de Bolsa cambia precio objetivo de Entel",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074692/mbi-cambia-precio-objetivo-entel.aspx",
+   "tickers": [
+    "ENTEL"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "MBI",
+   "postura": "Cambio de visión"
   },
   {
    "fecha": "2026-11-30",
@@ -104,22 +154,29 @@
    "recomendacion": false
   },
   {
+   "fecha": "2026-11-30",
+   "titulo": "10 claves sobre Vapores: barcos llenos hoy y una ola de oferta para 2027",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074701/diez-claves-conferencia-resultados-vapores.aspx",
+   "tickers": [
+    "VAPORES"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "MK4: pugna por norma que busca impuesto 0% a fondos extranjeros se intensifica en el Senado",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074700/mk4-pugna-fondos-internacionales.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
    "fecha": "2026-11-29",
    "titulo": "Lo que el mercado vio en LATAM y no en Enel Américas tras la llegada de Trabuco",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/29/1074653/efecto-nuevo-ministro-lula.aspx",
    "tickers": [
     "LTM"
-   ],
-   "mia": true,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-27",
-   "titulo": "El problema de Aguas Andinas no es el agua",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/27/1074627/aguas-andinas-analisis.aspx",
-   "tickers": [
-    "ANDINA-B",
-    "AGUAS-A"
    ],
    "mia": true,
    "recomendacion": false
@@ -135,6 +192,16 @@
    "recomendacion": true,
    "corredora": "Jefferies",
    "postura": "Comprar / sube"
+  },
+  {
+   "fecha": "2026-11-27",
+   "titulo": "El problema de Aguas Andinas no es el agua",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/27/1074627/aguas-andinas-analisis.aspx",
+   "tickers": [
+    "AGUAS-A"
+   ],
+   "mia": false,
+   "recomendacion": false
   },
   {
    "fecha": "2026-11-27",
@@ -478,6 +545,14 @@
    "tickers": [
     "VAPORES"
    ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-24",
+   "titulo": "El APV también pagó los swaps de las AFP en tasas de EE.UU.",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/24/1074482/apv-en-afp-tercer-trimestre.aspx",
+   "tickers": [],
    "mia": false,
    "recomendacion": false
   },
@@ -1506,7 +1581,7 @@
   },
   {
    "fecha": "2026-10-05",
-   "titulo": "MBI inicia cobertura deBci",
+   "titulo": "MBI inicia cobertura de Bci",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/05/1072614/mbi-corredores-bci-accion.aspx",
    "tickers": [
     "BCI"
