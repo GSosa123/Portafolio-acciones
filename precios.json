@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-02T11:46:00Z",
+  "actualizado": "2026-12-02T11:56:23Z",
   "fuente": "Yahoo Finance",
   "precios": {
     "AGUAS-A": {
@@ -6866,7 +6866,7 @@
       "ant": 10873.76,
       "min52": 10134.52,
       "fecha": "2026-12-01",
-      "ts": 1796211925,
+      "ts": 1796212577,
       "max": 0,
       "min": 0,
       "vol": 0,
@@ -9125,11 +9125,11 @@
       "nombre": "Nasdaq Composite (EE.UU., USD) · Yahoo Finance"
     },
     "^USDCLP": {
-      "precio": 1021.63,
+      "precio": 1023.57,
       "ant": 1034.8,
       "min52": 852.37,
       "fecha": "2026-12-02",
-      "ts": 1796211944,
+      "ts": 1796212548,
       "max": 0,
       "min": 0,
       "vol": 0,
@@ -9787,16 +9787,16 @@
         1040.67,
         1007.2154,
         1034.8,
-        1021.63
+        1023.57
       ],
       "nombre": "Dólar USD/CLP · Yahoo Finance"
     },
     "^COBRE": {
-      "precio": 5.655,
+      "precio": 5.659,
       "ant": 5.504,
       "min52": 5.2405,
       "fecha": "2026-12-02",
-      "ts": 1796211327,
+      "ts": 1796211972,
       "max": 0,
       "min": 0,
       "vol": 0,
@@ -10434,7 +10434,7 @@
         5.517,
         5.462,
         5.504,
-        5.655
+        5.659
       ],
       "nombre": "Cobre COMEX (USD/libra) · Yahoo Finance"
     }
