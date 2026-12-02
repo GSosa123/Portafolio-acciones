@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30 11:30",
+ "actualizado": "2026-12-02 13:23",
  "fuente": "Registro de dividendos de la Bolsa de Santiago (vía findata.cl) + hechos esenciales CMF",
  "tickers": {
   "AGUAS-A": [
@@ -629,6 +629,13 @@
    }
   ],
   "SK": [
+   {
+    "pago": "2026-12-14",
+    "limite": "2026-12-07",
+    "monto": 0.00656,
+    "moneda": "USD",
+    "clase": "provisorio"
+   },
    {
     "pago": "2026-03-15",
     "limite": "2025-09-09",

@@ -1,7 +1,57 @@
 {
- "actualizado": "2026-11-30 11:30",
- "usdclp": 1033.68,
+ "actualizado": "2026-12-02 13:23",
+ "usdclp": 1021.18,
  "items": [
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-02",
+   "titulo": "Mónica Fistrovic será la nueva CEO de LATAM Airlines Perú en reemplazo de Manuel van Oordt - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxNLXFUS2FFMU5XTmJQZm44aV9wN0lOZ0dhOGhEQlM0d2E2TkVqaHZoaTk5WUREYzQ3UnVQMnlYZlZDLUtXaG5HcHB6ak1oVnNjLVdlY0czeVhqZ1lEc25NWmxmVlFfeGpaV3FoM1htVXBsNXYzS1dsdkd3SU5rUTl2bG4xVV9fNzFWYUtDTnpPWXJBS0xrbkl6SUZWLXNpYTV4V2NhMGY2STZ4c3RndS1KTVpXSE91dVpuOGR3aWpZb1AtSTNUbXVfaUsycG1VdWFVSVNJbWswZmctYUxEV1RhdnIzTTZyLWhRNjVKQmt3OGp6TC1JTWwwWWZHZy03YUJjZUJCU0tWVjViWU1WWFdaLU1ZSUxUY1lSbFRnSkd2NkJrRnFWc0h2NWp6UQ?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|mónicafistrovicserálanuevaceodelatamairlinesperúenreemplazodemanuelvanoordtaviac"
+  },
+  {
+   "ticker": "ANDINA-B",
+   "fuente": "El Ecosistema Startup",
+   "tipo": "Noticia",
+   "fecha": "2026-12-01",
+   "titulo": "Coca-Cola Andina: ventas digitales pasan de 9% a 84% - El Ecosistema Startup",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcW5zQTNQOWh1Slh0Wlh4WmwyVFhsTjJHTzRqZ3BsNlV4c0RJMnpSd1FrcFU1ZFZqRTdncHczLWhjOER2QjViWnB5ZWhMRW12UkNEbXBBaERmVjc1LVEwQ3ZPZm5uUDVicVl2OGszVkJkV2NIczlkV19wWEFxNzBlSWQ0VFhIczQ?oc=5",
+   "importante": false,
+   "id": "ANDINA-B|El Ecosistema Startup|cocacolaandinaventasdigitalespasande9a84elecosistemastartup"
+  },
+  {
+   "ticker": "ANDINA-B",
+   "fuente": "Supermercado Al Día",
+   "tipo": "Noticia",
+   "fecha": "2026-12-01",
+   "titulo": "Coca-Cola Andina eleva sus ventas digitales de 9% a cerca de 84% en tres años - Supermercado Al Día",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMU5nX1BrNjRBV0x6NDd6VWt6bjAwRFNuRGRVYWVzNjZpdGdleGxvM3Z6SHdJYUlMUTJhc3RhUGVUVW1rWEVtUFJnTTA3LVpnQVFHVThqZWgxYzA2cDRrcTZUWmVVZUtxYjc2WUVSekFYLUhyUlBRSV9PdG9QM2c0bDhfLTFEVDlGdTEwbklNTlZNQ0Mzam16ME90QnlVS0ZTbDQzMnMtZXRIUFJMUWF2c0wyQQ?oc=5",
+   "importante": false,
+   "id": "ANDINA-B|Supermercado Al Día|cocacolaandinaelevasusventasdigitalesde9acercade84entresañossupermercadoaldía"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Sala de Prensa",
+   "tipo": "Noticia",
+   "fecha": "2026-12-01",
+   "titulo": "Programa de apoyo al emprendimiento de Colbún celebró 15 años con más de 900 graduados - Sala de Prensa",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZXNFN3BjNV9ZTzB3Y3JlemJrQVYxMHN3T3lHYmZjMjJMRVVfaTVZVkpLeG5CVjdYbTdCenFvTGczY242ZUNHVUVYN08ycUU0Tzd0LV9ua1RtaTlqMngydlI4UXFfVTZnYUJnUE00UVhLcWZuZy1rb3IxdnRnTTlTT05RUmJHcDBUbkY3enV5cWhRbTBwd0FEckx4MGRSbkVwSVJqRlZPVHd2d0NycWtoNXdCZkZ0Zw?oc=5",
+   "importante": false,
+   "id": "COLBUN|Sala de Prensa|programadeapoyoalemprendimientodecolbúncelebró15añosconmásde900graduadossaladepr"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviación al Día",
+   "tipo": "Noticia",
+   "fecha": "2026-12-01",
+   "titulo": "Hilton y LATAM Airlines sellan alianza estratégica entre Hilton Honors y LATAM Pass - Aviación al Día",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPUTE4dTRMNUVqTmdsbXdnblhHSUppQ2xJR2V1Vk5rRkNHT3RoU0IyY0hrRUt5MElsWWQxMFNWWERlWXFrWXdiaUhtcDZhVUZhenplc0R4T0lSOU10WkFfYkNkRlVBLUdTeVZCUG0zdUEtbmc4d3BabWs2NGg2OVJ4ZF9VNW1jNkd1UmozN2RCcllGSWo0NVJwb3BkQk1Fc25vZzdGRGVzUk5HUlRJaXhTRWk0UFZ0QmZCSFZZLXlkZ2hNcDBu0gHEAUFVX3lxTE9RMTh1NEw1RWpOZ2xtd2duWEdJSmlDbElHZXVWTmtGQ0dPdGhTQjJjSGtFS3kwSWxZZDEwU1ZYRGVZcWtZd2JpSG1wNmFVRmF6emVzRHhPSVI5TXRaQV9iQ2RGVUEtR1N5VkJQbTN1QS1uZzh3cFptazY0aDY5UnhkX1U1bWM2R3VSajM3ZEJyWUZJajQ1UnBvcGRCTUVzbm9nN0ZEZXNSTkdSVElpeFNFaTRQVnRCZkJIVlkteWRnaE1wMG4?oc=5",
+   "importante": false,
+   "id": "LTM|Aviación al Día|hiltonylatamairlinessellanalianzaestratégicaentrehiltonhonorsylatampassaviacióna"
+  },
   {
    "ticker": "COLBUN",
    "fuente": "BNamericas",
@@ -11,6 +61,66 @@
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMk5MbjRHQy1pc3dCNkhWcEcxRUdnQlg2aTlldHZsenhpblV1NHpJUzQ1aEFtMFk0eWtrVUE5QXZJQVZHWnRRYjFycTVpWTdfbHJLRFY0VDE3WlR3NzdaOHBxYTlBekpVcll2clB1NWVPZ0Rzd0dENEhmN1FHZTdfZXF3VW54TWNnZGFvYXBRYTRfaGdlMHFGVGZZanVnZERrQmhYdFRiYXlhMnpSaXc?oc=5",
    "importante": false,
    "id": "COLBUN|BNamericas|concesióndaimpulsoalosplanesde26gwdelachilenacolbúnenperúbnamericas"
+  },
+  {
+   "ticker": "ANDINA-B",
+   "fuente": "The Clinic",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Pedidos digitales, asistentes virtuales y atención humana: cómo Coca-Cola Andina combina la digitalización y el uso de IA con el trabajo de sus equipos comerciales - The Clinic",
+   "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxOYW5nWWxJdzQ5aVJGVk5acXBkRmZiTHBKMlAydHpEZXNtM1AxeFNvMWo4dUw0R0Y1TVNueUxKRFRVc2NVSTlUbzBaMU9EanV2Njk1MHBWN3I2MjFUNVktcDJlV2tCcFd1Y1k4Q2l5WVRiMWtRaTZrS3NaYmp5RExXMXVXN0YxSjBNWWwxdWpBNDQ1dFdDdEduTHRyNkIwQzJ5WmZhY2lRV0hlMkd5Z1FKOWt0ODZ4bmFQVXlFWW12R2VfelU5WXdKdmVsdlBweE1qRTJ3aDJOOEdrc0IydkYyRkhmQUREV0pOMGRLVkNDMFh2WEtMZzlLdzdTU1JySzN4cjJNM2FuOVB3dEZienNMM2JVWWVVQzRFQVlsbm9PVFFKdFph?oc=5",
+   "importante": false,
+   "id": "ANDINA-B|The Clinic|pedidosdigitalesasistentesvirtualesyatenciónhumanacómococacolaandinacombinaladig"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "RadioGennesis",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Colbún y AIEP realizaron operativo social y de salud para la comunidad de Puerto Oscuro - RadioGennesis",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQSkl5b1VYYUVLVDhkY0tOd3F0VHZNUG90cFFPajBGSVY4dy1tT3FEOVNfRS1VaGo3V2N6eDJTZTJEbU15Uy01dzFiUm5vMjN1aEw4MVZjdF9CZm9kZGx0cG9QSHFRZktjWHZxZnZSaVNQZ21mRDVEaGFvZWZWUk1ZV3NJSjB1MWZpNlFULXpFQTNnSHI1VkhvN1JIR0FHRkxyM1hkdWZxWHhhaGJwWFFyeFljcWYyb3Jkajh3b1NuZ2hEWmY4UVFj?oc=5",
+   "importante": false,
+   "id": "COLBUN|RadioGennesis|colbúnyaieprealizaronoperativosocialydesaludparalacomunidaddepuertooscuroradioge"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Revista Electricidad",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Programa de emprendimiento de Colbún cumple 15 años con más de 900 personas graduadas - Revista Electricidad",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcU93UGNnXzlVNUFEckxMenRYcmR5a1lzZTdPWmhUcDl6Ry0xWXpTYkNfY3Jka0NWS0lHS3NLRjdPSzZ0ZmNGNW9OX3ZuT0R4cC0tZEVnT1BUTndHVDE4aUZyTUlZZ2J1MXRKX0Z1RHdHTFEzX0xrcUVHMURJcWhibW1NN1ZlQVQwQTBBd3FidnA2QUZya0hvVnZEYWFHT1M4dWduX3pLajFSSEgyTjBJMA?oc=5",
+   "importante": false,
+   "id": "COLBUN|Revista Electricidad|programadeemprendimientodecolbúncumple15añosconmásde900personasgraduadasrevistae"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "BNamericas",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Concesión da impulso a los planes de 2,85GW de la chilena Colbún en Perú - BNamericas",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMk5MbjRHQy1pc3dCNkhWcEcxRUdnQlg2aTlldHZsenhpblV1NHpJUzQ1aEFtMFk0eWtrVUE5QXZJQVZHWnRRYjFycTVpWTdfbHJLRFY0VDE3WlR3NzdaOHBxYTlBekpVcll2clB1NWVPZ0Rzd0dENEhmN1FHZTdfZXF3VW54TWNnZGFvYXBRYTRfaGdlMHFGVGZZanVnZERrQmhYdFRiYXlhMnpSaXc?oc=5",
+   "importante": false,
+   "id": "COLBUN|BNamericas|concesióndaimpulsoalosplanesde285gwdelachilenacolbúnenperúbnamericas"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "hangar x",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "LATAM Airlines suma contenidos de Apple TV a su entretenimiento a bordo - hangar x",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdU5TR25EU2Qwa3RhX1dLcG5odFlCQUhLN3lGUEJjRTh0eGt0azBucml3R2tNVzRRZXJ5U2VLY0NyMk9EdzZNdzhTT1d0SmVtZnhvSWZ0bDc0OERvd3c5RjdvNFdqajB4RGprVUZZMUtGakhINkMtQUlTMWVscnlhWll0enlrdE1Rd0RGeWlqUE1VbVFMdF9BZUFFVGt2WTl2a1dybmRMMmw5MmYw?oc=5",
+   "importante": false,
+   "id": "LTM|hangar x|latamairlinessumacontenidosdeappletvasuentretenimientoabordohangarx"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Comenzó la era de los Embraer en LATAM Airlines tras operar los primeros vuelos regulares - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxQUlZBaWZHWVZQV1RuLU9zM2dsTlQzaGJLbTRCYzZITGltQlV5UjhqS1dYNWF0ZGNOMUN1eUQtSXBWM0ZTWTV0anZrb1ZjM1BoN0IwQ3p4ZHlVbk1nTTc5OWVnMjl4QThSTFFYMFlkeGsxNFpQczZienN2RHNkdzZnOEZuRkVCQ0x2MmtkWHNPa25CTjJKMmdIOXRmQmFkOExoZEpNSjRNOFE4d3JhWF9jZ0FKWkdZQVdTeWN6MWd0M0kyRFA2M25RZDZ1RzdLcjJGZ0NvRG96dFdOS1ZBNzB6czcxY1lpcTl5WEoyNUk5Q0dFekZ5SE8wUEJSX1dQQ01GQVRFX0xnOGRrSEdIMmtqcXg4UjE3QlZvQ0treUNFV0dNUk1LZWliZVVvS0w?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|comenzólaeradelosembraerenlatamairlinestrasoperarlosprimerosvuelosregularesaviac"
   },
   {
    "ticker": "LTM",
@@ -121,6 +231,16 @@
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxONUpvcVRvZ2dmdG1Fa2U0a193aEFTOUV0RjJ3ZU1TMmFXRmtrV3AxVTNHeDZoX0tXakxEbGJBanlfLUY5NmNSRVJ3dXFLMGktV3ZuSjlmTlZPT3g0SGdtRUdxd1FzZmV2WllOamxWaHRIa29kU3M5MGhKTjVsTTBITTFJZU54RFNDN2RJLURUaEx1QlJPMWxZNzVjQml6RTd5MHFnTURtRXlXTUlFa094U2VZYmNUSjR1SUdpWVpldWxwUERXX1Vr?oc=5",
    "importante": false,
    "id": "LTM|El Repuertero|quieresviajarbaratolatamlanzadescuentosdehasta63envuelosnacionaleseinternacional"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-11-27",
+   "titulo": "LATAM Airlines Brasil recibe préstamo del BNDES para enfrentar el aumento del combustible - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxONUtzdmxQeS01S0lnajhKZTYwRWtkVldCN1h3aXppZ3NTLW4tWnBOSVptUGJramdyd3FrSnloRk5zQWdmcDl0dzNyZ3dlNDB1Sjd0ZkFnd1VQVlJaZ1lwZUNncy1udnlvTTJRQlQ4akVzbURvSk1xVmpRa3IxNlpoUklRN2dreW5OeThjMXp0MWhSbGFlRGNZakFiLXZtYVI5eS1yTFUzTHZ4cUdZZkwtY2wzUEl3aFBfT3FGNlNTUE9SNGwxazB3dmNBYnBVQW9zQVQ2ZHhrQ1hHX0ZKNjV2dnk2cFVXcnhUMzExMGVMYWtpWkNwUzJXRjkzTXBMcGNQczQ0TUV5blJFWVN4bTVZV3ZMQU83b2J6WWQ3RnZFMnJfSjZSYUNKRlUyZ1M?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesbrasilrecibepréstamodelbndesparaenfrentarelaumentodelcombustibleavi"
   },
   {
    "ticker": "ANDINA-B",
@@ -241,6 +361,46 @@
    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNcDhlYVBDby0xdVIyYnRGLXRRd0FKc0czMGszSTZMWTF2eVpqRmU1VWNLaTVFWnB6Mno0bFl2LVM4Vy1wNVFRQnRhcjhvMXBBcy1JZzU0R2l2OEdwck5KelU0V0ZRaXZuOWF3MlZpSzNXS1hSN3k5bGp4eTZFMEh6Xzg3Q0lwZGdIWEd2UVdGeFFVcDAyeVFmb0Z5UUpNYlFPSHZvejFILVdRWTZxMGNwVXlsWlRYcjJwU1I0c3ZPREZaemtKUXFlVVRqZTVjTGPSAdQBQVVfeXFMT0liS3NQMS1wZWhuZnhBWVNPRzlEcTZGbV9OdS1uMVVhRGd4Wi15bWd2MzRMVWRnLTUtVVMtZ0lNQWdLazRJcDRUT21RUHBqU1lZeVQ5R2hocElxRjFsQ1dOWFFjVUFZSm4xR1VFVU42WFlfN0dHbVlLVExndXhZbEh0dFFJVXhId2FYSmtjQXVuU0JVYlVJcE92S0s4RkQtSElxWFZGU05YS2h0V0R5emhsSjV5T3NURzJtVE9IY25RcGxBeUZuX1BOT2tJNVZhM3JNOUw?oc=5",
    "importante": false,
    "id": "LTM|Aviación al Día|latamairlinesbrasilanunciaseisnuevasrutasyalcanzaráunrécordde73destinosenelpaísa"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-11-26",
+   "titulo": "LATAM Airlines revela los seis nuevos destinos a los que volará con sus Embraer E195-E2 - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPcXQxUFUtWEUyX1hKdEVTSXFiMzNJYU1ZRFVXVkJfOGY4NEF5SnhVNGhKeXRFTlFTYVhZNThUcVhOaFRVSkIwUVJvbzl5djdFeWFDSWxRcmF6TXVybnpuVXBQSFdvelhJVEZEVGhTYTM3STdFM3ZMY2E5UXkzMDFkZ0dVQURLN1NjSXJwYmJhYm1rNHZoMkxzQTdFUjFLeFYtUi1PZDdOam9NSlpOaEJtZC1iSDUtbGRMNVNRV0czQnlzZDN0Ny1WYWkyVVZET1VxQlpVNFVJYjFUdm80S0pZRTc5Q0NoM0VzTUFORzRFdGtZOW8tbUtVdXdkUEhHVWZKTnY0bzVoMWVRTkFralJyZnBNd2JLLUFiVVBZT1llMVo0MERYWnFlVElR?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesrevelalosseisnuevosdestinosalosquevolaráconsusembraere195e2aviacion"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Revista Mercado",
+   "tipo": "Noticia",
+   "fecha": "2026-11-26",
+   "titulo": "Roberto Alvo asumió LATAM Airlines en el borde de la bancarrota y la llevó a resultados históricos. ¿Qué decisiones cambiaron su destino? - Revista Mercado",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE45NGpuTmZpRE5DUWZSczhlb3ZaU3VwazFCbzV0eHVhRktJLXlwX3FhdEhNcGZkbjBlRE5rakoxS2RacnkteEV6MXdVVElhMExFRlNEX2JHb2o1emN6b1BzZXMtWXc5YUNQVnR5Sjk2UEc?oc=5",
+   "importante": true,
+   "id": "LTM|Revista Mercado|robertoalvoasumiólatamairlinesenelbordedelabancarrotaylallevóaresultadoshistóric"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-11-26",
+   "titulo": "LATAM Airlines nears 8 million passengers carried in October - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxObk9kYWw4blJPR2Q0bHUzaTFRdWNRNFZfN2RiaDFfSzQ1b3pGaXdaTmhvN2ZsNXV6OHU5ZXloS3ZnUThGc21OTlN3cENjSVU0ZXFMclcxN09yVFZhQVB2Q3M5eXpVNWE5WGw5U21KTmxSc2hMaldBMzRJREcyRjFTVWxqT3VoMWFVbzFPQnI4WHJwemZHSTlpdTZCMUtIQzZNcldtQkFrSlQ3dnl5SjByUWJyNk5mSFU5bEgtOVI0ZGtGbEllVllCWHoxVGdkMDg0ZERzSUNtaC0teldKOGlUR2RNaEwzOGR0M1A5NmNDQnJaQk56Q1cyVGFqeEJjTkR0RzRmc2l3aDE?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesnears8millionpassengerscarriedinoctoberaviacionline"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-11-26",
+   "titulo": "A first look at the LATAM Airlines Embraer E195-E2 cabin - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNME9PaUphcjBVOEJmN3RZd1h0cGdONGVKRHRwM29kU0daWFBveVlwQmUyR3VURVROS05qTmZNaW5WSmx6Qkl0elVVTG91cjJSZnN1cmVheExTYjZlWk1GZjFKb29Dc2F4ODJnbVkyb1hMTkZ2WEFCMmgzZGRCLXpQUVNkWTN1aGNkeG45bzVONlBJSm9Tak5iZjkyZk5xd0QwT2E4SG5VcGMxUGZrQ1NZOWJqNmt6bzhxVFQyU1NLWXVBYkl4RzFZc0p6ejJ5Q1QtTGY5ZGlZRl9OUjVnZGhHc2JIenBXSU5KZ2Rob01KYmdzZU0zYjBwbmQxam1YTTBBb3BmSQ?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|afirstlookatthelatamairlinesembraere195e2cabinaviacionline"
   },
   {
    "ticker": "ANDINA-B",
