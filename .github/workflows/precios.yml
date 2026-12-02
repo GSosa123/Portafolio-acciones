@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # para relanzarse sola antes del límite de 6 h de GitHub
 
 concurrency:
   group: precios
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   precios:
     runs-on: ubuntu-latest
-    timeout-minutes: 600
+    timeout-minutes: 350   # GitHub corta a las 6 h; la tarea se relanza sola antes
     env:
       TZ: America/Santiago
     steps:
@@ -27,7 +28,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Precios (en rueda repite cada 10 min hasta el cierre final)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          inicio=$(date +%s)
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           while true; do
@@ -41,5 +45,18 @@ jobs:
             dia=$(date +%u); hm=$(date +%H%M)
             # Sigue mientras sea lun–vie y antes de las 16:45 (cierre 16:05 + retraso de Yahoo).
             if [ "$dia" -gt 5 ] || [ "$hm" -ge 1645 ]; then break; fi
+            # GitHub corta cada tarea a las 6 h. Si ya van 5 h, lanza una tarea nueva que sigue
+            # hasta el cierre (queda en espera y parte apenas esta termine) y sale.
+            if [ $(( $(date +%s) - inicio )) -ge 18000 ]; then
+              gh api -X POST "repos/${{ github.repository }}/actions/workflows/precios.yml/dispatches" -f ref=main \
+                && echo "Relanzada para seguir hasta el cierre" || echo "No se pudo relanzar"
+              break
+            fi
+            # Antes de las 8:50 la bolsa está cerrada: espera hasta las 9:00 sin consultar.
+            if [ "$hm" -lt 850 ]; then
+              falta=$(( $(date -d 09:00 +%s) - $(date +%s) ))
+              sleep $(( falta > 0 ? falta : 600 ))
+              continue
+            fi
             sleep 600
           done
