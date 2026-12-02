@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-02T09:59:56Z",
+  "actualizado": "2026-12-02T10:10:20Z",
   "fuente": "Yahoo Finance",
   "precios": {
     "AGUAS-A": {
@@ -6866,7 +6866,7 @@
       "ant": 10873.76,
       "min52": 10134.52,
       "fecha": "2026-12-01",
-      "ts": 1796205587,
+      "ts": 1796206212,
       "max": 0,
       "min": 0,
       "vol": 0,
@@ -9129,7 +9129,7 @@
       "ant": 1034.97,
       "min52": 854.25,
       "fecha": "2026-12-02",
-      "ts": 1796205594,
+      "ts": 1796206218,
       "max": 0,
       "min": 0,
       "vol": 0,
@@ -9768,11 +9768,11 @@
       "nombre": "Dólar observado (Banco Central de Chile, vía mindicador.cl)"
     },
     "^COBRE": {
-      "precio": 5.635,
+      "precio": 5.641,
       "ant": 5.504,
       "min52": 5.2405,
       "fecha": "2026-12-02",
-      "ts": 1796204991,
+      "ts": 1796205617,
       "max": 0,
       "min": 0,
       "vol": 0,
@@ -10410,7 +10410,7 @@
         5.517,
         5.462,
         5.504,
-        5.635
+        5.641
       ],
       "nombre": "Cobre COMEX (USD/libra) · Yahoo Finance"
     }
