@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01 20:02",
+ "actualizado": "2026-12-02 03:19",
  "items": [
   {
    "fecha": "2026-12-01",
@@ -12,6 +12,26 @@
    "recomendacion": true,
    "corredora": "J.P. Morgan",
    "postura": "Cambio de visión"
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "Así mueven su cartera de acciones chilenas los dos mayores fondos de inversión del país",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074713/portafolio-fondos-acciones-tercer-trimestre.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "",
+   "postura": "Cartera recomendada"
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "Las acciones favoritas de MBI para fin de año",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074725/las-acciones-favoritas-de-mbi.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "MBI",
+   "postura": "Cartera recomendada"
   },
   {
    "fecha": "2026-12-01",
@@ -35,6 +55,64 @@
    "fecha": "2026-12-01",
    "titulo": "La medida que le otorga a EE.UU. ventaja sobre China",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074706/medida-otorga-ventaja-eeuu-china.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "US$7.300 millones de la pérdida de las AFP en swaps ya son definitivos: 6 claves que reveló la Superintendencia",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074726/perdida-afp-swaps-mayor-esperado.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "El rendimiento del bono del Tesoro de EE.UU. a 10 años supera el 5% ante apuestas por alzas de tasas de la Fed",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074730/bonos-del-tesoro-10-anos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "Futuro ministro de Hacienda de Lula promete controlar el gasto y estabilizar la deuda de Brasil",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074729/futuro-ministro-brasil-promete-disciplina.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "CMPC concreta venta de operación forestal argentina y detalla el efecto en resultados",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074715/cmpc-concreta-venta-operacion-argentina.aspx",
+   "tickers": [
+    "CMPC"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "Chile se asoma a su primera contracción fuera de pandemia desde 2009 y surgen algunas dudas sobre 2027",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074714/analisis-debil-imacec-de-octubre.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "Militar acusado de apostar por la caída de Maduro dice que usar datos secretos es común",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074728/militar-usar-secretos-es-comun.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "Jensen Huang niega ante el Congreso haber entregado información sensible a presunta espía china",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074716/huang-niega-entregar-informacion-sensible.aspx",
    "tickers": [],
    "mia": false,
    "recomendacion": false
@@ -167,6 +245,14 @@
    "fecha": "2026-11-30",
    "titulo": "MK4: pugna por norma que busca impuesto 0% a fondos extranjeros se intensifica en el Senado",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074700/mk4-pugna-fondos-internacionales.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Por qué la principal señal de mercado sobre la TPM está en manos extranjeras",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074687/que-son-los-swaps-tpm.aspx",
    "tickers": [],
    "mia": false,
    "recomendacion": false
