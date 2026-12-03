@@ -39,7 +39,8 @@ RECO = re.compile(r"recomien|favorit|cartera (recomendada|de acciones)|top picks
                   r"\bmejora\b|\bempeora\b|degrada|\bsube\b el precio|nueva visión|visión de|"
                   r"recomend|precio objetivo|llama a (vender|comprar)|\bvender\b|\bcomprar\b|"
                   r"sobreponder|subponder|apuesta (por|alcista|bajista)|mantiene apuesta|rebaja|eleva|"
-                  r"upgrade|downgrade|neutral|outperform|underperform|bajistas|alcistas", re.I)
+                  r"upgrade|downgrade|neutral|outperform|underperform|bajistas|alcistas|"
+                  r"\bve (a|en)\b.{0,80}(descuento|valor|potencial|alza)", re.I)
 NO = re.compile(r"the economist|columnas|ingrese al portal|anularme|suscrib|twitter|instagram|linkedin", re.I)
 
 
@@ -56,6 +57,9 @@ def limpiar(t):
 
 
 def es_reco(t, tks):
+    # "apuesta" suelta solo cuenta si la dice una corredora conocida (evita noticias corporativas)
+    if re.search(r"\bapuesta\b", t, re.I) and corredora(t) and not re.search(r"dividendo|utilidad|resultado|dólar|peso chileno|swaps", t, re.I):
+        return True
     if re.search(r"recomend|precio objetivo", t, re.I) and (tks or corredora(t)):
         return True
     if not RECO.search(t) or re.search(r"dividendo|utilidad|resultado|dólar|peso chileno|swaps", t, re.I):
