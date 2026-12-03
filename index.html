@@ -4457,7 +4457,7 @@ function mprivGuardar(l) { try { localStorage.setItem(MPRIV_KEY, JSON.stringify(
 function numCL(s) { return parseFloat(String(s).replace(/\./g, '').replace(',', '.')) || 0; }
 function hoyISO() { return new Date().toISOString().slice(0, 10); }
 /* Tabla "Acciones más recomendadas" copiada: NEMO  Corredora  Recomendación  Precio  Objetivo[ » Objetivo nuevo] */
-function mprivTabla(txt) {
+function mprivTablaRegex(txt) {
   var t = txt.replace(/\s+/g, ' '), out = [], m;
   var re = new RegExp('\\b([A-Z][A-Z0-9\\-\\.]{1,14})\\s+([A-Za-z0-9ÁÉÍÓÚÑáéíóúñ&\\.\\- ]{2,40}?)\\s+(' + RECO_PAL + ')\\s+([\\d\\.]+,\\d+|[\\d\\.]+)\\s+([\\d\\.]+,\\d+|[\\d\\.]+)(?:\\s*»\\s*([\\d\\.]+,\\d+|[\\d\\.]+))?', 'g');
   while ((m = re.exec(t))) {
@@ -4466,6 +4466,29 @@ function mprivTabla(txt) {
       objetivoAnt: m[6] ? numCL(m[5]) : 0, fecha: hoyISO() });
   }
   return out;
+}
+function mprivTabla(txt) {
+  var cells = txt.split(/\t|\r?\n/).map(function (c) { return c.trim(); }).filter(function (c) { return c; });
+  var out = [], reReco = new RegExp('^(' + RECO_PAL + ')$', 'i'), reTk = /^[A-Z0-9][A-Z0-9\-\. ()]{1,19}$/, i, j;
+  for (i = 0; i < cells.length; i++) {
+    if (!reReco.test(cells[i])) continue;
+    var ticker = cells[i - 2], corredora = cells[i - 1];
+    if (!ticker || !corredora || !reTk.test(ticker)) continue;
+    var c1 = cells[i + 1] || '', precio, objCell;
+    if (c1.indexOf('»') >= 0 || !/^[\d\.]+(,\d+)?$/.test(c1)) { precio = 0; objCell = c1; }
+    else { precio = numCL(c1); objCell = cells[i + 2] || ''; }
+    var parts = objCell.split('»'), objetivo, objetivoAnt = 0;
+    if (parts.length > 1) { objetivoAnt = numCL(parts[0]); objetivo = numCL(parts[1]); }
+    else objetivo = numCL(objCell);
+    var fecha = hoyISO();
+    for (j = i + 1; j <= i + 4 && j < cells.length; j++) {
+      var fm = cells[j].match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (fm) { fecha = fm[3] + '-' + fm[2] + '-' + fm[1]; break; }
+    }
+    out.push({ tipo: 'tabla', ticker: ticker, corredora: corredora, reco: cells[i], precio: precio,
+      objetivo: objetivo, objetivoAnt: objetivoAnt, fecha: fecha });
+  }
+  return out.length ? out : mprivTablaRegex(txt);
 }
 /* Abstracto pegado: primera línea = título; detecta acción y recomendación */
 function mprivAbstracto(txt) {

@@ -1,6 +1,18 @@
 {
- "actualizado": "2026-12-03 03:18",
+ "actualizado": "2026-12-03 12:35",
  "items": [
+  {
+   "fecha": "2026-12-02",
+   "titulo": "Jefferies ve a Vapores como una apuesta \"con fuerte descuento\" frente a la recuperación naviera",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/02/1074759/jefferies-ve-descuento-en-vapores.aspx",
+   "tickers": [
+    "VAPORES"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "Jefferies",
+   "postura": "Comprar / sube"
+  },
   {
    "fecha": "2026-12-02",
    "titulo": "Los nombres que más suenan para la presidencia del Banco Central... y una eventual sorpresa",
@@ -54,16 +66,6 @@
    "titulo": "La receta de Buffett para llegar a los 96 años: Coca-Cola, McDonald's y helado de máquina",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/02/1074762/la-receta-de-buffett-96.aspx",
    "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-02",
-   "titulo": "Jefferies ve a Vapores como una apuesta \"con fuerte descuento\" frente a la recuperación naviera",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/02/1074759/jefferies-ve-descuento-en-vapores.aspx",
-   "tickers": [
-    "VAPORES"
-   ],
    "mia": false,
    "recomendacion": false
   },
@@ -819,19 +821,19 @@
   },
   {
    "fecha": "2026-11-23",
-   "titulo": "Bank of America apuesta por el peso chileno y ve al dólar en $920 en 2027",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/23/1074413/por-que-bofa-apuesta-peso.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-23",
    "titulo": "Bci Group nace con una apuesta: que su banco en Florida pese más que el castigo del mercado",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/23/1074415/mudanza-bci-group-vapor-riesgos.aspx",
    "tickers": [
     "BCI"
    ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-23",
+   "titulo": "Bank of America apuesta por el peso chileno y ve al dólar en $920 en 2027",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/23/1074413/por-que-bofa-apuesta-peso.aspx",
+   "tickers": [],
    "mia": false,
    "recomendacion": false
   },
