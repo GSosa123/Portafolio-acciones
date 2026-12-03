@@ -1,7 +1,57 @@
 {
- "actualizado": "2026-12-02 13:23",
- "usdclp": 1021.18,
+ "actualizado": "2026-12-03 17:43",
+ "usdclp": 1029.47,
  "items": [
+  {
+   "ticker": "COLBUN",
+   "fuente": "VLN Radio",
+   "tipo": "Noticia",
+   "fecha": "2026-12-03",
+   "titulo": "SAG Maule libera 200 avispas controladoras para combatir plaga forestal en Colbún - VLN Radio",
+   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPX1NiUXdUNW9CaHpSbUdYTzdFTzR3RjFuaDByY21wYUF2d1U0N0JwYV9XZ1kwenpqczZhVTYyRzBLdmh5QkZpdFo5VFNkanFGQzRELTBGMjhZdlpyNzE0Q3kyMlJQdVRKSkhvaDA3YlYyZFFwQm1YbGZXQTdza2dyT3pseHRxNmpUcGNHWTAyRmM5RzBaZGVnbHU5ZGREcGp5c2Y1NjVFZnBNU0pqUTlEQUE2RFhSSUI5cHRMNkg1NjJKOUViYVZrMVFjejF5aXZHTk9yM1VQcFVvTHU4OV9BZjBuZ05uYXFTcVJkRkpwMkM?oc=5",
+   "importante": false,
+   "id": "COLBUN|VLN Radio|sagmaulelibera200avispascontroladorasparacombatirplagaforestalencolbúnvlnradio"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Linares en Línea",
+   "tipo": "Noticia",
+   "fecha": "2026-12-03",
+   "titulo": "CORE del Maule aprueba más de $2.759 millones para caminos y veredas en Parral, Colbún y Molina - Linares en Línea",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbmtNcHVOcTZ5MXRJSGlpU01Ubi1obUp4WldCejBkZTRVM1JTSmMzMFFJeW9TeFAtRHBUUzR2UTMwRnoyY3RyN1JaT0tqQXZJSXdZTzludGU1N0hpckV5WnV1cGxmUFBhVFNGMGo0SkFnRXREZHZaMEFUTnRQM1lHVGdUZ0M0d2UtNnhjQlcwd0JmdmdnT1BDc09mRW0tR0dfS2tZdGgxQVM5a3pscVRkd29fMy0ySmVicGJVdklYZzYxNHpHSlVIRXRka2l2SXJU?oc=5",
+   "importante": false,
+   "id": "COLBUN|Linares en Línea|coredelmauleapruebamásde2759millonesparacaminosyveredasenparralcolbúnymolinalina"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Radio Ancoa",
+   "tipo": "Noticia",
+   "fecha": "2026-12-03",
+   "titulo": "SAG Maule libera 200 avispas controladoras de la plaga Sirex noctilio en un predio forestal de Colbún - Radio Ancoa",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPaVM3NmQzNXBVdUZmSm45Ni1SYVlkN1FNRlVlY05lNENNckZfRUhadFNoLXUxTFU0OHJxLU9Od1pELTZBR0hjWEZlM3ByQUtWejhSMkdTYl9jc3ZXLXZJNWhwMlEzMGpqR3diR3gxSXRRVmswdmxYM01LR0d6NzNoaDBVZFhJR0JPNE9ya0Fselh2VDRRUWZwNXVQZ1JBR2FiTjZoblI0aWdnc1BmbnJxV3J5UElrZGt5QXFQOWdBa2RyZnZNMkNV?oc=5",
+   "importante": false,
+   "id": "COLBUN|Radio Ancoa|sagmaulelibera200avispascontroladorasdelaplagasirexnoctilioenunpredioforestaldec"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "musicaynoticias.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-03",
+   "titulo": "Consejo Regional del Maule aprueba más de $2.759 millones para mejorar caminos y veredas en Parral, Colbún y Molina - musicaynoticias.cl",
+   "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNRmhFcVNMVkJDbHQxQjk1SGFycEJHR1lHMkRGcEpHd2tHYkthaWhVdXBhV2JLRlFLczdHSkh5czNOdUEyZTFXb0ZhY19RcThBUllBM1h0Z0FWTENDdllDblpxYktZOXg3QVRHU0hoYTZDUkYwY0dvZXlYeGdMWlJydXR3N3A1WWlENGNkaTRfVmVCNFpKRXJGd1B2X2NtRE1FUDJwRWNjVlJZeWFQdU9wU0FxazJOMlR4LThySTVTXzFaNndTN3RaMU0yTVJ6MldqV1dqcVZOYmhKSDMwRUhPelhhcWU2UHlBRHlNbkN1M0R3Z2s3V1JVcVlMaXdzR2hTTUtGRTAwZTRQYUNXd0NzTm1RTQ?oc=5",
+   "importante": false,
+   "id": "COLBUN|musicaynoticias.cl|consejoregionaldelmauleapruebamásde2759millonesparamejorarcaminosyveredasenparra"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "VLN Radio",
+   "tipo": "Noticia",
+   "fecha": "2026-12-03",
+   "titulo": "Consejo Regional del Maule aprueba más de $2.759 millones para obras viales en Molina, Parral y Colbún - VLN Radio",
+   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPeDhCb3NmT0l3cUtwOVg4VVoxU2NlQ3JhUlpFQkQ3TkJpLWFpT1hKNFdQT2IwMHp6b3FSbWtUckdlSmNJem8tOUdFS09mZ0dIYjhaUUdaOVJPUVFrazNuWWRWZ1llUTdEcl9RQWFEUnhtSEIzWkFZX0pMUDhwV3h4QWk4X1ZySXR3dTFUdDl0Y0xrTWRZOU54dGdqd3AydzUtVHdlM3RlS1FHbXZTV1JxZi1YU0xsbHhPUjdnVWIwajNJcmRoVE41SnJuZksxNjlqeUtYV1ZGLUNRVHRTVEdKNU5EY052U0JrdkRRWnQ4U1lMMnl1YU1QMlVVOUlzM21ITE93N003MHNGdw?oc=5",
+   "importante": false,
+   "id": "COLBUN|VLN Radio|consejoregionaldelmauleapruebamásde2759millonesparaobrasvialesenmolinaparralycol"
+  },
   {
    "ticker": "LTM",
    "fuente": "Aviacionline",
@@ -11,6 +61,66 @@
    "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxNLXFUS2FFMU5XTmJQZm44aV9wN0lOZ0dhOGhEQlM0d2E2TkVqaHZoaTk5WUREYzQ3UnVQMnlYZlZDLUtXaG5HcHB6ak1oVnNjLVdlY0czeVhqZ1lEc25NWmxmVlFfeGpaV3FoM1htVXBsNXYzS1dsdkd3SU5rUTl2bG4xVV9fNzFWYUtDTnpPWXJBS0xrbkl6SUZWLXNpYTV4V2NhMGY2STZ4c3RndS1KTVpXSE91dVpuOGR3aWpZb1AtSTNUbXVfaUsycG1VdWFVSVNJbWswZmctYUxEV1RhdnIzTTZyLWhRNjVKQmt3OGp6TC1JTWwwWWZHZy03YUJjZUJCU0tWVjViWU1WWFdaLU1ZSUxUY1lSbFRnSkd2NkJrRnFWc0h2NWp6UQ?oc=5",
    "importante": false,
    "id": "LTM|Aviacionline|mónicafistrovicserálanuevaceodelatamairlinesperúenreemplazodemanuelvanoordtaviac"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "El Maule Informa",
+   "tipo": "Noticia",
+   "fecha": "2026-12-02",
+   "titulo": "¡Mejores caminos y veredas más seguras! CORE aprueba más de $2.759 millones para obras en Parral, Colbún y Molina - El Maule Informa",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNZDYxNkNSQzMyZ3JjaHQyaFV4UjRTV211dVNqaThrd1cwOXBGdmZ3OFgzNUprUXA2cnFQVU85UXBkM01uMGF2UHRTVm1Sc0xBZ21qdW16Y3pZMG9uLTF1ZUJjLVFILXlqZXF5Z3ROMHl4bExrVjZEOHl1SWU0MlNoZVl1MEQ4TlUtR0J3Nk95WWU2dWdfSWpFTnV1NGdSaFd4Zzg3WGR2bnd3dUpaWVAtQWhzeDRpem5XeENzSVFmdDNkSVJ0R0dNR2hWZkpDM3lWYUE?oc=5",
+   "importante": false,
+   "id": "COLBUN|El Maule Informa|mejorescaminosyveredasmássegurascoreapruebamásde2759millonesparaobrasenparralcol"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-02",
+   "titulo": "LATAM Airlines volvió a conectar Ecuador y Chile con vuelos sin escalas - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQUnI0RFNnSnYtelozeDlYNWZGcnZLUXdfV2lQN2dvV3RBTFc0T3RMOEdUOXI2WmxXX0R5bjZFVWZIei1nMTZ5TTl3akI4WDRPTG53bElVRS04RzRObVBJWW91cW9hby1BMHBwdmhsOWxqOFdPcDc1Y1lyUXZ0cVVadWcwNXgzR21PX3VQYzd3cGpZWThLS3dncjBkbFNjb3ozQzl2eGF3WUd2TFlZY3FDZGhJSG5QMHVYOHdCNVZPNy1DVURtSm01UG82UWdJYmlRbTJQVGR3ZnFfZUpqVzNXc0Z3bHhlWFpDaFhHa0tSbjNfOTVNTmRrT2ZMenowX1ZZb2I4ME9FaHZoT1MyY3hYd29Wdy1FZw?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesvolvióaconectarecuadorychileconvuelossinescalasaviacionline"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviación News",
+   "tipo": "Noticia",
+   "fecha": "2026-12-02",
+   "titulo": "Mónica Fistrovic asumirá como nueva CEO de LATAM Airlines Perú - Aviación News",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTUpsb2xSb0o1Y0dfU1Jpc21DZ1ZkUFNOclN1dkdPV01CRUJYY1JVcUtzNkJzWFpFT3FxMHRYSW8tQXJZSVczRk5OME5SYWVjR2RoVG5CR2VFOG5ZcWY3UUk4ZFlXSFdaQlZCZ3ktOXZlMENzdVJZVi03WlY0UFlBeHRkdWtWWW9paEpDT21zSHItcTVCY05UWW1tX08tNWZfbkE?oc=5",
+   "importante": false,
+   "id": "LTM|Aviación News|mónicafistrovicasumirácomonuevaceodelatamairlinesperúaviaciónnews"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-02",
+   "titulo": "LATAM Airlines reconnects Ecuador and Chile with non-stop flights - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQWl9LTVZBalJMVXh4eTBjZ0VENkw5Z2pLX3JqWlY5SXRucGpBZy1EZW9nUUlTTmE0TGtZVkF6aFhaZFpiMVRKc3JFeVlyVVV2Q19RZkVpSkZSYTU0UE5TeDhwSVljRmVQVnoxVExMbk5Qb0E2YWVjWk1GMkFiZ0JkaG0tSkEwcE5kRHBqQW9laGt1OWdYcmx1R0ZiVUtkRUtGeGx3NGpldlR5TlJYNy1aN29lQy1JbGZ6bEd1ZGFJNkcwMGZMYlJ2cmZ0WlJBelRTcE1XRXdCOTc5VGlCSW1Eb0tzY1JsT05Ga1NDWVo3Q1p2YzZfMTZ6Vms2N3MxejJWa19jQkhBMHlpZ0pBU3JDd1VR?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesreconnectsecuadorandchilewithnonstopflightsaviacionline"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Contacto News",
+   "tipo": "Noticia",
+   "fecha": "2026-12-02",
+   "titulo": "Maral Turismo participó en el Advisory Board del Joint Venture entre LATAM Airlines y Delta Air Lines - Contacto News",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPNmlsWmdFLXFpRzd4SjVxcG1xajZVWmswa25qMUk0d3lVR1c0eVVBZy1vLW1XVm15eERLVndBSFM0UzdaWTlEcGFQU0VuYUtZRHI0eWkyUGNsUnBrOE1QbkE3Yzhlbkp3QWpOY3VIZGFmMldPTG4zLVBfZEJYZHhta0V3dHNaMjdhNTQwM0RKU1BVUzRaWjNYTjFwUjZGb1BTVTEycUEzdGRaNFdSeXdNeHkyRmpsZWJ2UXlxMFdDenRyemo1UWVhbGZXZ3VOekU?oc=5",
+   "importante": false,
+   "id": "LTM|Contacto News|maralturismoparticipóeneladvisoryboarddeljointventureentrelatamairlinesydeltaair"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Forbes Ecuador",
+   "tipo": "Noticia",
+   "fecha": "2026-12-02",
+   "titulo": "La nueva CEO de Latam Airlines en Ecuador es una abogada peruana que lleva 12 años en la aerolínea - Forbes Ecuador",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbjQ1RXVCNkp3dmVINGV4c0lzZkNPZ2ZzVWphd2dOMjgyQWVkaVRoTUNHMVpOWmZHUzFrLXBCZ2x6cmV1b0d0NUtaRGhSbW5tR1ZKX05CcWwtamZXSHBvMUx1b3BFcnltMGpvMDlDcENQTklLdUN1WUdIaDctb3pSckNRb0dzLTBPR1VkRl83V2JpdDltem5SYUM2TTR2LWY1V1F4aXZaTHg4dlZZY2wwRU5jSVNELThSUWVpcTRzMNIBxAFBVV95cUxNR1NNemtsT0FEaVVrRlhrVURmYmg3b2VyRzQwbHhjN2lGQllDNGQxclphWUN0ZEVhb200NDhpbTMyQkdvZzJqSVBROTNkel9zUEx1VXFNSGwxMnFaZC0tR1kxMzBOTWZqcmRmMzFxTWtoTUh1cGhVMVR1aHczNW5MWjEzVmstdGxkblBiR1I4MjRRRWhFVVRLbkM5Si1lYlJtUkJxZjhFMXpSbWxvT2lnNTM2QXBraFhFZEZKY0xMMUtMaHB1?oc=5",
+   "importante": false,
+   "id": "LTM|Forbes Ecuador|lanuevaceodelatamairlinesenecuadoresunaabogadaperuanaquelleva12añosenlaaerolínea"
   },
   {
    "ticker": "ANDINA-B",
@@ -51,6 +161,16 @@
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPUTE4dTRMNUVqTmdsbXdnblhHSUppQ2xJR2V1Vk5rRkNHT3RoU0IyY0hrRUt5MElsWWQxMFNWWERlWXFrWXdiaUhtcDZhVUZhenplc0R4T0lSOU10WkFfYkNkRlVBLUdTeVZCUG0zdUEtbmc4d3BabWs2NGg2OVJ4ZF9VNW1jNkd1UmozN2RCcllGSWo0NVJwb3BkQk1Fc25vZzdGRGVzUk5HUlRJaXhTRWk0UFZ0QmZCSFZZLXlkZ2hNcDBu0gHEAUFVX3lxTE9RMTh1NEw1RWpOZ2xtd2duWEdJSmlDbElHZXVWTmtGQ0dPdGhTQjJjSGtFS3kwSWxZZDEwU1ZYRGVZcWtZd2JpSG1wNmFVRmF6emVzRHhPSVI5TXRaQV9iQ2RGVUEtR1N5VkJQbTN1QS1uZzh3cFptazY0aDY5UnhkX1U1bWM2R3VSajM3ZEJyWUZJajQ1UnBvcGRCTUVzbm9nN0ZEZXNSTkdSVElpeFNFaTRQVnRCZkJIVlkteWRnaE1wMG4?oc=5",
    "importante": false,
    "id": "LTM|Aviación al Día|hiltonylatamairlinessellanalianzaestratégicaentrehiltonhonorsylatampassaviacióna"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Forbes Perú",
+   "tipo": "Noticia",
+   "fecha": "2026-12-01",
+   "titulo": "Mónica Fistrovic será la nueva CEO de Latam Airlines Perú y la primera mujer que liderará la operación - Forbes Perú",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPYlNBTGdPNDV6aFBQMVAzX0x0LWM0Rl9NR0NVLXk5V0ZpYkFyM1d2dDJoN0lwbTcxUThIN0JWUG9yQkdWejhMS1oyYUYtLU9xeDBwa0dqcmI4cTVsYkJTUXpFMDY2NTlkaU9HOTNSNTJGREY5bVBZaEVRUmYydVdDWkpIZDMycWxZdnhFZGplYnMxcHlXblI1dDF6M0U4V0M4Nl9YOUhvai0zeUhCRkRYcXpLWVd1SzRkY3JXUVRtcUV1ckxEdXhfbklXR1FQUV9oYXU4RG13?oc=5",
+   "importante": false,
+   "id": "LTM|Forbes Perú|mónicafistrovicserálanuevaceodelatamairlinesperúylaprimeramujerqueliderarálaoper"
   },
   {
    "ticker": "COLBUN",
@@ -121,6 +241,16 @@
    "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxQUlZBaWZHWVZQV1RuLU9zM2dsTlQzaGJLbTRCYzZITGltQlV5UjhqS1dYNWF0ZGNOMUN1eUQtSXBWM0ZTWTV0anZrb1ZjM1BoN0IwQ3p4ZHlVbk1nTTc5OWVnMjl4QThSTFFYMFlkeGsxNFpQczZienN2RHNkdzZnOEZuRkVCQ0x2MmtkWHNPa25CTjJKMmdIOXRmQmFkOExoZEpNSjRNOFE4d3JhWF9jZ0FKWkdZQVdTeWN6MWd0M0kyRFA2M25RZDZ1RzdLcjJGZ0NvRG96dFdOS1ZBNzB6czcxY1lpcTl5WEoyNUk5Q0dFekZ5SE8wUEJSX1dQQ01GQVRFX0xnOGRrSEdIMmtqcXg4UjE3QlZvQ0treUNFV0dNUk1LZWliZVVvS0w?oc=5",
    "importante": false,
    "id": "LTM|Aviacionline|comenzólaeradelosembraerenlatamairlinestrasoperarlosprimerosvuelosregularesaviac"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Trade-news.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "Programa de apoyo al emprendimiento de Colbún celebró sus 15 años con más de 900 graduados en el Biobío - Trade-news.cl",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUGxsa0VDN2JjUTF4bnV6a00tYW1LZDJPdl8xMjVjZFZWM1UzdVNqTWdWRmlKR3dXUXlDb3BfRWhIZDJENXZUZzVwVlNDMmxhNEFvREF0eW9ueTJBUnZITVkyNzROemVFT2JYcTVDb0E0RElPUEpZTk5XLTVrVktUVl95VjM5cVk3UVZ4cjBQaWJ0aDFWcXg2LUZsdU1pSW9CdnM1YkJ1UHpCTWZzZWdqbkxvMG1Ndm53SlNucUQzbFBERkE?oc=5",
+   "importante": false,
+   "id": "COLBUN|Trade-news.cl|programadeapoyoalemprendimientodecolbúncelebrósus15añosconmásde900graduadosenelb"
   },
   {
    "ticker": "LTM",
@@ -241,6 +371,16 @@
    "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxONUtzdmxQeS01S0lnajhKZTYwRWtkVldCN1h3aXppZ3NTLW4tWnBOSVptUGJramdyd3FrSnloRk5zQWdmcDl0dzNyZ3dlNDB1Sjd0ZkFnd1VQVlJaZ1lwZUNncy1udnlvTTJRQlQ4akVzbURvSk1xVmpRa3IxNlpoUklRN2dreW5OeThjMXp0MWhSbGFlRGNZakFiLXZtYVI5eS1yTFUzTHZ4cUdZZkwtY2wzUEl3aFBfT3FGNlNTUE9SNGwxazB3dmNBYnBVQW9zQVQ2ZHhrQ1hHX0ZKNjV2dnk2cFVXcnhUMzExMGVMYWtpWkNwUzJXRjkzTXBMcGNQczQ0TUV5blJFWVN4bTVZV3ZMQU83b2J6WWQ3RnZFMnJfSjZSYUNKRlUyZ1M?oc=5",
    "importante": false,
    "id": "LTM|Aviacionline|latamairlinesbrasilrecibepréstamodelbndesparaenfrentarelaumentodelcombustibleavi"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Periódico Digital Centroamericano y del Caribe",
+   "tipo": "Noticia",
+   "fecha": "2026-11-27",
+   "titulo": "Expandirá LATAM su red en Brasil a 73 destinos con nuevas rutas - Periódico Digital Centroamericano y del Caribe",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOazB6Z1VqNTFNcHFYNlR3eW5GaWVZOW1idkpvanpZTnZiWVY0OUtjYmpWZ2RzUHluOEthZXhxYklYNVNWX25NbFNjUEVLakV0YVVNbFEwQ3NVTzRPT24tRGtIb1lHeV9IdF80R0JNaDFMRlFuVjRselJFSlphNzl2aEt2RmRrWmtLQXZXTWdCOFZ3MmQ2NzByZTlKbkt4SG5kcWt3Szl5SkpleWFo?oc=5",
+   "importante": false,
+   "id": "LTM|Periódico Digital Centroamericano y del Caribe|expandirálatamsuredenbrasila73destinosconnuevasrutasperiódicodigitalcentroameric"
   },
   {
    "ticker": "ANDINA-B",
