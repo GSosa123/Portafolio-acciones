@@ -1,0 +1,8 @@
+{
+  "appId": "cl.micartera.app",
+  "appName": "Mi Cartera",
+  "webDir": "www",
+  "backgroundColor": "#080808",
+  "android": { "allowMixedContent": false },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}

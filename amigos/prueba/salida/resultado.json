@@ -1,0 +1,12 @@
+{
+  "capacitor": true,
+  "inicioVacio": 0,
+  "precios": "[[\"CHILE\",194,150,251],[\"SQM-B\",50730,40000,251],[\"FALABELLA\",6780,2900,251],[\"CENCOSUD\",1640,1800,251]]",
+  "preciosMsg": "Precios al 28/11/2026 18:59 (Yahoo directo). 4 cambiaron.",
+  "ipsaDias": 477,
+  "indicadores": "{\"oficial\":[\"dolar\",\"euro\",\"uf\",\"utm\",\"libra_cobre\"],\"dolarOficial\":1037.91,\"uf\":41426.11,\"dolarVivo\":1029.6,\"vivo\":true}",
+  "noticias": "[[\"CHILE\",18,0],[\"SQM-B\",15,15],[\"FALABELLA\",15,15],[\"CENCOSUD\",15,15]]",
+  "yahooDirecto": 50730,
+  "pdfjs": "ok",
+  "errores": "[]"
+}

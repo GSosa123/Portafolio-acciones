@@ -1,0 +1,80 @@
+11-28 22:51:54.795  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:51:54.798  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:51:54.798  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:51:54.799  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:51:54.801  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:51:54.801  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:51:54.828  2307  2812 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fapi.allorigins.win%2Fraw%3Furl%3Dhttps%253A%252F%252Fquery1.finance.yahoo.com%252Fv8%252Ffinance%252Fchart%252FCNYCLP%25253DX%253Frange%253D1d%2526interval%253D5m%2526_%253D29931771
+11-28 22:51:54.830  2307  2812 I CapacitorCookies: Getting cookies at: 'https://api.allorigins.win/raw?url=https%3A%2F%2Fquery1.finance.yahoo.com%2Fv8%2Ffinance%2Fchart%2FCNYCLP%253DX%3Frange%3D1d%26interval%3D5m%26_%3D29931771'
+11-28 22:51:54.850  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:51:55.383   482   517 I ActivityManager: Start proc 3101:com.google.android.webview:webview_apk/u0a124 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+11-28 22:51:56.622  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:51:56.970  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:51:57.167  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:51:57.575  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:51:57.605  2307  2599 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fapi.codetabs.com%2Fv1%2Fproxy%3Fquest%3Dhttps%253A%252F%252Fquery1.finance.yahoo.com%252Fv8%252Ffinance%252Fchart%252FCNYCLP%25253DX%253Frange%253D1d%2526interval%253D5m%2526_%253D29931771
+11-28 22:51:57.618  2307  2599 I CapacitorCookies: Getting cookies at: 'https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fquery1.finance.yahoo.com%2Fv8%2Ffinance%2Fchart%2FCNYCLP%253DX%3Frange%3D1d%26interval%3D5m%26_%3D29931771'
+11-28 22:51:57.871  3101  3231 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+11-28 22:51:57.872  3101  3232 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+11-28 22:51:58.069  2627  3215 W id.gms.unstable: Verification of long org.chromium.net.NetworkChangeNotifier.getCurrentDefaultNetId() took 250.592ms (83.80 bytecodes/s) (1896B approximate peak alloc)
+11-28 22:51:58.078  3101  3232 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+11-28 22:51:58.192  3101  3228 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+11-28 22:52:13.596  2307  2600 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fraw.githubusercontent.com%2FGSosa123%2FPortafolio-acciones%2Fmain%2Fprecios.json%3Ft%3D1795906333567
+11-28 22:52:13.596  2307  2585 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fnews.google.com%2Frss%2Fsearch%3Fq%3D%2522Falabella%2522%2520when%253A30d%26hl%3Des-419%26gl%3DCL%26ceid%3DCL%3Aes-419
+11-28 22:52:13.596  2307  2586 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fnews.google.com%2Frss%2Fsearch%3Fq%3D%2522Cencosud%2522%2520when%253A30d%26hl%3Des-419%26gl%3DCL%26ceid%3DCL%3Aes-419
+11-28 22:52:13.597  2307  2812 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fnews.google.com%2Frss%2Fsearch%3Fq%3D%2522SQM%2522%2520when%253A30d%26hl%3Des-419%26gl%3DCL%26ceid%3DCL%3Aes-419
+11-28 22:52:13.604  2307  2600 I CapacitorCookies: Getting cookies at: 'https://raw.githubusercontent.com/GSosa123/Portafolio-acciones/main/precios.json?t=1795906333567'
+11-28 22:52:13.609  2307  2812 I CapacitorCookies: Getting cookies at: 'https://news.google.com/rss/search?q=%22SQM%22%20when%3A30d&hl=es-419&gl=CL&ceid=CL:es-419'
+11-28 22:52:13.610  2307  2585 I CapacitorCookies: Getting cookies at: 'https://news.google.com/rss/search?q=%22Falabella%22%20when%3A30d&hl=es-419&gl=CL&ceid=CL:es-419'
+11-28 22:52:13.612  2307  2586 I CapacitorCookies: Getting cookies at: 'https://news.google.com/rss/search?q=%22Cencosud%22%20when%3A30d&hl=es-419&gl=CL&ceid=CL:es-419'
+11-28 22:52:13.678  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:52:13.994  2307  2600 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fquery1.finance.yahoo.com%2Fv8%2Ffinance%2Fchart%2FCHILE.SN%3Frange%3D1y%26interval%3D1d
+11-28 22:52:13.995  2307  2600 I CapacitorCookies: Getting cookies at: 'https://query1.finance.yahoo.com/v8/finance/chart/CHILE.SN?range=1y&interval=1d'
+11-28 22:52:13.998  2307  2614 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fquery1.finance.yahoo.com%2Fv8%2Ffinance%2Fchart%2FSQM-B.SN%3Frange%3D1y%26interval%3D1d
+11-28 22:52:14.007  2307  2614 I CapacitorCookies: Getting cookies at: 'https://query1.finance.yahoo.com/v8/finance/chart/SQM-B.SN?range=1y&interval=1d'
+11-28 22:52:14.009  2307  4350 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fquery1.finance.yahoo.com%2Fv8%2Ffinance%2Fchart%2FFALABELLA.SN%3Frange%3D1y%26interval%3D1d
+11-28 22:52:14.010  2307  4350 I CapacitorCookies: Getting cookies at: 'https://query1.finance.yahoo.com/v8/finance/chart/FALABELLA.SN?range=1y&interval=1d'
+11-28 22:52:14.029  2307  2812 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fquery1.finance.yahoo.com%2Fv8%2Ffinance%2Fchart%2FCENCOSUD.SN%3Frange%3D1y%26interval%3D1d
+11-28 22:52:14.031  2307  2812 I CapacitorCookies: Getting cookies at: 'https://query1.finance.yahoo.com/v8/finance/chart/CENCOSUD.SN?range=1y&interval=1d'
+11-28 22:52:14.068  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:52:14.084  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:52:14.183  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:52:14.234  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:52:14.265  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:52:14.374  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:52:14.382  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:52:19.208  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+11-28 22:52:19.208  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+11-28 22:52:19.208  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-28 22:52:19.208  3303  3387 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-28 22:52:19.209  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+11-28 22:52:19.209  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+11-28 22:52:19.209  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-28 22:52:19.209  3303  3387 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-28 22:52:19.209  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+11-28 22:52:19.209  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+11-28 22:52:19.209  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-28 22:52:19.209  3303  3387 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+11-28 22:52:19.212  3303  3387 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+11-28 22:52:20.440  3303  4687 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@29d835
+11-28 22:52:43.693  2307  2599 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fquery1.finance.yahoo.com%2Fv8%2Ffinance%2Fchart%2FSQM-B.SN%3Frange%3D5d%26interval%3D1d
+11-28 22:52:43.712  2307  2599 I CapacitorCookies: Getting cookies at: 'https://query1.finance.yahoo.com/v8/finance/chart/SQM-B.SN?range=5d&interval=1d'
+11-28 22:52:43.783  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:52:43.816  2307  2599 D Capacitor: Handling local request: https://localhost/pdf.min.js
+11-28 22:52:51.500  2307  2614 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fquery1.finance.yahoo.com%2Fv8%2Ffinance%2Fchart%2FCLP%253DX%3Frange%3D1d%26interval%3D5m%26_%3D29931772
+11-28 22:52:51.501  2307  2599 D Capacitor: Handling CapacitorHttp request: https://localhost/_capacitor_http_interceptor_?u=https%3A%2F%2Fquery1.finance.yahoo.com%2Fv8%2Ffinance%2Fchart%2FEURCLP%253DX%3Frange%3D1d%26interval%3D5m%26_%3D29931772
+11-28 22:52:51.507  2307  2599 I CapacitorCookies: Getting cookies at: 'https://query1.finance.yahoo.com/v8/finance/chart/EURCLP%3DX?range=1d&interval=5m&_=29931772'
+11-28 22:52:51.507  2307  2614 I CapacitorCookies: Getting cookies at: 'https://query1.finance.yahoo.com/v8/finance/chart/CLP%3DX?range=1d&interval=5m&_=29931772'
+11-28 22:52:51.562  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
+11-28 22:52:51.566  2307  2601 W chromium: [WARNING:jni_string.cc(31)] ConvertJavaStringToUTF8 called with null string.
