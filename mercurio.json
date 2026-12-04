@@ -1,6 +1,143 @@
 {
- "actualizado": "2026-12-03 12:35",
+ "actualizado": "2026-12-04 03:18",
  "items": [
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Morgan Stanley ajusta precios objetivos de Banco de Chile y Santander Chile",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074783/morgan-stanley-banco-chile-santander.aspx",
+   "tickers": [
+    "CHILE"
+   ],
+   "mia": true,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "LarrainVial Research actualiza su visión de CAP",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074799/larrainvial-actualiza-vision-de-cap.aspx",
+   "tickers": [
+    "CAP"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "LarrainVial",
+   "postura": "Cambio de visión"
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Por qué JPMorgan llama a sobreponderar Chile y le asigna al IPSA el mayor potencial de Latinoamérica",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074791/jpmorgan-sobreponderar-chile-mayor-potencial.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "J.P. Morgan",
+   "postura": "Comprar / sube"
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Scotiabank refuerza su apuesta por Falabella y recorta sus previsiones para Cencosud",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074786/cencosud-falabella-retail.aspx",
+   "tickers": [
+    "FALABELLA",
+    "CENCOSUD"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "Scotiabank",
+   "postura": "Vender / baja"
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "La alerta de Jefferies para el litio: el peligro está en el primer semestre de 2027",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074801/alerta-jefferies-litio.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "BTG actualiza su cartera Insights de acciones chilenas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074770/btg-actualiza-su-cartera-insights.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Quiñenco anuncia reparto de dividendo provisorio",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074794/quinenco-reparte-dividendo-provisorio.aspx",
+   "tickers": [
+    "QUINENCO"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Matriz de Entel anuncia un nuevo dividendo con cargo al ejercicio 2026",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074796/matriz-entel-nuevo-dividendo-2026.aspx",
+   "tickers": [
+    "ENTEL"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Cencosud lanza su nuevo modelo mayorista Makro GIGA en Argentina",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074790/cencosud-mayorista-makro-giga-argentina.aspx",
+   "tickers": [
+    "CENCOSUD"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Lo que dejó el Investor Day de CMPC, según Credicorp Capital",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074771/investor-day-cmpc-credicorp-capital.aspx",
+   "tickers": [
+    "CMPC"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Warren Buffett quería invertir en BofA. Primero tuvo que pasar por el servicio al cliente",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074785/buffett-bofa-servicio-al-cliente.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Las apuestas emblemáticas de Warren Buffett que lo convirtieron en el \"Oráculo de Omaha\"",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Noticias/2026/12/03/1074779/warren-buffet-apuestas.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Las opiniones que ha expresado Quiroz sobre el rol del Banco Central que lidera Rosanna Costa",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Noticias/2026/12/03/1074777/quiroz-banco-central-rossana-costa.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-02",
+   "titulo": "Goldman Sachs ajusta precio objetivo de LATAM Airlines",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/02/1074764/goldman-sachs-ajusta-precio-objetivo.aspx",
+   "tickers": [
+    "LTM"
+   ],
+   "mia": true,
+   "recomendacion": true,
+   "corredora": "Goldman Sachs",
+   "postura": "Cambio de visión"
+  },
   {
    "fecha": "2026-12-02",
    "titulo": "Jefferies ve a Vapores como una apuesta \"con fuerte descuento\" frente a la recuperación naviera",
@@ -116,6 +253,30 @@
    "tickers": [
     "SMU"
    ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-02",
+   "titulo": "La amenaza que las acciones de las AFP aún no descuentan",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/02/1074769/afp-fondo-e-caida-acciones.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-02",
+   "titulo": "Los controladores de AFP Habitat no logran hacer rentable su gestora de fondos mutuos",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/02/1074768/prudential-18-trimestres-perdida.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-02",
+   "titulo": "Las condiciones que plantea Credicorp para que el IPSA alcance los 13.200 puntos en 2027",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/02/1074766/condiciones-credicorp-ipsa-13200-puntos.aspx",
+   "tickers": [],
    "mia": false,
    "recomendacion": false
   },
@@ -266,6 +427,16 @@
    "titulo": "Aportantes extienden duración de fondo solar de Fynsa tras pleito judicial que complica su rentabilidad",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074735/fondo-solar-fynsa-extiende-duracion.aspx",
    "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-01",
+   "titulo": "La cuenta pendiente de Cencosud: una condena de $34 mil millones que el mercado no castiga",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074727/cencosud-colusion-pollos-accion.aspx",
+   "tickers": [
+    "CENCOSUD"
+   ],
    "mia": false,
    "recomendacion": false
   },
@@ -622,6 +793,14 @@
    "fecha": "2026-11-26",
    "titulo": "Los US$94.000 millones detrás del optimismo de Morgan Stanley con la bolsa chilena",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/26/1074583/optimismo-morgan-bolsa-us94000-millones.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-11-26",
+   "titulo": "Lo que el dólar sobre $1.000 aún no le cobra al retail",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/26/1074588/dolar-acciones-ipsa.aspx",
    "tickers": [],
    "mia": false,
    "recomendacion": false
@@ -1641,189 +1820,6 @@
    "tickers": [],
    "mia": false,
    "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-27",
-   "titulo": "Deutsche Bank cambia precio objetivo de SQM",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/27/1073372/deutsche-bank-cambia-precio-objetivo.aspx",
-   "tickers": [
-    "SQM-B"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "Deutsche Bank",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-10-26",
-   "titulo": "Acciones de LATAM Airlines se desploman tras victoria de Lula en Brasil",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/26/1073308/adr-latam-airlines-se-desploma.aspx",
-   "tickers": [
-    "LTM"
-   ],
-   "mia": true,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-26",
-   "titulo": "Las acciones de Tesla",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/26/1073330/tesla-acciones-recomendacion.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-26",
-   "titulo": "Triunfo de Lula desarma los mercados; IPSA borra lo ganado en 2026; las acciones que suelen caer antes de fin de año y las que suben",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/newsmercado/2026/10/26/1073319/mercado-apuesta-brasil.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-26",
-   "titulo": "Resultados de las grandes tecnológicas, la Fed y las elecciones: las próximas dos semanas podrían definir el rumbo de Wall Street",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/26/1073312/resultados-tecnologicas-fed-elecciones-mercados.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-26",
-   "titulo": "MK4: La pugna por el capital de riesgo que se abre en la discusión",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/26/1073299/mk4-capital-de-riesgo.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-26",
-   "titulo": "Cae el stock de viviendas nuevas en la RM y la mitad está en Santiago, La Florida y Ñuñoa",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/26/1073298/viviendas-nuevas-chile.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-26",
-   "titulo": "Las claves del plan que sacó a Tottus de una década de malos resultados",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/26/1073302/tottus-plan-resultados.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-23",
-   "titulo": "Las acciones chilenas que las AFP tendrían que vender y comprar antes de abril",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/23/1073294/acciones-chilenas-afp-compraran-venderan.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "",
-   "postura": "Mixta"
-  },
-  {
-   "fecha": "2026-10-23",
-   "titulo": "Tres acciones chilenas tocan un récord de apuestas en contra: este es el refugio que encontraron los alcistas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/23/1073283/ventas-cortas-simultaneas-bolsa-santiago.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "",
-   "postura": "Comprar / sube"
-  },
-  {
-   "fecha": "2026-10-23",
-   "titulo": "Lo que Morgan Stanley ve en la bolsa chilena: un mercado barato que sus controladores no sueltan",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/23/1073270/bolsa-chilena-controladores-no-sueltan.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-23",
-   "titulo": "El auto que trabaja de noche",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/23/1073279/auto-que-trabaja-de-noche.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-21",
-   "titulo": "Morgan Stanley empeora su visión de Cencosud y mejora la de Falabella",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/21/1073174/morgan-stanley-cencosud-falabella.aspx",
-   "tickers": [
-    "FALABELLA",
-    "CENCOSUD"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "Morgan Stanley",
-   "postura": "Mixta"
-  },
-  {
-   "fecha": "2026-10-21",
-   "titulo": "Por qué las históricas lluvias de octubre remecerían a las acciones más expuestas a El Niño",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/21/1073195/lluvias-ipsa-acciones-impacto.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-21",
-   "titulo": "Atención Vapores:",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/21/1073191/vapores-ubs-degrada-recomendacion-maersk.aspx",
-   "tickers": [
-    "VAPORES"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-10-20",
-   "titulo": "JPMorgan cambia precio objetivo de Empresas Copec",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/20/1073116/jpmorgan-cambia-precio-objetivo-copec.aspx",
-   "tickers": [
-    "COPEC"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "J.P. Morgan",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-10-19",
-   "titulo": "BICE Inversiones actualiza su visión de SQM",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/19/1073077/bice-inversiones-actualiza-vision-sqm.aspx",
-   "tickers": [
-    "SQM-B"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "BICE",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-10-06",
-   "titulo": "BMO Capital cambia precio objetivo de SQM",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/06/1072653/bmo-capital-cambia-precio-objetivo.aspx",
-   "tickers": [
-    "SQM-B"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "BMO",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-10-05",
-   "titulo": "Itaú Corredores de Bolsa hace múltiples cambios a su cartera recomendada",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/10/05/1072621/itau-hace-cambios-cartera-recomendada.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "Itaú",
-   "postura": "Cartera recomendada"
   }
  ]
 }
