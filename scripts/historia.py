@@ -4,7 +4,7 @@ Historia para las tarjetas de la pestaña EEFF: "Utilidad por acción" (trimestr
 "Precio / Valor libro" (semanal), de las 5 acciones de la cartera.
 
 Entradas:
-  - Yahoo Finance (cierre semanal, sin ajustar) desde 2021 + dólar (CLP=X).
+  - Yahoo Finance (cierre semanal, sin ajustar) desde 2021 + dólar observado (mindicador.cl / Banco Central; CLP=X solo de respaldo).
   - Archivos IFRS trimestrales de la CMF (mismas funciones de scripts/cmf_eeff.py).
   - Banco de Chile no está en la CMF: sus cifras salen de eeff.json (empresas.CHILE).
 Salida: historia.json en la raíz del repo.
@@ -38,6 +38,8 @@ CHILE_ACC = 101_017_081_114
 SCHWAGER_ACC = 26_480_000_000  # tras la fusión de 2026
 SCHWAGER_VL_DESDE = "2026-06-30"
 SCHWAGER_UPA_DESDE = "2024-01-01"
+FUENTE_USD_OK = "dólar observado (mindicador.cl / Banco Central)"
+FUENTE_USD_RESP = "CLP=X de Yahoo Finance (respaldo: mindicador.cl no respondió)"
 NOTA_SCHWAGER = ("Schwager cambió su número de acciones con la fusión de 2026; su historia anterior no permite calcular "
                  "el valor libro por acción con rigor, por eso parte en jun-26. Utilidad por acción: la que informa Schwager.")
 # Desde cuándo sirve la serie de cada empresa (LATAM: patrimonio negativo o casi cero antes de 2024).
@@ -101,6 +103,36 @@ def previo(serie, fecha):
     fs = [f for f, _ in serie]
     i = bisect.bisect_right(fs, fecha) - 1
     return serie[i][1] if i >= 0 else None
+
+
+# ------------------------------------------------------------------ dólar observado
+def dolar_observado(fechas):
+    """Dólar observado oficial (mindicador.cl) muestreado en `fechas` (último valor conocido <= fecha).
+    Devuelve (serie [[fecha, valor]], fuente). Si mindicador falla, usa CLP=X de Yahoo como respaldo."""
+    diaria = {}
+    try:
+        for anio in range(DESDE.year, dt.date.today().year + 1):
+            r = requests.get(f"https://mindicador.cl/api/dolar/{anio}", headers=UA, timeout=30)
+            r.raise_for_status()
+            for x in r.json().get("serie", []):
+                v = x.get("valor")
+                if v and v > 0:
+                    diaria[str(x["fecha"])[:10]] = float(v)
+        if not diaria:
+            raise RuntimeError("serie vacía")
+        ordenada = sorted(diaria.items())
+        out = []
+        for f in fechas:
+            v = previo(ordenada, f)
+            if v:
+                out.append([f, round(v, 4)])
+        if not out:
+            raise RuntimeError("sin valores en las fechas de precio")
+        print(f"Dólar: dólar observado (mindicador.cl), {len(diaria)} días, {len(out)} puntos semanales")
+        return out, FUENTE_USD_OK
+    except Exception as exc:  # noqa: BLE001
+        print(f"Dólar: mindicador.cl falló ({exc}); respaldo CLP=X de Yahoo (puede traer saltos falsos)")
+        return semanal("CLP=X"), FUENTE_USD_RESP
 
 
 # ------------------------------------------------------------------ CMF
@@ -291,7 +323,7 @@ def notas_base(tk, mon, desde_txt):
     if tk == "ANDINA-B":
         n.append("Por acción Serie B (recibe 10% más que la A).")
     if mon == "US$":
-        n.append("Utilidad convertida a pesos con el dólar al cierre de cada trimestre.")
+        n.append("Utilidad convertida a pesos con el dólar observado (mindicador.cl / Banco Central) al cierre de cada trimestre.")
     return n
 
 
@@ -330,15 +362,23 @@ def main():
             else:
                 print(f"  {tk} sin datos en {p}")
         del emp
-    usd = semanal("CLP=X")
+    pxs = {}
+    for tk, sym in SIMBOLOS.items():
+        try:
+            pxs[tk] = semanal(sym)
+        except Exception as exc:  # noqa: BLE001
+            print(f"{tk}: {exc}")
+    fechas = sorted({f for serie in pxs.values() for f, _ in serie})
+    usd, fuente_usd = dolar_observado(fechas)
     out = {"actualizado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "fuentes": {"precios": "Yahoo Finance (cierre semanal, sin ajustar)",
                        "eeff": "CMF Chile, estadísticas IFRS; Banco de Chile: eeff.json",
+                       "usd": fuente_usd,
                        "acciones": "Andina 20-F / koandina.com; Banco de Chile junta 2026 / CMF; resto: UPA publicada en la CMF"},
            "usd": usd, "empresas": {}}
     for tk, sym in SIMBOLOS.items():
         try:
-            px = semanal(sym)
+            px = pxs.get(tk)
             if not px:
                 raise RuntimeError("sin precios")
             notas = []
