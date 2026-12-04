@@ -694,6 +694,30 @@ body{position:relative;z-index:0}
 .ef-dm{fill:var(--warn)}
 .ef-sel{fill:color-mix(in srgb,var(--tx) 6%,transparent);opacity:0;transition:x .12s,opacity .15s}.ef-sel.on{opacity:1}
 .ef-nota{margin-top:8px;font-size:11px;line-height:1.5;color:var(--mut)}
+.hu-hd{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.hu-hd .nota-i{margin-left:auto;padding:0}
+.hu-p{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.04em}
+.hu-v{font-size:17px;font-weight:900}
+.hu-s{font-size:11px;color:var(--mut);margin-top:1px}
+.hu-sc{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:6px -4px 0}
+.hu-sc::-webkit-scrollbar{display:none}
+.hu-svg{display:block;height:150px;overflow:visible}
+.hu-bp{fill:var(--up)}.hu-bn{fill:var(--dn)}
+.hu-lp{fill:var(--up);font-size:10px;font-weight:800}.hu-ln{fill:var(--dn);font-size:10px;font-weight:800}
+.hu-z{stroke:var(--line2);stroke-width:1}
+.hu-st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.hu-st div{min-width:0}.hu-st em{display:block;font-style:normal;font-size:10px;color:var(--mut2);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.hu-st b{font-size:14px;font-weight:800}
+.hu-chip{margin-left:auto;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.hu-chip.ok{background:var(--up-bg);color:var(--up)}.hu-chip.md{background:var(--warn-bg);color:var(--warn)}.hu-chip.nd{background:color-mix(in srgb,var(--tx) 7%,transparent);color:var(--mut)}
+.hu-pv{display:block;width:100%;height:140px;margin-top:8px;overflow:visible}
+.hu-pl{fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.hu-pa{fill:var(--acc);opacity:.08}
+.hu-av{stroke:var(--warn);stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+.hu-un{stroke:var(--mut2);stroke-width:.7;fill:none}
+.hu-bo{fill:var(--up);opacity:.06}.hu-ba{fill:var(--warn);opacity:.06}
+.hu-t{font-size:9.5px;fill:var(--mut);font-weight:700}
+.hu-pt{fill:var(--acc);stroke:var(--panel);stroke-width:1.5}
 .ef-cas,.ef-fl{margin-top:8px;display:flex;flex-direction:column;gap:7px}
 .ef-cr,.ef-fr{display:grid;grid-template-columns:42% 1fr auto;align-items:center;gap:8px;font-size:12px}
 .ef-cr span,.ef-fr span{color:var(--mut);line-height:1.25}
@@ -2745,6 +2769,88 @@ function eefPend(T) {
   while (true) { q++; if (q > 4) { q = 1; y++; } if (y > fin) break; out.unshift(q + 'T' + (y < 10 ? '0' : '') + y); }
   return out;
 }
+/* ---------- Historia: utilidad por acción (trimestral) y Precio / Valor libro (semanal) ----------
+   historia.json lo deja listo scripts/historia.py. Si no existe o falla, las dos tarjetas simplemente no aparecen. */
+var HIST_URL = 'https://raw.githubusercontent.com/GSosa123/Portafolio-acciones/main/historia.json';
+var HIST = { emp: {}, usd: [] };
+function cargarHistoria() {
+  getJSON(HIST_URL + '?t=' + Math.floor(Date.now() / 36e5), 15000).then(function (j) {
+    HIST.emp = j.empresas || {}; HIST.usd = j.usd || [];
+    if (S.tab === 'eeff') render();
+  }, function () {});
+}
+function histPrev(serie, f) {
+  var r = null;
+  for (var i = 0; i < serie.length; i++) { if (serie[i][0] <= f) r = serie[i][1]; else break; }
+  return r;
+}
+function histNum(v, dec) { var a = Math.abs(v), t = a.toFixed(dec), q = t.split('.'); q[0] = q[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (v < 0 && +t !== 0 ? '−' : '') + q.join(','); }
+function histNotas(H, extra) {
+  var l = (H.notas || []).concat(extra || []).filter(Boolean);
+  return htmlNota('', 'Nota', l.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''));
+}
+function eefUpa(tk) {
+  var H = HIST.emp[tk]; if (!H || !H.upa || H.upa.length < 2) return '';
+  var usd = H.moneda === 'US$', pts = [];
+  H.upa.forEach(function (q) {
+    var v = q[1], fx = usd ? histPrev(HIST.usd, q[2]) : 1;
+    if (v == null || !fx) return;
+    pts.push({ p: q[0], v: v * fx });
+  });
+  if (pts.length < 2) return '';
+  var mx = Math.max.apply(null, pts.map(function (q) { return Math.abs(q.v); })) || 1, dec = mx >= 20 ? 0 : 2;
+  var n = pts.length, bw = 50, W = n * bw, Ht = 150, top = 22, bot = 22, ph = Ht - top - bot;
+  var hasNeg = pts.some(function (q) { return q.v < 0; }), mn = Math.min.apply(null, pts.map(function (q) { return q.v; })), mp = Math.max(0, Math.max.apply(null, pts.map(function (q) { return q.v; })));
+  var lo = Math.min(0, mn), span = (mp - lo) || 1, y0 = top + ph * (mp / span);
+  var svg = '<svg class="hu-svg" viewBox="0 0 ' + W + ' ' + Ht + '" style="width:' + W + 'px;min-width:100%" preserveAspectRatio="xMinYMid meet">';
+  svg += '<line class="hu-z" x1="0" x2="' + W + '" y1="' + y0.toFixed(1) + '" y2="' + y0.toFixed(1) + '"/>';
+  pts.forEach(function (q, i) {
+    var h = Math.max(Math.abs(q.v) / span * ph, 1.5), neg = q.v < 0, x = i * bw + bw * 0.2, y = neg ? y0 : y0 - h;
+    svg += '<rect class="' + (neg ? 'hu-bn' : 'hu-bp') + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (bw * 0.6).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" style="opacity:' + (i === n - 1 ? 1 : 0.8) + '"/>';
+    svg += '<text class="' + (neg ? 'hu-ln' : 'hu-lp') + '" x="' + (i * bw + bw / 2).toFixed(1) + '" y="' + (neg ? y + h + 11 : y - 5).toFixed(1) + '" text-anchor="middle">' + histNum(q.v, dec) + '</text>';
+    svg += '<text class="ef-x" x="' + (i * bw + bw / 2).toFixed(1) + '" y="' + (Ht - 6) + '" text-anchor="middle">' + esc(q.p) + '</text>';
+  });
+  svg += '</svg>';
+  var ult = pts[n - 1], s12 = n >= 4 ? pts.slice(-4).reduce(function (a, q) { return a + q.v; }, 0) : null;
+  return '<div class="w"><h3>Utilidad por acción <small>pesos por trimestre</small></h3>' +
+    '<div class="hu-hd"><span class="hu-p">' + esc(ult.p) + '</span><b class="num hu-v" style="color:var(--' + (ult.v < 0 ? 'dn' : 'up') + ')">$' + histNum(ult.v, dec) + '</b>' +
+    histNotas(H, [usd ? 'Convertida a pesos con el dólar al cierre de cada trimestre.' : '']) + '</div>' +
+    (s12 != null ? '<div class="hu-s num">Últimos 4 trimestres: $' + histNum(s12, dec) + '</div>' : '') +
+    '<div class="hu-sc" data-fin="1">' + svg + '</div></div>';
+}
+function eefPvl(tk) {
+  var H = HIST.emp[tk]; if (!H || !H.pvl || H.pvl.length < 8) return '';
+  var S0 = H.pvl.map(function (q) { return [q[0], q[1]]; }), usd = H.moneda === 'US$';
+  var pos = S.posiciones.filter(function (q) { return q.ticker === tk; })[0], vl = H.vl && H.vl.length ? H.vl[H.vl.length - 1][1] : 0;
+  if (pos && num(pos.precio) > 0 && vl > 0) {
+    var hoy = new Date().toISOString().slice(0, 10), fx = usd ? (HIST.usd.length ? HIST.usd[HIST.usd.length - 1][1] : 0) : 1;
+    if (fx && hoy > S0[S0.length - 1][0]) S0.push([hoy, +(num(pos.precio) / fx / vl).toFixed(3)]);
+  }
+  var vs = S0.map(function (q) { return q[1]; }), n = S0.length, avg = vs.reduce(function (a, b) { return a + b; }, 0) / n, mx = Math.max.apply(null, vs), mn = Math.min.apply(null, vs), ult = vs[n - 1];
+  var rel = ult / avg - 1, chip = rel < -0.05 ? ['ok', 'Bajo su promedio'] : rel > 0.05 ? ['md', 'Sobre su promedio'] : ['nd', 'En su promedio'];
+  var W = 320, Ht = 140, l = 4, r = 4, top = 8, bot = 18, ph = Ht - top - bot, pw = W - l - r;
+  var a = Math.min(mn, avg), b = Math.max(mx, avg), pad = (b - a) * 0.08 || 0.1; a -= pad; b += pad;
+  var yy = function (v) { return top + (1 - (v - a) / (b - a)) * ph; };
+  var t0 = Date.parse(S0[0][0]), t1 = Date.parse(S0[n - 1][0]), xx = function (f) { return l + (Date.parse(f) - t0) / ((t1 - t0) || 1) * pw; };
+  var d = '', i, ya = yy(avg);
+  for (i = 0; i < n; i++) d += (i ? ' L' : 'M') + xx(S0[i][0]).toFixed(1) + ' ' + yy(S0[i][1]).toFixed(1);
+  var svg = '<svg class="hu-pv" viewBox="0 0 ' + W + ' ' + Ht + '" preserveAspectRatio="none">' +
+    '<rect class="hu-ba" x="' + l + '" y="' + top + '" width="' + pw + '" height="' + Math.max(ya - top, 0).toFixed(1) + '"/><rect class="hu-bo" x="' + l + '" y="' + ya.toFixed(1) + '" width="' + pw + '" height="' + Math.max(top + ph - ya, 0).toFixed(1) + '"/>';
+  if (1 > a && 1 < b) svg += '<line class="hu-un" x1="' + l + '" x2="' + (W - r) + '" y1="' + yy(1).toFixed(1) + '" y2="' + yy(1).toFixed(1) + '"/>';
+  svg += '<path class="hu-pa" d="' + d + ' L' + xx(S0[n - 1][0]).toFixed(1) + ' ' + (top + ph) + ' L' + l + ' ' + (top + ph) + ' Z"/><path class="hu-pl" d="' + d + '" vector-effect="non-scaling-stroke"/>' +
+    '<line class="hu-av" x1="' + l + '" x2="' + (W - r) + '" y1="' + ya.toFixed(1) + '" y2="' + ya.toFixed(1) + '" vector-effect="non-scaling-stroke"/></svg>';
+  var ax = '<div style="position:relative;height:14px;margin-top:2px">', ya0 = +S0[0][0].slice(0, 4), ya1 = +S0[n - 1][0].slice(0, 4);
+  for (var y = ya0 + 1; y <= ya1; y++) { var px = (xx(y + '-01-01') - l) / pw * 100; if (px > 20 && px < 96) ax += '<span class="hu-t" style="position:absolute;left:' + px.toFixed(1) + '%;transform:translateX(-50%)">' + y + '</span>'; }
+  ax += '<span class="hu-t" style="position:absolute;left:0">' + ya0 + '</span></div>';
+  var fx2 = function (v) { return fmtDec(v, 2) + 'x'; };
+  return '<div class="w"><h3>Precio / Valor libro <small>semanal</small></h3>' +
+    '<div class="hu-hd"><b class="num hu-v">' + fx2(ult) + '</b><span class="hu-chip ' + chip[0] + '">' + chip[1] + '</span>' + histNotas(H, ['Línea punteada: promedio del período.']) + '</div>' +
+    '<div class="hu-st num"><div><em>Promedio</em><b>' + fx2(avg) + '</b></div><div><em>Máx</em><b>' + fx2(mx) + '</b></div><div><em>Mín</em><b>' + fx2(mn) + '</b></div><div><em>Último</em><b>' + fx2(ult) + '</b></div></div>' +
+    svg + ax + '</div>';
+}
+function histPost() {
+  document.querySelectorAll('.hu-sc[data-fin]').forEach(function (e) { e.scrollLeft = e.scrollWidth; });
+}
 /* Contra años anteriores: último trimestre y acumulado del año, frente a los mismos períodos de años previos. */
 function eefComp(E, tk) {
   var T = E.trim || [], Y = E.ytd, bk = E.tipo === 'banco';
@@ -2862,6 +2968,7 @@ function htmlEefEmpresa(tk) {
     eefChart(E, eefSerie(E, vista, quien), { ml: op[2] }) +
     (vista === 't' && E.notas && E.notas.trim ? '<p class="ef-nota">ⓘ ' + esc(E.notas.trim) + '</p>' : '') +
     '<div class="lbl" style="margin-top:16px">De cada $100 ' + (bk ? 'de ingresos' : 'que vende') + ' <small class="mut">· ' + esc(C.per) + '</small></div>' + (bk ? eefCascadaBanco(C) : eefCascada(C)) + '</div>';
+  h += eefUpa(tk) + eefPvl(tk);
   /* 4. Flujo de caja (banco: utilidad y dividendos) */
   if (bk) h += '<div class="w"><h3>Para el accionista <small>ejercicio ' + C.pU + '</small></h3>' + eefDivBanco(E, C, B) +
     '<details class="tech" style="margin-top:10px"><summary>Utilidad y reparto por año ▾</summary>' + eefChart(E, E.anual.map(function (a) { return { p: a.p, v: a.util, m: a.div ? a.div / a.util * 100 : null }; }), { ml: 'Reparte' }) +
@@ -2912,7 +3019,7 @@ function renderEeffTab() {
     else h += htmlEefEmpresa(sel);
   }
   document.getElementById('eeff').innerHTML = h + '</div>';
-  cmfIdx(); radarCargar();
+  cmfIdx(); radarCargar(); histPost();
 }
 /* ---------- Buscador CMF: cualquier empresa por RUT o nombre ----------
    cmf/ lo deja listo cada noche scripts/cmf_eeff.py con los EEFF que publica la CMF (todas las sociedades IFRS).
@@ -6381,7 +6488,7 @@ cargar();
 try { S.miUF = localStorage.getItem('cartera_miuf') === '1'; } catch (e) {}
 if (avanzarCredito() || S.migrado) guardar();
 render();
-if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias(); cargarAnalisis(); cargarEeffData(); cargarDividendos(); setTimeout(vivoTick, 1500); vivoProgramar(); indCargar(); lmCargar(); setTimeout(function () { indTick(true); }, 2500); indProgramar(); }
+if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias(); cargarAnalisis(); cargarEeffData(); cargarHistoria(); cargarDividendos(); setTimeout(vivoTick, 1500); vivoProgramar(); indCargar(); lmCargar(); setTimeout(function () { indTick(true); }, 2500); indProgramar(); }
 </script>
 <script>
 /* Deslizar por los gráficos: funciona con dedo o mouse. Vibración suave al cambiar de mes (iPhone con iOS 18+). */
