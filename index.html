@@ -1042,7 +1042,7 @@ var MAESTRO = {
   cfg: {
     hoy: '2026-11-26', costoCredito: 19.87, tasaMensual: 1.52, wacc: 16.92,
     rf: 5.6, erp: 6, capmUmbral: 9.38, spreadMin: 2, comision: 0.7,
-    tpm: 4.75, inflacion: 4.0, topeConc: 45, dpMax: 75, caja: 291, twrBroker12M: 15.83,
+    tpm: 4.75, inflacion: 4.0, topeConc: 45, dpMax: 75, caja: 291, twrBroker12M: 10.26,
     cartolaCorte: '2026-11-26', comFija: 5640, limPerdida: 1000000, limVaR: 800000, limDD: 15, ltvMax: 60
   },
   /* Crédito: los datos del pagaré NO van en la app pública. Se ingresan en Ajustes → Mi crédito
@@ -1784,6 +1784,7 @@ function htmlMisInv(k) {
   (S.dividendos || []).forEach(function (d) { if (String(d.fecha).slice(0, 4) === y) divA += num(d.monto); });
   (S.rotaciones || []).forEach(function (r) { if (String(r.fecha).slice(0, 4) === y) rotA += num(r.monto); });
   var ganado = k.gp + divA + rotA, saldo = k.valor + num(S.cfg.caja);
+  if (T) { var finG = T.fechas[T.fechas.length - 1]; if (hoy > finG) finG = hoy; var gA = rentInvertido((+y - 1) + '-12-31', finG); if (gA) ganado = gA.gan; }
   var h = '<div class="w mi"><div class="lbl" style="text-align:center">Mis inversiones</div>' + ojoBtn() +
     '<div class="mi-saldo num">' + clp(saldo) + '</div><div class="mi-sub">Saldo total (acciones + caja)' + (S.miUF && ufEn(hoy) > 0 ? ' · ' + (OCULTO ? 'UF \u2022\u2022\u2022' : 'UF ' + indNum(saldo / ufEn(hoy), 2)) : '') + '</div>' +
     '<div class="mi-2"><div><span>Invertido (costo)</span><b class="num">' + clp(k.costo) + '</b></div>' +
@@ -1802,8 +1803,12 @@ function htmlMisInv(k) {
     var rM = retDesde(T, hoy.slice(0, 8) + '01').r, rA = retDesde(T, y + '-01-01').r, r12 = retDesde(T, (+y - 1) + hoy.slice(4)).r;
     /* Cifra principal: rentabilidad sobre lo invertido (como Banchile). El TWR queda como dato secundario. */
     function finMes(f) { var d = CALC.fecha(f); d.setDate(0); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-    var fin = T.fechas[T.fechas.length - 1];
+    /* El IPSA suele llegar con un día de atraso: la rentabilidad sobre lo invertido se mide hasta el último precio de las acciones (igual que Banchile). */
+    var fin = T.fechas[T.fechas.length - 1]; if (hoy > fin) fin = hoy;
     var iM = rentInvertido(finMes(hoy.slice(0, 8) + '01'), fin), iA = rentInvertido((+y - 1) + '-12-31', fin), i12 = rentInvertido((+y - 1) + fin.slice(4), fin);
+    /* 12 meses como Banchile: el tramo del año pasado y el del año actual se encadenan (no un solo promedio). */
+    var i12a = rentInvertido((+y - 1) + fin.slice(4), (+y - 1) + '-12-31');
+    if (i12a && iA) i12 = { r: ((1 + i12a.r / 100) * (1 + iA.r / 100) - 1) * 100, gan: i12a.gan + iA.gan };
     function cel(t, r, tw, fa) {
       var sub = 'TWR ' + pp(tw);
       if (real) { var ua = ufEn(fa), uz = ufEn(fin); if (ua > 0 && uz > 0) { var inf = (uz / ua - 1) * 100; r = ((1 + r / 100) / (1 + inf / 100) - 1) * 100; sub = 'UF ' + pp(inf); } }
