@@ -35,6 +35,11 @@ RUTS = {"ANDINA-B": "91144000", "LTM": "89862200", "COLBUN": "96505760", "SCHWAG
 # Andina: serie A y serie B (la B recibe 10% más). Banco de Chile: acciones fijas.
 ANDINA_A, ANDINA_B = 473_289_301, 473_281_303
 CHILE_ACC = 101_017_081_114
+SCHWAGER_ACC = 26_480_000_000  # tras la fusión de 2026
+SCHWAGER_VL_DESDE = "2026-06-30"
+SCHWAGER_UPA_DESDE = "2024-01-01"
+NOTA_SCHWAGER = ("Schwager cambió su número de acciones con la fusión de 2026; su historia anterior no permite calcular "
+                 "el valor libro por acción con rigor, por eso parte en jun-26. Utilidad por acción: la que informa Schwager.")
 # Desde cuándo sirve la serie de cada empresa (LATAM: antes de 2023 era otra base de acciones).
 DESDE_EMP = {"LTM": "2023-01-01"}
 
@@ -193,6 +198,25 @@ def armar_empresa(tk, moneda, px, usd, filas_vl, filas_upa, acciones, notas):
     return {"moneda": moneda, "acciones": acciones, "px": px, "vl": vl, "upa": upa, "pvl": pvl, "notas": notas}
 
 
+def eeff_trim(tk):
+    """{periodo 'YYYYMM': util en unidades} de los trimestres curados en eeff.json (MM -> unidades)."""
+    try:
+        ee = json.loads((RAIZ / "eeff.json").read_text(encoding="utf-8"))["empresas"][tk]
+    except Exception:  # noqa: BLE001
+        return {}
+    return {periodo_de_etq(t["p"]): t["util"] * 1e6 for t in ee.get("trim", []) if t.get("util") is not None}
+
+
+def eps_trimestral(per, p):
+    e = (per.get(p) or {}).get("eps")
+    if e is None:
+        return None
+    if p[4:] == "03":
+        return e
+    ep = (per.get(f"{p[:4]}{int(p[4:]) - 3:02d}") or {}).get("eps")
+    return None if ep is None else e - ep
+
+
 def empresa_cmf(tk, per, px, usd, notas):
     mon = "US$" if (per[max(per)].get("moneda", "$").startswith("USD") or per[max(per)].get("moneda") == "US$") else "$"
     imp, med = acciones_implicitas(per)
@@ -202,8 +226,16 @@ def empresa_cmf(tk, per, px, usd, notas):
         d = per[p]
         print(f"  {tk} {p}: patCtrl={d.get('pat')} utilYTD={d.get('util')} epsYTD={d.get('eps')} candidatos={d.get('cands')}")
     vl, upa, acc_out = [], [], []
+    curado = eeff_trim(tk)
     for p in sorted(per):
         d = per[p]
+        if tk == "SCHWAGER":
+            if fin_periodo(p) >= SCHWAGER_VL_DESDE and d.get("pat") is not None and d["pat"] > 0:
+                vl.append((fin_periodo(p), d["pat"] / SCHWAGER_ACC))
+            e = eps_trimestral(per, p)
+            if e is not None and fin_periodo(p) >= SCHWAGER_UPA_DESDE:
+                upa.append((etiqueta(p), e, fin_periodo(p)))
+            continue
         if tk == "ANDINA-B":
             f = 1.1 / (ANDINA_A + 1.1 * ANDINA_B)  # por acción Serie B
         else:
@@ -214,12 +246,17 @@ def empresa_cmf(tk, per, px, usd, notas):
             acc_out.append([fin_periodo(p), round(n)])
         if d.get("pat") is not None and d["pat"] > 0:
             vl.append((fin_periodo(p), d["pat"] * f))
-        q = util_trimestral(per, p)
+        q = curado.get(p)  # utilidad curada de eeff.json; la diferencia CMF solo para trimestres más antiguos
+        if q is None:
+            q = util_trimestral(per, p)
         if q is not None:
             upa.append((etiqueta(p), q * f, fin_periodo(p)))
     if tk == "LTM":
         notas.append("Valor libro desde 2023: antes el patrimonio era negativo y la base de acciones era otra (reestructuración).")
-    if tk == "ANDINA-B":
+    if tk == "SCHWAGER":
+        acciones = SCHWAGER_ACC
+        notas.append(NOTA_SCHWAGER)
+    elif tk == "ANDINA-B":
         acciones = {"A": ANDINA_A, "B": ANDINA_B}
     else:
         acciones = [a for a in acc_out if a[0] >= DESDE_EMP.get(tk, "2021-01-01")]
@@ -312,7 +349,7 @@ def main():
             if not e:
                 print(f"{tk}: sin datos suficientes, se omite")
                 continue
-            desde_txt = DESDE_EMP.get(tk, "2021")[:4]
+            desde_txt = DESDE_EMP.get(tk, "2021")[:4] if tk != "SCHWAGER" else "jun-26"
             e["notas"] = notas_base(tk, e["moneda"], desde_txt) + notas
             out["empresas"][tk] = e
             print(f"{tk}: {len(e['px'])} semanas, {len(e['vl'])} valores libro, {len(e['upa'])} trimestres, {len(e['pvl'])} puntos P/VL")
