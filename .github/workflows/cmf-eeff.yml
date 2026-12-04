@@ -31,12 +31,14 @@ jobs:
           key: cmf-${{ github.run_id }}
           restore-keys: cmf-
       - run: python scripts/cmf_eeff.py
+      - name: Historia (UPA y Precio/Valor libro)
+        run: python scripts/historia.py || echo 'historia falló'
       - name: Guardar si hay cambios
         run: |
-          if [ -n "$(git status --porcelain cmf)" ]; then
+          if [ -n "$(git status --porcelain cmf historia.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-            git add cmf
+            git add cmf historia.json
             git commit -q -m "EEFF CMF $(date -u +%Y-%m-%d)"
             for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
           fi
