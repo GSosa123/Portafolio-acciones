@@ -40,8 +40,8 @@ SCHWAGER_VL_DESDE = "2026-06-30"
 SCHWAGER_UPA_DESDE = "2024-01-01"
 NOTA_SCHWAGER = ("Schwager cambió su número de acciones con la fusión de 2026; su historia anterior no permite calcular "
                  "el valor libro por acción con rigor, por eso parte en jun-26. Utilidad por acción: la que informa Schwager.")
-# Desde cuándo sirve la serie de cada empresa (LATAM: antes de 2023 era otra base de acciones).
-DESDE_EMP = {"LTM": "2023-01-01"}
+# Desde cuándo sirve la serie de cada empresa (LATAM: patrimonio negativo o casi cero antes de 2024).
+DESDE_EMP = {"LTM": "2024-01-01"}
 
 
 # ------------------------------------------------------------------ fechas
@@ -252,7 +252,7 @@ def empresa_cmf(tk, per, px, usd, notas):
         if q is not None:
             upa.append((etiqueta(p), q * f, fin_periodo(p)))
     if tk == "LTM":
-        notas.append("Valor libro desde 2023: antes el patrimonio era negativo y la base de acciones era otra (reestructuración).")
+        notas.append("Desde 2024: hasta 2022 el patrimonio era negativo y en 2023 casi cero, lo que deforma el múltiplo.")
     if tk == "SCHWAGER":
         acciones = SCHWAGER_ACC
         notas.append(NOTA_SCHWAGER)
