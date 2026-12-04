@@ -3920,12 +3920,12 @@ function renderDash(k) {
   function ini() { marca = h.length; }
   function cortar(id) { D[id] = h.slice(marca); h = h.slice(0, marca); }
   h += '<div class="dash">';
+  h += htmlMisInv(k);
   h += htmlDia();
   h += htmlOrbe(k);
   h += htmlVivo();
   h += htmlInd();
   h += htmlLm();
-  h += htmlMisInv(k);
   h += '<label class="w subir-bar"><span><b>¿Llegó tu cartola nueva?</b> Súbela y la cartera se actualiza al instante.</span><span class="btn">Subir PDF</span><input type="file" accept="application/pdf,.pdf" id="pdfIn2" style="display:none"></label>';
   // KPIs
   var vd = 0, vdBase = 0;
