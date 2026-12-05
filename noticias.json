@@ -1,7 +1,77 @@
 {
- "actualizado": "2026-12-03 17:43",
- "usdclp": 1029.47,
+ "actualizado": "2026-12-04 23:38",
+ "usdclp": 1032.1,
  "items": [
+  {
+   "ticker": "COLBUN",
+   "fuente": "Diario Talca",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "Consejo Regional aprobó más de $2.759 millones para obras en Parral, Colbún y Molina - Diario Talca",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRV9McmZ0emdHUWk1VlM0MndtWGVIQTJ5Z3ZwR1g2eVBZcE94OTVuRXUxMkJDMUF0RzZoTlY1alNURm5ZUlRvLThqUm9BNnk4dHN5QVVqblZ3MS1wNC14RWh1VDVhV0t6YjJ1R0Q5UjkyeGNUcWhmclZiM3hXaE8yVHZYY3BwQ2VBTHpDQ25KUEZuTHVfRFJWX0o1cm5DRmdtdExzTjZIY0Z3dw?oc=5",
+   "importante": false,
+   "id": "COLBUN|Diario Talca|consejoregionalaprobómásde2759millonesparaobrasenparralcolbúnymolinadiariotalca"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Linares en Línea",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "Panoramas del fin de semana en el Maule: rock en Colbún, museo en Linares y feria campesina en Talca - Linares en Línea",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPVmtDbUpFaEFNd2U0WXVNV1ZXSkFLZS1mbk5GY1ZzU0hvVWdQQ0FaU05EQU9tdzJ2VTFaMm5HVURJYU50aUpFRVotejBTT1dsZDg5MEZzTk1YV2E1bVFkOHdlU19zdm1LQ2RvMXhNUmxuWjFLVUxoNGZDNFp6WVlFaTF6Tm5uU0lYOFRkLWlmRG9VSGotZUlCaHpKV1ExSlZhLURsX0hiTTl3UnhqbDM4TFgtR1o0d25UMEhpX2hMbjcxN3pnanQtN2FSN00xM3Q2RHVVd2tqNA?oc=5",
+   "importante": false,
+   "id": "COLBUN|Linares en Línea|panoramasdelfindesemanaenelmaulerockencolbúnmuseoenlinaresyferiacampesinaentalca"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "El Rancagüino",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "Detienen en Machalí a presunto autor vinculado a siete robos en viviendas de Colbún - El Rancagüino",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQM1VCMkMyMElSWThNVHVoU05TR0Nqa1czdnpNX2FJbVNaNWpRYWkxQ1BBbnRqOW1SM1RyYWpiUk16Y3hHS01SXzlvT25WWEZ4bmRiSEZPeWJ2MlUwTVprNXcwRGMwbnBRYnAtd2hLYjd6T2QwaDVfTF9SejdXYmNyZkZmTU1iMHhpU1gwcGsycDNnUTdDZU5nYnZNN2lwTXhkMGFGaEZSdHd4V0FzcGc1amJLQTlQcE9pYWY4VDF1Nno?oc=5",
+   "importante": false,
+   "id": "COLBUN|El Rancagüino|detienenenmachalíapresuntoautorvinculadoasieterobosenviviendasdecolbúnelrancagüi"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "musicaynoticias.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "Detienen en Machalí a sujeto vinculado a siete robos en viviendas de Colbún - musicaynoticias.cl",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOVUNLVzRnU0ozTkVoOXE3bW1ramRtSHY3M0F1OTlJSHNmQVFSZGRWT3U3bjNtSE5Jb1BQQzFVU3FoQ2ZxdWVQbGtHcDMza0ItaEJQMy1rZ0lEOVhta3BPYXJ2YXZGSUdzdlFaenJYd0k4UVk5cnJNbkFSenJFV2lSWUhTWWVzbUstS25IU0xYNXhXMXVhOVpfSmVzU3dtMk1TSEwwbkxVRi1DT3pyeEpjQzVjMVc0RGFVdE1lQWRVa1p1aXdxT0YtYU9KVGdFdFJQQW9yMm84NVMtTVpsN2V5MHU1Rmc?oc=5",
+   "importante": false,
+   "id": "COLBUN|musicaynoticias.cl|detienenenmachalíasujetovinculadoasieterobosenviviendasdecolbúnmusicaynoticiascl"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Latam Mobility",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "LATAM Airlines y Siemens Chile concretan primer acuerdo en Sudamérica para reducir emisiones de viajes de negocios mediante atributos ambientales de SAF - Latam Mobility",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPUGYxcDh3enB4TkJIbk5ZXzdqa2hfU2lPM2JsdlE5dFBWQnVtWUFxZDFkRzBpNzVsQW13Mlpubk5kTno0TmhSelpuY2VIdmNnREpJRFo0R0NBYks0Q1k3OUhTT1Q1T2IwRUk0aTRUNUJnMTgwdDA1WVRJa2xBZHluUEpPV3lWMzBMYXJ2clZFY0IxaVFRd19xZDBCdl8xT1FvdGpENm85NG1OYnBzTXFSeHZlT0RqOFE0OGViaXBGT1NyUUE?oc=5",
+   "importante": false,
+   "id": "LTM|Latam Mobility|latamairlinesysiemenschileconcretanprimeracuerdoensudaméricaparareduciremisiones"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Bolsamania",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "Economía.- Alfredo Noguerales (Latam Airlines), elegido nuevo presidente de Foro MADCargo - Bolsamania",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQUFpZMWlqc2JjcFBHcWZWNGJTMkFGMW90S1Q5VjUtcGJKMUhMUUlxZ0xmZVd4VnFxU1hPZkFKa05iZllzMDFXb1BrMXZ4SUdHdV8yalJNZTVvRXI1WXJZdnpnZzRMYTltbDZzODRJUjk3c3NVWnI3QXF5LTI0a1RzMnRVVGJ5UmhvS0doNXN0dmIzQkMySjA1U3B1SE0yMGNNeG9TQ1UyV18tQXJGUzRtNGMwTWZmdnB4cV9rX3hMUVE2ZTdxRkVGX1dvXzBxYTJPZHdlQUxvczhCRGtoWUHSAeMBQVVfeXFMTUNPSW5xMW0xejdjWXBEMzR6TE1WcjQyWllab3BuSzBlaEZMSDlvcXRzSjl4endpU2lNV0o4bjF4T0stVzZiX09ncVE1WWpkTWRuU2VLdHE3dTE5em5LVzdJcWpzVnZpZllJZDJES04waU1XVnNRUmtaNFJLUHNVRHhfQ196dzFPX0llb2htdF9ES3ZpVjRWaDV2aE1aV2N4SkR3eGpuVG83SzU2cmJQR1g0bFdVSW1RUFV5eXh1dlVMOUp0ZE9aeXVYNUJfMi1ST28tQVRrdlhlLUIzYlduQjlmb1k?oc=5",
+   "importante": false,
+   "id": "LTM|Bolsamania|economíaalfredonogueraleslatamairlineselegidonuevopresidentedeforomadcargobolsam"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Contacto News",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "LATAM Airlines inaugura la ruta Asunción–Montevideo con cinco frecuencias semanales - Contacto News",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOc3FKNUtWWTdwemNZNFhobWE1V3NCNUc3c2d5a3ZZd3o2MmpfRHRINlA4aFFMOHM1b19Ydmx3MHZIWF9aZjZsQjFfVHlZa1hoVWt3dXcza1FQdG91T0k2UVIzdmN2Z2xPaWFaRms2eElEVXJ1eEhwNXNKeFJQUXBTZVg5bU9pUmpPSXJvSm1nNjN6V1YtTG02WUd1QVVyS0JnaGRUR1hBQWtGZFQ3bjRRUWFDakFwNTdDMTJRcC1YWQ?oc=5",
+   "importante": false,
+   "id": "LTM|Contacto News|latamairlinesinauguralarutaasunciónmontevideoconcincofrecuenciassemanalescontact"
+  },
   {
    "ticker": "COLBUN",
    "fuente": "VLN Radio",
@@ -251,6 +321,16 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUGxsa0VDN2JjUTF4bnV6a00tYW1LZDJPdl8xMjVjZFZWM1UzdVNqTWdWRmlKR3dXUXlDb3BfRWhIZDJENXZUZzVwVlNDMmxhNEFvREF0eW9ueTJBUnZITVkyNzROemVFT2JYcTVDb0E0RElPUEpZTk5XLTVrVktUVl95VjM5cVk3UVZ4cjBQaWJ0aDFWcXg2LUZsdU1pSW9CdnM1YkJ1UHpCTWZzZWdqbkxvMG1Ndm53SlNucUQzbFBERkE?oc=5",
    "importante": false,
    "id": "COLBUN|Trade-news.cl|programadeapoyoalemprendimientodecolbúncelebrósus15añosconmásde900graduadosenelb"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-11-30",
+   "titulo": "LATAM Airlines kicks off the Embraer era with its first scheduled E195-E2 flights - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxPNDR0Z2FNSWhFR214T2J4S1BldUVZQTdVdFNsNk9LU1h5MkVuSmFjZDdWRGFvdDVLcUFnSGhDdFhzLXdoR1ZlLTNfeTFlYlJ4OW5aZ0dJMnUxUWptZWhfRmsxV1NvZ0N2bVBqWk5raV9CYWw3N19DMDg4TVdQM2dxWTV4MmszWGhnQ0xvNUw4REg1OU52Qm9mY1BxQnRpOEZLMUlkbS1rblg4MVJmNVd0eWFlWjFCYUFvQ2ROT3BFd3RMWVlRZDVrTUlfTUY5cnZxUHQ1UThreXVfMXJrcUR3ZTJ3R21GalEwWTR3Z25UejY0eHVabTltS3B0OG5sUWl1Ml9teGpJajdYdzFoTVNLWm5SV19GLW9BRi05LTgyUmtQYWFRREE?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlineskicksofftheembraererawithitsfirstschedulede195e2flightsaviacionline"
   },
   {
    "ticker": "LTM",

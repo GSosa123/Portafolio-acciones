@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-03 17:43",
+ "actualizado": "2026-12-04 23:38",
  "fuente": "Registro de dividendos de la Bolsa de Santiago (vía findata.cl) + hechos esenciales CMF",
  "tickers": {
   "AGUAS-A": [
@@ -49,6 +49,15 @@
     "pago": "2023-12-15",
     "limite": "2023-12-09",
     "monto": 6.54,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "ALMENDRAL": [
+   {
+    "pago": "2026-12-24",
+    "limite": "2026-12-18",
+    "monto": 1.0,
     "moneda": "CLP",
     "clase": "provisorio"
    }
@@ -574,6 +583,24 @@
     "limite": "2026-10-17",
     "monto": 62.81,
     "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "QUINENCO": [
+   {
+    "pago": "2026-12-23",
+    "limite": "2026-12-17",
+    "monto": 60.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "SAAM": [
+   {
+    "pago": "2026-12-28",
+    "limite": "2026-12-21",
+    "monto": 0.00411,
+    "moneda": "USD",
     "clase": "provisorio"
    }
   ],
