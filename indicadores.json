@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T02:56:45Z",
+ "actualizado": "2026-12-05T12:03:40Z",
  "oficial": {
   "dolar": {
    "valor": 1026.1,
@@ -170,13 +170,12 @@
    }
   },
   "uf": {
-   "valor": 41467.45,
-   "fecha": "2026-12-04",
-   "ant": 41460.56,
-   "fechaAnt": "2026-12-03",
+   "valor": 41474.35,
+   "fecha": "2026-12-05",
+   "ant": 41467.45,
+   "fechaAnt": "2026-12-04",
    "fuente": "Banco Central de Chile (vía mindicador.cl)",
    "t": [
-    "2026-11-04",
     "2026-11-05",
     "2026-11-06",
     "2026-11-07",
@@ -206,10 +205,10 @@
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-05"
    ],
    "c": [
-    41268.88,
     41274.2,
     41279.51,
     41284.83,
@@ -239,17 +238,18 @@
     41446.78,
     41453.67,
     41460.56,
-    41467.45
+    41467.45,
+    41474.35
    ],
    "contraste": {
     "fuente": "findic.cl",
-    "valor": 41467.45,
+    "valor": 41474.35,
     "difPct": 0.0,
     "serie": {
      "n": 31,
      "maxDifPct": 0.0,
-     "desde": "2026-11-04",
-     "hasta": "2026-12-04"
+     "desde": "2026-11-05",
+     "hasta": "2026-12-05"
     }
    }
   },
@@ -864,10 +864,11 @@
    "simbolo": "JPYCLP=X"
   },
   "cobre": {
-   "valor": 5.6765,
+   "valor": 5.6555,
    "ant": 5.6955,
    "ts": 1796421581,
    "c": [
+    5.619,
     5.622,
     5.6285,
     5.6265,
@@ -932,7 +933,7 @@
     5.652,
     5.655,
     5.652,
-    5.6545,
+    5.654,
     5.6505,
     5.6525,
     5.646,
@@ -946,61 +947,104 @@
     5.663,
     5.6665,
     5.6745,
-    5.6765,
-    5.6765
+    5.6555
    ],
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 43781.49,
+   "valor": 43319.1,
    "ant": 45419.41,
-   "ts": 1796439361,
+   "ts": 1796471975,
    "c": [
-    45141.609375,
-    44766.859375,
-    44709.710938,
-    45303.738281,
-    45134.761719,
-    45184.480469,
-    44874.699219,
-    44779.191406,
-    44500.0,
-    44704.488281,
-    44328.570312,
-    43921.960938,
-    43905.339844,
-    44520.839844,
-    44455.488281,
-    44532.621094,
-    44267.0,
-    44028.339844,
-    44053.460938,
-    43910.050781,
-    43673.078125,
-    43852.578125,
-    43317.558594,
-    43273.988281,
-    43408.769531,
-    43886.050781,
-    44683.101562,
-    44546.269531,
-    44100.21875,
-    44087.769531,
-    43850.308594,
-    43613.730469,
-    43415.589844,
-    43802.179688,
-    43719.988281,
-    43819.648438,
-    43781.488281
+    44988.140625,
+    44894.128906,
+    44859.890625,
+    44401.449219,
+    44529.519531,
+    44206.140625,
+    44230.25,
+    44404.941406,
+    44727.578125,
+    44667.390625,
+    44643.058594,
+    44879.230469,
+    44744.570312,
+    44651.789062,
+    44489.929688,
+    44552.621094,
+    44804.570312,
+    45023.46875,
+    44875.640625,
+    44801.648438,
+    44782.429688,
+    44797.878906,
+    44965.230469,
+    44838.910156,
+    45014.0,
+    45058.210938,
+    44785.871094,
+    44841.121094,
+    44675.480469,
+    44652.421875,
+    44766.5,
+    44663.390625,
+    44698.210938,
+    44890.621094,
+    44957.980469,
+    44788.890625,
+    44979.640625,
+    44934.128906,
+    45133.851562,
+    45157.199219,
+    45115.359375,
+    45151.738281,
+    45124.988281,
+    45023.148438,
+    45045.230469,
+    44969.929688,
+    44718.410156,
+    44442.550781,
+    44514.46875,
+    44399.050781,
+    44447.941406,
+    44471.019531,
+    44472.179688,
+    44417.539062,
+    44298.25,
+    44664.25,
+    44691.058594,
+    44697.730469,
+    44641.800781,
+    44546.640625,
+    43641.03125,
+    42508.511719,
+    44693.519531,
+    44334.089844,
+    43790.480469,
+    43637.71875,
+    44052.210938,
+    43646.890625,
+    43704.128906,
+    44024.460938,
+    43872.050781,
+    43809.191406,
+    43897.210938,
+    44147.019531,
+    43901.191406,
+    43758.390625,
+    43184.179688,
+    43240.78125,
+    43270.609375,
+    43319.101562
    ],
    "simbolo": "BTC-USD"
   },
   "brent": {
-   "valor": 91.44,
+   "valor": 91.63,
    "ant": 92.94,
    "ts": 1796421570,
    "c": [
+    87.57,
     87.480003,
     87.589996,
     87.730003,
@@ -1079,16 +1123,16 @@
     91.470001,
     91.489998,
     91.419998,
-    91.440002,
-    91.440002
+    91.629997
    ],
    "simbolo": "BZ=F"
   },
   "wti": {
-   "valor": 83.07,
+   "valor": 83.15,
    "ant": 84.36,
    "ts": 1796421598,
    "c": [
+    81.720001,
     81.860001,
     82.040001,
     82.139999,
@@ -1106,8 +1150,8 @@
     83.050003,
     83.099998,
     83.129997,
-    82.980003,
-    82.75,
+    82.970001,
+    82.760002,
     82.889999,
     82.800003,
     82.720001,
@@ -1132,14 +1176,14 @@
     83.150002,
     83.260002,
     83.309998,
-    83.190002,
+    83.209999,
     83.18,
     83.300003,
     83.260002,
     83.019997,
     83.169998,
     83.25,
-    83.25,
+    83.239998,
     83.269997,
     83.260002,
     83.199997,
@@ -1167,16 +1211,16 @@
     83.059998,
     83.080002,
     83.089996,
-    83.07,
-    83.07
+    83.150002
    ],
    "simbolo": "CL=F"
   },
   "diesel": {
-   "valor": 3.456,
+   "valor": 3.46,
    "ant": 3.5901,
    "ts": 1796421595,
    "c": [
+    3.4499,
     3.4515,
     3.4525,
     3.4509,
@@ -1195,14 +1239,14 @@
     3.479,
     3.4782,
     3.4683,
-    3.4561,
+    3.4557,
     3.4571,
     3.443,
     3.4439,
     3.4524,
     3.4559,
     3.453,
-    3.4506,
+    3.4504,
     3.4509,
     3.4563,
     3.4548,
@@ -1255,8 +1299,7 @@
     3.4585,
     3.4561,
     3.4558,
-    3.456,
-    3.456
+    3.46
    ],
    "simbolo": "HO=F"
   }
@@ -3350,18 +3393,6 @@
    "ant": 9.8,
    "fechaAnt": "2026-09-01",
    "t": [
-    "2023-01-01",
-    "2023-02-01",
-    "2023-03-01",
-    "2023-04-01",
-    "2023-05-01",
-    "2023-06-01",
-    "2023-07-01",
-    "2023-08-01",
-    "2023-09-01",
-    "2023-10-01",
-    "2023-11-01",
-    "2023-12-01",
     "2024-01-01",
     "2024-02-01",
     "2024-03-01",
@@ -3398,18 +3429,6 @@
     "2026-10-01"
    ],
    "c": [
-    8.04,
-    8.37,
-    8.81,
-    8.66,
-    8.52,
-    8.53,
-    8.77,
-    9.0,
-    8.91,
-    8.89,
-    8.73,
-    8.48,
     8.44,
     8.5,
     8.68,
@@ -3504,7 +3523,6 @@
  "histMer": {
   "cobre": {
    "t": [
-    "2026-06-04",
     "2026-06-05",
     "2026-06-08",
     "2026-06-09",
@@ -3634,7 +3652,6 @@
     "2026-12-04"
    ],
    "c": [
-    6.511,
     6.2635,
     6.3295,
     6.3025,
@@ -3761,7 +3778,7 @@
     5.504,
     5.589,
     5.618,
-    5.6765
+    5.578
    ],
    "simbolo": "HG=F",
    "contraste": {
@@ -3774,7 +3791,6 @@
   },
   "brent": {
    "t": [
-    "2026-06-04",
     "2026-06-05",
     "2026-06-08",
     "2026-06-09",
@@ -3904,7 +3920,6 @@
     "2026-12-04"
    ],
    "c": [
-    95.03,
     93.09,
     94.25,
     91.45,
@@ -4031,20 +4046,19 @@
     94.79,
     95.33,
     92.94,
-    91.44
+    91.63
    ],
    "simbolo": "BZ=F",
    "contraste": {
     "fuente": "EIA, gobierno de EE.UU. (vía FRED)",
-    "n": 124,
+    "n": 123,
     "maxDifPct": 24.544,
-    "medDifPct": 3.493,
+    "medDifPct": 3.491,
     "hasta": "2026-12-01"
    }
   },
   "wti": {
    "t": [
-    "2026-06-04",
     "2026-06-05",
     "2026-06-08",
     "2026-06-09",
@@ -4174,7 +4188,6 @@
     "2026-12-04"
    ],
    "c": [
-    93.04,
     90.54,
     91.3,
     88.2,
@@ -4301,12 +4314,12 @@
     86.41,
     86.99,
     84.36,
-    83.07
+    83.15
    ],
    "simbolo": "CL=F",
    "contraste": {
     "fuente": "EIA, gobierno de EE.UU. (vía FRED)",
-    "n": 125,
+    "n": 124,
     "maxDifPct": 8.424,
     "medDifPct": 1.89,
     "hasta": "2026-12-01"
@@ -4314,7 +4327,6 @@
   },
   "diesel": {
    "t": [
-    "2026-06-04",
     "2026-06-05",
     "2026-06-08",
     "2026-06-09",
@@ -4444,7 +4456,6 @@
     "2026-12-04"
    ],
    "c": [
-    3.6738,
     3.5874,
     3.5999,
     3.5418,
@@ -4571,14 +4582,14 @@
     3.7557,
     3.7633,
     3.5901,
-    3.456
+    3.46
    ],
    "simbolo": "HO=F",
    "contraste": {
     "fuente": "EIA, gobierno de EE.UU. (vía FRED)",
-    "n": 125,
+    "n": 124,
     "maxDifPct": 7.957,
-    "medDifPct": 1.242,
+    "medDifPct": 1.264,
     "hasta": "2026-12-01"
    }
   },
@@ -4863,7 +4874,6 @@
   },
   "ipsa": {
    "t": [
-    "2026-06-01",
     "2026-06-02",
     "2026-06-03",
     "2026-06-04",
@@ -4992,10 +5002,10 @@
     "2026-11-30",
     "2026-12-01",
     "2026-12-02",
-    "2026-12-03"
+    "2026-12-03",
+    "2026-12-04"
    ],
    "c": [
-    10626.41,
     10469.18,
     10359.94,
     10304.04,
@@ -5124,7 +5134,8 @@
     10873.76,
     10799.68,
     10718.01,
-    10815.65
+    10815.65,
+    10755.75
    ],
    "fuente": "findic.cl (cierre Bolsa de Santiago)",
    "contraste": {
@@ -5160,16 +5171,16 @@
    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNSHVRdWlOdGJNQUlFdV8tM0Npcm83MEU2cm5RYURpRW9rQVd2NHpQQVJ6d0NERnF5WnlYUG5JeElXejBYdWdPRnNTYWJYNGJOb2pNbFRwelY5dDA1a1JINUNBM3Q0X3RXMGtSc3VKc1piMmZBU05MUmI2UFU1djdZZkRoaHFkVG9tblNaXzUzTmpmTTNSMUJCZ2FwR1hiVHZCODhqN0NNNlJOSXJBWnV1Q0lrUEhvQmxKWlU0UGM1emZRaHlOSVFmTzFfSmNYQ1NYamx1bFFzMHdPb2dwVWRDY0lQOWxhNG5KYWM0?oc=5"
   },
   {
-   "titulo": "El WTI se hunde mientras el aumento de los inventarios eclipsa los riesgos en el estrecho de Ormuz - FXStreet",
-   "fuente": "FXStreet",
-   "fecha": "2026-12-04",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPNmg1Ri15X1FjRThjNGxlQVpDQVFGZHhYVmsxeGEtTWY0TDNkUWNmazRLbGJpTFdyeEtkbF9ENmZTOWJpcjVraVRMTEVDSUtWWnNTMTFvYzNzeF9hb1YyUWxKQWl4RVZwUXJYQ0hWeG44RTF1c3BWUjduajllWjMwdXlJOUJ1TUFBVkItZUxJODJvY2FPRTJHdHVxSVFlbmdZVU5qTkwyd2Y2OEdLSG0wTnh5LXRRUzFseGc5eEVvTXAxZ1VreEhTX3oyYUt6NkdQMHdfMlFGc25zdGowbFc3Y3Z0bw?oc=5"
-  },
-  {
    "titulo": "Seguridad energética: Ormuz y el techo del petróleo antes de 2030 - Estrella Digital",
    "fuente": "Estrella Digital",
    "fecha": "2026-12-04",
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNZlU3Z2ZHcnlTU20xSzczRFZ3WHNZMzRTY3pqUFNqWTdQWEZ6dFB0Tk4zRUd2QVJfdXY2TE1KcGNzZHZfaU1WcnJidkwzUnJyTjdLOFVId0VBdDNkTjlUcE5vUzFqZVFCaTc1N19xbDJnVlplT3plR01nbEtUcnJfSFZmdm5LTWViUF9pX1dMUWg1NEhOTUNzUE5zTzN4ZXlGaWE0bmhvQlBqLThqT0RyeTRiSVp1VGV6MTNxaG9ISldWUzZCNExKdTlOdnZzam1I0gHWAUFVX3lxTE4tMGlmbHRhSEVkcDZKdWVRUl9wRjQ3WmNOQmRCcUpTZVRrcTAtcHJMRVJZYVhLQW1tTVE1dEF5OEhEMkRKaTV0RkZ5bThNV0ZCeDZEVzk4X1VrTmR0M28wMmxaeWtNZDQyRU5FVFI5eDgzN1BydktXRHloZFJFejVQSlkyYzljeHczM0FSeHFjS21hTzhpVE5ZMTQzTnBJRTdQUkNYN055TVdxOUF0WGg0bG5qdDc2d0YzUzdHZS1mVUtwMmtMMXVVZWNjeVItZ3h2R0FnbUE?oc=5"
+  },
+  {
+   "titulo": "El WTI se hunde mientras el aumento de los inventarios eclipsa los riesgos en el estrecho de Ormuz - FXStreet",
+   "fuente": "FXStreet",
+   "fecha": "2026-12-04",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPNmg1Ri15X1FjRThjNGxlQVpDQVFGZHhYVmsxeGEtTWY0TDNkUWNmazRLbGJpTFdyeEtkbF9ENmZTOWJpcjVraVRMTEVDSUtWWnNTMTFvYzNzeF9hb1YyUWxKQWl4RVZwUXJYQ0hWeG44RTF1c3BWUjduajllWjMwdXlJOUJ1TUFBVkItZUxJODJvY2FPRTJHdHVxSVFlbmdZVU5qTkwyd2Y2OEdLSG0wTnh5LXRRUzFseGc5eEVvTXAxZ1VreEhTX3oyYUt6NkdQMHdfMlFGc25zdGowbFc3Y3Z0bw?oc=5"
   }
  ]
 }
