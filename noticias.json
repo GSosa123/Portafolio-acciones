@@ -1,7 +1,27 @@
 {
- "actualizado": "2026-12-04 23:38",
+ "actualizado": "2026-12-05 22:53",
  "usdclp": 1032.1,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "Revista Digital Minera REDIMIN",
+   "tipo": "Noticia",
+   "fecha": "2026-12-05",
+   "titulo": "Quiñenco aumenta sus ganancias un 5% a septiembre de 2026, impulsado por Banco de Chile y Enex - Revista Digital Minera REDIMIN",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOcWpiSUZCVzJwX0E0SEY4ZzlZek8zWnZwS2pMSGhmblQyaGdEbzdydWREdlFmcTJ4TFU0Q0lCNmliLUlYVHpNSkZQcVQ1UmVnTURLZXJ0aDVRQUdhUGRuemNrSmpkQ093SVRCX3NvaVVzNjM4b1kxcy12d2RQYWxFb0JaOHplZ3RFRGxjRWNGQXVVMXZmcHdkUjBfZjFRcS1TUXV5SGU0X1pqdV9wSW05dDFpaW5OZw?oc=5",
+   "importante": true,
+   "id": "CHILE|Revista Digital Minera REDIMIN|quiñencoaumentasusgananciasun5aseptiembrede2026impulsadoporbancodechileyenexrevi"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "MauleHoy",
+   "tipo": "Noticia",
+   "fecha": "2026-12-05",
+   "titulo": "Mejores caminos y veredas más seguras! CORE aprueba más de $2.759 millones para obras en Parral, Colbún y Molina – MauleHoy - MauleHoy",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOeFNlMHhzWnRRT05RM2l0bGwybnNaSURFaTZaZ3FxaG1RLURZWjNqdE1VWE1yZFFKNHlpUDU4TXJPVkphYWZMaEFPY2kzbHZJYVNZTnc2dzZmZXhuY25hcnBMbm5HdmZLM1BfeW90Qks0WDhwOWE1VU1aOW1MbTF1WlBFUUFzNGg4YUNUeVJrekY3Q21BVUJoenY0a3p2VWNXajEwZHQ3bW4weEM0cjFaUUwzNnpjNXVLaDV4TlhMTldnUTlVUGs3MS1pRkRZLXc1a1BiNE5DMEQ?oc=5",
+   "importante": false,
+   "id": "COLBUN|MauleHoy|mejorescaminosyveredasmássegurascoreapruebamásde2759millonesparaobrasenparralcol"
+  },
   {
    "ticker": "COLBUN",
    "fuente": "Diario Talca",
@@ -71,6 +91,26 @@
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOc3FKNUtWWTdwemNZNFhobWE1V3NCNUc3c2d5a3ZZd3o2MmpfRHRINlA4aFFMOHM1b19Ydmx3MHZIWF9aZjZsQjFfVHlZa1hoVWt3dXcza1FQdG91T0k2UVIzdmN2Z2xPaWFaRms2eElEVXJ1eEhwNXNKeFJQUXBTZVg5bU9pUmpPSXJvSm1nNjN6V1YtTG02WUd1QVVyS0JnaGRUR1hBQWtGZFQ3bjRRUWFDakFwNTdDMTJRcC1YWQ?oc=5",
    "importante": false,
    "id": "LTM|Contacto News|latamairlinesinauguralarutaasunciónmontevideoconcincofrecuenciassemanalescontact"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Infinita",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "“Este país podría estar mucho más golpeado”: Eduardo Ebensperger, gerente general de Banco de Chile - Infinita",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNNmFvZWtGNTB5dVRHOFJ3OFBMWXVzbm9aN0FoQjZ1UkVGeVN6SmRiZmJBQ1ZGZ2Z2TG1wSDQ4cTRiZUtqQlpual9BcGYtSlJlYmtHNmdFcnpYWlBsXzY4cElMek5DQmRORW1zdlhrY0ZHZGVXdUNsdE5vX1hkRlpFUG1xS2R3UzZoclY5eThiZUdVZURQUzFHSzZDTERIbjFBWHBtOHJMQnRyQm9rN0x5M3d5Z0dvT2VQMlVxNFhPT0o2YlNSV0p2OVV2WWxlZk16Q3d0NGNWVWxOTmFXaDRVetIB6AFBVV95cUxPb0p5QTZhRmpUQ19qSU1EYmh5TmJCQnJ0NVhtdnFiOW41UUJKQW9QOWpvRWY5eWtubEVhNFBEUVVsZnVOTkRnZjF3UzdUWHNzcEhReTNZOTVONGVpYmFpblg3SF9kYnJyR0toSmhLbTBuQ1pEeDF0eUgzRmVySG44c19KOE5sMnpyOGM5M0NOb09PMmZIS2x1NnJucUhwajduUFpYaDRaTWxna0hVNkhIaTVuejZpZGYwVlhScGFNUE1PQW9peHhCUDk4VnFLU09nQkYzNFRXa3hNa09YVC16dW1pYjNvbzJi?oc=5",
+   "importante": true,
+   "id": "CHILE|Infinita|estepaíspodríaestarmuchomásgolpeadoeduardoebenspergergerentegeneraldebancodechil"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Lmneuquen.com",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "LATAM Airlines deberá indemnizar a una familia cordobesa por la cancelación de un vuelo - Lmneuquen.com",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdEl2STdGZTNLNjVqLWNLTjV1dkxOSWo5bXpnYUp3TDlZS2dLc1ZmNXhCNWRmZFR4bWtSNUxmc2FmT05uV0VlczBGUjNqbmsycVM5VmwxV1dEVGs2MGhsTjBNYVlrb1BSeWIxX2k5RVVQZHowUzJRa0lZLWZuTnEtXzFraldzTWU1cXJfRmNUdlozZzV0SF9mdEFxYXcwYTd5YThtYXh1UlNNOGZCUTZXdmlQZEtpUjF5Znc?oc=5",
+   "importante": false,
+   "id": "LTM|Lmneuquen.com|latamairlinesdeberáindemnizaraunafamiliacordobesaporlacancelacióndeunvuelolmneuq"
   },
   {
    "ticker": "COLBUN",
@@ -191,6 +231,16 @@
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbjQ1RXVCNkp3dmVINGV4c0lzZkNPZ2ZzVWphd2dOMjgyQWVkaVRoTUNHMVpOWmZHUzFrLXBCZ2x6cmV1b0d0NUtaRGhSbW5tR1ZKX05CcWwtamZXSHBvMUx1b3BFcnltMGpvMDlDcENQTklLdUN1WUdIaDctb3pSckNRb0dzLTBPR1VkRl83V2JpdDltem5SYUM2TTR2LWY1V1F4aXZaTHg4dlZZY2wwRU5jSVNELThSUWVpcTRzMNIBxAFBVV95cUxNR1NNemtsT0FEaVVrRlhrVURmYmg3b2VyRzQwbHhjN2lGQllDNGQxclphWUN0ZEVhb200NDhpbTMyQkdvZzJqSVBROTNkel9zUEx1VXFNSGwxMnFaZC0tR1kxMzBOTWZqcmRmMzFxTWtoTUh1cGhVMVR1aHczNW5MWjEzVmstdGxkblBiR1I4MjRRRWhFVVRLbkM5Si1lYlJtUkJxZjhFMXpSbWxvT2lnNTM2QXBraFhFZEZKY0xMMUtMaHB1?oc=5",
    "importante": false,
    "id": "LTM|Forbes Ecuador|lanuevaceodelatamairlinesenecuadoresunaabogadaperuanaquelleva12añosenlaaerolínea"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-02",
+   "titulo": "LATAM Airlines Paraguay inauguró sus vuelos Asunción - Montevideo - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPdUtwSlVuMlltSUNBaUk2aEpCR2RVS0pSXzVRSmRfdlRfQi1tQVBkVXJpUkhicVFmN2p5V2JtQ0w3RWVzUHNOQ0dqZWdCZHNXMk9jUVdZT3JjTUdZcENfQTdtcnRKaVFaUTh6NFJnSUx6N3gxemoweTlJUUxBcmV0M3VuWFBZN284NG9qSF9PTkQxd3VGUURGWHZDaTFLLVdZTHdMaUo2NzlDcGN6RzdSZHpFQ0Y1Sm1IeEdJYzdubVdUZ1hvQWlMaDhWRUdNdW9CMi1IajJVNkVNYUNLY0VfdUhEcnd6MS1LNmdSY25kZGdubThNOVFZTlNPazlSRERxM05zWHlxZDVkdHZf?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesparaguayinaugurósusvuelosasunciónmontevideoaviacionline"
   },
   {
    "ticker": "ANDINA-B",
