@@ -1,7 +1,17 @@
 {
- "actualizado": "2026-12-05 22:53",
+ "actualizado": "2026-12-06 23:02",
  "usdclp": 1032.1,
  "items": [
+  {
+   "ticker": "LTM",
+   "fuente": "Nicolás Larenas",
+   "tipo": "Noticia",
+   "fecha": "2026-12-06",
+   "titulo": "LATAM Airlines inauguró su ruta directa entre Quito y Santiago - Nicolás Larenas",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPbXhiaHdZRDE1M0M0M2d5bXFfLXVpWkVUMjA3TmhKaU56T0pZWldQQk5uZ3ZrNWpvSFQ4QVZaTHpaT0hsRWZqS2kzeDVJMEZTaE8yUFF6Mi1DTVdMdHZYNTJScm5MbDhrSk85X1p0LTk2UWhFNlUzT0hkckR0SmhQX1h1U1JxaHpOMkxjVDlvNlI?oc=5",
+   "importante": false,
+   "id": "LTM|Nicolás Larenas|latamairlinesinaugurósurutadirectaentrequitoysantiagonicoláslarenas"
+  },
   {
    "ticker": "CHILE",
    "fuente": "Revista Digital Minera REDIMIN",
