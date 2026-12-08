@@ -6895,7 +6895,7 @@ function rsPb(v) { var r = Math.round(Math.abs(v)); return (r === 0 ? '' : v > 0
 function rsC5(d, z) {
   var o = [], N = RS.sm.numeros, dv = new Date(N.fecha + 'T12:00:00Z'), f = 30 * z, rh = 112 * z;
   var nota = 'Bono: variación en puntos básicos (rojo = sube la tasa). Cripto al cierre UTC del domingo. 1 mes = desde el ' + rsDc(N.mes_desde) +
-    '. Vs. máx: máximo de cierre histórico (bono: 52 semanas). Fuente: Yahoo Finance.';
+    '. Vs. máx: máximo de cierre en 10 años (bono: 52 semanas). Fuente: Yahoo Finance.';
   var Fm = rsMarco(o, 'Resumen semanal', 'La semana en números', 'Cierre del ' + RS_DF[dv.getUTCDay()] + ' ' + dv.getUTCDate() + ' de ' + RS_MF[dv.getUTCMonth()], nota, true);
   var X = [505, 632, 752, 876, 1004], y = Fm.y + 6, hh = 72 * z, hb = y + hh / 2 + 9 * z, top = y + hh + 4;
   rsR(o, 72, y, 936, hh, 18, 'rgba(255,255,255,.09)');
