@@ -1,7 +1,37 @@
 {
- "actualizado": "2026-12-06 23:02",
- "usdclp": 1032.1,
+ "actualizado": "2026-12-08 03:54",
+ "usdclp": 1028.05,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "Teletón",
+   "tipo": "Noticia",
+   "fecha": "2026-12-07",
+   "titulo": "Teletón y Banco de Chile entregan balance final: Teletón 2026 recaudó cerca de $50 mil millones - Teletón",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVU51MEZDZEVDTERQLTZLTE1FT1BUNGxSTDFIenhIckF2b19OcDlpcVk2dmt2UU5YTXdYZXMxc01FdlRwYl9lZEdkbGwtdDFpN01BdnBSdnN2bkNnZTNZYjdMMnA5N1Qxd0ZjNHhDNWlFTmFVV19HSHIxVzNmS254SDUtUklfYmxBbGxNdVU3ZVF0eDZEMks5Q0E3cl80MGpjVVZmNW14dDF0czBCaWJ2eUhkVUpKR1VD?oc=5",
+   "importante": false,
+   "id": "CHILE|Teletón|teletónybancodechileentreganbalancefinalteletón2026recaudócercade50milmilloneste"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Paislobo Prensa",
+   "tipo": "Noticia",
+   "fecha": "2026-12-07",
+   "titulo": "Teletón y Banco de Chile entregan balance final: la recaudación alcanzó los $49.970 millones - Paislobo Prensa",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE42U3MxMnhHUXFDckhaNWZyZ0Y0SDRTMHpfanFBUC14ZFFCMHFadTdfOGo4YldjRTVpN05CRmdlM0ZYa2JKWDBCcGwtRWNEUm05VXIzc1pKYjUxcG1Ta2dMbTdBUXhYNFN2NUo0Y1RpbnRybFk0M0JjQmNn?oc=5",
+   "importante": false,
+   "id": "CHILE|Paislobo Prensa|teletónybancodechileentreganbalancefinallarecaudaciónalcanzólos49970millonespais"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Valora Analitik",
+   "tipo": "Noticia",
+   "fecha": "2026-12-07",
+   "titulo": "Latam Airlines Colombia propone un gran acuerdo para rediseñar la infraestructura aeroportuaria y aumentar - Valora Analitik",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcmo0bjVCR3djcG14U0NfcWpSc1ZObE45bGRBV1ZjUUpoOTVGUGFJMEFPdjFac2x1OVgxMzZRZ1pFUE5DbFhfVXk0RjlrQUdfcTYxbkJGeDN1dXdKT2pKN1UtVXR5TkdCQXZ2bkwwanlIdlBNQkJuQS1JU094SEFheHNLZjAxNHJmb2xGekQtbGM3UnZ1NWRXTl9vMGFEenY0RkxnWExQeVo2RnhEREEtZ2d2TdIBuAFBVV95cUxQWEg1Vk54NlQ0YkVQRnpfZl8wTDdJdDltZHdZcUFscThzdDlpSU1IWGJOVnJiTGJKa3QzNl8tbnBrLUUydDY5U2ZlNDEtTlFWek1rRDRPWEFHNS1RMjExV1dPcHZJWEpIbzhSNVZBdE0zSTFFcTZHcWtvRWk4NEVrVUdsZGdtcUJ6RTU3Mm1UcHBSc2FKZWtkYnVpOVJROGxnb0lQal9zVmpHSThCZjBwVUpkVTJsaHp2?oc=5",
+   "importante": false,
+   "id": "LTM|Valora Analitik|latamairlinescolombiaproponeungranacuerdopararediseñarlainfraestructuraaeroportu"
+  },
   {
    "ticker": "LTM",
    "fuente": "Nicolás Larenas",
@@ -301,6 +331,16 @@
    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPYlNBTGdPNDV6aFBQMVAzX0x0LWM0Rl9NR0NVLXk5V0ZpYkFyM1d2dDJoN0lwbTcxUThIN0JWUG9yQkdWejhMS1oyYUYtLU9xeDBwa0dqcmI4cTVsYkJTUXpFMDY2NTlkaU9HOTNSNTJGREY5bVBZaEVRUmYydVdDWkpIZDMycWxZdnhFZGplYnMxcHlXblI1dDF6M0U4V0M4Nl9YOUhvai0zeUhCRkRYcXpLWVd1SzRkY3JXUVRtcUV1ckxEdXhfbklXR1FQUV9oYXU4RG13?oc=5",
    "importante": false,
    "id": "LTM|Forbes Perú|mónicafistrovicserálanuevaceodelatamairlinesperúylaprimeramujerqueliderarálaoper"
+  },
+  {
+   "ticker": "ANDINA-B",
+   "fuente": "G5noticias",
+   "tipo": "Noticia",
+   "fecha": "2026-12-01",
+   "titulo": "Pedidos digitales, asistentes virtuales y atención humana: cómo Coca-Cola Andina combina la digitalización y el uso de IA con el trabajo de sus equipos comerciales - G5noticias",
+   "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNNTJiRXgxQTY5Rkdwd3hJd3REZHdqM3BXdTZnNFl4RnRFLXpoVDlrcVR3eGpSdndDZ1E0NjVxeGtRb19MamVqRUZDMmNPM3ZPSFdkNUh4a3h0TlFMZkI3b083MmRyNkotZUhEYVdDZVJkVkVVNWZaSGYza3BaLThkU0loZk5IN0VlbXhQa1VERV9nZUM4b2F0T2RkbkpuMEduRnVNbDYzZXhlOEFXX210eGRaeks1cGVFWDRQeDZOa2stcS1nVmFtcTNYOTNFbUl6SVZvY3JKcXl0QS1pUm5tSGd5dVFGUTF3LUZ5SFhXSFpDNEJHSnNCQ0djNHBSTndiY0VRQTZUWnJmVHNLbEs3el9pWGlDcVppeGJIWmhlTkk?oc=5",
+   "importante": false,
+   "id": "ANDINA-B|G5noticias|pedidosdigitalesasistentesvirtualesyatenciónhumanacómococacolaandinacombinaladig"
   },
   {
    "ticker": "COLBUN",
