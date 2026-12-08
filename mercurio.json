@@ -1,10 +1,178 @@
 {
- "actualizado": "2026-12-05 03:18",
+ "actualizado": "2026-12-08 03:18",
  "items": [
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Por qué el IPC de noviembre llamó la atención de los inversionistas de LATAM Airlines",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074889/la-lectura-ipc-acciones-chilenas.aspx",
+   "tickers": [
+    "LTM"
+   ],
+   "mia": true,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Inflación sorprende al alza en Chile y complica al Banco Central",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074871/inflacion-alza-chile-banco-central.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Por qué la relación de Jensen Huang es ahora una pesadilla contable para Nvidia",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074876/jensen-huang-nvidia.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Tres razones por las que el dolor de las criptomonedas aún no termina, pese al alza del bitcoin",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074879/criptomonedas-caida-bitcoin.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "A seis meses de asumir, a Kevin Warsh le cuesta vender su visión para la Fed",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074877/kevin-warsh-fed.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Los jóvenes buscan carreras a prueba de IA",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074866/inteligencia-artificial-carreras-empleo.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "El enemigo del cobre revive: las cinco amenazas “eléctricas” del aluminio",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074865/aluminio-cobre-temor-amenazas.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Se cancela la posible fusión entre SpaceX y Tesla",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074873/spacex-tesla-elon-musk.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Por qué las inmobiliarias se adelantaron en Bolsa a un estímulo que tardará en pagarse",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074893/inmobiliarias-estimulo-vivienda-tardara-pagarse.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Warren Buffett evitó miles de millones en impuesto a la herencia. Es un patriota, no un evasor",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074911/warren-buffet-impuesto-herencia.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Cinco claves del IPC que empuja la inflación hacia el 5% y presiona al Banco Central",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074890/5-claves-ipc.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "CMF multa a hijo de Juan Guillermo Agüero por comprar acciones de nuam en periodo de bloqueo",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074914/cmf-sanciona-a-agero-ureta.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "De JPMorgan a LG: el registro de los ciberataques y caídas de sistemas en el mundo",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074909/hackeos-inteligencia-artificial.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Ni siquiera Elon Musk puede vencer al mercado: la trastienda de la fallida fusión entre Tesla y SpaceX",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074910/elon-musk-tesla-spacex.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Un Medio Oriente en guerra descubre los límites del poder estadounidense",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074913/medio-oriente-iran-eeuu.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Un tercio de todo lo que se fabrica hoy se produce en China. Es un enorme problema para el resto del mundo",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074902/china-aranceles-problema-mundial.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Así fue como el dólar se convirtió en la moneda mundial. No será fácil desplazarlo",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074901/dolar-moneda-mundial.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Cenco Malls agrega 69 locales a centro comercial de Temuco y llega a 223 tiendas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074900/cencomalls-ampliacion-temuco.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-04",
+   "titulo": "Los bajistas abandonan LATAM Airlines: apuestas en contra se desploman 97% en una semana",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/04/1074849/ventas-cortas-simultaneas-bolsa-santiago.aspx",
+   "tickers": [
+    "LTM"
+   ],
+   "mia": true,
+   "recomendacion": true,
+   "corredora": "",
+   "postura": "Vender / baja"
+  },
   {
    "fecha": "2026-12-04",
    "titulo": "El alivio que el gobierno de Brasil le dio a LATAM Airlines, según Jefferies",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/04/1074840/jefferies-latam-airlines-brasil.aspx",
+   "tickers": [
+    "LTM"
+   ],
+   "mia": true,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-04",
+   "titulo": "Las AFP ya ajustan sus acciones al índice que medirá su desempeño y LATAM es la excepción",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/04/1074812/movimientos-afp-tras-eleccion-infoces.aspx",
    "tickers": [
     "LTM"
    ],
@@ -154,6 +322,14 @@
    "recomendacion": false
   },
   {
+   "fecha": "2026-12-04",
+   "titulo": "Cómo la AFP más barata se convirtió también en la más rentable a tres años",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/04/1074859/afpuno-mejor-3-anos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
    "fecha": "2026-12-03",
    "titulo": "Morgan Stanley ajusta precios objetivos de Banco de Chile y Santander Chile",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074783/morgan-stanley-banco-chile-santander.aspx",
@@ -197,6 +373,18 @@
    "recomendacion": true,
    "corredora": "Scotiabank",
    "postura": "Vender / baja"
+  },
+  {
+   "fecha": "2026-12-03",
+   "titulo": "Renta4 cambia precio objetivo de Vapores",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/03/1074805/renta4-vapores-precio-objetivo.aspx",
+   "tickers": [
+    "VAPORES"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "Renta4",
+   "postura": "Cambio de visión"
   },
   {
    "fecha": "2026-12-03",
@@ -1609,208 +1797,6 @@
    "fecha": "2026-11-11",
    "titulo": "Wall Street repunta mientras CoreWeave reactiva las apuestas por la IA",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/11/1073955/resumen-de-mercados-wall-street.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-10",
-   "titulo": "Las dos utilidades de los malls: la que destacan las empresas y la que miran los analistas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/10/1073932/revalorizacion-malls-analisis.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-10",
-   "titulo": "Quiénes pagan más y quiénes menos: el ránking de dividendos del IPSA en 2026",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/10/1073944/temporada-dividendos-2026-ipsa-historia.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-10",
-   "titulo": "Las acciones chilenas que las AFP sueltan mes a mes y las pocas que siguen comprando",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/10/1073943/portafolio-acciones-chilenas-afp-octubre.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-10",
-   "titulo": "Tres edificios en Talca y Curauma y la cuenta de la pandemia: el fondo inmobiliario que cerrará en rojo",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/10/1073926/problemas-edificios-perdida-fondo-inmobiliario.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-09",
-   "titulo": "Morgan Stanley y BTG Pactual actualizan precio objetivo de LATAM Airlines",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/09/1073878/btg-morgan-stanley-actualizan-latam.aspx",
-   "tickers": [
-    "LTM"
-   ],
-   "mia": true,
-   "recomendacion": true,
-   "corredora": "BTG Pactual",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-11-06",
-   "titulo": "Dos bandos frente a LATAM: la mayor apuesta al alza del mercado choca con cortos que no ceden",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/06/1073828/ventas-cortas-simultaneas-bolsa-santiago.aspx",
-   "tickers": [
-    "LTM"
-   ],
-   "mia": true,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-06",
-   "titulo": "JP Morgan cambia recomendación de SQM",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/06/1073799/jp-morgan-cambia-recomendacion-sqm.aspx",
-   "tickers": [
-    "SQM-B"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "J.P. Morgan",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-11-06",
-   "titulo": "Las AFP dieron vuelta la página: de comprador récord a vendedor neto de la bolsa chilena",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/06/1073812/afp-dieron-vuelta-la-pagina.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-06",
-   "titulo": "Fondo Nevasa Inmobiliario VII reconoce pérdida de unos $650 millones por incobrabilidad de créditos",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/06/1073841/fondo-nevasa-reconoce-perdidas.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-06",
-   "titulo": "La excusa que ahora tiene el Banco Central para mantener la tasa",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/newsmercado/2026/11/06/1073819/ipc-octubre-argumentos-mantener-tasa.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-06",
-   "titulo": "Atención Copec: Arauco coloca bono y modifica su política de dividendos",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/06/1073837/arauco-coloca-bono-hibrido-sustentable.aspx",
-   "tickers": [
-    "COPEC"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-06",
-   "titulo": "Cencosud salta en Bolsa y anota su mejor alza diaria en más de cinco meses",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/06/1073829/cencosud-salta-mejor-alza-ano.aspx",
-   "tickers": [
-    "CENCOSUD"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-06",
-   "titulo": "La deuda mundial alcanza niveles récord: seis formas de proteger su cartera",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/06/1073833/deuda-mundial-portafolio.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-06",
-   "titulo": "Familia Larraín compra acciones de Concha y Toro",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/06/1073821/familia-larrain-compra-acciones-conchatoro.aspx",
-   "tickers": [
-    "CONCHATORO"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-05",
-   "titulo": "Citi cambia precio objetivo de LATAM Airlines",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/05/1073730/citi-rebaja-precio-objetivo-latam.aspx",
-   "tickers": [
-    "LTM"
-   ],
-   "mia": true,
-   "recomendacion": true,
-   "corredora": "Citi",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-11-05",
-   "titulo": "Las acciones chilenas favoritas para noviembre: corredoras premian a las que más cayeron",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/05/1073782/acciones-favoritas-corredoras-bolsa-noviembre.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "",
-   "postura": "Cartera recomendada"
-  },
-  {
-   "fecha": "2026-11-05",
-   "titulo": "Las acciones más caras y baratas desde la última racha alcista del IPSA",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/05/1073779/acciones-caras-baratas-utimo-rally.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-05",
-   "titulo": "Las Cortes de Apelaciones cierran la puerta a los recursos contra las AFP por los swaps y los afiliados van a la Suprema",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/05/1073786/cortes-inadmisibloe-recursos-afp-swaps.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-04",
-   "titulo": "Renta4 cambia precio objetivo de LATAM Airlines",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/04/1073718/renta4-cambia-precio-objetivo-latam.aspx",
-   "tickers": [
-    "LTM"
-   ],
-   "mia": true,
-   "recomendacion": true,
-   "corredora": "Renta4",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-11-03",
-   "titulo": "Cortez: Si las AFP \\\"hubieran conformado una cartera con la duración que correspondía no tendríamos este problema\\\"",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/03/1073642/cortez-afp-fondo-e-duracion.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-03",
-   "titulo": "Octubre da vuelta el orden de los multifondos y el fondo E lidera las alzas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/03/1073640/retornos-multifondos-afp-octubre.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-03",
-   "titulo": "Qué nos enseñan 150 años de burbujas sobre el boom de la inteligencia artificial",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/03/1073639/burbujas-inteligencia-artificial.aspx",
    "tickers": [],
    "mia": false,
    "recomendacion": false
