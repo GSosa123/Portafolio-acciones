@@ -2374,11 +2374,11 @@ function eeffDoc(tk) {
   if (eeffDocs[tk]) return Promise.resolve(eeffDocs[tk]);
   return eeffLeerPdf(tk).then(function (buf) {
     if (!buf) throw new Error('sinpdf');
-    return cargarPdfjs().then(function (lib) { return lib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise; });
+    return cargarPdfjs().then(function (lib) { return lib.getDocument({ data: new Uint8Array(buf.slice(0)), isEvalSupported: false }).promise; });
   }).then(function (d) { eeffDocs[tk] = d; return d; });
 }
 function paginasPdf(buf) {
-  return cargarPdfjs().then(function (lib) { return lib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise; }).then(function (doc) {
+  return cargarPdfjs().then(function (lib) { return lib.getDocument({ data: new Uint8Array(buf.slice(0)), isEvalSupported: false }).promise; }).then(function (doc) {
     var ps = [], n;
     for (n = 1; n <= doc.numPages; n++) ps.push(doc.getPage(n).then(function (pg) { return pg.getTextContent(); }));
     return Promise.all(ps).then(function (tcs) { return tcs.map(function (tc) { return lineasPdf(tc.items); }); });
@@ -5047,7 +5047,7 @@ function lineasPdf(items) {
 }
 function textoPdf(buf, clave) {
   return cargarPdfjs().then(function (lib) {
-    var o = { data: new Uint8Array(buf) };
+    var o = { data: new Uint8Array(buf), isEvalSupported: false };
     if (clave) o.password = clave;
     return lib.getDocument(o).promise;
   }).then(function (doc) {
