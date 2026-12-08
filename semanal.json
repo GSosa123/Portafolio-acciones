@@ -1,0 +1,182 @@
+{
+ "actualizado": "2026-12-08T01:17:32Z",
+ "semana": {
+  "desde": "2026-11-30",
+  "hasta": "2026-12-04"
+ },
+ "acciones": {
+  "transadas": [
+   {
+    "tk": "LTM",
+    "mm": 106807
+   },
+   {
+    "tk": "BSANTANDER",
+    "mm": 98768
+   },
+   {
+    "tk": "FALABELLA",
+    "mm": 91580
+   },
+   {
+    "tk": "MALLPLAZA",
+    "mm": 68064
+   },
+   {
+    "tk": "CHILE",
+    "mm": 65920
+   }
+  ],
+  "mejor": [
+   {
+    "tk": "PARAUCO",
+    "pct": 7.93
+   },
+   {
+    "tk": "ANDINA-B",
+    "pct": 7.5
+   },
+   {
+    "tk": "MALLPLAZA",
+    "pct": 7.47
+   },
+   {
+    "tk": "ENTEL",
+    "pct": 7.31
+   },
+   {
+    "tk": "CENCOSUD",
+    "pct": 6.34
+   }
+  ],
+  "peor": [
+   {
+    "tk": "BSANTANDER",
+    "pct": -4.52
+   },
+   {
+    "tk": "CAP",
+    "pct": -2.28
+   },
+   {
+    "tk": "SQM-B",
+    "pct": -1.91
+   },
+   {
+    "tk": "CHILE",
+    "pct": -1.31
+   },
+   {
+    "tk": "IAM",
+    "pct": -0.78
+   }
+  ],
+  "n": 30
+ },
+ "numeros": {
+  "fecha": "2026-12-04",
+  "mes_desde": "2026-11-04",
+  "filas": [
+   {
+    "nom": "S&P 500",
+    "sim": "^GSPC",
+    "cierre": 7297.0698,
+    "semana": -0.65,
+    "mes": -0.65,
+    "anio": 6.08,
+    "vsmax": -5.06,
+    "unidad": "pct"
+   },
+   {
+    "nom": "Nasdaq 100",
+    "sim": "^NDX",
+    "cierre": null,
+    "semana": null,
+    "mes": null,
+    "anio": null,
+    "vsmax": null,
+    "unidad": "pct"
+   },
+   {
+    "nom": "Dow Jones",
+    "sim": "^DJI",
+    "cierre": 50760.7891,
+    "semana": -0.12,
+    "mes": -0.12,
+    "anio": 5.61,
+    "vsmax": -4.56,
+    "unidad": "pct"
+   },
+   {
+    "nom": "Russell 2000",
+    "sim": "^RUT",
+    "cierre": 2772.9099,
+    "semana": 0.79,
+    "mes": 0.79,
+    "anio": 5.34,
+    "vsmax": -6.21,
+    "unidad": "pct"
+   },
+   {
+    "nom": "Semiconductores",
+    "sim": "SMH",
+    "cierre": 440.79,
+    "semana": -1.88,
+    "mes": -1.88,
+    "anio": 22.4,
+    "vsmax": -32.8,
+    "unidad": "pct"
+   },
+   {
+    "nom": "Bitcoin",
+    "sim": "BTC-USD",
+    "cierre": 43018.3359,
+    "semana": -27.74,
+    "mes": -27.74,
+    "anio": -50.84,
+    "vsmax": -62.84,
+    "unidad": "pct"
+   },
+   {
+    "nom": "Ethereum",
+    "sim": "ETH-USD",
+    "cierre": 1431.2723,
+    "semana": -13.5,
+    "mes": -32.52,
+    "anio": -54.43,
+    "vsmax": -70.05,
+    "unidad": "pct"
+   },
+   {
+    "nom": "Dólar (DXY)",
+    "sim": "DX-Y.NYB",
+    "cierre": null,
+    "semana": null,
+    "mes": null,
+    "anio": null,
+    "vsmax": null,
+    "unidad": "pct"
+   },
+   {
+    "nom": "VIX",
+    "sim": "^VIX",
+    "cierre": 21.67,
+    "semana": -1.32,
+    "mes": -1.32,
+    "anio": 44.95,
+    "vsmax": -63.82,
+    "unidad": "pct"
+   },
+   {
+    "nom": "Bono del Tesoro 10 años",
+    "sim": "^TNX",
+    "cierre": null,
+    "semana": null,
+    "mes": null,
+    "anio": null,
+    "vsmax": null,
+    "unidad": "pb"
+   }
+  ]
+ }
+}
