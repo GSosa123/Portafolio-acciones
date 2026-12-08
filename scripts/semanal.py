@@ -151,22 +151,37 @@ def bajar(sym, rango):
     return s, v
 
 
+def corregir(serie, tk):
+    """Yahoo a veces repite un cierre viejo en su serie diaria (ej. 27-nov = 25-nov). precios.json
+    ya trae esos cierres corregidos con el cierre oficial: se usan para los papeles que tiene."""
+    try:
+        px = json.loads((RAIZ / "precios.json").read_text(encoding="utf-8"))["precios"].get(tk) or {}
+    except (OSError, ValueError):
+        return
+    for f, c in zip(px.get("t") or [], px.get("c") or []):
+        if isinstance(f, str) and c and f in serie:
+            serie[f] = float(c)
+
+
 def main():
     hoy = datetime.now(timezone.utc).date()
     acc, num, err = {}, [], []
     for tk in UNIVERSO:
         try:
             acc[tk] = bajar(tk + ".SN", "2y")
+            corregir(acc[tk][0], tk)
         except Exception as e:  # noqa: BLE001
             err.append(f"{tk}: {e}")
         time.sleep(0.5)
     for nom, sym, tipo in NUMEROS:
         try:
-            num.append((nom, sym, tipo, bajar(sym, "max")[0]))
+            num.append((nom, sym, tipo, bajar(sym, "10y")[0]))
         except Exception as e:  # noqa: BLE001
             err.append(f"{sym}: {e}")
             num.append((nom, sym, tipo, {}))
         time.sleep(0.5)
+    for e in err:
+        print("Aviso:", e)
     if not acc and not any(n[3] for n in num):
         print("No se obtuvo ningún dato:", *err, sep="\n", file=sys.stderr)
         return 1
