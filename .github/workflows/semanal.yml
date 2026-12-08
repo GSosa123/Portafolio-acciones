@@ -1,0 +1,37 @@
+name: Resumen semanal (cifras)
+
+on:
+  schedule:
+    # Lun–Vie 21:30 UTC (tras el cierre de Nueva York) y sábado 12:00 UTC (cripto del domingo no cuenta aún: usa el anterior).
+    - cron: "30 21 * * 1-5"
+    - cron: "0 12 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: semanal
+  cancel-in-progress: false
+
+jobs:
+  semanal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/semanal.py --test
+      - run: python scripts/semanal.py
+      - name: Commit si hay cambios
+        run: |
+          if [ -n "$(git status --porcelain semanal.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+            git add semanal.json
+            git commit -m "Resumen semanal $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase -q || true
+            git push
+          fi
