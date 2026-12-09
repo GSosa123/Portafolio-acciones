@@ -1,7 +1,37 @@
 {
- "actualizado": "2026-12-08 03:54",
+ "actualizado": "2026-12-09 02:00",
  "usdclp": 1028.05,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "Diario Talca",
+   "tipo": "Noticia",
+   "fecha": "2026-12-08",
+   "titulo": "Teletón y Banco de Chile entregan balance final: Teletón 2026 recaudó cerca de $50 mil millones - Diario Talca",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOX3NyVTJ6WFUySEtrdXBWM09IRi1Fb3ZNS1BCeXJHNVBFcWRnS2xfVnBBWmhMQ2dMVjliQmF4QkpTc2lHeHEzT1hYM3NVMHJRVEk3ZldLaG5SQy1tNWFWeXNFMnA4THMxWGVMSjdmRW1ocVRxS0dxb1Z1R0VTWGdKU3NyWGNhYVp3aEc5ZlhUSXF5TUxrNThZSFJnWS1MdWRBRWlyNzJlY0hJcl9rSVlMa2NCbjJ2SmJM?oc=5",
+   "importante": false,
+   "id": "CHILE|Diario Talca|teletónybancodechileentreganbalancefinalteletón2026recaudócercade50milmillonesdi"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Loncoche Informado",
+   "tipo": "Noticia",
+   "fecha": "2026-12-08",
+   "titulo": "Teletón 2026 cerró con cerca de $50 mil millones y balance de Banco de Chile - Loncoche Informado",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBWMEtFQkVxSV9GeDdxVXlkMHpnWHR6Si1fcVdHMlRCRVpXYWhZX0EyRUd3Z2NjU1ZDV0JwelA0eUN4YUxUbU5YZnNnaVhpVURhUUoyNjhxaXJsWl9HU2NHNE85aXJSRnVsWnhXTVVyZU0tRkpHaXfSAXZBVV95cUxQVjBLRUJFcUlfRng3cVV5ZDB6Z1h0ekotX3FXRzJUQkVaV2FoWV9BMkVHd2djY1NWQ1dCcHpQNHlDeGFMVG1OWGZzZ2lYaVVEYVFKMjY4cWlybFpfR1NjRzRPOWlyUkZ1bFp4V01VcmVNLUZKR2l3?oc=5",
+   "importante": false,
+   "id": "CHILE|Loncoche Informado|teletón2026cerróconcercade50milmillonesybalancedebancodechileloncocheinformado"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "pulsoangelino.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-08",
+   "titulo": "Teletón y Banco de Chile entregan balance final - pulsoangelino.cl",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2RJOW0zYUpFMVZWMmRvSnZTZVBrV1VtXzFSOGxoQ3IwQzNQTU9qQlNtcEI1WFF4MXk0dXlPZnpFT2RQRDV0WGsyT2JuSUpUbHBBR01LYXNEcmN3WkdQTFlxLUVkTWVFVHNvV1pHeU8xejVUQVFRSm5lOS1Ock1JeVdKVjRsNlk?oc=5",
+   "importante": false,
+   "id": "CHILE|pulsoangelino.cl|teletónybancodechileentreganbalancefinalpulsoangelinocl"
+  },
   {
    "ticker": "CHILE",
    "fuente": "Teletón",
@@ -31,6 +61,16 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcmo0bjVCR3djcG14U0NfcWpSc1ZObE45bGRBV1ZjUUpoOTVGUGFJMEFPdjFac2x1OVgxMzZRZ1pFUE5DbFhfVXk0RjlrQUdfcTYxbkJGeDN1dXdKT2pKN1UtVXR5TkdCQXZ2bkwwanlIdlBNQkJuQS1JU094SEFheHNLZjAxNHJmb2xGekQtbGM3UnZ1NWRXTl9vMGFEenY0RkxnWExQeVo2RnhEREEtZ2d2TdIBuAFBVV95cUxQWEg1Vk54NlQ0YkVQRnpfZl8wTDdJdDltZHdZcUFscThzdDlpSU1IWGJOVnJiTGJKa3QzNl8tbnBrLUUydDY5U2ZlNDEtTlFWek1rRDRPWEFHNS1RMjExV1dPcHZJWEpIbzhSNVZBdE0zSTFFcTZHcWtvRWk4NEVrVUdsZGdtcUJ6RTU3Mm1UcHBSc2FKZWtkYnVpOVJROGxnb0lQal9zVmpHSThCZjBwVUpkVTJsaHp2?oc=5",
    "importante": false,
    "id": "LTM|Valora Analitik|latamairlinescolombiaproponeungranacuerdopararediseñarlainfraestructuraaeroportu"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "El diario de la Araucanía",
+   "tipo": "Noticia",
+   "fecha": "2026-12-07",
+   "titulo": "Teletón y Banco de Chile entregan balance final: Teletón 2026 recaudó cerca de $50 mil millones - El diario de la Araucanía",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOZTFBc1B4cWtBQldHYTFFakd2NXpWNUxlU3Q4aGh6dWZick5sWnRkSm5iY1pWRnRBNHkyTWpzYUtWdERiU3Z2akQxVXZiZXV4NENDYURsSk8tcnktVTk0NlVKc05TYTJocnhaejMySnlxamRoU2h4cEQ1WHdlREZjVUE1dnBUN2VpWHBwSGtaakVtc2dLdDFtb2J3TQ?oc=5",
+   "importante": false,
+   "id": "CHILE|El diario de la Araucanía|teletónybancodechileentreganbalancefinalteletón2026recaudócercade50milmillonesel"
   },
   {
    "ticker": "LTM",
@@ -151,6 +191,16 @@
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdEl2STdGZTNLNjVqLWNLTjV1dkxOSWo5bXpnYUp3TDlZS2dLc1ZmNXhCNWRmZFR4bWtSNUxmc2FmT05uV0VlczBGUjNqbmsycVM5VmwxV1dEVGs2MGhsTjBNYVlrb1BSeWIxX2k5RVVQZHowUzJRa0lZLWZuTnEtXzFraldzTWU1cXJfRmNUdlozZzV0SF9mdEFxYXcwYTd5YThtYXh1UlNNOGZCUTZXdmlQZEtpUjF5Znc?oc=5",
    "importante": false,
    "id": "LTM|Lmneuquen.com|latamairlinesdeberáindemnizaraunafamiliacordobesaporlacancelacióndeunvuelolmneuq"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "PressDigital",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "Alfredo Noguerales (Latam Airlines), elegido nuevo presidente de Foro MADCargo - PressDigital",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSmh5OE1KdTdOVzl4U3hsdFdxSVdURDB1VGhOaHB0Wmw2VXlJMW5ESkFOSFZFQW45QVg2Vk5JLTBhWGk2OFNFNWRkcHVKc3hyZWtlc1I3WkxfcE9YRzJ5RWl3WUFXU1o2dVUwWWU4dTFZZ3AtQS1IamQ3d3JydG1iUDhKUmZFMzl2VFFNTFZKSXlkVHROU01ad29FOGJoeDlyWDZhajFUbTRZSjB1VkVDZmNaUk00WW9jeXhfRHFDTmJfOXdkQzlfVmYweWtIcFFaS2dZ?oc=5",
+   "importante": false,
+   "id": "LTM|PressDigital|alfredonogueraleslatamairlineselegidonuevopresidentedeforomadcargopressdigital"
   },
   {
    "ticker": "COLBUN",
@@ -281,6 +331,26 @@
    "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPdUtwSlVuMlltSUNBaUk2aEpCR2RVS0pSXzVRSmRfdlRfQi1tQVBkVXJpUkhicVFmN2p5V2JtQ0w3RWVzUHNOQ0dqZWdCZHNXMk9jUVdZT3JjTUdZcENfQTdtcnRKaVFaUTh6NFJnSUx6N3gxemoweTlJUUxBcmV0M3VuWFBZN284NG9qSF9PTkQxd3VGUURGWHZDaTFLLVdZTHdMaUo2NzlDcGN6RzdSZHpFQ0Y1Sm1IeEdJYzdubVdUZ1hvQWlMaDhWRUdNdW9CMi1IajJVNkVNYUNLY0VfdUhEcnd6MS1LNmdSY25kZGdubThNOVFZTlNPazlSRERxM05zWHlxZDVkdHZf?oc=5",
    "importante": false,
    "id": "LTM|Aviacionline|latamairlinesparaguayinaugurósusvuelosasunciónmontevideoaviacionline"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Forbes Perú",
+   "tipo": "Noticia",
+   "fecha": "2026-12-02",
+   "titulo": "La peruana Mary Cielo Núñez será la nueva CEO de Latam Airlines Ecuador - Forbes Perú",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPemMwTG1qY2ttYVJmckswQXFibkJVclhsMVgwaTRHQ3dJUU5qR3hNR0RkVlpuSU82UlhkbG4xQmQ0TW0tbGx0bXF6RVNkaGRyb0JrUC10Rk5jazJwcWU0TXp6TTFuN1NOV1l2UXppcjh3bnY5amY2WWFSWFh3X3BPeGdlcm5yTjhyMHJTN1pxSGFIdUFXNWdEYm1uMTRrTW9CSWo2LTFIYjVWYVprRDJTb0M1OEs?oc=5",
+   "importante": false,
+   "id": "LTM|Forbes Perú|laperuanamarycielonúñezserálanuevaceodelatamairlinesecuadorforbesperú"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Tourinews",
+   "tipo": "Noticia",
+   "fecha": "2026-12-02",
+   "titulo": "Mónica Fistrovic, primera mujer al frente de Latam Airlines Perú - Tourinews",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxON0VkRDZiNnctOVFVc09oNFRWbFRybnJJMzNxaFJ3aTdLRlVzVFpsMGg3UjVSNGk0U0RqRW10OWFQcGVBS0tiRUJMMnpkQVpFQk5XdDFaWW9DLWFqMzdTakpxRTJINXM3WTBkVWpaeldaaUcxTHNLMktfY1BvT0VoaHB2Ymx5SVVnUXR3QUF1YVE1ZDBlelhQYjRqSWNDVTZPaVdQR0NURWtTbDdWOTh0dEN0RjNXOFpVTUh5a2Fld9IBxAFBVV95cUxOSUVQZktCX0tadmFQS2NUTXJPUGQydndLaldWajlQSWJYejBjc1FtX0VoNVVldGRUNlBzZkdhMjRaeGZURFVYWDhTM0htWFFVbHRUX252cHIzTS1qczhNRzNaY1g0UVFUOFhlZWw2RDJSeHVXekI0MVgydjhHUHI2YmhmdDB6Wk82RUEyazU3UXkzMjhIN1ZfTE5MYXdTajN2SDQ3b2FwcG40cURhRmlXUW9wMThRRzN0SmlCbzR5UlJSd2No?oc=5",
+   "importante": false,
+   "id": "LTM|Tourinews|mónicafistrovicprimeramujeralfrentedelatamairlinesperútourinews"
   },
   {
    "ticker": "ANDINA-B",
