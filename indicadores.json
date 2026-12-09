@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T05:50:22Z",
+ "actualizado": "2026-12-09T07:07:19Z",
  "oficial": {
   "dolar": {
    "valor": 1028.39,
@@ -519,9 +519,9 @@
    "simbolo": "JPYCLP=X"
   },
   "cobre": {
-   "valor": 5.626,
+   "valor": 5.596,
    "ant": 5.5805,
-   "ts": 1796794769,
+   "ts": 1796799267,
    "c": [
     5.6075,
     5.6065,
@@ -531,21 +531,30 @@
     5.5995,
     5.6115,
     5.621,
-    5.626
+    5.619,
+    5.6085,
+    5.606,
+    5.608,
+    5.607,
+    5.598,
+    5.601,
+    5.603,
+    5.612,
+    5.6095,
+    5.6035,
+    5.604,
+    5.5995,
+    5.5975,
+    5.597,
+    5.596
    ],
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 47575.25,
+   "valor": 47627.92,
    "ant": 47294.383,
-   "ts": 1796795372,
+   "ts": 1796799869,
    "c": [
-    47324.578125,
-    47353.121094,
-    47355.421875,
-    47386.640625,
-    47429.109375,
-    47411.320312,
     47336.769531,
     47442.261719,
     47492.578125,
@@ -609,29 +618,58 @@
     47582.980469,
     47570.460938,
     47605.539062,
-    47574.429688,
-    47575.25
+    47565.378906,
+    47482.019531,
+    47520.53125,
+    47484.109375,
+    47468.140625,
+    47544.671875,
+    47506.519531,
+    47541.21875,
+    47597.96875,
+    47536.628906,
+    47531.929688,
+    47440.859375,
+    47505.558594,
+    47686.910156,
+    47590.800781,
+    47637.808594,
+    47627.921875
    ],
    "simbolo": "BTC-USD"
   },
   "brent": {
-   "valor": 88.44,
+   "valor": 88.04,
    "ant": 88.34,
-   "ts": 1796794643,
+   "ts": 1796799254,
    "c": [
     88.5,
     88.559998,
     88.449997,
     88.410004,
     88.440002,
-    88.440002
+    88.480003,
+    88.410004,
+    88.360001,
+    88.300003,
+    88.309998,
+    88.230003,
+    88.099998,
+    88.209999,
+    88.199997,
+    88.169998,
+    88.18,
+    88.019997,
+    88.019997,
+    88.040001,
+    88.040001
    ],
    "simbolo": "BZ=F"
   },
   "wti": {
-   "valor": 82.29,
+   "valor": 81.94,
    "ant": 82.29,
-   "ts": 1796794771,
+   "ts": 1796799256,
    "c": [
     82.389999,
     82.449997,
@@ -641,14 +679,29 @@
     82.360001,
     82.330002,
     82.269997,
-    82.290001
+    82.349998,
+    82.300003,
+    82.190002,
+    82.160004,
+    82.190002,
+    82.080002,
+    82.050003,
+    82.110001,
+    82.080002,
+    82.089996,
+    82.07,
+    82.099998,
+    81.919998,
+    81.959999,
+    81.93,
+    81.940002
    ],
    "simbolo": "CL=F"
   },
   "diesel": {
-   "valor": 3.3992,
+   "valor": 3.3853,
    "ant": 3.4046,
-   "ts": 1796794754,
+   "ts": 1796799246,
    "c": [
     3.4016,
     3.4046,
@@ -657,7 +710,22 @@
     3.4012,
     3.4022,
     3.3992,
-    3.3992
+    3.4017,
+    3.3981,
+    3.3955,
+    3.3944,
+    3.3939,
+    3.3926,
+    3.3886,
+    3.3922,
+    3.3925,
+    3.3905,
+    3.3902,
+    3.3889,
+    3.3846,
+    3.3869,
+    3.3853,
+    3.3853
    ],
    "simbolo": "HO=F"
   }
@@ -3162,7 +3230,7 @@
     5.578,
     5.469,
     5.5025,
-    5.6185
+    5.599
    ],
    "simbolo": "HG=F",
    "contraste": {
@@ -3432,15 +3500,13 @@
     91.63,
     89.89,
     90.75,
-    88.39
+    88.04
    ],
    "simbolo": "BZ=F",
    "contraste": {
-    "fuente": "EIA, gobierno de EE.UU. (vía FRED)",
-    "n": 121,
-    "maxDifPct": 24.544,
-    "medDifPct": 3.491,
-    "hasta": "2026-12-01"
+    "fuente": "fred:DCOILBRENTEU",
+    "n": 0,
+    "error": "The read operation timed out"
    }
   },
   "wti": {
@@ -3702,15 +3768,13 @@
     83.15,
     81.59,
     82.29,
-    82.27
+    81.93
    ],
    "simbolo": "CL=F",
    "contraste": {
-    "fuente": "EIA, gobierno de EE.UU. (vía FRED)",
-    "n": 122,
-    "maxDifPct": 8.424,
-    "medDifPct": 1.888,
-    "hasta": "2026-12-01"
+    "fuente": "fred:DCOILWTICO",
+    "n": 0,
+    "error": "The read operation timed out"
    }
   },
   "diesel": {
@@ -3972,15 +4036,13 @@
     3.46,
     3.3659,
     3.4046,
-    3.398
+    3.3855
    ],
    "simbolo": "HO=F",
    "contraste": {
-    "fuente": "EIA, gobierno de EE.UU. (vía FRED)",
-    "n": 122,
-    "maxDifPct": 7.957,
-    "medDifPct": 1.296,
-    "hasta": "2026-12-01"
+    "fuente": "fred:DDFUELNYH",
+    "n": 0,
+    "error": "The read operation timed out"
    }
   },
   "jet": {
@@ -4541,6 +4603,12 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd2h3bVpnMXhLVi1GZy16NjNEOHFjSENkRHlSa2JlemdvNWR4UWdvZmhTUHZTcHFYT18wVDNkNlpwYXRDY0ZlNTB2RkN3SmxzV0FMZ0o0aUJET3J6ZndrQ19mNWFOV2M0aTZLcS1scnNvWUlzYmxuWi1lLTJLQnl5cGE0T1M1VGQzdS1taVo1UXZQY1Bic0pCT2YxZk5OOVJwT3VzMmFZNTN6bjVib2JQUk5ESEo2Z3JFRV9j?oc=5"
   },
   {
+   "titulo": "Buques de la ‘flota fantasma’ ahora transportan petróleo legal por Ormuz - Columna Digital",
+   "fuente": "Columna Digital",
+   "fecha": "2026-12-09",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTkJhRmQ2bW5Hdnpzd0trZHg0TXlqSUhieVpsUzZBN284UDdPT3V3Q0RGS0hhUEh4WDMxcnVENmN2d1owN3l2dXZGUjdDRDhwdTFDcVZFNDhQUDJOb3BPVFB4YXN2MGJmck9tZk9lb3B2UnhKT1RXUFUtbGhkenhIRktPQUtEb1h6VkdJSjdGSlgyQQ?oc=5"
+  },
+  {
    "titulo": "Precios del petróleo suben por las tensiones en Ormuz - Inspenet",
    "fuente": "Inspenet",
    "fecha": "2026-12-08",
@@ -4557,12 +4625,6 @@
    "fuente": "Portafolio.co",
    "fecha": "2026-12-08",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNd21ZRUxhUlF1WkxNVk45MWZ6cUZ3bDJnR2lIU29HdUFLSHJhYk9RaFRmYXRHZm0xX1hsQ29ZQ0h3LUg2a29zMS1FVE9yZ0x5UHBTYTVWekw4RmhxeHB5Nl9mT1JUVS1JT1I5WXY1V2hQTFE4aGRiV1o4by1tX0RFdjRuSHliaUNneHlnNDFNNFNQckM3Yk0tVWhwX1cxVHlDakR4SVFsSE1vUWtweUVNcWI3V3hMUdIBuwFBVV95cUxOTHo4RjBKV3hYTWFkTnVScHBQNjI2TkM5cmt6dVJudFlwZHlOM184UFd6ZFV2OUM0LTFQZ01DQ2gzbEhTM1h0cE9KTnFUckR5NU5pUmMxNngtdDVuaVE2dGVWWHVla1VhX2ZuY0U5cTZ3NUJFTHIzeUtHbU1pcEJWcE9qLW5aSUFOYmVGR2xEOXZtQU5FZnNMM0pUdjBFUGNEeUNhU2tRNGVkLW9sRlc3S0FCMTlhMThkS0cw?oc=5"
-  },
-  {
-   "titulo": "Torre de Riad impactada en presunto ataque hutí mientras otros 2 petroleros arden en Ormuz, petróleo en alerta - investingLive",
-   "fuente": "investingLive",
-   "fecha": "2026-12-08",
-   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQYkRNenBFZVk2NFFvV3hhd0x4eVl6WFltTnNkV1RGWmdoY01MT0loTVlUWXVucnhYeHRKRmZNVzVrLXhVRHZfUkVqNFZLY2VZZ3BJczRjZF93LUxhTHdoUjhVaUo5RGVMVUNBX0Rlek5mWmFDRmN0OEJQSnJuT2VVU21UMlNXejdzSE9ybUhfbDNkOWNOejlZck1fQ0M0QzJoWFB4dTdzUHpDeDNINEZPWUdOYmZ5WkUzUVlCUDVTWVNXRWpyWGRuaEstTEZCUTVOeHotS0Y0TGRId3BFZGF5ZDFWRXByZzdOeTFv?oc=5"
   }
  ]
 }
