@@ -1,6 +1,152 @@
 {
- "actualizado": "2026-12-08 03:18",
+ "actualizado": "2026-12-10 03:18",
  "items": [
+  {
+   "fecha": "2026-12-09",
+   "titulo": "Credicorp mejora recomendación de Mallplaza ante una \"nueva historia de crecimiento\"",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074931/credicorp-mallplaza-accion.aspx",
+   "tickers": [
+    "MALLPLAZA"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "Credicorp Capital",
+   "postura": "Comprar / sube"
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "Los grandes candidatos a ganar el ránking 2026 de carteras recomendadas de acciones chilenas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074949/mejores-carteras-recomendadas-acciones-noviembre.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "",
+   "postura": "Cartera recomendada"
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "Fondo de LarrainVial arriesga pérdida total al no renovarse crédito por residencias en Texas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074944/fondo-larrainvial-multifamily-perdida-total.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "Un éxodo masivo hacia los modelos chinos baratos amenaza a OpenAI y Anthropic",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074934/openai-anthropic-ia-china.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "Enel Américas renueva concesión de Río de Janeiro por 30 años",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074939/enel-americas-renueva-concesion-rio.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "Escándalo de Nvidia se agrava con nuevos detalles sobre presunto contrabando a China",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074933/escandalo-nvidia-china-contrabando.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "Hutíes atacan lujoso rascacielos de Riad y complican los planes de inversión sauditas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074942/huties-rascacielos-iran.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "Trump intensifica presión sobre la Fed con correos directos a sus gobernadores",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074930/donald-trump-decision-fed.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "No es easy: el negocio de Cencosud que vende pero casi no gana",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074945/cencosud-easy-mejoramiento-del-hogar.aspx",
+   "tickers": [
+    "CENCOSUD"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "El verano \"ácido\" que las proyecciones de Aguas Andinas aún no incorporan",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074922/riesgo-para-aguas-andinas.aspx",
+   "tickers": [
+    "AGUAS-A"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "Warsh anticipa cambios al \"dot plot\" de la Fed y advierte por el uso de la IA para atacar el sistema financiero",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074960/kevin-warsh-decision-fed.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "La Fed sube su tasa de interés y anticipa dos alzas más para 2027",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074956/fed-tasas-de-interes.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "Bonos del Tesoro de corto plazo caen luego de que la Fed subiera tasas y anticipara más alzas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074959/bonos-tesoro-fed.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "La recuperación del retail chileno se está escribiendo en Lima",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074953/recuperacion-retail-chileno-lima.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "CMF alerta por falso correo masivo suplantando a la institución y anunciando \"Infracción grave\"",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074954/cmf-suplantacion-identidad-correo.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "JPMorgan desarrolla modelos de IA para predecir precios y competir con firmas de trading",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074946/jpmorgan-trading-ia.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-08",
+   "titulo": "El año en que las AFP le dieron la espalda a la bolsa chilena",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/08/1074921/ano-afp-espalda-bolsa-chilena.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
   {
    "fecha": "2026-12-07",
    "titulo": "Por qué el IPC de noviembre llamó la atención de los inversionistas de LATAM Airlines",
@@ -143,6 +289,22 @@
    "fecha": "2026-12-07",
    "titulo": "Cenco Malls agrega 69 locales a centro comercial de Temuco y llega a 223 tiendas",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074900/cencomalls-ampliacion-temuco.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Toesca y Avenida se separan: fondo inmobiliario cambia de AGF y busca duplicarse",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074920/toesca-y-avenida-se-separan.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Hard discount: el incómodo pero necesario negocio para los retailers del IPSA",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/07/1074904/hard-discount-supermercados-analisis.aspx",
    "tickers": [],
    "mia": false,
    "recomendacion": false
@@ -1617,188 +1779,6 @@
     "LTM"
    ],
    "mia": true,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-17",
-   "titulo": "Goldman Sachs cambia precio objetivo de Falabella",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/17/1074174/goldman-sachs-cambia-precio-falabella.aspx",
-   "tickers": [
-    "FALABELLA"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "Goldman Sachs",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-11-16",
-   "titulo": "CMF multa a suegro de ejecutivo de Banco de Chile por transar acciones en periodo de bloqueo",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/16/1074124/multa-suegro-banco-chile-bloqueo.aspx",
-   "tickers": [
-    "CHILE"
-   ],
-   "mia": true,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-16",
-   "titulo": "Por qué los analistas aplauden el plan de Falabella pero no corren a comprar la acción",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/16/1074148/aplauso-plan-falabella-no-comprar.aspx",
-   "tickers": [
-    "FALABELLA"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "",
-   "postura": "Comprar / sube"
-  },
-  {
-   "fecha": "2026-11-16",
-   "titulo": "Goldman Sachs cambia precio objetivo de SQM",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/16/1074132/goldman-cambia-precio-objetivo-sqm.aspx",
-   "tickers": [
-    "SQM-B"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "Goldman Sachs",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-11-16",
-   "titulo": "El dividendo de 42% que llevó a J.P. Morgan a recomendar Entel tras años de castigo",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/16/1074113/dividendo-entel-jpmorgan-recomendar-castigo.aspx",
-   "tickers": [
-    "ENTEL"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "J.P. Morgan",
-   "postura": "Comprar / sube"
-  },
-  {
-   "fecha": "2026-11-16",
-   "titulo": "El rebalanceo del FTSE apunta a Falabella: compras pasivas por más de seis días de volumen",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/16/1074140/flujos-rebalanceo-ftse-acciones-chilenas.aspx",
-   "tickers": [
-    "FALABELLA"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-16",
-   "titulo": "Entel se dispara 18%, a su mayor nivel en siete años, tras sellar acuerdo de venta en Perú",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/16/1074126/entel-trepa-mayor-nivel-peru.aspx",
-   "tickers": [
-    "ENTEL"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-16",
-   "titulo": "CMPC vende su operación forestal en Argentina por US$170 millones",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/16/1074131/cmpc-vende-operacion-forestal-argentina.aspx",
-   "tickers": [
-    "CMPC"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-16",
-   "titulo": "EE.UU. limita acceso remoto a chips de IA de Nvidia para frenar el acceso de China",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/16/1074144/estados-unidos-chips-semiconductores.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-16",
-   "titulo": "Warsh afirma que la Fed está evaluando cómo la IA podría transformar la economía",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/16/1074141/kevin-warsh-fed-ia.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-13",
-   "titulo": "Beneficio tributario para los fondos extranjeros o protección para los locales: la pelea de MK4 en el Senado",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/13/1074094/debate-fondos-extranjeros-mk4.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-13",
-   "titulo": "Por qué la rebaja de impuestos recortó las utilidades de los bancos del IPSA",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/13/1074092/ajuste-rebaja-tributaria-bancos-ipsa.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-13",
-   "titulo": "La fórmula de CAP para salir de la crisis",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/13/1074091/como-cap-busca-salir-crisis.aspx",
-   "tickers": [
-    "CAP"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-11",
-   "titulo": "Atención Vapores: Hapag-Lloyd actualiza estimaciones anuales y sorprende a los más optimistas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/11/1073957/hapaglloyd-actualiza-estimaciones-anuales-vapores.aspx",
-   "tickers": [
-    "VAPORES"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-11",
-   "titulo": "Juan Andrés Camus advierte que la bolsa chilena no puede vivir de su historia",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/11/1073959/juan-andres-camus-de-nuam.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-11",
-   "titulo": "Pablo Tagle Quiroz liquida 110 mil acciones de Watt's por cambio de sociedad conyugal",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/11/1073966/cfo-liquida-acciones-watts.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-11",
-   "titulo": "Quiroz dice que la recesión en Chile será corta y el repunte vendrá rápido",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/11/1073960/jorge-quiroz-hacienda.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-11",
-   "titulo": "Falabella abre al alza tras divulgar resultados sobre lo esperado",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/11/1073961/falabella-abre-alza-tras-resultados.aspx",
-   "tickers": [
-    "FALABELLA"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-11",
-   "titulo": "Wall Street repunta mientras CoreWeave reactiva las apuestas por la IA",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/11/1073955/resumen-de-mercados-wall-street.aspx",
-   "tickers": [],
-   "mia": false,
    "recomendacion": false
   }
  ]
