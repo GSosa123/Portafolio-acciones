@@ -1,7 +1,47 @@
 {
- "actualizado": "2026-12-09 02:00",
- "usdclp": 1028.05,
+ "actualizado": "2026-12-10 06:01",
+ "usdclp": 1022.35,
  "items": [
+  {
+   "ticker": "ANDINA-B",
+   "fuente": "El Ecosistema Startup",
+   "tipo": "Noticia",
+   "fecha": "2026-12-09",
+   "titulo": "Coca-Cola Andina: ventas digitales del 9% al 84% en 3 años - El Ecosistema Startup",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNc05FREpKTW96aDcya0l5a2UwVjVTMHJoSjZwRmJ0TUNFVm5wQnlyaG9EOS1BdjlTbWdUbXZqVDJzR3pIc1RPUFdXV2FxcC1tMmJIcC1FTzhSNmFHbXFNOF9EN2RrNkxEWW5PNHlnR2xDMFdBUUNEemZXM2hHWkUwdmhJZkFrU1A0SUVsQ01IUQ?oc=5",
+   "importante": false,
+   "id": "ANDINA-B|El Ecosistema Startup|cocacolaandinaventasdigitalesdel9al84en3añoselecosistemastartup"
+  },
+  {
+   "ticker": "ANDINA-B",
+   "fuente": "Tour Innovación",
+   "tipo": "Noticia",
+   "fecha": "2026-12-09",
+   "titulo": "Coca-Cola Andina: las ventas digitales pasaron del 9% al 84% con Mi Andina y la asistente Nina - Tour Innovación",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWHVqRGp4TTBrNDg1MVN3TDdrRGNrMkRVZVRDYU9IVkEyWlNiQjVRd0pHMjROUkhwcHVCY081WFNuNVlZeWNLcUtfYVh2QWx1VnBNNGp1NWJ0aEJPWW1JUkZUaWhXV2o2UWlWamJ4aUctRktlVmFCYmt6S0VoQlRRbDVlaHY1U0dmU3pVMkFwb1pscjk4MWdHeWUxRk83bHVpWFlVOFJpVzQ5NnhfUXdPeXp6U1k0UnFTSzdqWkRqSDRMWlVWYzZ1U1RJZTZ2QQ?oc=5",
+   "importante": false,
+   "id": "ANDINA-B|Tour Innovación|cocacolaandinalasventasdigitalespasarondel9al84conmiandinaylaasistenteninatourin"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "areacucuta.com",
+   "tipo": "Noticia",
+   "fecha": "2026-12-09",
+   "titulo": "Cambios de vuelo, mascotas y documentos: guía en cinco pasos de LATAM Airlines Colombia para viajar en fin de año - areacucuta.com",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNbjVyd1RsOWh2NDE1TlJtRmRoMVhXTXEzMllrRjd6NS1ieFFWaTUzaXJGR1FzeDFyNUNTY05MbFJZSDZzY3RQUXVMa2NnYUhRVVY5UGpESXYzQmd3bktqM0FJbldUZ09va2RQM2JBaDBSbFVwaUFxNkJxYWIzN3g2bnRVOHNmVkI1V19JMVdjTm9LZldiR2xzNENmNEh6R2ZSUmN1UHZDQXlhdm5NaFM3ODNQOWJETGxuM1Y4elZYU2hPMjlVOEt6UUszTU5ickMyZVllYmh3?oc=5",
+   "importante": false,
+   "id": "LTM|areacucuta.com|cambiosdevuelomascotasydocumentosguíaencincopasosdelatamairlinescolombiaparaviaj"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "El Universal",
+   "tipo": "Noticia",
+   "fecha": "2026-12-09",
+   "titulo": "Código Promocional LATAM Airlines: 22% en Diciembre 2026 - El Universal",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNblVCTjFjLXIta3ZKeVdVSGgxNlFiN2J0YUhpYXd5RHRNYUNveU53OU05NUItWnp5UzBKeXgzZ29TR3R6NzdOWHExSlVvMjNTYlR1Z2VVajVTX1g1OThRREdUZmZJaDNJTWhnOUtYc2lxN05EZS1EeXk2VlZ0TFdBbTFqalJWemxTTGlj?oc=5",
+   "importante": false,
+   "id": "LTM|El Universal|códigopromocionallatamairlines22endiciembre2026eluniversal"
+  },
   {
    "ticker": "CHILE",
    "fuente": "Diario Talca",
@@ -73,6 +113,26 @@
    "id": "CHILE|El diario de la Araucanía|teletónybancodechileentreganbalancefinalteletón2026recaudócercade50milmillonesel"
   },
   {
+   "ticker": "CHILE",
+   "fuente": "G5noticias",
+   "tipo": "Noticia",
+   "fecha": "2026-12-07",
+   "titulo": "Teletón y Banco de Chile entregan balance final: Teletón 2026 recaudó cerca de $50 mil millones - G5noticias",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPc0I0TVpMYTMtSzc2NlhlYmljQ21rMktlVUNZZ3k0QUpuaDA0VFkwT3VXeV9MY3E5elo1b3dBTzVvQ2pLNzZ3RERmR080bmRxZng4TVhmTVd5WE96MGkxVkNLUTc5VXNuSkk1a2dUN18yR0prZ1JhcUdfa2hZZmVNQkMyWnhvVzFqd1NaWEJsZkhSMi10SXdIM25aMnB6RVg4NnpGWDNOSUFoaVkzQnhfLW5PNG50OUY2c1ZGOFRmTm0zek1Ca3c?oc=5",
+   "importante": false,
+   "id": "CHILE|G5noticias|teletónybancodechileentreganbalancefinalteletón2026recaudócercade50milmillonesg5"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "MiOriente",
+   "tipo": "Noticia",
+   "fecha": "2026-12-07",
+   "titulo": "LATAM fija en el Aeropuerto José María Córdova su segunda base operativa en Colombia - MiOriente",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZmZSWG1DSC1sQ2RId0N1X05MaXdYbmN3MHRreXpTZElTcEJfZEZfM1F2cjJaMlA1SV9FSTZuaDBpVFktQ2NSX3AxT2p0Z0ZTTzBIUU1wbEliRjlqeFJ0QkRha2VBUlBIeVFTbjVpb2VXazBnVWNFR0s0ZFF3aUpZaWIzVEVEcEo3X1kwQjVxblZ0eEphU3JqcV9YbXNHOEhEZUYzVDg2ZEhPMGUwamdtbFRfYTVyY0Y5cXA0YkZ3?oc=5",
+   "importante": false,
+   "id": "LTM|MiOriente|latamfijaenelaeropuertojosémaríacórdovasusegundabaseoperativaencolombiamioriente"
+  },
+  {
    "ticker": "LTM",
    "fuente": "Nicolás Larenas",
    "tipo": "Noticia",
@@ -101,6 +161,16 @@
    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOeFNlMHhzWnRRT05RM2l0bGwybnNaSURFaTZaZ3FxaG1RLURZWjNqdE1VWE1yZFFKNHlpUDU4TXJPVkphYWZMaEFPY2kzbHZJYVNZTnc2dzZmZXhuY25hcnBMbm5HdmZLM1BfeW90Qks0WDhwOWE1VU1aOW1MbTF1WlBFUUFzNGg4YUNUeVJrekY3Q21BVUJoenY0a3p2VWNXajEwZHQ3bW4weEM0cjFaUUwzNnpjNXVLaDV4TlhMTldnUTlVUGs3MS1pRkRZLXc1a1BiNE5DMEQ?oc=5",
    "importante": false,
    "id": "COLBUN|MauleHoy|mejorescaminosyveredasmássegurascoreapruebamásde2759millonesparaobrasenparralcol"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Notitdf",
+   "tipo": "Noticia",
+   "fecha": "2026-12-05",
+   "titulo": "LATAM Airlines Brasil concretó su primer vuelo directo a Ushuaia - Notitdf",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTmxxeGdPWUR6S3JxY2hvLXpLUGJWM3NfTEdnLUZwc0k1SlRKSHotY0pjMXZxTlQyd3ROVXpGSG96cU5lTzk3aWppTExhaVhnMHVQcERmSG5JT2ZkNjQtcWlnLWNkbURoR1ZILVRhNGxIb2hGMVRDRjd5OEQwME5ibnRudUFCdmRHVlIwdHB5NU5iczQ?oc=5",
+   "importante": false,
+   "id": "LTM|Notitdf|latamairlinesbrasilconcretósuprimervuelodirectoaushuaianotitdf"
   },
   {
    "ticker": "COLBUN",
@@ -201,6 +271,16 @@
    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSmh5OE1KdTdOVzl4U3hsdFdxSVdURDB1VGhOaHB0Wmw2VXlJMW5ESkFOSFZFQW45QVg2Vk5JLTBhWGk2OFNFNWRkcHVKc3hyZWtlc1I3WkxfcE9YRzJ5RWl3WUFXU1o2dVUwWWU4dTFZZ3AtQS1IamQ3d3JydG1iUDhKUmZFMzl2VFFNTFZKSXlkVHROU01ad29FOGJoeDlyWDZhajFUbTRZSjB1VkVDZmNaUk00WW9jeXhfRHFDTmJfOXdkQzlfVmYweWtIcFFaS2dZ?oc=5",
    "importante": false,
    "id": "LTM|PressDigital|alfredonogueraleslatamairlineselegidonuevopresidentedeforomadcargopressdigital"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "T News",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "AGENCIAS PERUANAS PRESENTES EN GRAMADO CON LATAM AIRLINES - T News",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZDlhR2lzc0FLM09haXhaRjJZbDRZN1U1N2JUMWQ0a0xpLWo2ekIyMjdwM2otLVRqVEQ2N0R0Z1U5a0wwbVRaWWdSaU1YZHdGcWlRTkdnMWVvX09aMlZfTGJGZ2JzR01oVWprb29aeGFTTkdjQ1VDbGJoeWkwYkp5OXp1S3F1dw?oc=5",
+   "importante": false,
+   "id": "LTM|T News|agenciasperuanaspresentesengramadoconlatamairlinestnews"
   },
   {
    "ticker": "COLBUN",
