@@ -1,7 +1,87 @@
 {
- "actualizado": "2026-12-10 06:01",
- "usdclp": 1022.35,
+ "actualizado": "2026-12-11 07:35",
+ "usdclp": 1039.21,
  "items": [
+  {
+   "ticker": "LTM",
+   "fuente": "Ladevi",
+   "tipo": "Noticia",
+   "fecha": "2026-12-11",
+   "titulo": "Así prevé LATAM Airlines ahorrar millones de litros de combustible en pleno auge de precios - Ladevi",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPdnZIeEd3aGcwd1ItZ0VxRExZbTlXYWY1QmlESlVZU1BqYmpwbVNIbDJTd3VBbF82R19DQkFLMXdnNFMteW5GYkphLU4wMFowUWh1b0dDU3lKRllmT1VmeGx4TldoNGJhTXd2VEdyd3BxT21GUWFDZmlfVE9yYUx6anRzXzlyaF9ySWhQa3lvN0wzM2YtOC1YSEYyYTVUMk4zQTk1WWlicWJ5MnFjTnFNQWdEajkzeXZqTzdydFZKT2RBOXpFNHBfRlJVZlRfbjNCV1dReGxxU3ZkNFVpdkHSAd4BQVVfeXFMT3Z2SHhHd2hnMHdSLWdFcURMWW05V2FmNUJpREpVWVNQamJqcG1TSGwyU3d1QWxfNkdfQ0JBSzF3ZzRTLXluRmJKYS1OMDBaMFFodW9HQ1N5SkZZZk9VZnhseE5XaDRiYU13dlRHcndwcU9tRlFhQ2ZpX1RPcmFMemp0c185cmhfckloUGt5bzdMMzNmLTgtWEhGMmE1VDJOM0E5NVlpYnFieTJxY05xTUFnRGo5M3l2ak83cnRWSk9kQTl6RTRwX0ZSVWZUX24zQldXUXhscVN2ZDRVaXZB?oc=5",
+   "importante": false,
+   "id": "LTM|Ladevi|asíprevélatamairlinesahorrarmillonesdelitrosdecombustibleenplenoaugedeprecioslad"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "El Universo",
+   "tipo": "Noticia",
+   "fecha": "2026-12-11",
+   "titulo": "Latam incorpora software para optimizar vuelos y ahorrar hasta siete millones de galones de combustible al año - El Universo",
+   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOaS1CQk5PdS1tdl9iTV8wUDdjWUN1anVNMFkxQWR2RzBGZFFiNDcxZVdiaWdydGJpaGVvYlBEekx4Yks4M01JOGg1WXBTTjV4Vkxkc21Lcy1ldExWRTB6TGxrSDlnQl9LSTRfVzgyTURmcTBEQm1XVndPWXZrSlJxRGFyNFM1V3lrQ0FIZXZHeWh3MkNZSHR6SlFQb3dNbGtzOVNIdkNuS0ZsQ1BnZUdLSzRzN1VBTjFwXzZOTlc2RVowSjZEOVFVM2RVazZRaUl4eUJPWW5SQWVDQTByU1kyQ1pHWU5HQ1pOMXZPOGpkZzhwUUVNOVZEbkNETDZkeEUtTnlRREVPZ2NUQ3fSAYsCQVVfeXFMTmktQkJOT3UtbXZfYk1fMFA3Y1lDdWp1TTBZMUFkdkcwRmRRYjQ3MWVXYmlncnRiaWhlb2JQRHpMeGJLODNNSThoNVlwU041eFZMZHNtS3MtZXRMVkUwekxsa0g5Z0JfS0k0X1c4Mk1EZnEwREJtV1Z3T1l2a0pScURhcjRTNVd5a0NBSGV2R3lodzJDWUh0ekpRUG93TWxrczlTSHZDbktGbENQZ2VHS0s0czdVQU4xcF82Tk5XNkVaMEo2RDlRVTNkVWs2UWlJeHlCT1luUkFlQ0EwclNZMkNaR1lOR0NaTjF2TzhqZGc4cFFFTTlWRG5DREw2ZHhFLU55UURFT2djVEN3?oc=5",
+   "importante": false,
+   "id": "LTM|El Universo|latamincorporasoftwareparaoptimizarvuelosyahorrarhastasietemillonesdegalonesdeco"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Diario Sustentable",
+   "tipo": "Noticia",
+   "fecha": "2026-12-10",
+   "titulo": "18 mil adornos hechos a mano por 150 artesanos: así son los árboles navideños de Banco de Chile - Diario Sustentable",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPbVE4THBvbTlBUTdTUWFhZjRzWFdKQnlEYmE0Qy1Lc1lNQ21teHVMNkw5V1JBbjRubFdJTURrRUhCalFGczRGazczMDZZRWM5VXlJRlQyQ042TUtja2JScG5NUlotSjZSQXh5bXB3RUJ4TDE5UHZIdXVPcy1PLVEwTjFQdlU4eUFJYmd2UDNDY1pJdlN6aWM2Wnk3Q01vd0dscTh1MVZ0em44eEFZMW90Wk5TUW1KRERUWXlXaWJaSXBhcGZRZ3QtUVJlaEZqSTN3Ukd3?oc=5",
+   "importante": false,
+   "id": "CHILE|Diario Sustentable|18miladornoshechosamanopor150artesanosasísonlosárbolesnavideñosdebancodechiledia"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "veredictum.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-10",
+   "titulo": "TDLC rechaza demanda de Argenper contra Banco de Chile - veredictum.cl",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWGlkNFZCbUhwQ0xUcWJ4QXd3cWcwc0tnWWpkZHBmMFdCUEVZLTYtMDQ4a0hkZHc2ZEFUcUU3b1dBWlBsNXB1bGRNSTVHeDhDR1JSaXVxNy1maWVsZ0JhQ1lYRnpXRUYwZHpkSG0zaVNKbDN2QmxrV3J2OV9NYXlWVTVocw?oc=5",
+   "importante": false,
+   "id": "CHILE|veredictum.cl|tdlcrechazademandadeargenpercontrabancodechileveredictumcl"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "SoyChile.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-10",
+   "titulo": "Banco de Chile reúne a más de 150 artesanos para crear 18 mil adornos navideños - SoyChile.cl",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQ2hpLVowS1plZ2hfbGFDVDlOY3NydWJnOGtXZkFKV25jV0NYVDRham1pTzZhNWRlVVMxYWVuSVZxZEJuZkFlRWlPOHR3b3dEeTE1azJTUGFpTjlFdmtldmNUazhGTWx5ZE5sSGtGNTdKRGczUFFpRFk5ZXZSb3Jfb1k2OEwzYTROUjVkYXdTUDl1bUc4dTFpRlpDbU02RTdzMUVZWVdrOVZWeVdRWXQyelBLMA?oc=5",
+   "importante": false,
+   "id": "CHILE|SoyChile.cl|bancodechilereúneamásde150artesanosparacrear18miladornosnavideñossoychilecl"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "El Universal",
+   "tipo": "Noticia",
+   "fecha": "2026-12-10",
+   "titulo": "Código Promocional LATAM Airlines en Diciembre 2026 - El Universal",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNblVCTjFjLXIta3ZKeVdVSGgxNlFiN2J0YUhpYXd5RHRNYUNveU53OU05NUItWnp5UzBKeXgzZ29TR3R6NzdOWHExSlVvMjNTYlR1Z2VVajVTX1g1OThRREdUZmZJaDNJTWhnOUtYc2lxN05EZS1EeXk2VlZ0TFdBbTFqalJWemxTTGlj?oc=5",
+   "importante": false,
+   "id": "LTM|El Universal|códigopromocionallatamairlinesendiciembre2026eluniversal"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "hoy diario del magdalena",
+   "tipo": "Noticia",
+   "fecha": "2026-12-10",
+   "titulo": "LATAM anuncia nuevas inversiones en Colombia para ampliar su flota y abrir más rutas - hoy diario del magdalena",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNaFV3VzFTVGNTUV9hOHNqRENiUjlFODVOQTVscndfVnlzeDB2d3NzWEc3amhxVkVOY3lBWmJNLU9xcDFBY0g4T2FMX1hBSWtFNnFzcnpNWl8tWGVBbkRtV0hWd3ViN3g4bHQ5M1EzMXhqam9jMk1tSTBPQ3dyWUlqcE9RTG55YTlYazZKWlpDYURuWmtNVnY5Y1FITGlMOGFLLVhKNllfQy1sQzZ3RU1meG9sMW5fbElfZkVzNGsxVjBZOFdNOUFSeHNXWGgtck96dTREd0hn?oc=5",
+   "importante": false,
+   "id": "LTM|hoy diario del magdalena|latamanuncianuevasinversionesencolombiaparaampliarsuflotayabrirmásrutashoydiario"
+  },
+  {
+   "ticker": "SCHWAGER",
+   "fuente": "24horas",
+   "tipo": "Noticia",
+   "fecha": "2026-12-10",
+   "titulo": "Vuelven a ampliar investigación por homicidio en Casa Schwager - 24horas",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbm1GWnRNNGZuSmwwcWNJcFNDbGxwVVFlZzBCTXFsa0QxNnJXY1lJSzNRMTM5V2NyMC1kTXAzSmR1c2YwU2VCV1B0QTlVTlRMREswbFFrWUgtX2gtMkRoVlBWRjlsNjRvVER5dmRsbTJWeVl2SC1pVTIybUN0SFFDcmV3X0x1NTl1RjQwYjN5NllfZGNwVjVjMlMtRVJqV1pTQWFQeHROTlJOYXlJVWhGaWVjOA?oc=5",
+   "importante": false,
+   "id": "SCHWAGER|24horas|vuelvenaampliarinvestigaciónporhomicidioencasaschwager24horas"
+  },
   {
    "ticker": "ANDINA-B",
    "fuente": "El Ecosistema Startup",
@@ -131,6 +211,16 @@
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZmZSWG1DSC1sQ2RId0N1X05MaXdYbmN3MHRreXpTZElTcEJfZEZfM1F2cjJaMlA1SV9FSTZuaDBpVFktQ2NSX3AxT2p0Z0ZTTzBIUU1wbEliRjlqeFJ0QkRha2VBUlBIeVFTbjVpb2VXazBnVWNFR0s0ZFF3aUpZaWIzVEVEcEo3X1kwQjVxblZ0eEphU3JqcV9YbXNHOEhEZUYzVDg2ZEhPMGUwamdtbFRfYTVyY0Y5cXA0YkZ3?oc=5",
    "importante": false,
    "id": "LTM|MiOriente|latamfijaenelaeropuertojosémaríacórdovasusegundabaseoperativaencolombiamioriente"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "El Líbero",
+   "tipo": "Noticia",
+   "fecha": "2026-12-07",
+   "titulo": "Gerente de Innovación de Colbún: \"No te va a reemplazar la IA, sino una persona que usa la IA mejor que tú\" - El Líbero",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOa0VEU1ctNXpiQUg1dUZFNFcwTG1wZUFnWlUyTWowWVhpUVE2RU90TnplZHVxc0tScFJRZFFYQVBTbFpjUHBoWi1vZ3dObFpqcW9oLVRyQ0RKZzh5NTkwUldxRHFUektHOWZJU3A1TnBfUjdqZnZmbUhhczhZZURYNmt0YXpyeV81NXRTdUMxM1hVdzVGdHhuZXNjNW0xRTU3R0RtNkV2WXhVVFhOUk9DYUdJVTBiV0lKY1RKXw?oc=5",
+   "importante": false,
+   "id": "COLBUN|El Líbero|gerentedeinnovacióndecolbúnnotevaareemplazarlaiasinounapersonaqueusalaiamejorque"
   },
   {
    "ticker": "LTM",
@@ -281,6 +371,16 @@
    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZDlhR2lzc0FLM09haXhaRjJZbDRZN1U1N2JUMWQ0a0xpLWo2ekIyMjdwM2otLVRqVEQ2N0R0Z1U5a0wwbVRaWWdSaU1YZHdGcWlRTkdnMWVvX09aMlZfTGJGZ2JzR01oVWprb29aeGFTTkdjQ1VDbGJoeWkwYkp5OXp1S3F1dw?oc=5",
    "importante": false,
    "id": "LTM|T News|agenciasperuanaspresentesengramadoconlatamairlinestnews"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Forbes España",
+   "tipo": "Noticia",
+   "fecha": "2026-12-04",
+   "titulo": "Alfredo Noguerales (Latam Airlines), elegido nuevo presidente de Foro MADCargo - Forbes España",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWi04bTc2aWJlN0xmLTVydDd0YlE3bTdrTkwtbUVnV2kyNEc0NXl3eXZoS0MtMFdyNkJrTllwUTZuc1JyWmtTa2ZGOTdYbTJ2TDMwenRUQlViNDJzdVVLdmlIcU5leVlIMGRIYkdDaHl3YTE4MVFibmJlT1lNRkQ0VkdHeTQ2Y1dmRk9Oemd1MUZxcHVVRmZHaVNQY0ZVXzcwTXFMeC1la3pwREtJMTNpSVhaZEI?oc=5",
+   "importante": false,
+   "id": "LTM|Forbes España|alfredonogueraleslatamairlineselegidonuevopresidentedeforomadcargoforbesespaña"
   },
   {
    "ticker": "COLBUN",
