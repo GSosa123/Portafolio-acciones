@@ -1084,7 +1084,7 @@ function escUrl(u) {
    ============================================================ */
 var KEY = 'cartera_apalancada';
 var MAESTRO = {
-  version: '2026-11-28',
+  version: '2026-12-11',
   cfg: {
     hoy: '2026-11-26', costoCredito: 19.87, tasaMensual: 1.52, wacc: 16.92,
     rf: 5.6, erp: 6, capmUmbral: 9.38, spreadMin: 2, comision: 0.7,
@@ -1103,7 +1103,7 @@ var MAESTRO = {
   posiciones: [
     { ticker: 'CHILE', nombre: 'Banco de Chile', acciones: 24268, ppc: 185.07, pcb: 182.89, precio: 190.60, beta: 1.04, tipo: 'Core', desde: '2026-02-09', est: true, dy: 6.5, dyTipo: 'recurrente', divAcum: 183555, min52: 0, criterio: '', gpPer: 184437 },
     { ticker: 'ANDINA-B', nombre: 'Embotelladora Andina B', acciones: 896, ppc: 4602.81, pcb: 4563.65, precio: 4610.10, beta: 0.97, tipo: 'Core', desde: '2026-02-09', est: true, dy: 4.6, dyTipo: 'recurrente', divAcum: 188223, min52: 0, criterio: '', gpPer: -44710 },
-    { ticker: 'COLBUN', nombre: 'Colbún', acciones: 16730, ppc: 132.76, pcb: 131.98, precio: 154.40, beta: 0.55, tipo: 'Core', desde: '2026-06-19', est: true, dy: 5.2, dyTipo: 'recurrente', divAcum: 0, min52: 0, criterio: '', gpPer: 56882 },
+    { ticker: 'COLBUN', nombre: 'Colbún', acciones: 16730, ppc: 132.76, pcb: 131.98, precio: 154.40, beta: 0.55, tipo: 'Core', desde: '2026-06-19', est: true, dy: 5.2, dyTipo: 'recurrente', divAcum: 134371, min52: 0, criterio: '', gpPer: 56882 },
     { ticker: 'LTM', nombre: 'LATAM Airlines Group', acciones: 32497, ppc: 21.7185, pcb: 21.59, precio: 24.34, beta: 1, tipo: 'En revisión', desde: '2026-10-26', est: false, dy: 0, dyTipo: 'extraordinario', divAcum: 0, min52: 0, criterio: '', gpPer: 124464 },
     { ticker: 'SCHWAGER', nombre: 'Schwager', acciones: 219047, ppc: 5.2813, pcb: 5.25, precio: 4.59, beta: 1, tipo: 'En revisión', desde: '2026-09-15', est: false, dy: 0, dyTipo: 'extraordinario', divAcum: 6571, min52: 0, criterio: '', gpPer: 92000 }
   ],
@@ -1158,7 +1158,8 @@ var MAESTRO = {
     { fecha: '2026-06-08', ticker: 'CFMITNIPSA', monto: 139, acciones: 80 },
     { fecha: '2026-08-27', ticker: 'ANDINA-B', monto: 50266, acciones: 896 },
     { fecha: '2026-10-29', ticker: 'ANDINA-B', monto: 35974, acciones: 896 },
-    { fecha: '2026-11-20', ticker: 'SCHWAGER', monto: 6571, acciones: 219047 }
+    { fecha: '2026-11-20', ticker: 'SCHWAGER', monto: 6571, acciones: 219047 },
+    { fecha: '2026-12-11', ticker: 'COLBUN', monto: 134371, acciones: 16730 }
   ],
   /* Operaciones ejecutadas (facturas Banchile): q + compra / − venta, m = caja neta con comisiones (− paga, + recibe). */
   operaciones: [
