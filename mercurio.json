@@ -1,6 +1,150 @@
 {
- "actualizado": "2026-12-10 03:18",
+ "actualizado": "2026-12-11 03:18",
  "items": [
+  {
+   "fecha": "2026-12-10",
+   "titulo": "LATAM Airlines es la nueva favorita de los fondos mutuos en la bolsa chilena",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074993/portafolio-acciones-fondos-mutuos-noviembre.aspx",
+   "tickers": [
+    "LTM"
+   ],
+   "mia": true,
+   "recomendacion": true,
+   "corredora": "",
+   "postura": "Cartera recomendada"
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "La señal de mejora que vio Citi-Banchile para cambiar su recomendación de la Bolsa chilena",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074966/banchile-sube-recomendacion-ipsa.aspx",
+   "tickers": [
+    "CHILE"
+   ],
+   "mia": true,
+   "recomendacion": true,
+   "corredora": "Citi",
+   "postura": "Comprar / sube"
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "Los tres catalizadores que destacó Colbún en su día del inversionista",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075008/perspectivas-investor-day-colbun.aspx",
+   "tickers": [
+    "COLBUN"
+   ],
+   "mia": true,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "Alpine macro recomienda una “fuerte sobreponderación” para las acciones chilenas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074994/alpine-fuerte-sobreponderacion-acciones-chilenas.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "",
+   "postura": "Comprar / sube"
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "Morgan Stanley cambia precio objetivo de CAP",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074973/morgan-stanley-recorta-precio-cap.aspx",
+   "tickers": [
+    "CAP"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "Morgan Stanley",
+   "postura": "Cambio de visión"
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "Las acciones chilenas que rozan sus máximos históricos y el potencial que les ven los analistas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074984/acciones-que-rozan-maximos-historicos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "IPC de EE.UU. cae 0,1% en noviembre y la inflación subyacente se modera, en línea con lo esperado",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074989/inflacion-estados-unidos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "Operadores financieros ven el dólar sobre los $1.000 y anticipan alzas en la TPM",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074977/encuesta-operadores-financieros-diciembre.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "Nvidia reduce a US$1 el salario anual de Jensen Huang hasta 2028",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074975/nvidia-jensen-huang.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "Nscale pausa construcción de centro de datos para Anthropic ante crisis de liquidez",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074978/nscale-centro-de-datos-claude.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "Warsh desoye a Trump y lanza un firme mensaje sobre inflación",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074974/kevin-warsh-fed-inflacion-trump.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "Warsh lo dejó muy claro: le importa más su cuenta del supermercado que el S&P 500",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074981/kevin-warsh-sp-500.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "Wall Street cae mientras las apuestas sobre la Fed y el nerviosismo por la IA sacuden las operaciones",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075005/resumen-mercados-wall-street.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "El dólar sube a su máximo en 20 meses mientras el IPC afianza las apuestas por alzas de tasas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075006/dolar-fed-ipc.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "La caída de la gasolina modera la inflación de noviembre, pero no libera a la Fed de seguir subiendo las tasas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075002/reserva-federal-gasolina-inflacion.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "titulo": "Anthropic es una opción de compra, pero podría necesitar más de US$900.000 millones en gasto en IA",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075003/anthropic-claude-inteligencia-artificial.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
   {
    "fecha": "2026-12-09",
    "titulo": "Credicorp mejora recomendación de Mallplaza ante una \"nueva historia de crecimiento\"",
@@ -136,6 +280,24 @@
    "titulo": "JPMorgan desarrolla modelos de IA para predecir precios y competir con firmas de trading",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074946/jpmorgan-trading-ia.aspx",
    "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "La presión que se anticipa para algunos activos chilenos tras el nuevo tono de la Fed",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074963/presion-activos-chilenos-decision-fed.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "titulo": "La nueva correlación de fuerzas en Falabella: cómo un grupo ajeno al expacto controlador superó a Bethia",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/09/1074955/correlacion-fuerzas-accionistas-mayoritarios-falabella.aspx",
+   "tickers": [
+    "FALABELLA"
+   ],
    "mia": false,
    "recomendacion": false
   },
@@ -1615,170 +1777,6 @@
     "COPEC"
    ],
    "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-20",
-   "titulo": "Renta4 recorta precio objetivo de SQM",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/20/1074334/renta4-cambia-precio-objetivo-sqm.aspx",
-   "tickers": [
-    "SQM-B"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "Renta4",
-   "postura": "Vender / baja"
-  },
-  {
-   "fecha": "2026-11-20",
-   "titulo": "HSBC cambia precio objetivo de CCU",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/20/1074332/hsbc-cambia-precio-objetivo-ccu.aspx",
-   "tickers": [
-    "CCU"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "HSBC",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "Por qué comprar dólares sobre $1.000 puede salir caro",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074299/apuesta-extranjeros-peso-dolar-1000.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "Sanofi evalúa comprar la farmacéutica estadounidense Insmed",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074301/sanofi-farmaceutica-estadounidense-insmed.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "Por qué el mega dividendo de Entel comienza a incomodar al mercado antes de aprobarse",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074294/mega-dividendo-entel-incomodo-mercado.aspx",
-   "tickers": [
-    "ENTEL"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "Las AFP llegaron a tener más de US$10.000 millones en garantías y fondos en tránsito en plena crisis de los swaps",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074298/llamados-margen-swaps.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "El nuevo plan de Entel en Chile una vez que salga de Perú",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074285/investor-day-entel.aspx",
-   "tickers": [
-    "ENTEL"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "La otra cara de las utilidades de SQM: la cuenta del litio con el fisco aún podría sumar al menos US$379 millones",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074280/sqm-cuenta-fisco-litio.aspx",
-   "tickers": [
-    "SQM-B"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "Anthropic debuta con salto de 34%, pero devuelve más de la mitad del avance en su primera sesión",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074291/anthropic-claude-inteligencia-artificial.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "Cómo las inversiones en Anthropic distorsionan las utilidades de las grandes tecnológicas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074303/inversiones-en-anthropic-grandes-tecnologicas.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "JPMorgan, Visa y Mastercard sufren filtración de datos de clientes en ciberataque",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074300/jpmorgan-visa-mastercard-hackeo.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "La industria electrónica enfrenta una escasez mundial de placas de circuito impreso",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074302/data-centers-ia.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "Menos capex y más caja: el giro financiero de Entel ante su salida de Perú",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074293/capex-entel-analisis-investor-day.aspx",
-   "tickers": [
-    "ENTEL"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "S&P ve un 50% de probabilidad de que Entel pierda el Grado de Inversión tras venta de Perú",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074290/sp-probalididad-entel-bono-especulativo.aspx",
-   "tickers": [
-    "ENTEL"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "Nvidia es el banco central de la economía circular de la IA: hacia dónde va el dinero",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074297/nvidia-inteligencia-artificial.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "JPMorgan ajusta precios objetivo de los malls del IPSA",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074307/jpmorgan-cambia-precios-malls-ipsa.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-19",
-   "titulo": "Los 10 cambios más llamativos en las comisiones de los fondos mutuos desde 2021",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/19/1074292/comisiones-pequenos-inversionistas-ffmm-octubre.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-18",
-   "titulo": "La recompensa que LATAM Airlines se aseguró si alcanza el grado de inversión",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/18/1074257/latam-airlines-refuerza-colchon-financiero.aspx",
-   "tickers": [
-    "LTM"
-   ],
-   "mia": true,
    "recomendacion": false
   }
  ]
