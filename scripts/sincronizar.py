@@ -209,9 +209,10 @@ class Maestro:
         j = self.html.index("\n  ]", i)
         cuerpo = self.html[i + len(lista + ": ["):j].rstrip()
         if clave in cuerpo:
-            return
+            return False
         cuerpo = (cuerpo.rstrip(",") + ",\n" if cuerpo.strip() else "\n") + "    " + item
         self.html = self.html[:i] + lista + ": [" + cuerpo + self.html[j:]
+        return True
 
     def set_cfg(self, campo, valor, texto=False):
         i = self.html.index("cfg: {", self.html.index("var MAESTRO = {"))
@@ -274,12 +275,19 @@ def aplicar(M, dato, notas):
         if not dato["ops"]:
             notas.append("Factura sin acciones (p. ej. dólares o fondos): no cambia la cartera.")
     elif dato["tipo"] == "dividendo":
-        if dato.get("fecha"):
-            M.agregar_item("dividendos", "{ fecha: '%s', ticker: '%s', monto: %s, acciones: %s }" % (
+        nuevo = True
+        # Ya cargado a mano (mismo papel y monto): no sumar dos veces.
+        if "ticker: '%s', monto: %s," % (dato["ticker"], fmt(dato["monto"], 0)) in M.html:
+            nuevo = False
+            notas.append("Dividendo %s por %s ya estaba registrado." % (dato["ticker"], fmt(dato["monto"], 0)))
+        elif dato.get("fecha"):
+            nuevo = M.agregar_item("dividendos", "{ fecha: '%s', ticker: '%s', monto: %s, acciones: %s }" % (
                 dato["fecha"], dato["ticker"], fmt(dato["monto"], 0), fmt(dato["acciones"], 0)),
                 "fecha: '%s', ticker: '%s'," % (dato["fecha"], dato["ticker"]))
-        l = M.buscar(dato["ticker"])
-        if l:
+        l = M.buscar(dato["ticker"]) if nuevo else None
+        if not nuevo:
+            pass
+        elif l:
             M.reemplazar(dato["ticker"], M.set(l, "divAcum", M.get(l, "divAcum") + dato["monto"]))
             notas.append("Dividendo %s: %s (%s acciones × $%s)." % (
                 dato["ticker"], fmt(dato["monto"], 0), fmt(dato["acciones"]), fmt(dato["dpa"])))
