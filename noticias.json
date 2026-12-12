@@ -1,7 +1,17 @@
 {
- "actualizado": "2026-12-11 07:35",
- "usdclp": 1039.21,
+ "actualizado": "2026-12-12 07:44",
+ "usdclp": 1022.58,
  "items": [
+  {
+   "ticker": "LTM",
+   "fuente": "Diario Estrategia",
+   "tipo": "Noticia",
+   "fecha": "2026-12-12",
+   "titulo": "LATAM Airlines registra un crecimiento de 11,6% a/a en capacidad, aunque acumula 8 meses de caída en el factor de ocupación - Diario Estrategia",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNV3p4WFNaUUJ3MTU2V1Z0T2FnaVFtbGNrdU4xQmRhTzBHMW8zZEpBTHlfVXRqV1JCcUtkUWp3OVlTT2Z0QUZKX1dZb0NHSmFnWDNqR0tmcXpUWUY0eTA0WVpOSHFoZ1RkalNFb0haOXRPd1p0YnByaTRCNjNUVXpxSjk4Yi1uMWVXZHdTY1ZhMEd4NldrbmZKSmF0dGQ4VFVKeXJ0bDg0a0ViZGN4OHBPVTNuZ0ExcjRVSmZQNzREaVJ3NkpQYUg5TFBKVnpKcWtGNFRES2U1OGdzaldvVHZ5bC1FcjgwYndpbS1nZQ?oc=5",
+   "importante": false,
+   "id": "LTM|Diario Estrategia|latamairlinesregistrauncrecimientode116aaencapacidadaunqueacumula8mesesdecaídaen"
+  },
   {
    "ticker": "LTM",
    "fuente": "Ladevi",
@@ -21,6 +31,76 @@
    "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOaS1CQk5PdS1tdl9iTV8wUDdjWUN1anVNMFkxQWR2RzBGZFFiNDcxZVdiaWdydGJpaGVvYlBEekx4Yks4M01JOGg1WXBTTjV4Vkxkc21Lcy1ldExWRTB6TGxrSDlnQl9LSTRfVzgyTURmcTBEQm1XVndPWXZrSlJxRGFyNFM1V3lrQ0FIZXZHeWh3MkNZSHR6SlFQb3dNbGtzOVNIdkNuS0ZsQ1BnZUdLSzRzN1VBTjFwXzZOTlc2RVowSjZEOVFVM2RVazZRaUl4eUJPWW5SQWVDQTByU1kyQ1pHWU5HQ1pOMXZPOGpkZzhwUUVNOVZEbkNETDZkeEUtTnlRREVPZ2NUQ3fSAYsCQVVfeXFMTmktQkJOT3UtbXZfYk1fMFA3Y1lDdWp1TTBZMUFkdkcwRmRRYjQ3MWVXYmlncnRiaWhlb2JQRHpMeGJLODNNSThoNVlwU041eFZMZHNtS3MtZXRMVkUwekxsa0g5Z0JfS0k0X1c4Mk1EZnEwREJtV1Z3T1l2a0pScURhcjRTNVd5a0NBSGV2R3lodzJDWUh0ekpRUG93TWxrczlTSHZDbktGbENQZ2VHS0s0czdVQU4xcF82Tk5XNkVaMEo2RDlRVTNkVWs2UWlJeHlCT1luUkFlQ0EwclNZMkNaR1lOR0NaTjF2TzhqZGc4cFFFTTlWRG5DREw2ZHhFLU55UURFT2djVEN3?oc=5",
    "importante": false,
    "id": "LTM|El Universo|latamincorporasoftwareparaoptimizarvuelosyahorrarhastasietemillonesdegalonesdeco"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Diario Estrategia",
+   "tipo": "Noticia",
+   "fecha": "2026-12-11",
+   "titulo": "TDLC rechaza demanda de Argenper Envíos de Dinero SpA contra Banco de Chile - Diario Estrategia",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSlUwanVmUGppd3VRREJBUGVUdnBVZ09WMFYzRkVEY0F2X28tTVVYSmJPdEluTVVsR0tRbmdLMlM0SGtNQnF3NTBtbDd3RElTbWVhbEd3MTZfcDljVkpHR2dGcjBsaG84dnlUN1BiczR6R29LWFcwR19XdWtra3VabVdPc1dsRjg1OHpmdGp4YjhFbS1HTVF2M1JIY1RHN0dBcjRxTjl1ZFd5aGpYWnZ5LWtqd2tGd2tfdmxOY3VDSjNTRFZmQVE?oc=5",
+   "importante": false,
+   "id": "CHILE|Diario Estrategia|tdlcrechazademandadeargenperenvíosdedinerospacontrabancodechilediarioestrategia"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "The Clinic",
+   "tipo": "Noticia",
+   "fecha": "2026-12-11",
+   "titulo": "Colbún refuerza su plan de crecimiento con proyectos en Chile y Perú y contratos con CMPC y Falabella - The Clinic",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOLXY1NVowOGdJeWxZd0E0cjlRdlp4bnAxNG1qSW1IUmN0ZnVYNFJyb09oMktoZmRoMGZKcmQ3cnJsOVZtWnl3Z0pEMnpXaUxHZjYwckJuVmp6YU1WMHFZemZISC1kYXFRWW53enFxZHRlXzgwX0w2cnFkNnRQWU9iRWh5d2VYUkVYNmo1c3l0VWFXSF9VWkd6X09SdjJMV2xReldybjBGTUFzRE1saktDLThhZXdmdVdGUFA3cnhLUnIxWnE1TlRHN1NKUUV4UmVGTGpQTQ?oc=5",
+   "importante": true,
+   "id": "COLBUN|The Clinic|colbúnrefuerzasuplandecrecimientoconproyectosenchileyperúycontratosconcmpcyfalab"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Portal Minero",
+   "tipo": "Noticia",
+   "fecha": "2026-12-11",
+   "titulo": "Colbún proyecta su crecimiento en Chile y Perú tras alcanzar récord de contratación en siete años - Portal Minero",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPLTFrYWhDaVBTZWYtXzdvLWxyN3o2UGZUaTgwbGFwUVFzU3pQRUdEa0pIbldIVWNuNHlpMmQ3QjdRQVVHMjAyXzItdXRwRVJDczBudEFpODByUDNUd2ZyQXh5bl9KdzllNTZrcHhNRUdRWVFwa1dXclVDbG1IanJ4NXJ2QW5sTE9KWk8yZE10engtQTRPYWJXZGFuaWdWZHJjOEVnZTVCNWZDNmthR1FlVHBHRHcyODJ5Z2lkbFU4N3pfcEJ4cUpJb2ZLcnpKV1VjQWc?oc=5",
+   "importante": false,
+   "id": "COLBUN|Portal Minero|colbúnproyectasucrecimientoenchileyperútrasalcanzarrécorddecontrataciónensieteañ"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Electrominería",
+   "tipo": "Noticia",
+   "fecha": "2026-12-11",
+   "titulo": "Colbún cierra 2026 con su mayor nivel de nuevos - Electrominería",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBYUGQ2bGFIX255WEtBR0IyZkFyODVHM191OUk1Rjk1dXZaa2tUSi1JR1o5bnRVQ1l6VlZxb3RoMmFSWlNMN2tsa05UcFpPbi1pME5mS3hRbjdldGdBZjJlVGhCTTlzYU9nOWFVLWpyTnhjZC1wbGZhQy04MzNLS1k?oc=5",
+   "importante": false,
+   "id": "COLBUN|Electrominería|colbúncierra2026consumayorniveldenuevoselectrominería"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Diario Financiero",
+   "tipo": "Noticia",
+   "fecha": "2026-12-11",
+   "titulo": "Colbún concentrará su plan de expansión en Chile y Perú, e insiste en necesidad de \"resolver obstáculos que hoy dificultan la inversión\" - Diario Financiero",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQVRIS1BPZmJPYW5zd2pQLU9EeWF1bDFMQ3hZYnBSaXM3Y3Y2Wkh1aUlUdFJCSHNrcTUtdUZBSWFKY05DdUtDQnJWUGtzTUlxVWdkNGMtTjFTcG00Y0lHRzJySDZ1VTZCcVdieXpCM2psNXJVbXNBN0J0emJDaTAway1vLWJCQ0hkZWwxRzhnbGxQOWJ2NElpaHV6OERDNjM0Ymgwc3JR?oc=5",
+   "importante": false,
+   "id": "COLBUN|Diario Financiero|colbúnconcentrarásuplandeexpansiónenchileyperúeinsisteennecesidadderesolverobstá"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Ladevi Medios y Soluciones",
+   "tipo": "Noticia",
+   "fecha": "2026-12-11",
+   "titulo": "LATAM Airlines celebró Master 2026 reconociendo a las empresas de mayor venta en el canal comercial - Ladevi Medios y Soluciones",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPdlVzeU9ULTdUcnpmZV9EdmlpYmFvYWE4LTJ2a2ltZTB5S0hwVU9ZVWtscHJqYVNmRkNZY1E5VEozLWxzNUNXQnF0bVhrempBYUNOTVZsb0hlZW9SanFfb21sdFZoWEtQMWpKY2IyWW5jdlI4TGhlMkduOHVuUklTNEJKVEVMNzlzVnhIeHhSNnA5RjBkWkI3bEpZNzFjZHRPeDZqSWZRVEtrS2FMMGZxLXJHclF6MmFGd0tXc2ZTb1ZGVUJDNHNreV9QSlBIckdDUnVUbG9FS0I3MndoUmlRN1ZuVWc3YTRT0gHoAUFVX3lxTE92VXN5T1QtN1RyemZlX0R2aWliYW9hYTgtMnZraW1lMHlLSHBVT1lVa2xwcmphU2ZGQ1ljUTlUSjMtbHM1Q1dCcXRtWGt6akFhQ05NVmxvSGVlb1JqcV9vbWx0VmhYS1AxakpjYjJZbmN2UjhMaGUyR244dW5SSVM0QkpURUw3OXNWeEh4eFI2cDlGMGRaQjdsSlk3MWNkdE94NmpJZlFUS2tLYUwwZnEtckdyUXoyYUZ3S1dzZlNvVkZVQkM0c2t5X1BKUEhyR0NSdVRsb0VLQjcyd2hSaVE3Vm5VZzdhNFM?oc=5",
+   "importante": false,
+   "id": "LTM|Ladevi Medios y Soluciones|latamairlinescelebrómaster2026reconociendoalasempresasdemayorventaenelcanalcomer"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "TIKR.com",
+   "tipo": "Noticia",
+   "fecha": "2026-12-11",
+   "titulo": "LATAM Airlines Soars 10%, United Up 10% as Sinking Oil Prices Lift Airline Stocks - TIKR.com",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPV3JLbnBTaU5CVTFtam56c2RXa25EY3lZOUlsNW5lSGgxdWNaVGhzZXJ0WWtVbFlDSWJSZ3pvOTRBWXRuR2Z3X1BEQXdIamVMZG5XZ1BId0p5OVZnMnJja2ZITndEY3RFSF9zTEtJWWhRdWN5Slo0akVEQnVFWExCTnZTSl8zTTZhRGh4UjdDMFdfVjhPRmRpMXNiX3BSOGlsMjBNWmRzaTRObWM?oc=5",
+   "importante": false,
+   "id": "LTM|TIKR.com|latamairlinessoars10unitedup10assinkingoilpricesliftairlinestockstikrcom"
   },
   {
    "ticker": "CHILE",
@@ -221,6 +301,16 @@
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOa0VEU1ctNXpiQUg1dUZFNFcwTG1wZUFnWlUyTWowWVhpUVE2RU90TnplZHVxc0tScFJRZFFYQVBTbFpjUHBoWi1vZ3dObFpqcW9oLVRyQ0RKZzh5NTkwUldxRHFUektHOWZJU3A1TnBfUjdqZnZmbUhhczhZZURYNmt0YXpyeV81NXRTdUMxM1hVdzVGdHhuZXNjNW0xRTU3R0RtNkV2WXhVVFhOUk9DYUdJVTBiV0lKY1RKXw?oc=5",
    "importante": false,
    "id": "COLBUN|El Líbero|gerentedeinnovacióndecolbúnnotevaareemplazarlaiasinounapersonaqueusalaiamejorque"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Página 7",
+   "tipo": "Noticia",
+   "fecha": "2026-12-07",
+   "titulo": "Teletón y Banco de Chile entregan balance final de lo que se recaudó en la campaña 2026 - Página 7",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMkgzcG1aZzk2QXQ4cWpHbWRsNHE4bjlzcWtWOFRDNTZfcG5kOTJmemlXSG55Q2JxbWlfdWk4Tk10OGRoUFpjOG5pVkQ5Rkx3TDlQblVuN3JjbXhPdWc0R2VKeG95Mkxzc2p2UDRxZHluVUZaZjVxRmg1RzhrZm9Hckw0M0Q1eDVvWXNsSUtQTHdaS2IzNkllRy12aHRqMFkzc2pnYmQxeE9Jb0VQNWQ5REtuTHc3M3BDbkFfR19jdDEtZ9IBxwFBVV95cUxOaElyZVhScGNkdm94NG5NU01GQlNlUzMzYndKaVU4WDlGWEFLNWJNN2JlUWNGdGdTcEV0UzdjYXdxMldybEdQTHQzZnpOT0lpeTBuQy1nWk9KdkU5R1dod2NRU3ZZSzBQNUVXSmgwVGNid2ZVdkdSbWEzQ2JiN2tHU0ZTcU9tTWl5cjlKSDVPSG9vWlkwZ21KNTdfcks1Qi1RMERJYXlMRng4Y3A2SDRROUx6TkhPbTMyV0VOV2d0OXA2aUpPQlBR?oc=5",
+   "importante": false,
+   "id": "CHILE|Página 7|teletónybancodechileentreganbalancefinaldeloqueserecaudóenlacampaña2026página7"
   },
   {
    "ticker": "LTM",
