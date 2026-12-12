@@ -1,130 +1,130 @@
 {
- "actualizado": "2026-12-10T09:52:39Z",
+ "actualizado": "2026-12-12T11:19:34Z",
  "semana": {
-  "desde": "2026-11-30",
-  "hasta": "2026-12-04"
+  "desde": "2026-12-07",
+  "hasta": "2026-12-11"
  },
  "acciones": {
   "transadas": [
    {
     "tk": "LTM",
-    "mm": 120396
-   },
-   {
-    "tk": "BSANTANDER",
-    "mm": 104981
-   },
-   {
-    "tk": "FALABELLA",
-    "mm": 99610
+    "mm": 14804
    },
    {
     "tk": "CHILE",
-    "mm": 71567
+    "mm": 8740
    },
    {
-    "tk": "MALLPLAZA",
-    "mm": 71056
+    "tk": "FALABELLA",
+    "mm": 5473
+   },
+   {
+    "tk": "BSANTANDER",
+    "mm": 5147
+   },
+   {
+    "tk": "SQM-B",
+    "mm": 4334
    }
   ],
   "mejor": [
    {
+    "tk": "LTM",
+    "pct": 8.92
+   },
+   {
+    "tk": "MALLPLAZA",
+    "pct": 1.98
+   },
+   {
+    "tk": "QUINENCO",
+    "pct": 1.46
+   },
+   {
+    "tk": "SALFACORP",
+    "pct": 0.71
+   },
+   {
     "tk": "ENTEL",
-    "pct": 8.23
-   },
-   {
-    "tk": "ANDINA-B",
-    "pct": 7.09
-   },
-   {
-    "tk": "ILC",
-    "pct": 6.9
-   },
-   {
-    "tk": "PARAUCO",
-    "pct": 5.91
-   },
-   {
-    "tk": "COPEC",
-    "pct": 5.42
+    "pct": 0.51
    }
   ],
   "peor": [
    {
     "tk": "CAP",
-    "pct": -4.18
+    "pct": -6.36
    },
    {
-    "tk": "BSANTANDER",
-    "pct": -2.98
+    "tk": "COLBUN",
+    "pct": -5.68
    },
    {
-    "tk": "BCI",
-    "pct": -2.36
+    "tk": "AGUAS-A",
+    "pct": -4.82
    },
    {
-    "tk": "ITAUCL",
-    "pct": -1.7
+    "tk": "COPEC",
+    "pct": -4.3
    },
    {
-    "tk": "SQM-B",
-    "pct": -1.64
+    "tk": "CCU",
+    "pct": -4.12
    }
   ],
   "n": 30
  },
  "numeros": {
-  "fecha": "2026-12-04",
-  "mes_desde": "2026-11-04",
+  "fecha": "2026-12-11",
+  "mes_desde": "2026-11-11",
   "filas": [
    {
     "nom": "S&P 500",
     "sim": "^GSPC",
-    "cierre": 7297.0698,
-    "semana": -0.01,
-    "mes": -5.09,
-    "anio": 6.6,
-    "vsmax": -6.67,
+    "cierre": 7066.1699,
+    "semana": -3.16,
+    "mes": -7.26,
+    "anio": 3.22,
+    "vsmax": -9.63,
     "unidad": "pct"
    },
    {
     "nom": "Nasdaq 100",
     "sim": "^NDX",
-    "cierre": 26895.3906,
-    "semana": 0.63,
-    "mes": -5.42,
-    "anio": 6.52,
-    "vsmax": -13.86,
+    "cierre": 26312.8496,
+    "semana": -2.17,
+    "mes": -7.27,
+    "anio": 4.21,
+    "vsmax": -15.73,
     "unidad": "pct"
    },
    {
     "nom": "Dow Jones",
     "sim": "^DJI",
-    "cierre": 50760.7891,
-    "semana": -0.03,
-    "mes": -4.86,
-    "anio": 5.61,
-    "vsmax": -6.6,
+    "cierre": 48993.8789,
+    "semana": -3.48,
+    "mes": -6.65,
+    "anio": 1.94,
+    "vsmax": -9.85,
     "unidad": "pct"
    },
    {
     "nom": "Russell 2000",
     "sim": "^RUT",
-    "cierre": 2772.9099,
-    "semana": 0.82,
-    "mes": -2.94,
-    "anio": 11.72,
-    "vsmax": -9.63,
+    "cierre": 2646.1599,
+    "semana": -4.57,
+    "mes": -7.03,
+    "anio": 6.62,
+    "vsmax": -13.76,
     "unidad": "pct"
    },
    {
     "nom": "Semiconductores",
     "sim": "SMH",
-    "cierre": 440.79,
-    "semana": 0.17,
-    "mes": -12.59,
-    "anio": 22.4,
-    "vsmax": -34.1,
+    "cierre": 427.03,
+    "semana": -3.12,
+    "mes": -15.77,
+    "anio": 18.58,
+    "vsmax": -36.16,
     "unidad": "pct"
    },
    {
@@ -150,31 +150,31 @@
    {
     "nom": "Dólar (DXY)",
     "sim": "DX-Y.NYB",
-    "cierre": 104.9,
-    "semana": 0.86,
-    "mes": 3.34,
-    "anio": 6.74,
-    "vsmax": -8.07,
+    "cierre": 105.51,
+    "semana": 0.58,
+    "mes": 2.53,
+    "anio": 7.36,
+    "vsmax": -7.54,
     "unidad": "pct"
    },
    {
     "nom": "VIX",
     "sim": "^VIX",
-    "cierre": 21.67,
-    "semana": -8.99,
-    "mes": 30.46,
-    "anio": 44.95,
-    "vsmax": -73.79,
+    "cierre": 23.25,
+    "semana": 7.29,
+    "mes": 32.93,
+    "anio": 55.52,
+    "vsmax": -71.88,
     "unidad": "pct"
    },
    {
     "nom": "Bono del Tesoro 10 años",
     "sim": "^TNX",
-    "cierre": 5.022,
-    "semana": 8.6,
-    "mes": 12.8,
-    "anio": 85.9,
-    "vsmax": -28.9,
+    "cierre": 4.883,
+    "semana": -13.9,
+    "mes": -11.5,
+    "anio": 72.0,
+    "vsmax": -42.8,
     "unidad": "pb"
    }
   ]
