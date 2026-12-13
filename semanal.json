@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T11:19:34Z",
+ "actualizado": "2026-12-13T03:27:18Z",
  "semana": {
   "desde": "2026-12-07",
   "hasta": "2026-12-11"
@@ -8,23 +8,23 @@
   "transadas": [
    {
     "tk": "LTM",
-    "mm": 14804
+    "mm": 28022
    },
    {
     "tk": "CHILE",
-    "mm": 8740
+    "mm": 22371
    },
    {
     "tk": "FALABELLA",
-    "mm": 5473
+    "mm": 17173
+   },
+   {
+    "tk": "BCI",
+    "mm": 14936
    },
    {
     "tk": "BSANTANDER",
-    "mm": 5147
-   },
-   {
-    "tk": "SQM-B",
-    "mm": 4334
+    "mm": 14091
    }
   ],
   "mejor": [
