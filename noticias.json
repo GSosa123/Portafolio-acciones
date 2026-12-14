@@ -1,7 +1,37 @@
 {
- "actualizado": "2026-12-13 05:53",
+ "actualizado": "2026-12-14 06:08",
  "usdclp": 1022.58,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "https://roadshow.cl/",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "Banchile se querella por fraude interno de $1.398 millones e involucra a Banco de Chile - https://roadshow.cl/",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOQlJoWW0yOFdHMHdLcU4ybEFKNTZpT1FJM1hDXzVFZGNXaDhjYm9SU0pHLWUyRDJXc1ZfcUswNkNHSmR0Y21ORTgwSTgzdFk4QmRLQ0cwdzJTb0c1YlNPZTFJTTdiQXlISURsakFlTklYWTFmWTBTUVhhMG9NVnRHX2J6R3FDM0JlU0gxaVdLWW1FOTlFT1NoWHBPcm5PbXZySjRkN1FsUC1ydHBOUHZTWUx3SmsyYWNzXzhZTktYaXhPbFdGb25nOGM1czJxd1FPdjJvOA?oc=5",
+   "importante": false,
+   "id": "CHILE|https://roadshow.cl/|banchilesequerellaporfraudeinternode1398milloneseinvolucraabancodechilehttpsroad"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-13",
+   "titulo": "Ya está definida la matrícula del primer A321XLR de LATAM Airlines - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPZTVta3FTbnZhRklLbUNXbGUtTDlrM2daWGRWc0hpQ2ZJRFZoeVZLTlpNeEJ6bzI0NUlQZGlyQ3ZueW9pVmNFekRIa0wxbWRRMEdtaTEyQ09vRlliZ25lTk92RW9WeF9ZQmJ0Y1dZcXJJeTdZekh0R2dGczhFVnNiX3FfUE5XTzRXSnROcnhzT3FGLThZZ0kzZU1KcVd0N1pDUUprQ21Vcm9rbkgycGliYnRoelNtTnBqU29fd1NINXBuUUN2d2prU2xBM2JOWW0wcUcwSEREai12R2tDVVNQSXNkSXlidUhxSFh5a2dKTkxCT3dacElJSkdCSU9vRWZqalhmbW0xRHZSTGxD?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|yaestádefinidalamatrículadelprimera321xlrdelatamairlinesaviacionline"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-13",
+   "titulo": "Registration confirmed for the first LATAM Airlines A321XLR - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNR3F6eFI1QUdob1VXNmdkYjNEdmdPYkMwQ2ZSUzJ1NG5ZUElwajZ6UmVVcmFJX0FOd19KLS1qeE0zNzQ0bVFqWU5hTFNnM1BES0l3SThiR2NSbm1fV0Q0dlFWWDUycTF2by1FanBBSHVQZmJiTE1DejFPRXl0bjAwUm1WendCRGluTk1DODJmYjI5aUZ1RE5TNHh0Vk0wWHpGRWl2OWJHTWhkdmdyNk9WNm53bkJYM3dXbFJieTdpaEpHSkYwbC1tYVI0aFlkQnJ1eWRKR0puV01CMjVFbHVYS3p6dEZWLVRlQVFWbDdvNGNGc1RUc095eE5NUm5xM3c3ODlpY1JEdw?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|registrationconfirmedforthefirstlatamairlinesa321xlraviacionline"
+  },
   {
    "ticker": "LTM",
    "fuente": "Diario Estrategia",
