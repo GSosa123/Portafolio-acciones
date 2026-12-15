@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-13T03:27:18Z",
+ "actualizado": "2026-12-15T15:34:19Z",
  "semana": {
   "desde": "2026-12-07",
   "hasta": "2026-12-11"
@@ -130,21 +130,21 @@
    {
     "nom": "Bitcoin",
     "sim": "BTC-USD",
-    "cierre": 46408.9492,
-    "semana": -22.6,
-    "mes": -38.73,
-    "anio": -46.97,
-    "vsmax": -62.8,
+    "cierre": 47585.7734,
+    "semana": 2.54,
+    "mes": -30.28,
+    "anio": -45.62,
+    "vsmax": -61.86,
     "unidad": "pct"
    },
    {
     "nom": "Ethereum",
     "sim": "ETH-USD",
-    "cierre": 1431.2723,
-    "semana": -13.5,
-    "mes": -35.96,
-    "anio": -51.76,
-    "vsmax": -70.38,
+    "cierre": 1469.5276,
+    "semana": 2.67,
+    "mes": -23.76,
+    "anio": -50.47,
+    "vsmax": -69.58,
     "unidad": "pct"
    },
    {
