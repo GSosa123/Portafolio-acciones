@@ -1,7 +1,57 @@
 {
- "actualizado": "2026-12-14 06:08",
- "usdclp": 1022.58,
+ "actualizado": "2026-12-15 12:05",
+ "usdclp": 1023.71,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "Tierramarillano",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "Organizado por la UDD y Banco de Chile: Estudiantes de Alto Hospicio y Santiago se coronan ganadores del concurso Impacto Emprendedor 2026 - Tierramarillano",
+   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxObnlRS1pwZmF2ZG9hUWpLbTRQZnp2a2t4bHA5S3RNZkdyWnpxajhGMTlPS3VJRUJXSWQ4TUdWb3paa182REFMNW56bzkxc3gxUE5qc2FaUHFOMDZlLWxWQ1NjU280VTNQMUp5Umx6MDc0ZU55SjRPS3ZqakhPTFBaY2NVYWRDVHI4MVoyMk1CUWJjMHRzV01YdnVFOTROeWM4d1F1RVNNNEJHeE40VjZjaHBoZ2YwZmZnSmFWdmcxdUthVzNqTVdsZjM1T0dQdDNOYk9KVWdlalpEalM3bTZ0U2FuQ1pMOFRrRzg1cktIT3VyVlBQX1ROTFNLMDNOUDR1UVladEhFUQ?oc=5",
+   "importante": false,
+   "id": "CHILE|Tierramarillano|organizadoporlauddybancodechileestudiantesdealtohospicioysantiagosecoronanganado"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "BioBioChile",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "Latam Airlines confirma vuelos con normalidad tras fallas en página web y alertas de pasajeros - BioBioChile",
+   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPUGdObUFJNlQ4WXFRVWhwOHFRcUY2aHdhMmxSMUdCQUUtcVBSU0lOUjNrYXNEejVQb3hFUXlxTFRzWjZGQjlrSEE0aHQtUWI2UHJYS01HSVJzb0lIMU5rX2d2eUJpajhFa2VxX0htV2p6S1RoWGg5YUlfSXhJWWF5QnNYSTg1di1RSXhFa2VHRGlOT0RzbURNb0x0bGdoSUpDNjZSVTBQZ2pnWFBNQjdHYng2LVZzUWVIcWFIN2ZYdzZMTFdRTElHdGpqaWtuUXptYXBQYVBqemdVVnoyazEtSFV3c3JVeWkzUkljSVJQR2dxajZxVWhhVHhSVENubENrR3FTTmdkaw?oc=5",
+   "importante": false,
+   "id": "LTM|BioBioChile|latamairlinesconfirmavuelosconnormalidadtrasfallasenpáginawebyalertasdepasajeros"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Canal 9 Bío Bío Televisión",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "Problemas en las plataformas digitales de Latam Airlines dificultan la atención a los pasajeros - Canal 9 Bío Bío Televisión",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPNWFhandaUUliTjN0YkN1RFhEcEczdU9WbXhtdk95VVU3a1BNa3NISnlubjZtQXliVFZIRU5UYWtMWkQ1NVJSc2lIaVpZLTlBbVcxRnppdVlUeUlRSGZJUkJVaWpCUW1IX1c1RDRhVllxMUFGM3JqQTF3dzRSay1VWVZaVWdnTUFJVXlVLVluSHZ0UnMyaE1ZbVFCblRNbnJZUzFJeDc5bFYzclFqTWhKWS1yZEx3WVR5WTRqZjJfR1liOV9WNG9sLUVLbDU?oc=5",
+   "importante": false,
+   "id": "LTM|Canal 9 Bío Bío Televisión|problemasenlasplataformasdigitalesdelatamairlinesdificultanlaatenciónalospasajer"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Publimicro",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "Fallas digitales en LATAM Airlines afectan a pasajeros en Chile y otros tres países de Sudamérica - Publimicro",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTzE0aUhCWGowS0ZjUEMyQlkzVV9hc3N3UEd3Nm1na3VTNWFlYnFaZXdkZjdUbFZIUkhuYjNfUFZkY0R6QlZlVFpkVVpkV0ZqXy1CYXR0cU1kU0w3U3ZJVXRuRDFoRjJQSWNoSi01bTZfNzB2N1FDQ1B1cUNyU1d4WVlLNHdZRFMyRWo2TFo2ek95TElDTHZnT0ZUWTl3dENCMWZkdy1rdGpUc3l3UG1YbEtvSGZsWmp3ZlJiTw?oc=5",
+   "importante": false,
+   "id": "LTM|Publimicro|fallasdigitalesenlatamairlinesafectanapasajerosenchileyotrostrespaísesdesudaméri"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "BioBioChile",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "Fallas en sistemas digitales de Latam Airlines complican gestión de servicios a pasajeros - BioBioChile",
+   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNTHY5NU10RUp5Z09wYm40LUo5VXNJUGF1R3RpZG5FSEdsUFdlZmtVZDZDdmFmcnlmSWk3Z2VPT3BqdnpGNWh1QkNTNWJNYVlhUEtEZko5VW5GVUVhVEJMd2hLbzV2b3NBMGtLRXNyWHphR180TkFiYzVnbDl0Y2JkTmtZRkpuVWtKNzJxTS1ma3k2NFNOZHExOEVNVkN0NXVfM2J4RmgyMklmUUtEbWRZS3kwemxQVGdFVm9JTTRGYXFXVmgxU2lMX0pDbHVXWGtDODhTTDNZaHpoa3l5NHR3X29RamRhbEZmQk1kcldxdWY5bmZmSWg4Q1Y0UUVWMEw4?oc=5",
+   "importante": false,
+   "id": "LTM|BioBioChile|fallasensistemasdigitalesdelatamairlinescomplicangestióndeserviciosapasajerosbio"
+  },
   {
    "ticker": "CHILE",
    "fuente": "https://roadshow.cl/",
@@ -11,6 +61,116 @@
    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOQlJoWW0yOFdHMHdLcU4ybEFKNTZpT1FJM1hDXzVFZGNXaDhjYm9SU0pHLWUyRDJXc1ZfcUswNkNHSmR0Y21ORTgwSTgzdFk4QmRLQ0cwdzJTb0c1YlNPZTFJTTdiQXlISURsakFlTklYWTFmWTBTUVhhMG9NVnRHX2J6R3FDM0JlU0gxaVdLWW1FOTlFT1NoWHBPcm5PbXZySjRkN1FsUC1ydHBOUHZTWUx3SmsyYWNzXzhZTktYaXhPbFdGb25nOGM1czJxd1FPdjJvOA?oc=5",
    "importante": false,
    "id": "CHILE|https://roadshow.cl/|banchilesequerellaporfraudeinternode1398milloneseinvolucraabancodechilehttpsroad"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "G5noticias",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "Comienza el Abierto de La Posada 2026 Copa Banco de Chile-Banchile Inversiones - G5noticias",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdVJwSHFCTlU0SC1BVUp4SDdWRTY2bXR2SDRFd0d6Q3FGaWt5aW5RZUlPenJsOUZacUlwdEc3YTRuYkZlTHBJbl9kR0pBOWJlVExDU3ZnanBTVjdfYTlGbGF0RW5zSk9URDN1TzV4OUdWNUd1QmVleVpJSHZYb1BXalRZR3pGckl2SllEWXlrOWtSYjl4aDI3ZkNRejVaLWFKRVhveHliZkQzVXpxQTBTQkh3?oc=5",
+   "importante": false,
+   "id": "CHILE|G5noticias|comienzaelabiertodelaposada2026copabancodechilebanchileinversionesg5noticias"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Diario Sustentable",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "Impacto Emprendedor 2026: estudiantes de Alto Hospicio y la UC ganan el concurso de la UDD y Banco de Chile - Diario Sustentable",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPendGSWUxQlk4TWhnQ1NGYkVUVXZXNjhTR0QxLTUtOXRtdFZfdlN1UU5PX1F5bVhVOVgxcUVpazZYUVR6ZTk0c3daYjFLU1FiWjd2SEZ0NTh2dUlqZnNlbjV5VW5ZeXI2Y3JMVHdFTk9GaW9JV0NQNHBQMjVsTTNzdG5MbDhVaERKdFhqeDlULVhoNUFtSUQzU3V4N3R3SHlDVUVrQmU3aHRlMFFJZVV1Tmt2WFp0ZExhM29GUHdLVm1CdTB6VnItS1AzMmNEWTMzSHlRZXhEOVktQk80enZlelhyTQ?oc=5",
+   "importante": false,
+   "id": "CHILE|Diario Sustentable|impactoemprendedor2026estudiantesdealtohospicioylaucgananelconcursodelauddybanco"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "https://roadshow.cl/",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "Banchile se querella por fraude de $1.398 millones: ejecutivo burló por tres años sus controles y los de Banco de Chile - https://roadshow.cl/",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOQlJoWW0yOFdHMHdLcU4ybEFKNTZpT1FJM1hDXzVFZGNXaDhjYm9SU0pHLWUyRDJXc1ZfcUswNkNHSmR0Y21ORTgwSTgzdFk4QmRLQ0cwdzJTb0c1YlNPZTFJTTdiQXlISURsakFlTklYWTFmWTBTUVhhMG9NVnRHX2J6R3FDM0JlU0gxaVdLWW1FOTlFT1NoWHBPcm5PbXZySjRkN1FsUC1ydHBOUHZTWUx3SmsyYWNzXzhZTktYaXhPbFdGb25nOGM1czJxd1FPdjJvOA?oc=5",
+   "importante": false,
+   "id": "CHILE|https://roadshow.cl/|banchilesequerellaporfraudede1398millonesejecutivoburlóportresañossuscontrolesyl"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Reporte Minero",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "Colbún conecta 20 mipymes de Taltal con minería y energía - Reporte Minero",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRERneUx6Y3l4YnF5UjhFemFPNVVNV0QzcUR2dkJEay1MamNmd1ZtMG9yNm1OWnhXVTJ2LXVJeGpaWEJqX2lUVUlHaVVtOFRNaXJyNUsxX1NPX0U1MjRVUHl1d082NUVhMWMzaUpDZUR3UW1nZjNGZVlwNGs0ajYtUXUwR2tUT1ZVOWtkWGZCS3Q0UjJtWUo1cDNDVzd1OThh?oc=5",
+   "importante": false,
+   "id": "COLBUN|Reporte Minero|colbúnconecta20mipymesdetaltalconmineríayenergíareporteminero"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Revista Electricidad",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "Colbún y Escuela “Abel Guerrero” de San Pedro inauguran sistema fotovoltaico y aulas con confort térmico - Revista Electricidad",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQSXZBVmlULWx1TkpiWWp1SE5Mc2RhaDBjZV9aejVLclo0ZGdtWld4UjVMalBTSGNQR19HRkgwMG11cE5UaVVTZ1RQWWxobDZ4U003X3NZM2FSSWlIT0NBMjVIUTExY1VuSU1TVTF6UXpzbVpEampuNkZfakI4ZjR1RkxfYVRTYzlhczRRamYxOXBhdjE1U0hMcXZ6elp6OWdkUE40bkt4SlBqMDA2RFdXQUZaMzlOMEM1ZlJtMVVJWDhaWHBDR09F?oc=5",
+   "importante": false,
+   "id": "COLBUN|Revista Electricidad|colbúnyescuelaabelguerrerodesanpedroinauguransistemafotovoltaicoyaulasconconfort"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Revista Digital Minera REDIMIN",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "Colbún incorporará 1.824 MWh de almacenamiento con baterías en dos proyectos del norte de Chile - Revista Digital Minera REDIMIN",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUUhubWNSN21Db3lyUjhWZXJDM2pjMXdnbVdGdkVicFJDNTBPZlU5UjhJeDZ5TkpjVnVScktzeWZXeDV0NFBsZWYwdzhrOVhSb0hCdjdrZGU2YnJ4c3ViNzF5RDBvWHZtaHNuRE41Z1FzalFTOVF5R19GcW1wbnBqb3d6bmE4WFVjaE1YNmxJd1E0clVvd2ZIaEFSajN6QVFjOTJXUnJTM0oxMVUtNjJia2M4M2RuMlhWbmc?oc=5",
+   "importante": false,
+   "id": "COLBUN|Revista Digital Minera REDIMIN|colbúnincorporará1824mwhdealmacenamientoconbateríasendosproyectosdelnortedechile"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "MarketScreener España",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "Transcript : LATAM Airlines Group S.A. - Analyst/Investor Day - MarketScreener España",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPSU1aclJBOThKai1xeW5md2RtTGdmYjRVNG1ObjVQbU5oSWtobU04dUJOQjNLc0lYRi1RNEhkc0hfVGtvREdVTVlRN21WZi1UQktfYUI4eGdDcHRDS0VVTEJnYUNRLWRqY0s3clRoeUJpZ25DN2oyQzdRNVdTc2FrTExYRThwNHpBbUQydFJKMnpvYTJfUXVhenRET0ZkaFJzSzJhS3NybFhJMTM4VUhCaHRQSkx3ZkstU1VNOGVkVHo3cVZiUWk5NnVEMmVlUmFZU1g2ODZ3SE5HN0NZZ1pYc1hYYS10LWprWU9F?oc=5",
+   "importante": false,
+   "id": "LTM|MarketScreener España|transcriptlatamairlinesgroupsaanalystinvestordaymarketscreenerespaña"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Valora Analitik",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "Latam Airlines proyecta utilidades por US$1.500 millones en 2026; llegará a 426 aviones el próximo año - Valora Analitik",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1feFFYLXh3d0VKQWRjVnpEc1gtLWdHTTc2UHQyMno2bGN4SFRsREIxSHRoTzlSWEdIMHNnTjRQeDFnb0RnYkhQc0VmNVVEMmx0VFRkcDN5NGR1RHNHMzlCMEhwckRJWGRVck9kMkJnSi1ETEQ2TjRHbFZBVVo5dmfSAYQBQVVfeXFMTTJjSE9IVndkaVhPOXJsRWRmRnhmUGI2Tnc2OGJqQ05mS0lDalBBN0RzQnZMYU5qbGF1Qk5UbTAzaFhSek9wRV9WVGo3Tk1EY2lHVTRib1pRXzRTSHZBcGg2UlhJTGdzN0tDQ3RPTlRfQnBoUUt0X1M1SWVhQ3g3ZTZxbHNt?oc=5",
+   "importante": true,
+   "id": "LTM|Valora Analitik|latamairlinesproyectautilidadesporus1500millonesen2026llegaráa426avioneselpróxim"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "LATAM Airlines apuesta por un optimizador de perfil de vuelo para ahorrar hasta USD 30 millones al año en combustible - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxOUy1BRWVndDNRdjhFOUpZU0xiSWlLbzd4bjEza05hMzQxZjBaVVE5YWN6dGdSVDNXRnpoOENBd0sxSVpESjdPcXUyaWZ6cFlQSFlNdHdNZGlFeWdZOVdwcGstcGVueEtyMGpKMndzb2xqd0JWcDZONW9BOExqM0FJVjd5aWhNZ3FfTGlOQllJcDQtQU5jblM2SHJiVTZPXzhuc3M4bU56bDNQYmJXTnZlbTNaUVlMdjRFdG9qMkNBYk5YeFlHRWs1YVF4ZUh3RjRNeFdiWDB6c0RaODlIcHJneElNVUt1XzdmLXB0bVZNY3k0MGo5OGU5anBzT18wSDRRcXhYa3oweGZaQ0tjS0RxbW5PbUZ6MExTOE5DSlR4bkZwSGZwWk1SOEV1WWJKcWRvMU42dzRvbUlXaFpiUHNYaHVrb04yN2k4RlVkYVJpNWI?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesapuestaporunoptimizadordeperfildevueloparaahorrarhastausd30millones"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Valora Analitik",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "Latam Airlines Colombia ve en el SAF una oportunidad - Valora Analitik",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNZTVSU1V2aG5McWNHaWstTV9DdmJkUUwyVnJVZEJmZllxM21NMTJKSWlWU0VWZkphSWM0OHFKREo1MDdnRTc5QndpMWhIR29kWnhNSEdrM2pmV09UX3FabDhaTzI1eWIwLUIxMUlYUVNEZFVocmFuNXpVWElYdWVFMWQ2eUJaNDRKYVFtSdIBkgFBVV95cUxNR2xLcDd1TjI2aUtfc3g3Z2Zsa2dFZTF4Z25yZkV4MUF6Mlo1TXNnNFBmbzlIaGpjVTF6ZUtpTFpIanpQQmZGMU9HVEFQQUlCTWd3d25SM09Tb1kydENHS0J4Z3BlbXNWUGtrdVd6ZF9sTmFoTlEyN21BS0tScGtVbHNIUzBFbFN4Q0ZFY1gtMi1qZw?oc=5",
+   "importante": false,
+   "id": "LTM|Valora Analitik|latamairlinescolombiaveenelsafunaoportunidadvaloraanalitik"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "MarketScreener España",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "LATAM Airlines prevé un beneficio estable en 2026 pese al impacto de 2.000 millones USD por el encarecimiento del combustible - MarketScreener España",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNRHBvYy1HMDhQQjVxNGJCN3RhNFVJV0ZtV1pVNmNDdXA0dGVvMXpWSXZlRW1rVXFNUWYxdmlaUk1GOFEwVjdXelNhSE9YVDJDQUFsRGhRY3hHZEtwcUxScjB0MkI5R25PTzlOeDBiWFlDdk1yZTd5cUtpaENqYTVSVGJPQ3VybUhBSG1fQ3JJUVhydmR3Nks3WmNzYmxOSkhFNV92aGtEY1JpaVR1RlI5N0FlOWFLYklRVmRnc2hxUnJhanFmeGxRN1dwXzh2cEs2RmRxcXJkdHdwa0FOakpFeDlJMjYxbjhnYjJF?oc=5",
+   "importante": false,
+   "id": "LTM|MarketScreener España|latamairlinesprevéunbeneficioestableen2026pesealimpactode2000millonesusdporelenc"
   },
   {
    "ticker": "LTM",
@@ -41,6 +201,16 @@
    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNV3p4WFNaUUJ3MTU2V1Z0T2FnaVFtbGNrdU4xQmRhTzBHMW8zZEpBTHlfVXRqV1JCcUtkUWp3OVlTT2Z0QUZKX1dZb0NHSmFnWDNqR0tmcXpUWUY0eTA0WVpOSHFoZ1RkalNFb0haOXRPd1p0YnByaTRCNjNUVXpxSjk4Yi1uMWVXZHdTY1ZhMEd4NldrbmZKSmF0dGQ4VFVKeXJ0bDg0a0ViZGN4OHBPVTNuZ0ExcjRVSmZQNzREaVJ3NkpQYUg5TFBKVnpKcWtGNFRES2U1OGdzaldvVHZ5bC1FcjgwYndpbS1nZQ?oc=5",
    "importante": false,
    "id": "LTM|Diario Estrategia|latamairlinesregistrauncrecimientode116aaencapacidadaunqueacumula8mesesdecaídaen"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "TheSkyLive",
+   "tipo": "Noticia",
+   "fecha": "2026-12-12",
+   "titulo": "El cielo nocturno hoy desde Colbún, Chile - TheSkyLive",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9tWXNDeXRCWG9KUURoZlRHYmpUQkRzY0ptVWlIUlhwM2diVmlqYWo1UTJmLUdOMVdKOU9KUjJEOFlwcXVXd3ZlaU5UM04yYkJWc241NlMzd1I?oc=5",
+   "importante": false,
+   "id": "COLBUN|TheSkyLive|elcielonocturnohoydesdecolbúnchiletheskylive"
   },
   {
    "ticker": "LTM",
