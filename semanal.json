@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15T15:34:19Z",
+ "actualizado": "2026-12-16T09:34:13Z",
  "semana": {
   "desde": "2026-12-07",
   "hasta": "2026-12-11"
@@ -8,23 +8,23 @@
   "transadas": [
    {
     "tk": "LTM",
-    "mm": 28022
+    "mm": 137110
    },
    {
     "tk": "CHILE",
-    "mm": 22371
+    "mm": 54557
+   },
+   {
+    "tk": "SQM-B",
+    "mm": 46086
    },
    {
     "tk": "FALABELLA",
-    "mm": 17173
+    "mm": 37997
    },
    {
     "tk": "BCI",
-    "mm": 14936
-   },
-   {
-    "tk": "BSANTANDER",
-    "mm": 14091
+    "mm": 30041
    }
   ],
   "mejor": [
@@ -33,30 +33,34 @@
     "pct": 8.92
    },
    {
-    "tk": "MALLPLAZA",
-    "pct": 1.98
-   },
-   {
     "tk": "QUINENCO",
     "pct": 1.46
    },
    {
-    "tk": "SALFACORP",
-    "pct": 0.71
-   },
-   {
     "tk": "ENTEL",
     "pct": 0.51
+   },
+   {
+    "tk": "SALFACORP",
+    "pct": 0.35
+   },
+   {
+    "tk": "ITAUCL",
+    "pct": 0.12
    }
   ],
   "peor": [
    {
     "tk": "CAP",
-    "pct": -6.36
+    "pct": -6.54
    },
    {
     "tk": "COLBUN",
     "pct": -5.68
+   },
+   {
+    "tk": "CCU",
+    "pct": -5.01
    },
    {
     "tk": "AGUAS-A",
@@ -65,10 +69,6 @@
    {
     "tk": "COPEC",
     "pct": -4.3
-   },
-   {
-    "tk": "CCU",
-    "pct": -4.12
    }
   ],
   "n": 30
