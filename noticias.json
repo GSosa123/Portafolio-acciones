@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-15 12:05",
- "usdclp": 1023.71,
+ "actualizado": "2026-12-16 06:19",
+ "usdclp": 1001.52,
  "items": [
   {
    "ticker": "CHILE",
@@ -51,6 +51,46 @@
    "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNTHY5NU10RUp5Z09wYm40LUo5VXNJUGF1R3RpZG5FSEdsUFdlZmtVZDZDdmFmcnlmSWk3Z2VPT3BqdnpGNWh1QkNTNWJNYVlhUEtEZko5VW5GVUVhVEJMd2hLbzV2b3NBMGtLRXNyWHphR180TkFiYzVnbDl0Y2JkTmtZRkpuVWtKNzJxTS1ma3k2NFNOZHExOEVNVkN0NXVfM2J4RmgyMklmUUtEbWRZS3kwemxQVGdFVm9JTTRGYXFXVmgxU2lMX0pDbHVXWGtDODhTTDNZaHpoa3l5NHR3X29RamRhbEZmQk1kcldxdWY5bmZmSWg4Q1Y0UUVWMEw4?oc=5",
    "importante": false,
    "id": "LTM|BioBioChile|fallasensistemasdigitalesdelatamairlinescomplicangestióndeserviciosapasajerosbio"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Cooperativa",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "Mujeres que Inspiran 2026: Banco de Chile impulsa a 30 líderes con financiamiento y mentorías - Cooperativa",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOWFdrNXpSUkNqNE9qQTN3bTBFXzNPc2lrSWFCNFlVUFNCT00zN18wRHdTSkNRWFpvOGRqYk1RaU80S0NPbFg3bTdyS0VFNlhKWlRaWGllMkNQdk9VQnZ0OEQzelRYSWVsaGxacFV2OUpwLTVWTnhUdjNZODdhU3YtTFRGcFhVMHBzeDgwRGwxVGpTc0tRQXNndEZFQ2p6TGlnWW5ha2Etb0lMaG1QVFFMRzRwcHByUERqREdUREpRa2FWX1NmeThMeExTZnB1Z0w0WEduSTZB0gGMAUFVX3lxTE9YS3JUNkxKX3BFaG1iLS1QeE9XWmtJN3BtV0FIeFRBM0lZVlBnOVB4WmU4c0JkT2tlMVFWUm5JQTQ0djc5M2ozUE11T2lBSXpJZk5VUlNXOWhfcVhVQmxVMHdoNVotSENlQXJtOFl1amh4bXZ1b1RwY1docWxLYTRfVVM5OW10M0VROUdK?oc=5",
+   "importante": false,
+   "id": "CHILE|Cooperativa|mujeresqueinspiran2026bancodechileimpulsaa30líderesconfinanciamientoymentoríasco"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Diario Financiero",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "Latam Airlines reporta caída de su sitio web y app, pero dice que mantiene sus vuelos operando con normalidad - Diario Financiero",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcjBxMTF3YkxmSlN3elNlMVJyOFpURVVJd0UyVzR2T3BSTlUwU3V1cUFnU0VTMnl2RWNyenRMRHFscG1kQmN4YUxSWTQ2V19GaldZVGxBUjNYbDVHM1drZGw0TzlsbEdfRFpQZkNKRmxOMFl1WnNNWHZqTmJaWmhNZmpwZ1NXYVRnVXFQd0lsbnRCcXEwOUR0NFhFMWd0d0x5WjJyT0NqRjc?oc=5",
+   "importante": false,
+   "id": "LTM|Diario Financiero|latamairlinesreportacaídadesusitiowebyappperodicequemantienesusvuelosoperandocon"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Atacama Noticias",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "Latam Airlines confirma vuelos con normalidad tras fallas en página web y alertas de pasajeros - Atacama Noticias",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOd3NFbmpEM3owbVNzY1NaLURtaG12SUlnYVItU0hBc0NCRVRXOUZTbjV5OWFQLUYtZldzUzVXc00yTnpocElFeWxBZTh1ai1lbzBIcmdYS25pQ0hkS3pibEI1OEY3dnV3X3FXVkRwSzlEcU9XanljLWJuYV9kMzdDWDd2UGpxNm8wa29nOUdLWDJWS2stUmFwQUl5OThwNmhRWC1wRXkxTVRLZ2RodGlSNXc3RWZFeWtBNWtONDFlTWJ1Sl9rVEtkbjRzd3RnVjJybUd3?oc=5",
+   "importante": false,
+   "id": "LTM|Atacama Noticias|latamairlinesconfirmavuelosconnormalidadtrasfallasenpáginawebyalertasdepasajeros"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "www.security-chu.com",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "Latam Airlines con intermitencias en sus sitios y aplicaciones - www.security-chu.com",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPYU83T2tUZHZEWXZ3TFBDOWhobE56UHlQZS1Ra29PcUwzQjBzSVVESkxYS04tRXB5eWFBNVNLLTB4VDE2VTJlOVlHcEFHUDZBemEzUFFsTnYwZ0hGYVU4U1pIbnotUDB0UjJrRnViaWFkVHFPQ1VZa0dRSHFjTjRubnkzZEpPQzJHZUg5QWYyaFY0TUdaZFE?oc=5",
+   "importante": false,
+   "id": "LTM|www.security-chu.com|latamairlinesconintermitenciasensussitiosyaplicacioneswwwsecuritychucom"
   },
   {
    "ticker": "CHILE",
@@ -311,6 +351,16 @@
    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOT2xvZldEMmpueGt5UVFQeVRRdGJJTGtLT21rMkZyRWVvRURDU092UFZEQ0d2NW03Yy1lLU10M195UzM1RldLOFpxMnpOa0tFakpNLXNhQzM2a1oxajNmTWsxVUxwMlNYamEzQ3JkMEVGV29WMHVON09vWVRHMlBLaHZKc3BvSG5RTFFyM1YyMXFJcE9kbWhpNF9UampZV19mSjF0eVpoeUsxNUVaUFNtazhLTDNCSUkza19yUzFVN3U4RjEyb1lLbXlZVG5KZVpjVEZXQnV30gHWAUFVX3lxTE5PbG9mV0Qyam54a3lRUVB5VFF0YklMa0tPbWsyRnJFZW9FRENTT3ZQVkRDR3Y1bTdjLWUtTXQzX3lTMzVGV0s4WnEyek5rS0VqSk0tc2FDMzZrWjFqM2ZNazFVTHAyU1hqYTNDcmQwRUZXb1YwdU43T29ZVEcyUEtodkpzcG9IblFMUXIzVjIxcUlwT2RtaGk0X1RqallXX2ZKMXR5Wmh5SzE1RVpQU21rOEtMM0JJSTNrX3JTMVU3dThGMTJvWUtteVlUbkplWmNURldCdXc?oc=5",
    "importante": false,
    "id": "LTM|Ladevi Medios y Soluciones|asíprevélatamairlinesahorrarmillonesdelitrosdecombustibleenplenoaugedeprecioslad"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Revista Electricidad",
+   "tipo": "Noticia",
+   "fecha": "2026-12-11",
+   "titulo": "Colbún alcanza su mayor nivel de nuevos contratos de suministro en siete años - Revista Electricidad",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZno1VXlqYkVzekJGLWNOUlRyVWZJMS0wbjkwb2Ezc0J3bzdKZ1NYWl9yOUx6YzlrUjR0S0hfbjFfZ25IckRRVDB1d2F2RDJQNzdSbXBYb1p3aUhESXBnYllfMjRGc2lQZ1lxRjFwaUwweE1Xa1NwNTlHXzFFOWZFQ1BXZWtSNWREUHlRRFRVOC01MXF3b1lDM3lBMmx5UFF2dS1rUl9B?oc=5",
+   "importante": true,
+   "id": "COLBUN|Revista Electricidad|colbúnalcanzasumayorniveldenuevoscontratosdesuministroensieteañosrevistaelectric"
   },
   {
    "ticker": "CHILE",
