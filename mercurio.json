@@ -1,6 +1,176 @@
 {
- "actualizado": "2026-12-16 03:18",
+ "actualizado": "2026-12-17 03:20",
  "items": [
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Atención Vapores: HSBC renueva su visión de Hapag-Lloyd",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075185/hsbc-renueva-vision-de-hapaglloyd.aspx",
+   "tickers": [
+    "VAPORES"
+   ],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "HSBC",
+   "postura": "Cambio de visión"
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "El dólar ya pesa más que el petróleo en la inflación chilena: 10 claves del IPoM de diciembre",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075169/10-claves-ipom-diciembre.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "El verdadero destructor de empleos de la IA no son los despidos masivos, sino un congelamiento silencioso de las contrataciones",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075166/inteligencia-artificial-empleos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Ventas minoristas de EE.UU. se estancan en noviembre",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075171/ventas-minoritas-retail-estados-unidos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Banco Central proyecta caída del PIB de 0,5% en 2026 en su IPoM de diciembre",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075161/banco-central-proyecta-crecimiento-negativo.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Nvidia se desploma 50% desde su máximo en medio de la crisis de Jensen Huang",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075160/nvidia-jensen-huang.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Jensen Huang admite haber tenido relaciones sexuales con más mujeres extranjeras, según el NYT",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075163/jensen-huang-nvidia-relaciones.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "La cumbre del G-20 fue el show de Trump, pero algunos líderes mundiales no le siguieron el juego",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075167/trump-lideres-mundiales.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "China afirma que Trump prometió cooperar en materia de chips durante su cena con Xi",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075162/estados-unidos-trump.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "La resaca del alza de tasas: caen la bolsa y los bonos y ni el peso celebra",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075190/resaca-alza-tasas.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Hasta dónde puede llegar la tasa en 2027, según el Banco Central",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075177/que-dice-corredor-tasas-bc.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "El reloj que corre para CMPC en la justicia brasileña",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075173/reloj-corre-cmpc-justicia-brasilena.aspx",
+   "tickers": [
+    "CMPC"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "El IFE que ayudaría al supermercado y podría golpear al IPSA",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075176/ife-senado-bancos-aprobacion.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Oro, Malvinas y soberanía: la controversia que complica los planes electorales de Milei",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075196/oro-malvinas-milei-soberania.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Bloomberg: Chile designa al \"Chicago Boy\" Juan Andrés Fontaine como presidente del Banco Central",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075187/kast-juan-andres-fontaine.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Cencosud suma dos supermercados Wong en Lima y llega a 23 tiendas en Perú",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075192/cencosud-analisis-supermercado.aspx",
+   "tickers": [
+    "CENCOSUD"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "El \"Milei francés\" que irrumpe en una carrera presidencial de dos caballos",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075197/milei-frances-carrera-presidencial.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Gestores de bonos se blindan ante los riesgos de un El Niño sin precedentes",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075195/gestores-bonos-fenomeno-el-nino.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Costa descarta incidencia de compra de reservas en debilidad del peso chileno: impacto \"es prácticamente cero\"",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075193/rosanna-costa-banco-central.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-16",
+   "titulo": "Por qué MBI no confía en el rally de Engie Energía Chile",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/16/1075170/mbi-inicia-cobertura-de-engie.aspx",
+   "tickers": [
+    "ECL"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
   {
    "fecha": "2026-12-15",
    "titulo": "Creación de cuotas del ETF MSCI Chile marca récord y explicó la llamativa alza del IPSA",
@@ -117,6 +287,14 @@
    "fecha": "2026-12-15",
    "titulo": "Santander busca reinventar su negocio en Brasil, su mayor mercado por número de clientes",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/15/1075139/santander-brasil-mercado.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-15",
+   "titulo": "Los activos chilenos ganadores y perdedores de la sorpresa del Banco Central",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/15/1075154/gandores-perdedores-banco-central.aspx",
    "tickers": [],
    "mia": false,
    "recomendacion": false
@@ -1563,188 +1741,6 @@
    "fecha": "2026-12-01",
    "titulo": "Socovesa inicia road show por aumento de capital: anticipa millonarios planes",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074703/socovesa-road-show-aumento-capital.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "La medida que le otorga a EE.UU. ventaja sobre China",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074706/medida-otorga-ventaja-eeuu-china.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "US$7.300 millones de la pérdida de las AFP en swaps ya son definitivos: 6 claves que reveló la Superintendencia",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074726/perdida-afp-swaps-mayor-esperado.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "El rendimiento del bono del Tesoro de EE.UU. a 10 años supera el 5% ante apuestas por alzas de tasas de la Fed",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074730/bonos-del-tesoro-10-anos.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "Futuro ministro de Hacienda de Lula promete controlar el gasto y estabilizar la deuda de Brasil",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074729/futuro-ministro-brasil-promete-disciplina.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "CMPC concreta venta de operación forestal argentina y detalla el efecto en resultados",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074715/cmpc-concreta-venta-operacion-argentina.aspx",
-   "tickers": [
-    "CMPC"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "Chile se asoma a su primera contracción fuera de pandemia desde 2009 y surgen algunas dudas sobre 2027",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074714/analisis-debil-imacec-de-octubre.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "Militar acusado de apostar por la caída de Maduro dice que usar datos secretos es común",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074728/militar-usar-secretos-es-comun.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "Jensen Huang niega ante el Congreso haber entregado información sensible a presunta espía china",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074716/huang-niega-entregar-informacion-sensible.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "Warren Buffett, el \"Oráculo de Omaha\", muere a los 96 años",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074737/warren-buffett-muere.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "Las acciones del IPSA que más ganan en diciembre y las que casi nunca pierden",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074736/acciones-ipsa-mejor-peor-diciembre.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "1 de cada 6 acciones no aprobó la venta de Entel Perú: por qué el mercado lee cautela y no un riesgo",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074724/entel-accion-dividendo.aspx",
-   "tickers": [
-    "ENTEL"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "Aportantes extienden duración de fondo solar de Fynsa tras pleito judicial que complica su rentabilidad",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074735/fondo-solar-fynsa-extiende-duracion.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-01",
-   "titulo": "La cuenta pendiente de Cencosud: una condena de $34 mil millones que el mercado no castiga",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/01/1074727/cencosud-colusion-pollos-accion.aspx",
-   "tickers": [
-    "CENCOSUD"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-30",
-   "titulo": "BofA inicia cobertura de la acción de LATAM Airlines",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074677/bofa-inicia-cobertura-latam-airlines.aspx",
-   "tickers": [
-    "LTM"
-   ],
-   "mia": true,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-30",
-   "titulo": "MBI Corredores de Bolsa cambia precio objetivo de Entel",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074692/mbi-cambia-precio-objetivo-entel.aspx",
-   "tickers": [
-    "ENTEL"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "MBI",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-11-30",
-   "titulo": "La bonanza de las AGF no alcanza para todas: 13 terminaron el último trimestre con pérdidas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074672/resultados-administradoras-fondos-tercer-trimestre.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-30",
-   "titulo": "Accionistas de Almendral aprueban venta de Entel Perú a Millicom",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074671/accionistas-almendral-aprueban-venta-entelperu.aspx",
-   "tickers": [
-    "ENTEL"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-30",
-   "titulo": "Tras diez años y 600 permisos, Patria Investments inaugura desaladora de US$ 1.300 millones",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074657/patria-investments-inaugura-desaladora.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-30",
-   "titulo": "Comercio e industria retroceden en octubre, mientras servicios y ventas online muestran mayor dinamismo",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074668/actividad-economica-dispar-en-octubre.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-30",
-   "titulo": "Traders ven subida de tasas en bonos nominales tras débil peso",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074675/traders-ven-subida-tasas.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-11-30",
-   "titulo": "Por qué el IPSA rebotó 6% en noviembre y qué enfrenta a los analistas sobre diciembre",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/11/30/1074688/ipsa-reboto-noviembre-condiciones-diciembre.aspx",
    "tickers": [],
    "mia": false,
    "recomendacion": false
