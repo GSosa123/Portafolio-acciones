@@ -1,7 +1,27 @@
 {
- "actualizado": "2026-12-16 22:34",
- "usdclp": 1015.33,
+ "actualizado": "2026-12-17 20:49",
+ "usdclp": 1012.68,
  "items": [
+  {
+   "ticker": "LTM",
+   "fuente": "Ladevi",
+   "tipo": "Noticia",
+   "fecha": "2026-12-17",
+   "titulo": "LATAM Airlines recibe su avión número 400: un Embraer E195-E2 - Ladevi",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcGF3QXU0YzBIUm9IRzJZaVY2T1hFWjJZQ09Sam04MXlBLWI0SjhEalJ1OU0zYnR4WS1tcF9hSklsSlZaLVhBdDF1czVWcFMza1lKb1J5amVZVnJody1OdDh6SmpfckpKbzN4R3hNeUQxUERDbVJPdk5kUTZkUjdjUDBFX0dPT1g0RERxc2xLVVZHWlVEVTZOUjlhUG04SDVaYUZReDdCNHhsSm9jVEx0c29sNWI5TTI1UDRwSVEyVnNvTE5s0gHEAUFVX3lxTE1wYXdBdTRjMEhSb0hHMllpVjZPWEVaMllDT1JqbTgxeUEtYjRKOERqUnU5TTNidHhZLW1wX2FKSWxKVlotWEF0MXVzNVZwUzNrWUpvUnlqZVlWcmh3LU50OHpKal9ySkpvM3hHeE15RDFQRENtUk92TmRRNmRSN2NQMEVfR09PWDRERHFzbEtVVkdaVURVNk5SOWFQbThINVphRlF4N0I0eGxKb2NUTHRzb2w1YjlNMjVQNHBJUTJWc29MTmw?oc=5",
+   "importante": false,
+   "id": "LTM|Ladevi|latamairlinesrecibesuaviónnúmero400unembraere195e2ladevi"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviation Club Center",
+   "tipo": "Noticia",
+   "fecha": "2026-12-17",
+   "titulo": "LATAM Airlines Group alcanzó las 400 aeronaves con la incorporación de un Embraer E195-E2 - Aviation Club Center",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPeG4xM21GanFxMXdCb0U3cTdqbkdoU0JfaDI0MjMzVVdwTXM0eHBScElVc3NQcm1KdTBTcHp2TXZMbFhlRkkxbFBqMHE0MjAwRlFxRFlrRmsxZm5Jdm05anF4eGxlazg4Y3NIZFNmc1hsX0doeFpCQXpXQlZwT1UzVDlEVDY5Z29qQ3l2WXRSWGFrUmdYZE9SR1c0Y0g0bzFuUVMyN0R5UkE4ZF9oZTBDRldaMnpIZndHNnk1RVJvaU53RVg1dmRJaXloLXc?oc=5",
+   "importante": false,
+   "id": "LTM|Aviation Club Center|latamairlinesgroupalcanzólas400aeronavesconlaincorporacióndeunembraere195e2aviat"
+  },
   {
    "ticker": "CHILE",
    "fuente": "BioBioChile",
@@ -241,6 +261,16 @@
    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNRHBvYy1HMDhQQjVxNGJCN3RhNFVJV0ZtV1pVNmNDdXA0dGVvMXpWSXZlRW1rVXFNUWYxdmlaUk1GOFEwVjdXelNhSE9YVDJDQUFsRGhRY3hHZEtwcUxScjB0MkI5R25PTzlOeDBiWFlDdk1yZTd5cUtpaENqYTVSVGJPQ3VybUhBSG1fQ3JJUVhydmR3Nks3WmNzYmxOSkhFNV92aGtEY1JpaVR1RlI5N0FlOWFLYklRVmRnc2hxUnJhanFmeGxRN1dwXzh2cEs2RmRxcXJkdHdwa0FOakpFeDlJMjYxbjhnYjJF?oc=5",
    "importante": false,
    "id": "LTM|MarketScreener España|latamairlinesprevéunbeneficioestableen2026pesealimpactode2000millonesusdporelenc"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Yahoo",
+   "tipo": "Noticia",
+   "fecha": "2026-12-14",
+   "titulo": "Latam Airlines proyecta utilidades por US$1.500 millones en 2026; llegará a 426 aviones el próximo año - Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQYUtOS2FvS1YyeW1YblZJQmxRZ1BJdVhMd2hBNTVla0JVT1EzWjgtX1dtcUFZVE0zSTQ3VTFGdFhXanFhdG5leTNsQWJ6M1hzN1U5Mkk1YnJaUEZCQno2T0E4NnN3bHZ0R0VWNHFydnZiaWlIS0dlYTluWlZrazlCZHNocUF0NG9pdnZac1hR?oc=5",
+   "importante": true,
+   "id": "LTM|Yahoo|latamairlinesproyectautilidadesporus1500millonesen2026llegaráa426avioneselpróxim"
   },
   {
    "ticker": "LTM",
