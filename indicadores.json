@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T00:10:31Z",
+ "actualizado": "2026-12-17T01:38:26Z",
  "oficial": {
   "dolar": {
    "valor": 1023.86,
@@ -425,74 +425,72 @@
  "mercado": {
   "dolar": {
    "valor": 1015.33,
-   "ant": 1001.52,
+   "ant": 1015.33,
    "ts": 1797465366,
    "c": [],
    "simbolo": "CLP=X"
   },
   "euro": {
    "valor": 1084.12,
-   "ant": 1078.3,
-   "ts": 1797465943,
+   "ant": 1083.85,
+   "ts": 1797467143,
    "c": [
     1083.959961,
+    1084.119995,
+    1084.109985,
+    1084.089966,
+    1084.119995,
     1084.119995
    ],
    "simbolo": "EURCLP=X"
   },
   "libra": {
-   "valor": 1296.23,
-   "ant": 1287.17,
-   "ts": 1797465943,
+   "valor": 1295.87,
+   "ant": 1295.45,
+   "ts": 1797467143,
    "c": [
     1296.119995,
-    1296.22998
+    1296.22998,
+    1296.23999,
+    1296.140015,
+    1295.869995,
+    1295.869995
    ],
    "simbolo": "GBPCLP=X"
   },
   "real": {
    "valor": 175.8,
-   "ant": 172.87,
-   "ts": 1797465943,
+   "ant": 176.02,
+   "ts": 1797467143,
    "c": [
+    175.800003,
+    175.800003,
+    175.800003,
+    175.800003,
     175.800003,
     175.800003
    ],
    "simbolo": "BRLCLP=X"
   },
   "yen": {
-   "valor": 6.2631,
-   "ant": 6.1889,
-   "ts": 1797465943,
+   "valor": 6.2632,
+   "ant": 6.2624,
+   "ts": 1797467143,
    "c": [
     6.2626,
-    6.2631
+    6.2631,
+    6.2634,
+    6.262,
+    6.2632,
+    6.2632
    ],
    "simbolo": "JPYCLP=X"
   },
   "cobre": {
-   "valor": 5.347,
+   "valor": 5.365,
    "ant": 5.293,
-   "ts": 1797465445,
+   "ts": 1797470725,
    "c": [
-    5.2885,
-    5.2905,
-    5.295,
-    5.3005,
-    5.303,
-    5.3,
-    5.291,
-    5.2965,
-    5.295,
-    5.294,
-    5.2895,
-    5.287,
-    5.289,
-    5.2915,
-    5.2985,
-    5.306,
-    5.304,
-    5.2975,
     5.2915,
     5.288,
     5.287,
@@ -554,40 +552,61 @@
     5.3465,
     5.3475,
     5.3475,
-    5.3475
+    5.35,
+    5.3485,
+    5.351,
+    5.3445,
+    5.346,
+    5.347,
+    5.3435,
+    5.3445,
+    5.34,
+    5.339,
+    5.3425,
+    5.348,
+    5.364,
+    5.3575,
+    5.3615,
+    5.355,
+    5.365,
+    5.365,
+    5.3645
    ],
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 43946.96,
+   "valor": 44763.14,
    "ant": 43981.74,
-   "ts": 1797466041,
+   "ts": 1797471321,
    "c": [
-    43964.769531,
-    43942.378906,
-    43946.960938
+    43960.988281,
+    43961.21875,
+    43969.820312,
+    43862.308594,
+    43839.988281,
+    44147.640625,
+    44476.339844,
+    44365.539062,
+    44391.898438,
+    44350.511719,
+    44370.621094,
+    44312.238281,
+    44581.960938,
+    44580.328125,
+    44523.359375,
+    44465.988281,
+    44574.148438,
+    44620.078125,
+    44740.980469,
+    44763.140625
    ],
    "simbolo": "BTC-USD"
   },
   "brent": {
-   "valor": 84.85,
+   "valor": 85.1,
    "ant": 84.6,
-   "ts": 1797464861,
+   "ts": 1797470651,
    "c": [
-    84.050003,
-    83.940002,
-    83.959999,
-    83.860001,
-    83.760002,
-    83.760002,
-    83.879997,
-    84.010002,
-    84.029999,
-    84.139999,
-    84.080002,
-    84.07,
-    84.150002,
-    84.139999,
     84.160004,
     84.279999,
     84.43,
@@ -653,32 +672,29 @@
     84.980003,
     84.879997,
     84.849998,
-    84.849998
+    84.910004,
+    84.870003,
+    84.800003,
+    84.830002,
+    84.82,
+    84.82,
+    84.830002,
+    84.809998,
+    84.830002,
+    85.110001,
+    85.209999,
+    85.410004,
+    85.120003,
+    85.099998,
+    85.099998
    ],
    "simbolo": "BZ=F"
   },
   "wti": {
-   "valor": 78.82,
+   "valor": 78.93,
    "ant": 78.34,
-   "ts": 1797465391,
+   "ts": 1797470692,
    "c": [
-    77.940002,
-    78.0,
-    77.940002,
-    77.959999,
-    78.029999,
-    77.989998,
-    78.019997,
-    78.029999,
-    78.139999,
-    78.120003,
-    78.199997,
-    78.120003,
-    78.129997,
-    78.209999,
-    78.300003,
-    78.400002,
-    78.550003,
     78.459999,
     78.349998,
     78.470001,
@@ -692,7 +708,7 @@
     78.389999,
     78.480003,
     78.489998,
-    78.550003,
+    78.559998,
     78.5,
     78.589996,
     78.629997,
@@ -716,7 +732,7 @@
     78.830002,
     78.82,
     78.879997,
-    78.879997,
+    78.870003,
     78.849998,
     78.849998,
     78.860001,
@@ -740,33 +756,33 @@
     78.809998,
     78.82,
     78.800003,
-    78.82,
-    78.82
+    78.809998,
+    78.830002,
+    78.720001,
+    78.760002,
+    78.730003,
+    78.75,
+    78.739998,
+    78.730003,
+    78.699997,
+    78.699997,
+    78.709999,
+    78.75,
+    78.769997,
+    78.919998,
+    79.019997,
+    79.150002,
+    78.940002,
+    78.93,
+    78.93
    ],
    "simbolo": "CL=F"
   },
   "diesel": {
-   "valor": 3.2524,
+   "valor": 3.2599,
    "ant": 3.2345,
-   "ts": 1797465363,
+   "ts": 1797470640,
    "c": [
-    3.2164,
-    3.2124,
-    3.2123,
-    3.2107,
-    3.2094,
-    3.2143,
-    3.2145,
-    3.2152,
-    3.2129,
-    3.2226,
-    3.2214,
-    3.2196,
-    3.2157,
-    3.2164,
-    3.2193,
-    3.2263,
-    3.2287,
     3.2374,
     3.2317,
     3.2306,
@@ -787,7 +803,7 @@
     3.2433,
     3.2408,
     3.239,
-    3.2345,
+    3.2338,
     3.2379,
     3.2445,
     3.2467,
@@ -828,8 +844,25 @@
     3.2536,
     3.2536,
     3.2525,
-    3.2524,
-    3.2524
+    3.2539,
+    3.252,
+    3.2484,
+    3.25,
+    3.2475,
+    3.2474,
+    3.2483,
+    3.2483,
+    3.2483,
+    3.2472,
+    3.2454,
+    3.2462,
+    3.2463,
+    3.2545,
+    3.263,
+    3.2666,
+    3.2585,
+    3.2599,
+    3.2599
    ],
    "simbolo": "HO=F"
   }
@@ -3250,7 +3283,7 @@
     "2026-12-11",
     "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-17"
    ],
    "c": [
     6.489,
@@ -3380,15 +3413,15 @@
     5.389,
     5.235,
     5.2435,
-    5.3475
+    5.3635
    ],
    "simbolo": "HG=F",
    "contraste": {
     "fuente": "Banco Central (precio Bolsa de Metales de Londres)",
-    "n": 30,
+    "n": 29,
     "maxDifPct": 6.25,
     "medDifPct": 2.513,
-    "hasta": "2026-12-16"
+    "hasta": "2026-12-15"
    }
   },
   "brent": {
@@ -3520,7 +3553,7 @@
     "2026-12-11",
     "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-17"
    ],
    "c": [
     78.96,
@@ -3650,7 +3683,7 @@
     84.77,
     84.78,
     83.17,
-    84.85
+    85.21
    ],
    "simbolo": "BZ=F",
    "contraste": {
@@ -3788,7 +3821,7 @@
     "2026-12-11",
     "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-17"
    ],
    "c": [
     76.05,
@@ -3918,7 +3951,7 @@
     77.2,
     77.52,
     76.08,
-    78.79
+    78.93
    ],
    "simbolo": "CL=F",
    "contraste": {
@@ -4056,7 +4089,7 @@
     "2026-12-11",
     "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-17"
    ],
    "c": [
     3.1702,
@@ -4186,7 +4219,7 @@
     3.2193,
     3.1581,
     3.1343,
-    3.2528
+    3.2616
    ],
    "simbolo": "HO=F",
    "contraste": {
@@ -4757,6 +4790,12 @@
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxObWhhQldRM2hvRVp5SlZkd2xJLUM4ZnRLYlZFZHRwRWUyLXBvdnJyWUtnLURsMURzbHpGTk9wbk1NNDJRc0hUVGw0ZXA1amdPaVd3MEJTX3ZWNGM3S19oNDZtejc0R3dPQVd5MGkzSGV4aUY0MGFKdjdHY0xsUWZVRDVwbTI1bHB1U1RXdjlWZmZGZDl0VVhhTTM3c3M?oc=5"
   },
   {
+   "titulo": "Cuatro petroleros infractores explotan en Ormuz - Howl.Link",
+   "fuente": "Howl.Link",
+   "fecha": "2026-12-16",
+   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9BczFtT0ZJaDRTU0NyYmlDV0Y1dlZ4M2lzNHN6bTZscnYzR2R2WVVHajZ5UkFvNjg1bEpj?oc=5"
+  },
+  {
    "titulo": "Cierre del estrecho de Ormuz: Irán afirma que cuatro petroleros sufrieron explosiones e incendios - El Financiero",
    "fuente": "El Financiero",
    "fecha": "2026-12-16",
@@ -4779,12 +4818,6 @@
    "fuente": "Periódico elDinero",
    "fecha": "2026-12-16",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxORGFyOFZIZDU1anM1MFQ5N0RVbnplNkwxSXRxTHp2N240anl5VkFNX1Y0OXM2YmU2eEt5UGhvTmxodlJRZk8xWDB4Vllxbms1cV8wRXlPNUxpUjBLWDJtSTF0WTNlSlBGUlZpdGlfdFhCc0ZZTlFmd3FSOWROTlZ1TFdhSUtYTVZOSGttaHkxeTd2WjRpWVJJZnl1N0x5dw?oc=5"
-  },
-  {
-   "titulo": "Irak inunda el estrecho de Ormuz con petróleo a precio de saldo en una arriesgada apuesta para llegar a las refinerías de Asia y recuperar cuota de mercado - El Economista",
-   "fuente": "El Economista",
-   "fecha": "2026-12-15",
-   "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxPQjVMa09HY0pHNFhURjFETEtlRXJGamljNW9JdmIxb2Zhc0dhNXU2ZGlTZVRDMkVtYXVkMXU0clhYbWxxUGZ5cFgySlJyX2NGVngzbk41NS1jOEZzV2Vkc29oa2FpMG5lTnN0YjY2UXpneFoybmFqODgxWVFlVmcwS0NHRHBmSWdzQ0pIYzJMd2xleGNSeTBRdG1hem94cFJsQnB2aHRlWEpQYWVvWU5xTGZnVjRWa1ZUYUNMdkZIelFhQWwyVExYa3ozdGFIeFljVWxmTUlLRWdXMkZ5dGJldHRPZ2lBVDctSXpBZ2t0cExuNXFiZUQ1emU5cndWRHBmdDNMMkwwNk5zbDAwNllweEowQUZnalF0UEhvbkpoajlnbXJITHpUYXZCLVphLVVVQmZ4a04zR0k2MGRiMmRsemNwU1VTelhzVTBkQTVHZkl4bU540gG_AkFVX3lxTE1PZXFNNXVld0hERk5aSEo2ZV9PZTFoWjFnSlV6cWVNSU4yS3JGLWRJYkU0R215U2dRdklrWndIeDBqM2JpS0hjR1lXSGRXUHdSVzJUVXg4T0xIcnZlNG84eXNYMUNRNWdnWlhmRU5NalVTYkRBaldFVGtrenFqbkw1THFFanFGTEs0a1lDOXVGZVFIRHYzTGFhVER2NU9MMkFaenBqNGFQLTQwaGVuVkw5cEpmSGhLc2ZpM05Za3NnR3lxT2ViS1Z1ZmYtUGNRUy1rSTdjdUNpbXI3S2tTZkcwQ01LVzJjTTh2YjRkMTlxMlRLSlY2cGZGMEVTOFhxV254N0VzUHJXN0hVVWRZNW1hRXowTXNfdThzSU5PbzRDelNranMtd2Y3MmQwU0JYZkJjbXBrSDlKRmNuOHVRTzQ?oc=5"
   }
  ]
 }
