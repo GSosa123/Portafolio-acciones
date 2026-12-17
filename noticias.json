@@ -1,7 +1,37 @@
 {
- "actualizado": "2026-12-16 06:19",
- "usdclp": 1001.52,
+ "actualizado": "2026-12-16 22:34",
+ "usdclp": 1015.33,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "BioBioChile",
+   "tipo": "Noticia",
+   "fecha": "2026-12-16",
+   "titulo": "Cómo ejecutivo de corredora de bolsa desvió casi $1.400 millones de clienta, según Banchile - BioBioChile",
+   "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPQVVueHprMzQxZk1FZ2FTTEdBYTFNNC1NaWdoVlg4WWNWcUJkSG9NNTdqemtVQk91NWVGWUhORGlyQzJQams4b05hOGdHdkVKNlhVbnc4NFRnYW1FVko1M20tUWozMjNncG9xd3ZiT1NBTGp3UjFmY3lybDg2VW1veWVULW5tMzZqVzNpVElZXzZzWGZyNUw4MFZ4aFRxM3hiVFh3eDRwaTBlWXF3UUVmZDloUGMzZ3pmMkxHbWFmMjdXcDd3N3lWUlZVQThsTHRpT3BlUzd6eEpDdldkUXhSWmpCMzFsWXAwYjJ3ODJ1N1RSTnFudmFYQmZYRmFYQ1B4NnE4bnlXUlM0eU1McDEtN19SeWdyc3M?oc=5",
+   "importante": false,
+   "id": "CHILE|BioBioChile|cómoejecutivodecorredoradebolsadesviócasi1400millonesdeclientasegúnbanchilebiobi"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Buttondown",
+   "tipo": "Noticia",
+   "fecha": "2026-12-16",
+   "titulo": "cachaiLC · El tribunal rechaza la demanda de una remesadora contra Banco de Chile - Buttondown",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNQm56dXpXdzNUenctYVo0TzlvZ2FQYWNUOTAza3VDeUNqZlR3cG1SRDBla1dwN3dFbEkzS0xianZaZzhDdXYtUmpuU2VEQjZpU0pSdlZySmJnQnNGOHZwNEdpeXFmSDAzYkE1bEMtNHpwYU1ablNGTU92WGZDNEJ4OWtROXdHbWpCd3FOY0NMT0o?oc=5",
+   "importante": false,
+   "id": "CHILE|Buttondown|cachailceltribunalrechazalademandadeunaremesadoracontrabancodechilebuttondown"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviación News",
+   "tipo": "Noticia",
+   "fecha": "2026-12-16",
+   "titulo": "LATAM Airlines Group alcanza el primer puesto en reputación corporativa de Chile - Aviación News",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZERQcnduS1VWU0hCTmhLSmhFSndOV0RtZVl3UUJFd3Z3RkJ0VFhKRkNfRDBLZVlhcHplSjhRT2g1ZWRZZ05mUTRPNE5OYy1Lbk1jNlk0SWlHazJpYUdJRi1Rb1BUd3pMc0Qxc2Nsd081TFpYMHBaT2J2VXN6akRZQkFIODAzWnhrTEltenZvMGlNcVlENWtGbXg4eHdJQ2pKa0FQOURkM2wxMHIzbzcxYjlGbjVPdFo2OXc?oc=5",
+   "importante": false,
+   "id": "LTM|Aviación News|latamairlinesgroupalcanzaelprimerpuestoenreputacióncorporativadechileaviaciónnew"
+  },
   {
    "ticker": "CHILE",
    "fuente": "Tierramarillano",
