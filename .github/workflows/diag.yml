@@ -9,13 +9,9 @@ jobs:
       - shell: bash {0}
         run: |
           t(){ echo "== $1"; curl -sS -m 40 -o /tmp/o -w "%{http_code} %{time_total}s %{size_download}B\n" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36" "$1" || true; head -c 200 /tmp/o 2>/dev/null; echo; } ; set +e
-          t "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2"
-          t "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-11-01"
-          t "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&file_type=json"
-          t "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json"
-          t "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/3.json"
-          t "https://markets.newyorkfed.org/api/rp/reverserepo/propositions/search.json?startDate=2026-12-01"
-          t "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
-          t "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&series=c1d8e6d1e3d4d7a5c0a3e3c8f7e4c1f1&lastobs=5&from=&to=&filetype=csv&label=include&layout=seriescolumn"
-          t "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?sort=-record_date&page[size]=3"
-          t "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS10"
+          t2(){ echo "== H1 $1"; curl -sS -g --http1.1 -m 40 -o /tmp/o -w "%{http_code} %{time_total}s %{size_download}B\n" "$1" || true; head -c 300 /tmp/o 2>/dev/null; echo; }
+          t2 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2"
+          t2 "https://fred.stlouisfed.org/data/WALCL.txt"
+          t2 "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?sort=-record_date&page[size]=3&filter=account_type:eq:Treasury%20General%20Account%20(TGA)%20Closing%20Balance"
+          t2 "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json"
+          t2 "https://www.federalreserve.gov/releases/h41/current/h41.htm"
