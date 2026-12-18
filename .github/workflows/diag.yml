@@ -6,8 +6,9 @@ jobs:
   d:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          t(){ echo "== $1"; curl -sS -m 40 -o /tmp/o -w "%{http_code} %{time_total}s %{size_download}B\n" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36" "$1"; head -c 200 /tmp/o; echo; }
+      - shell: bash {0}
+        run: |
+          t(){ echo "== $1"; curl -sS -m 40 -o /tmp/o -w "%{http_code} %{time_total}s %{size_download}B\n" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36" "$1" || true; head -c 200 /tmp/o 2>/dev/null; echo; } ; set +e
           t "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2"
           t "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-11-01"
           t "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&file_type=json"
