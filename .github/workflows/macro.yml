@@ -25,6 +25,7 @@ jobs:
       - run: python scripts/macro.py
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       - name: Commit si hay cambios
         run: |
           if [ -n "$(git status --porcelain macro.json)" ]; then

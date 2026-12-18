@@ -7,7 +7,7 @@ Fuentes gratuitas: FRED (fredgraph.csv, sin llave) y Yahoo Finance (v8 chart), c
 Solo usa la biblioteca estándar. Si una fuente falla, conserva el dato anterior.
 Avisos al teléfono (ntfy) solo con la variable NTFY_TOPIC; si falta, no se envía nada.
 """
-import csv, io, json, os, re, sys, time, urllib.request, urllib.parse
+import csv, io, json, os, re, subprocess, sys, time, urllib.request, urllib.parse
 from datetime import datetime, timezone, timedelta, date
 from pathlib import Path
 
@@ -35,19 +35,68 @@ def abrir(url, t=30):
         return r.read()
 
 
-def fred(sid, dias=1300):
-    desde = (datetime.now(timezone.utc) - timedelta(days=dias)).strftime("%Y-%m-%d")
-    txt = abrir(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={desde}").decode("utf-8", "replace")
+def _desde(dias):
+    return (datetime.now(timezone.utc) - timedelta(days=dias)).strftime("%Y-%m-%d")
+
+
+def _fred_csv(txt, desde):
     d = {}
     for row in csv.reader(io.StringIO(txt)):
-        if len(row) >= 2 and re.match(r"\d{4}-\d\d-\d\d$", row[0]):
+        if len(row) >= 2 and re.match(r"\d{4}-\d\d-\d\d$", row[0]) and row[0] >= desde:
             try:
-                d[row[0]] = float(row[1])  # los días sin dato vienen como "." y se saltan
+                d[row[0]] = float(row[1])  # los días sin dato vienen como "." o vacío y se saltan
             except ValueError:
                 pass
-    if len(d) < 10:
-        raise ValueError("serie corta")
     return d
+
+
+def _fred_curl(sid, desde):
+    # En los runners de GitHub urllib se queda colgado con FRED; curl por HTTP/1.1 sí responde.
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+    r = subprocess.run(["curl", "-sS", "-g", "--http1.1", "--retry", "2", "-m", "60", url],
+                       capture_output=True, timeout=240)
+    if r.returncode != 0:
+        raise RuntimeError("curl: " + r.stderr.decode("utf-8", "replace").strip()[:150])
+    return _fred_csv(r.stdout.decode("utf-8", "replace"), desde)
+
+
+def _fred_api(sid, desde, llave):
+    url = ("https://api.stlouisfed.org/fred/series/observations?" +
+           urllib.parse.urlencode({"series_id": sid, "api_key": llave, "file_type": "json", "observation_start": desde}))
+    d = {}
+    for o in json.loads(abrir(url, 60)).get("observations", []):
+        try:
+            d[o["date"]] = float(o["value"])
+        except (ValueError, KeyError):
+            pass
+    return d
+
+
+def _fred_urllib(sid, desde):
+    req = urllib.request.Request(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}",
+                                 headers={"User-Agent": "curl/8.5.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return _fred_csv(r.read().decode("utf-8", "replace"), desde)
+
+
+def fred(sid, dias=1300):
+    """Orden: curl -> API de FRED (si hay FRED_API_KEY) -> urllib. Nunca se imprime la llave."""
+    desde = _desde(dias)
+    llave = os.environ.get("FRED_API_KEY", "").strip()
+    metodos = [("curl", lambda: _fred_curl(sid, desde))]
+    if llave:
+        metodos.append(("API", lambda: _fred_api(sid, desde, llave)))
+    metodos.append(("urllib", lambda: _fred_urllib(sid, desde)))
+    errs = []
+    for nombre, fn in metodos:
+        try:
+            d = fn()
+            if len(d) >= 10:
+                return d
+            errs.append(f"{nombre}: serie corta")
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{nombre}: {e}".replace(llave, "***") if llave else f"{nombre}: {e}")
+    raise ValueError(" | ".join(errs))
 
 
 def yahoo(sym, rango="5y", intervalo="1d", p1=None, p2=None, ultimo=True):
@@ -67,6 +116,111 @@ def yahoo(sym, rango="5y", intervalo="1d", p1=None, p2=None, ultimo=True):
     if len(d) < (2 if intervalo != "1d" else 10):
         raise ValueError("serie corta")
     return d
+
+
+# ---------- respaldos oficiales sin llave (se usan si la serie de FRED llega vacía) ----------
+
+def _anios(dias):
+    hoy = datetime.now(timezone.utc).date()
+    ini = hoy - timedelta(days=dias)
+    for a in range(ini.year, hoy.year + 1):
+        yield max(ini, date(a, 1, 1)).isoformat(), min(hoy, date(a, 12, 31)).isoformat()
+
+
+def _ny(ruta, a, b):
+    url = f"https://markets.newyorkfed.org/api/{ruta}/search.json?startDate={a}&endDate={b}"
+    return json.loads(abrir(url, 60))
+
+
+def fb_tasa(ruta, dias=1300):
+    """SOFR o EFFR de la Fed de Nueva York (en trozos anuales). Devuelve (tasa, techo_objetivo)."""
+    tasa, techo = {}, {}
+    for a, b in _anios(dias):
+        for r in _ny(ruta, a, b).get("refRates", []):
+            f = r.get("effectiveDate")
+            if r.get("percentRate") is not None:
+                tasa[f] = float(r["percentRate"])
+            if r.get("targetRateTo") is not None:
+                techo[f] = float(r["targetRateTo"])
+    return tasa, techo
+
+
+def fb_rrp(dias=1300):
+    """Repo inverso (RRPONTSYD, miles de millones) desde la Fed de Nueva York."""
+    d = {}
+    for a, b in _anios(dias):
+        for o in _ny("rp/reverserepo/propositions", a, b).get("repo", {}).get("operations", []):
+            if o.get("termCalenderDays") not in (None, 1):
+                continue
+            try:
+                d[o["operationDate"]] = d.get(o["operationDate"], 0) + float(o["totalAmtAccepted"]) / 1e9
+            except (KeyError, TypeError, ValueError):
+                pass
+    return d
+
+
+def fb_tesoro(dias=1300):
+    """DGS5 y DGS10 desde el CSV diario del Tesoro (últimos 4 años)."""
+    d5, d10 = {}, {}
+    for y in range(datetime.now(timezone.utc).year - 3, datetime.now(timezone.utc).year + 1):
+        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+               f"{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+        for row in csv.DictReader(io.StringIO(abrir(url, 60).decode("utf-8-sig", "replace"))):
+            try:
+                m, dd, aa = row["Date"].split("/")
+                f = f"{aa}-{m}-{dd}"
+                for dic, col in ((d5, "5 Yr"), (d10, "10 Yr")):
+                    if (row.get(col) or "").strip():
+                        dic[f] = float(row[col])
+            except (KeyError, ValueError):
+                pass
+    return d5, d10
+
+
+def fb_tga(dias=1300):
+    """Caja del Tesoro (TGA), millones, saldo de cierre diario (FiscalData)."""
+    desde = (datetime.now(timezone.utc) - timedelta(days=dias)).strftime("%Y-%m-%d")
+    filtro = urllib.parse.quote(f"account_type:eq:Treasury General Account (TGA) Closing Balance,record_date:gte:{desde}", safe=":,")
+    url = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance"
+           f"?sort=-record_date&page[size]=1000&filter={filtro}")
+    d = {}
+    for o in json.loads(abrir(url, 60)).get("data", []):
+        try:
+            d[o["record_date"]] = float(o["open_today_bal"])
+        except (KeyError, ValueError, TypeError):
+            pass
+    return d
+
+
+def respaldos(F, FUENTE, err):
+    """Completa en F lo que FRED no entregó, con fuentes oficiales sin llave. HY y WALCL no tienen respaldo."""
+    NY, TE = "Fed de Nueva York", "Tesoro EE.UU."
+
+    def poner(claves, fuente, fn):
+        if all(k in F for k in claves):
+            return
+        try:
+            res = fn()
+            for k, v in zip(claves, res if isinstance(res, tuple) else (res,)):
+                if len(v) < 10:
+                    raise ValueError(f"{k} serie corta")
+                F[k] = v
+                FUENTE[k] = fuente
+        except Exception as e:  # noqa: BLE001
+            err.append(f"respaldo {fuente} {'/'.join(claves)}: {e}")
+    if not all(k in F for k in ("sofr",)):
+        poner(("sofr",), NY, lambda: fb_tasa("rates/secured/sofr")[0])
+    if not all(k in F for k in ("effr", "fedtgt")):
+        try:
+            tasa, techo = fb_tasa("rates/unsecured/effr")
+            for k, v in (("effr", tasa), ("fedtgt", techo)):
+                if k not in F and len(v) >= 10:
+                    F[k], FUENTE[k] = v, NY
+        except Exception as e:  # noqa: BLE001
+            err.append(f"respaldo {NY} effr: {e}")
+    poner(("rrp",), NY, fb_rrp)
+    poner(("d5", "d10"), TE, fb_tesoro)
+    poner(("tga",), TE, fb_tga)
 
 
 # ---------- lógica pura (se prueba sin red) ----------
@@ -267,15 +421,21 @@ def main():
         except ValueError:
             pass
     err = []
-    F, Y = {}, {}
+    F, Y, errF = {}, {}, {}
     for k, sid in {"hy": "BAMLH0A0HYM2", "vixF": "VIXCLS", "d10": "DGS10", "d5": "DGS5", "sofr": "SOFR", "effr": "EFFR",
                    "spF": "SP500", "ndxF": "NASDAQ100", "brentF": "DCOILBRENTEU", "walcl": "WALCL", "tga": "WTREGEN",
                    "rrp": "RRPONTSYD", "fedtgt": "DFEDTARU"}.items():
         try:
             F[k] = fred(sid)
         except Exception as e:  # noqa: BLE001
-            err.append(f"FRED {sid}: {e}")
+            errF[k] = f"FRED {sid}: {e}"
         time.sleep(0.4)
+    FUENTE = {k: "FRED" for k in F}
+    respaldos(F, FUENTE, err)
+    err[:0] = [m for k, m in errF.items() if k not in F]  # si un respaldo la cubrió, no se deja el error
+
+    def lab(txt, *claves):
+        return " / ".join(dict.fromkeys(FUENTE.get(k, "FRED") for k in claves)) + f" ({txt})"
     for k, sym in {"dxy": "DX-Y.NYB", "vix": "^VIX", "btc": "BTC-USD", "sp": "^GSPC", "ndx": "^NDX", "oro": "GC=F",
                    "gdx": "GDX", "brent": "BZ=F"}.items():
         try:
@@ -306,18 +466,18 @@ def main():
         return None
 
     poner("dxy", lambda: ficha(Y["dxy"], "Yahoo Finance (DX-Y.NYB)"))
-    poner("hy", lambda: ficha(F["hy"], "FRED (BAMLH0A0HYM2)"))
+    poner("hy", lambda: ficha(F["hy"], lab("BAMLH0A0HYM2", "hy")))
     poner("vix", lambda: ficha(Y["vix"], "Yahoo Finance (^VIX)", extra=con_contraste("vix", Y.get("vix"), "vixF", "FRED VIXCLS")))
-    poner("curva", lambda: ficha(restar(F["d10"], F["d5"]), "FRED (DGS10 menos DGS5)"))
-    poner("repo", lambda: ficha(restar(F["sofr"], F["effr"]), "FRED (SOFR menos EFFR)", escala=100))
+    poner("curva", lambda: ficha(restar(F["d10"], F["d5"]), lab("DGS10 menos DGS5", "d10", "d5")))
+    poner("repo", lambda: ficha(restar(F["sofr"], F["effr"]), lab("SOFR menos EFFR", "sofr", "effr"), escala=100))
     poner("btc", lambda: ficha(Y["btc"], "Yahoo Finance (BTC-USD)"))
     poner("sp", lambda: ficha(Y["sp"], "Yahoo Finance (^GSPC)", extra=con_contraste("sp", Y.get("sp"), "spF", "FRED SP500")))
     poner("ndx", lambda: ficha(Y["ndx"], "Yahoo Finance (^NDX)", extra=con_contraste("ndx", Y.get("ndx"), "ndxF", "FRED NASDAQ100")))
     poner("oro", lambda: ficha(Y["oro"], "Yahoo Finance (GC=F)"))
     poner("brent", lambda: ficha(Y["brent"], "Yahoo Finance (BZ=F)",
                                  extra=con_contraste("brent", Y.get("brent"), "brentF", "FRED DCOILBRENTEU")))
-    poner("walcl", lambda: ficha({k: v / 1000 for k, v in F["walcl"].items()}, "FRED (WALCL)"))
-    poner("tga", lambda: ficha({k: v / 1000 for k, v in F["tga"].items()}, "FRED (WTREGEN)"))
+    poner("walcl", lambda: ficha({k: v / 1000 for k, v in F["walcl"].items()}, lab("WALCL", "walcl")))
+    poner("tga", lambda: ficha({k: v / 1000 for k, v in F["tga"].items()}, lab("WTREGEN", "tga")))
 
     def gdx_oro():
         razon = {f: Y["gdx"][f] / g for f in Y["gdx"] for g in [asof(Y["oro"], f)] if g}
@@ -349,7 +509,7 @@ def main():
                 w[fr] = F["walcl"][f] / 1000 - tga / 1000 - rrp
         t = sorted(w)[-SEMANAS:]
         c = [round(w[k], 2) for k in t]
-        liq = {"fuente": "FRED (WALCL - WTREGEN - RRPONTSYD)", "ultimo": {"fecha": t[-1], "valor": c[-1]},
+        liq = {"fuente": lab("WALCL - WTREGEN - RRPONTSYD", "walcl", "tga", "rrp"), "ultimo": {"fecha": t[-1], "valor": c[-1]},
                "semanal": {"t": t, "c": c}, **resumen_tecnico(c)}
     except Exception as e:  # noqa: BLE001
         err.append(f"liquidez: {e}")
