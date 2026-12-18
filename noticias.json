@@ -1,7 +1,77 @@
 {
- "actualizado": "2026-12-17 20:49",
- "usdclp": 1012.68,
+ "actualizado": "2026-12-18 20:51",
+ "usdclp": 1009.05,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "Diario Sustentable",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "Banco de Chile inaugura su primer Centro Pymes para Chile, abierto también a quienes no son clientes - Diario Sustentable",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQeUN4VC1IQmotakl2VGxOczNIcXF2MkN0SndkWU5oeUN3VXpkY3U2dVRSbElWOEgwNF9IS1dYMTNuTEVKVjFfSTdtT0VpN0tXanpxV1p3WHhKZzNSb0pXRkVvX1oyLTRPaFFYRjEyNUxIX04zYmpmX0JFbnlab3gzcnpqN0pUTUpHZUNCMktPQXNmS0h2Z3lwdUdkZWJQSHhMOUdVVTY2VWxSQlhHUE1sUHJYNk5IRmdJS08td2ZiZG8zQTF5VF8xcWVaeFkwWHpoRFM0NFhkTld0dw?oc=5",
+   "importante": false,
+   "id": "CHILE|Diario Sustentable|bancodechileinaugurasuprimercentropymesparachileabiertotambiénaquienesnosonclien"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "SoyChile.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "Banco de Chile inaugura su primer centro para pymes y anuncia nuevas sedes en regiones - SoyChile.cl",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWDBTdkYxM1BhakhzbEZKdklEWkVGVXhJYjlZRDNNMGdjRnlucFVzRlNvanlpVldTb3I0X0FyMHc1dFIxaHc3eGprVVd3VmJYVlQ4RWdyYmljbDBpc0tHRVNTTkhSV0Q0OXd0Y2FhTnZwNnlQdWNtTWRVaHRiZno4YmVhOVpnWTFGY2JKTmdLamdXZUhtdGhCT1BpWlhaQnhMeHpncW1lZkhlUQ?oc=5",
+   "importante": false,
+   "id": "CHILE|SoyChile.cl|bancodechileinaugurasuprimercentroparapymesyanuncianuevassedesenregionessoychile"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "G5noticias",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "Banco de Chile inaugura su primer Centro Pymes para Chile y fortalece su apoyo a las pequeñas y medianas empresas - G5noticias",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQT2RvaWdTSThZRGEyMVRVUW5MN3ppblhGWEk0WjNONDRrcUpjWmtoYWsyaWZMRUoxXzNfY19uMEl3aDlTZUlMNjdLSktBS3BZZDlNLWNZdGdVWDV5d2xvSkV0OXAzb0ZVdkhtWW5QQnJvOVBBXzhMOFl2SDZ4UEdMdjRmay1HRW1IM2xSZ2FYMUpjT2xwcFhzUGZJSGZ3VHBOYV9ic050QjRhbVhpQml0ZmFvUjFZNXlZdllwZXNKVU5jYjBTTnJMSjhmckRWWmpVamtjUkR5Wk5fTHMyYmtsNw?oc=5",
+   "importante": false,
+   "id": "CHILE|G5noticias|bancodechileinaugurasuprimercentropymesparachileyfortalecesuapoyoalaspequeñasyme"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "DUPLOS.CL",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "Centro Pymes de Banco de Chile: dirección y quiénes pueden ir - DUPLOS.CL",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNnJJSzZQQ0laTjl1U0E0SjFWb0ZiUmo4WXdRYXVYU01JN2NCenJYeVowOE5PanJMUUZGTlNwOXhfdHBMdXBPMWNQd29yWXQ3cXdxVHMwZ3VVSVdIMDBRd1F2TXpDU3JLLVdoaDdKRlJjYU9PbjZUYnB3dzFjVWs3LUZsSjdHTkpJdzNIZHFVaWM1d25aUXdOUlBhUm1DQVVDNy1OMFRScks0Zw?oc=5",
+   "importante": false,
+   "id": "CHILE|DUPLOS.CL|centropymesdebancodechiledirecciónyquiénespuedenirduploscl"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "DUPLOS.CL",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "Jane Fraser se reunió con Kast: ¿qué vínculo tiene la jefa de Citi con Banco de Chile? - DUPLOS.CL",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVHh3Z0lRTnQxZktIaWhZelBkVWh4V0o0eUhuc0dGYnVScGlhWkM3X2N2TVpjVF9qNlpKTjEwVjQ5Z29zZnFIMm9IWVIzd3FzZlJiWXBnX09DQVVTcTRpTlp6akYxV3FPVTB0b2hBTXNhR0lGQnd4NGxIb2RBUmxPaFp3LTVxR0ZuQk5ndkRSWGl3QlFS?oc=5",
+   "importante": false,
+   "id": "CHILE|DUPLOS.CL|janefrasersereunióconkastquévínculotienelajefadeciticonbancodechileduploscl"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Revista Electricidad",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "Iniciativa de Colbún: Organizaciones comunitarias de Candelaria inician programa de fortalecimiento - Revista Electricidad",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQjlxX2JIS2pmcGpNLW1oQU1BYVJxU3FDcFVJdUdPTy1mcTAxOUo1VXVxTTZ1eWRxelNzN21QcjNvUVBhcEl4bkhlZk92UmtmLVFaeVhrYkxZVHZYa3BSNGZmdDFzdS1NdVhBR1lvbkU5d29SUmVqRzc2S1BkcG9HaUxkZnNtRzdIX0FpU0Qyd1h5Z2dCVlJNVUd2Y3EwVHBmUXpmUWFaY1pQaDVmbmtmemtlVk5HTVQtRlBad0RDRE8yQQ?oc=5",
+   "importante": false,
+   "id": "COLBUN|Revista Electricidad|iniciativadecolbúnorganizacionescomunitariasdecandelariainicianprogramadefortale"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "El Nacional",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "7,7 millones de personas volaron con Latam Airlines en noviembre - El Nacional",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNLXZycUt6S2dCMzdyN3VJMWpEOEdKTGFqb3hyNGtLVHFvU1lWOW5WSGd3akxsS0x6SklRalZkNUdNb2g5aENYVEJzRzNDTmE2VG1iZ19pR3hMdDliXzJiTWxtZ205dWZ3NGNadHFJeW1tUDZuZ2Y0NEtFd21SQl8wMGE1OFdINWxZR3E5X3JvM0k4dVptYnRqTHc1cGJBZGp1?oc=5",
+   "importante": false,
+   "id": "LTM|El Nacional|77millonesdepersonasvolaronconlatamairlinesennoviembreelnacional"
+  },
   {
    "ticker": "LTM",
    "fuente": "Ladevi",
@@ -21,6 +91,16 @@
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPeG4xM21GanFxMXdCb0U3cTdqbkdoU0JfaDI0MjMzVVdwTXM0eHBScElVc3NQcm1KdTBTcHp2TXZMbFhlRkkxbFBqMHE0MjAwRlFxRFlrRmsxZm5Jdm05anF4eGxlazg4Y3NIZFNmc1hsX0doeFpCQXpXQlZwT1UzVDlEVDY5Z29qQ3l2WXRSWGFrUmdYZE9SR1c0Y0g0bzFuUVMyN0R5UkE4ZF9oZTBDRldaMnpIZndHNnk1RVJvaU53RVg1dmRJaXloLXc?oc=5",
    "importante": false,
    "id": "LTM|Aviation Club Center|latamairlinesgroupalcanzólas400aeronavesconlaincorporacióndeunembraere195e2aviat"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Enfoque Digital TV",
+   "tipo": "Noticia",
+   "fecha": "2026-12-17",
+   "titulo": "EXPONOR 2026 neutraliza 7.300 tn CO2e con Colbún - Enfoque Digital TV",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOLWpDWlExQm5nWHZjbUFuZTlDaVpubl9JUDh4azRPVnMzc09EVU9xLVJicGItWm9kQll1eHQ1MFFqOGdJTEc3bTl3M2dDT2VoOHJ6b0RHbmdiZGxZMk5lTmtlRVdOX3hEN3lFM0UzRDJ4RlhJbGNUZWh3Y1VqUHEzQmpXelNuS2tDMXFBTEJMeXFqazd4a1JyTTlWd01PUQ?oc=5",
+   "importante": false,
+   "id": "COLBUN|Enfoque Digital TV|exponor2026neutraliza7300tnco2econcolbúnenfoquedigitaltv"
   },
   {
    "ticker": "CHILE",
@@ -141,6 +221,16 @@
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPYU83T2tUZHZEWXZ3TFBDOWhobE56UHlQZS1Ra29PcUwzQjBzSVVESkxYS04tRXB5eWFBNVNLLTB4VDE2VTJlOVlHcEFHUDZBemEzUFFsTnYwZ0hGYVU4U1pIbnotUDB0UjJrRnViaWFkVHFPQ1VZa0dRSHFjTjRubnkzZEpPQzJHZUg5QWYyaFY0TUdaZFE?oc=5",
    "importante": false,
    "id": "LTM|www.security-chu.com|latamairlinesconintermitenciasensussitiosyaplicacioneswwwsecuritychucom"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Ladevi Medios y Soluciones",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "LATAM Airlines enfrenta fallas en sus plataformas digitales que afectan la compra de pasajes - Ladevi Medios y Soluciones",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNa0kxVTUzaVlLZnhDNnBxdmF5OVB3dnItS0MzcFJRTUk0RXhNSnloZ2l2ZEVFbG1LUVE2MGhUajN3VWVoQnR3aDJRZ3l4MXZpOEQ5VTlaRjFyNTVGZlg1cXZwQUd0aWZteWZtYkk3RUZjNjJROXJ0RDcxUHI2WjM4bFBLdm44QWxCMmdBYzl2cmh3MUtDbjVwNVdDNS1oSElRd2M0eTFRMVZXeHQtX3JFSUFRa1ptMm9IcXRjMFZsYWxHMGdLR2ZsR2RoWkdvYU0wOUEyb1ZYaXQ1MHlsRzBr0gHfAUFVX3lxTE1rSTFVNTNpWUtmeEM2cHF2YXk5UHd2ci1LQzNwUlFNSTRFeE1KeWhnaXZkRUVsbUtRUTYwaFRqM3dVZWhCdHdoMlFneXgxdmk4RDlVOVpGMXI1NUZmWDVxdnBBR3RpZm15Zm1iSTdFRmM2MlE5cnRENzFQcjZaMzhsUEt2bjhBbEIyZ0FjOXZyaHcxS0NuNXA1V0M1LWhISVF3YzR5MVExVld4dC1fckVJQVFrWm0yb0hxdGMwVmxhbEcwZ0tHZmxHZGhaR29hTTA5QTJvVlhpdDUweWxHMGs?oc=5",
+   "importante": true,
+   "id": "LTM|Ladevi Medios y Soluciones|latamairlinesenfrentafallasensusplataformasdigitalesqueafectanlacompradepasajesl"
   },
   {
    "ticker": "CHILE",
