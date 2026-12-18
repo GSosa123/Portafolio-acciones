@@ -299,6 +299,65 @@ svg[data-sc]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webki
 .lm-s{display:flex;gap:2px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}.lm-s .lm-d{margin-top:6px}.lm-s b{font-weight:700}.lm-s small{display:block;color:var(--mut);font-size:12px;line-height:1.4;margin-top:2px}
 .lm-hoja{max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .lm-nt{font-size:12px;line-height:1.45;color:var(--mut);margin-top:8px}
+/* Liquidez y macro */
+.mc-card{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mc-card:active{background-color:var(--panel2)}
+.mc-sem{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--mut)}
+.mc-sem i{width:8px;height:8px;border-radius:50%;background:var(--mut2)}
+.mc-sem.verde{color:var(--up)}.mc-sem.verde i{background:var(--up)}.mc-sem.ambar{color:var(--warn)}.mc-sem.ambar i{background:var(--warn)}
+.mc-c{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;padding:3px 0}
+.mc-c b{flex:none;width:14px;text-align:center;font-weight:800}.mc-c b.ok{color:var(--up)}.mc-c b.no{color:var(--mut2)}
+.mc-c small{display:block;color:var(--mut);font-size:12px;margin-top:1px}
+.mc-ft{display:flex;justify-content:space-between;gap:10px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.mc-ft .am{color:var(--warn);font-weight:700}
+.mc-hoja{height:92vh;height:92dvh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mc-top{position:sticky;top:-8px;z-index:3;background:inherit;padding:2px 0 8px}
+.mc-top .seg{display:flex;margin-top:8px}.mc-top .seg button{flex:1}
+.mc-row{border-top:1px solid var(--line)}
+.mc-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent;font-size:13.5px}
+.mc-r>span{min-width:0}.mc-r>span b{font-weight:700;display:block}.mc-r>span small{color:var(--mut);font-size:11.5px}
+.mc-r>div{text-align:right;flex:none}.mc-r>div b{font-weight:800;display:block}.mc-r>div small{font-size:11.5px;font-weight:700}
+.mc-r.sub{padding:5px 2px 9px 14px;font-size:12.5px}
+.mc-tr{font-weight:700}
+.mc-ex{padding:0 0 12px}
+.mc-sc{position:relative;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.mc-sc svg{display:block}
+.mc-ejy{position:absolute;left:0;top:0;pointer-events:none}
+.mc-wrap{position:relative}
+.mc-yl{position:absolute;left:4px;font-size:10px;color:var(--mut);background:var(--bg2);opacity:.85;padding:0 3px;border-radius:3px;transform:translateY(-50%);pointer-events:none}
+.mc-lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0 2px;font-size:11.5px;color:var(--mut)}
+.mc-lg i{display:inline-block;width:14px;height:0;border-top:2px solid var(--acc);vertical-align:3px;margin-right:5px}.mc-lg i.m{border-top:2px dashed var(--warn)}.mc-lg i.n{border-top:2px solid var(--warn);opacity:.6}.mc-lg i.r{border-top:2px dotted var(--mut)}
+.mc-lec{font-size:12px;color:var(--mut);min-height:17px;margin-top:4px}
+.mc-nv{font-size:12.5px;line-height:1.5;color:var(--txt);margin-top:6px}.mc-nv .am{color:var(--warn)}
+.mc-al{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:5px 0}.mc-al span{color:var(--txt)}
+.mc-det{margin-top:8px;border-top:1px solid var(--line)}
+.mc-det>summary{list-style:none;cursor:pointer;padding:9px 2px;font-size:12.5px;font-weight:700;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.mc-det>summary::-webkit-details-marker{display:none}
+.mc-det>summary::after{content:'';width:6px;height:6px;border-right:1.5px solid var(--mut2);border-bottom:1.5px solid var(--mut2);transform:rotate(45deg);transition:transform .2s;margin-right:3px}
+.mc-det[open]>summary::after{transform:rotate(-135deg)}
+.mc-det .mc-in{padding-bottom:8px;font-size:12.5px;line-height:1.5;color:var(--txt)}
+.mc-hi{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12.5px}.mc-hi span{color:var(--mut)}
+.mc-vd{padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);margin-top:10px}
+.mc-vd h4{font-size:14.5px;font-weight:800;line-height:1.3}.mc-vd .f{font-size:11.5px;color:var(--mut)}
+.mc-vd p{font-size:13px;line-height:1.45;margin-top:5px}
+.mc-vd mark{background:var(--warn-bg);color:var(--warn);border-radius:3px;padding:0 1px}
+.mc-sn{font-size:12.5px;line-height:1.45;color:var(--mut);margin-top:6px;padding-left:9px;border-left:2px solid var(--line2)}
+.mc-bt{text-transform:none;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line2);background:transparent;color:var(--tx);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.mc-bt.p{background:var(--acc);border-color:var(--acc);color:#0b0b0b}.mc-bt.r{color:var(--dn)}.mc-bt:disabled{opacity:.5}
+.mc-bs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mc-f label{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin-top:10px}
+.mc-f input,.mc-f textarea,.mc-f select{margin-top:4px}
+.mc-f select{min-height:42px;width:100%;padding:0 10px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:15px}
+.mc-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mc-it{padding:9px 10px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--bg2)}
+.mc-pl{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;border:0;font-family:inherit}
+.mc-pl.ok{background:var(--up-bg);color:var(--up)}.mc-pl.ko{background:var(--dn-bg);color:var(--dn)}.mc-pl.md{background:var(--warn-bg);color:var(--warn)}
+.mc-pr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.35}
+.mc-pr small{display:block;color:var(--mut);font-size:11.5px}
+.mc-ms{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.4}.mc-ms.er{color:var(--dn)}
+.mc-bx{display:block;width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:16px}
+.mc-vac{padding:18px 4px;font-size:13px;color:var(--mut);line-height:1.45}
+.mc-vac b{color:var(--txt)}
 .ix-sub{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);margin-top:14px}
 .ix-n{display:block;padding:9px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--txt);font-size:13px;line-height:1.35}
 .ix-n small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
@@ -3943,6 +4002,7 @@ function renderDash(k) {
   h += htmlVivo();
   h += htmlInd();
   h += htmlLm();
+  h += htmlMacro();
   h += '<label class="w subir-bar"><span><b>¿Llegó tu cartola nueva?</b> Súbela y la cartera se actualiza al instante.</span><span class="btn">Subir PDF</span><input type="file" accept="application/pdf,.pdf" id="pdfIn2" style="display:none"></label>';
   // KPIs
   var vd = 0, vdBase = 0;
@@ -5334,6 +5394,8 @@ function renderAjustes() {
   }
   h += '</div>';
 
+  h += mcHtmlLlave();
+
   h += '<div class="sec"><div class="lbl">Respaldo</div>' +
     '<p class="i" style="margin-top:5px">' + (S.backupMsg || 'Guarda una copia de tus posiciones, crédito, rotaciones y tesis para recuperarlas después.') + '</p>' +
     '<div class="fr" style="margin-top:0"><button type="button" class="btn o" style="margin-top:0" data-act="export">Exportar respaldo</button>' +
@@ -6100,6 +6162,7 @@ function indCargar() {
 }
 function indTick(todo) {
   if (typeof lmCargar === 'function') lmCargar();
+  if (typeof mcCargar === 'function') mcCargar();
   if (IND.enCurso) return;
   IND.enCurso = true;
   var lista = IND_MER.filter(function (m) { return m.y && (todo || !m.mas); }), prev = {};
@@ -6580,6 +6643,566 @@ document.addEventListener('keydown', function (e) {
   if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirLm(t.getAttribute('data-lm')); }
 });
 
+/* ============================================================
+   Liquidez y macro (Inicio) + Bitácora de José Luis Cava (privada, solo en este teléfono, IndexedDB 'cartera_cava').
+   Datos: macro.json (lo genera scripts/macro.py). Niveles: macro.json + los que se confirman desde la Bitácora.
+   ============================================================ */
+var MC_URL = 'https://raw.githubusercontent.com/GSosa123/Portafolio-acciones/main/macro.json';
+var MC = null, MC_TS = 0, MC_CARGANDO = false, MC_FALLO = false;
+var MC_B = { videos: [], niveles: {}, historial: [], listo: false };
+var MC_ST = { vista: 'ind', fila: null, form: null, rev: null, abre: null, busca: '', msg: null, busy: null, det: {} };
+var MC_META = [
+  { k: 'dxy', n: 'Dólar global', s: 'DXY', d: 2, ch: 'pct' },
+  { k: 'hy', n: 'Riesgo de crédito', s: 'high yield', d: 2, suf: '%', ch: 'abs', cu: ' pts' },
+  { k: 'vix', n: 'Miedo', s: 'VIX', d: 1, ch: 'pct' },
+  { k: 'curva', n: 'Curva de tasas', s: '10a − 5a', d: 2, suf: ' pts', ch: 'abs', cu: ' pts' },
+  { k: 'repo', n: 'Tensión de repo', s: 'SOFR − EFFR', d: 1, suf: ' pb', ch: 'abs', cu: ' pb' },
+  { k: 'btc', n: 'Bitcoin', d: 0, pre: 'US$ ', ch: 'pct' },
+  { k: 'sp', n: 'Bolsa EE.UU.', s: 'S&P 500', d: 0, ch: 'pct' },
+  { k: 'ndx', n: 'Tecnológicas', s: 'Nasdaq 100', d: 0, ch: 'pct' },
+  { k: 'oro', n: 'Oro', d: 0, pre: 'US$ ', ch: 'pct' },
+  { k: 'gdxOro', n: 'Mineras de oro', s: 'GDX / oro', d: 4, ch: 'pct' },
+  { k: 'brent', n: 'Petróleo', s: 'Brent', d: 2, pre: 'US$ ', ch: 'pct' },
+  { k: 'walcl', n: 'Balance de la Fed', d: 0, pre: 'US$ ', suf: ' mil M', ch: 'pct' },
+  { k: 'liq', n: 'Liquidez neta', d: 0, pre: 'US$ ', suf: ' mil M', ch: 'pct', sub: 1 },
+  { k: 'tga', n: 'Caja del Tesoro', d: 0, pre: 'US$ ', suf: ' mil M', ch: 'pct' }
+];
+var MC_ACT = ['dxy', 'hy', 'vix', 'curva', 'repo', 'btc', 'sp', 'ndx', 'oro', 'gdxOro', 'brent', 'walcl', 'tga', 'otro'];
+var MC_NOM = { dxy: 'Dólar global', hy: 'Riesgo de crédito', vix: 'Miedo (VIX)', curva: 'Curva de tasas', repo: 'Tensión de repo', btc: 'Bitcoin', sp: 'Bolsa EE.UU.',
+  ndx: 'Tecnológicas', oro: 'Oro', gdxOro: 'Mineras de oro', brent: 'Petróleo', walcl: 'Balance de la Fed', tga: 'Caja del Tesoro', otro: 'Otro' };
+var MC_TIPO = { soporte: 'Soporte', resistencia: 'Resistencia', objetivo: 'Objetivo', otro: 'Nivel', nota: 'Nota' };
+var MC_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
+
+/* ---------- datos públicos ---------- */
+function mcCargar() {
+  if (MC_CARGANDO || (MC && Date.now() - MC_TS < 30 * 60000)) return;
+  MC_CARGANDO = true;
+  getJSON(MC_URL + '?t=' + Date.now(), 9000).then(function (j) { if (j && j.indicadores) { MC = j; MC_TS = Date.now(); MC_FALLO = false; } else MC_FALLO = true; }, function () { MC_FALLO = true; })
+    .then(function () { MC_CARGANDO = false; mcPintar(); });
+}
+function mcPintar() { var el = document.getElementById('mc'); if (el) el.innerHTML = htmlMacroIn(); if (document.querySelector('.mc-hoja')) mcPaint(); }
+function mcMeta(k) { for (var i = 0; i < MC_META.length; i++) if (MC_META[i].k === k) return MC_META[i]; return null; }
+function mcInd(k) { return !MC ? null : k === 'liq' ? MC.liquidezNeta : (MC.indicadores || {})[k] || null; }
+function mcFechaDatos() { var f = ''; if (MC) Object.keys(MC.indicadores || {}).forEach(function (k) { var u = MC.indicadores[k] && MC.indicadores[k].ultimo; if (u && u.fecha > f) f = u.fecha; }); return f; }
+function mcHoy() { return new Date().toISOString().slice(0, 10); }
+function mcN(v, d) { return (v < 0 ? '−' : '') + indNum(Math.abs(v), d); }
+function mcNv(v) { var s = String(Math.round(v * 100) / 100).split('.'); return indNum(+s[0], 0) + (s[1] ? ',' + s[1] : ''); }
+function mcVal(m, v) { return v == null ? '—' : (m.pre || '') + mcN(v, m.d) + (m.suf || ''); }
+function mcCambio(m, I) {
+  var v = m.ch === 'pct' ? I.cambioPct : I.cambio;
+  if (v == null) return '<span class="mut">—</span>';
+  var c = v > 0.00005 ? 'up' : v < -0.00005 ? 'dn' : 'mut';
+  var txt = m.ch === 'pct' ? fmtDec(Math.abs(v), 1) + '%' : fmtDec(Math.abs(v), m.d) + m.cu;
+  return '<span class="' + c + '">' + (c === 'up' ? '▲ +' : c === 'dn' ? '▼ −' : '') + txt + '</span>';
+}
+function mcNivelesAct(k) {
+  var u = MC_B.niveles && MC_B.niveles[k];
+  if (u && u.length) return u;
+  return (MC && MC.niveles && MC.niveles[k]) || [];
+}
+function mcRango(nv) { return mcNv(nv.desde) + (nv.hasta != null && nv.hasta !== nv.desde ? '–' + mcNv(nv.hasta) : ''); }
+function mcNivTxt(l) {
+  var r = (l || []).filter(function (x) { return x.tipo !== 'nota' && typeof x.desde === 'number'; }).map(function (x) { return (MC_TIPO[x.tipo] || 'Nivel').toLowerCase() + ' ' + mcRango(x); });
+  return r.length ? r.join(' · ') : 'sin nivel';
+}
+function mcToca(nv, p) {
+  if (p == null || typeof nv.desde !== 'number') return false;
+  var lo = nv.desde, hi = nv.hasta != null ? nv.hasta : lo;
+  return hi === lo ? Math.abs(p - lo) <= Math.abs(lo) * 0.005 : (p >= lo && p <= hi);
+}
+function mcAlertas() {
+  var out = [], vistos = {};
+  if (!MC) return out;
+  MC_META.forEach(function (m) {
+    var I = mcInd(m.k); if (!I || !I.ultimo || m.k === 'liq') return;
+    mcNivelesAct(m.k).forEach(function (nv) {
+      if (nv.tipo === 'nota' || !mcToca(nv, I.ultimo.valor)) return;
+      var key = m.k + '|' + mcRango(nv); if (vistos[key]) return; vistos[key] = 1;
+      out.push({ k: m.k, nv: mcRango(nv), tipo: nv.tipo });
+    });
+  });
+  (MC.alertas || []).forEach(function (a) {
+    if (MC_B.niveles[a.activo] && MC_B.niveles[a.activo].length) return;
+    var rg = String(a.nivel).split('-').map(function (x) { return mcNv(parseFloat(x)); }).join('–'), key = a.activo + '|' + rg; if (vistos[key]) return; vistos[key] = 1;
+    out.push({ k: a.activo, nv: rg, tipo: a.tipo });
+  });
+  return out;
+}
+function mcAl(k, al) { for (var i = 0; i < al.length; i++) if (al[i].k === k) return true; return false; }
+
+/* ---------- tarjeta de Inicio ---------- */
+var MC_CON = [['dxyTecho', 'Dólar con techo'], ['hyBaja', 'Crédito a la baja'], ['fedExpansiva', 'Fed inyectando liquidez']];
+function htmlMacroIn() {
+  var h = '', sm = MC && MC.semaforo;
+  h += '<div class="vv-hd"><h3>Liquidez y macro</h3>' + (sm ? '<span class="mc-sem ' + esc(sm.estado) + '"><i></i>' + esc(sm.etiqueta) + '</span>' : '') + '</div>';
+  if (!MC || !sm) return h + '<div class="lm-ld">' + (MC_FALLO ? 'Datos en camino' : 'Cargando…') + '</div>';
+  MC_CON.forEach(function (c) { var x = sm[c[0]] || {}; h += '<div class="mc-c"><b class="' + (x.ok ? 'ok' : 'no') + '">' + (x.ok ? '✓' : '✗') + '</b><span>' + c[1] + '</span></div>'; });
+  var al = mcAlertas(), f = mcFechaDatos();
+  h += '<div class="mc-ft"><span class="' + (al.length ? 'am' : '') + '">' + (al.length ? '⚠️ ' + al.length + (al.length === 1 ? ' aviso' : ' avisos') : 'Sin avisos') + '</span><span>' + (f ? indFechaC(f) : '') + '</span></div>';
+  return h;
+}
+function htmlMacro() { return '<div class="w ind mc-card" id="mc" data-mc="abrir" role="button" tabindex="0">' + htmlMacroIn() + '</div>'; }
+
+/* ---------- gráfico semanal ---------- */
+function mcGrafico(k) {
+  var I = mcInd(k), m = mcMeta(k); if (!I || !I.semanal || !I.semanal.c.length) return '';
+  var t = I.semanal.t, c = I.semanal.c, n = c.length, px = 7, pl = 8, pr = 8, W = pl + pr + (n - 1) * px, H = 210, pt = 14, pb = 22, i, j;
+  var ma = c.map(function (x, q) { if (q < 19) return null; var s = 0, z; for (z = q - 19; z <= q; z++) s += c[z]; return s / 20; });
+  var mn = Math.min.apply(null, c), mx = Math.max.apply(null, c);
+  ma.forEach(function (x) { if (x != null) { if (x < mn) mn = x; if (x > mx) mx = x; } });
+  var sp = mx - mn || Math.abs(mx) * 0.02 || 1, lo0 = mn - sp * 0.4, hi0 = mx + sp * 0.4;
+  var nivs = k === 'liq' ? [] : mcNivelesAct(k).filter(function (x) { return x.tipo !== 'nota' && typeof x.desde === 'number'; }), vis = [], fuera = [];
+  nivs.forEach(function (nv) {
+    var e = [nv.desde].concat(nv.hasta != null ? [nv.hasta] : []);
+    if (e.every(function (x) { return x >= lo0 && x <= hi0; })) { vis.push(nv); e.forEach(function (x) { if (x < mn) mn = x; if (x > mx) mx = x; }); } else fuera.push(nv);
+  });
+  var r13 = I.ref2013 ? I.ref2013.valor : null;
+  if (r13 != null) { if (r13 < mn) mn = r13; if (r13 > mx) mx = r13; }
+  var pad = (mx - mn) * 0.07 || 1; mn -= pad; mx += pad;
+  function X(q) { return pl + q * px; }
+  function Y(v) { return pt + (1 - (v - mn) / (mx - mn)) * (H - pt - pb); }
+  var s = '<svg class="mc-gs" data-gk="' + k + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(m.n) + ' semanal">';
+  for (i = 0; i < 3; i++) { var gy = pt + i * (H - pt - pb) / 2; s += '<line x1="0" x2="' + W + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" style="stroke:var(--line)" stroke-width="1"/>'; }
+  vis.forEach(function (nv) {
+    var y1 = Y(nv.desde), y2 = nv.hasta != null && nv.hasta !== nv.desde ? Y(nv.hasta) : null, et = (MC_TIPO[nv.tipo] || 'Nivel') + ' ' + mcRango(nv), ty;
+    if (y2 != null) {
+      s += '<rect x="0" width="' + W + '" y="' + Math.min(y1, y2).toFixed(1) + '" height="' + Math.max(2, Math.abs(y1 - y2)).toFixed(1) + '" style="fill:var(--warn)" opacity=".16"/>';
+      s += '<line x1="0" x2="' + W + '" y1="' + y1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" style="stroke:var(--warn)" stroke-width="1" opacity=".6"/><line x1="0" x2="' + W + '" y1="' + y2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" style="stroke:var(--warn)" stroke-width="1" opacity=".6"/>';
+      ty = Math.min(y1, y2) - 4;
+    } else {
+      s += '<line x1="0" x2="' + W + '" y1="' + y1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" style="stroke:var(--warn)" stroke-width="1.4" opacity=".75"/>';
+      ty = y1 - 4;
+    }
+    if (ty < 11) ty = Math.max(y1, y2 == null ? y1 : y2) + 12;
+    s += '<text x="' + (W - 4) + '" y="' + ty.toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="700" style="fill:var(--warn)">' + esc(et) + '</text>';
+  });
+  if (r13 != null) s += '<line x1="0" x2="' + W + '" y1="' + Y(r13).toFixed(1) + '" y2="' + Y(r13).toFixed(1) + '" style="stroke:var(--mut)" stroke-width="1.4" stroke-dasharray="1.5 4" stroke-linecap="round"/><text x="' + (W - 4) + '" y="' + (Y(r13) - 4).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="700" style="fill:var(--mut)">Máx. 2013</text>';
+  var dm = '', dp = '';
+  for (i = 0; i < n; i++) { dp += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(c[i]).toFixed(1); if (ma[i] != null) dm += (dm ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(ma[i]).toFixed(1); }
+  if (dm) s += '<path d="' + dm + '" fill="none" style="stroke:var(--warn)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round"/>';
+  s += '<path d="' + dp + '" fill="none" style="stroke:var(--acc)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(c[n - 1]).toFixed(1) + '" r="3.6" style="fill:var(--acc)"/>';
+  for (i = 1; i < n; i++) {
+    var mm = +t[i].slice(5, 7);
+    if (mm !== +t[i - 1].slice(5, 7) && (mm - 1) % 3 === 0 && X(i) > 26) s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" font-size="10.5" text-anchor="middle" style="fill:var(--mut)">' + MESES_C[mm - 1] + ' ' + t[i].slice(2, 4) + '</text>';
+  }
+  s += '</svg>';
+  var yl = '';
+  for (j = 0; j < 3; j++) { var vv = mx - (mx - mn) * ((j * (H - pt - pb) / 2) / (H - pt - pb)); yl += '<span class="mc-yl" style="top:' + (pt + j * (H - pt - pb) / 2 + 1).toFixed(0) + 'px">' + indNum(vv, m.d > 2 ? m.d : mx - mn < 10 ? 1 : 0) + '</span>'; }
+  return '<div class="mc-wrap"><div class="mc-sc">' + s + '</div>' + yl + '</div>' +
+    '<div class="mc-lg"><span><i></i>Precio</span><span><i class="m"></i>Media 20 semanas</span>' + (vis.length ? '<span><i class="n"></i>Niveles</span>' : '') + (r13 != null ? '<span><i class="r"></i>Máx. 2013</span>' : '') + '</div><div class="mc-lec">' + (fuera.length ? 'Fuera del gráfico: ' + esc(mcNivTxt(fuera)) : '') + '</div>';
+}
+function mcScroll() { var l = document.querySelectorAll('.mc-sc'), i; for (i = 0; i < l.length; i++) l[i].scrollLeft = l[i].scrollWidth; }
+
+/* ---------- hoja ---------- */
+function mcDet(id, tit, cuerpo) { return '<details class="mc-det" data-did="' + id + '"' + (MC_ST.det[id] ? ' open' : '') + '><summary>' + tit + '</summary><div class="mc-in">' + cuerpo + '</div></details>'; }
+function mcHistTxt(k) {
+  var l = MC_B.historial.filter(function (x) { return x.activo === k; }).sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
+  return l.length ? l.map(function (x) { return '<div class="mc-hi"><span>' + fFecha(x.fecha) + '</span><b>' + esc(x.antes) + ' → ' + esc(x.ahora) + '</b></div>'; }).join('') : '<span class="mut">Aún sin cambios de niveles.</span>';
+}
+function mcFila(m, al) {
+  var I = mcInd(m.k); if (!I || !I.ultimo) return '';
+  var ab = MC_ST.fila === m.k, tend = I.tendencia === 'alcista' ? '<span class="mc-tr up">▲ alcista</span>' : I.tendencia === 'bajista' ? '<span class="mc-tr dn">▼ bajista</span>' : '<span class="mut">—</span>';
+  var cruce = I.cruce && I.cruce.hubo ? ' <span class="mut">· cruzó ' + (I.cruce.direccion === 'arriba' ? 'hacia arriba' : 'hacia abajo') + ' su media</span>' : '';
+  var h = '<div class="mc-row"><div class="mc-r' + (m.sub ? ' sub' : '') + '" data-mc="fila" data-k="' + m.k + '" role="button" tabindex="0"><span><b>' + m.n + (m.s ? ' <small>' + m.s + '</small>' : '') + (mcAl(m.k, al) ? ' ⚠️' : '') + '</b>' + (m.sub ? '' : '<small>') + tend + cruce + (m.sub ? '' : '</small>') + '</span>' +
+    '<div><b class="num">' + mcVal(m, I.ultimo.valor) + '</b><small>' + mcCambio(m, I) + ' <span class="mut">sem.</span></small></div></div>';
+  if (ab) {
+    var nv = (m.k === 'liq' ? [] : mcNivelesAct(m.k)), nt = '';
+    nv.forEach(function (x) { nt += x.tipo === 'nota' ? '<div class="mc-nv">' + esc(x.nota || '') + '</div>' : '<div class="mc-nv"><span class="am">' + (MC_TIPO[x.tipo] || 'Nivel') + ' ' + mcRango(x) + '</span>' + (x.comentario ? ' · ' + esc(x.comentario) : '') + (x.fuente ? ' <span class="mut">· ' + esc(x.fuente).replace(/video (\d{4})-(\d\d)-(\d\d)/, 'video del $3/$2/$1') + '</span>' : '') + '</div>'; });
+    var info = '<p>Fuente: ' + esc(I.fuente || '') + '. Datos al ' + fFecha(I.ultimo.fecha) + '.</p>';
+    if (I.contraste) info += '<p>' + (I.contraste.alerta ? '<span style="color:var(--warn)">⚠️ </span>' : '') + 'Contraste con ' + esc(I.contraste.fuente) + ' (' + fFecha(I.contraste.fecha) + '): ' + mcN(I.contraste.valor, m.d) + ', diferencia ' + fmtDec(Math.abs(I.contraste.difPct), 2) + '%.</p>';
+    if (I.ref2013) info += '<p>Máximo semanal de 2013: ' + mcN(I.ref2013.valor, m.d) + ' (' + fFecha(I.ref2013.fecha) + ').</p>';
+    h += '<div class="mc-ex">' + mcGrafico(m.k) + nt +
+      '<button type="button" class="nota-i" data-mc="nota">Fuente · ' + indFechaC(I.ultimo.fecha) + MC_ICO + '</button><div class="ih-nt">' + info + '</div>' +
+      (m.k === 'liq' ? '' : mcDet('h' + m.k, 'Historial de niveles', mcHistTxt(m.k))) + '</div>';
+  }
+  return h + '</div>';
+}
+function mcHtmlInd() {
+  if (!MC || !MC.semaforo) return '<div class="mc-vac"><b>Datos en camino</b><br>Los indicadores aparecen aquí apenas se actualicen. La Bitácora funciona igual.</div>';
+  var sm = MC.semaforo, al = mcAlertas(), h = '';
+  h += '<div class="ih-v"><span class="mc-sem ' + esc(sm.estado) + '" style="font-size:14px"><i></i>' + esc(sm.etiqueta) + '</span></div>';
+  MC_CON.forEach(function (c) { var x = sm[c[0]] || {}; h += '<div class="mc-c"><b class="' + (x.ok ? 'ok' : 'no') + '">' + (x.ok ? '✓' : '✗') + '</b><span>' + c[1] + '<small>' + esc(x.detalle || '') + (c[0] === 'dxyTecho' && x.techoConfirmado ? '. Techo confirmado: llegó a 107 en las últimas 8 semanas' : '') + '</small></span></div>'; });
+  if (al.length) {
+    h += '<div class="ix-sub">Avisos</div>';
+    al.forEach(function (a) { var m = mcMeta(a.k); h += '<div class="mc-al">⚠️<span><b>' + (m ? m.n : a.k) + '</b> está en ' + esc(MC_TIPO[a.tipo] ? MC_TIPO[a.tipo].toLowerCase() : 'nivel') + ' ' + esc(a.nv) + '</span></div>'; });
+  }
+  h += '<div class="ix-sub">Indicadores</div>';
+  MC_META.forEach(function (m) { h += mcFila(m, al); });
+  h += '<div class="vv-ft"><button type="button" class="nota-i" data-mc="nota">FRED · Yahoo' + (mcFechaDatos() ? ' · ' + indFechaC(mcFechaDatos()) : '') + MC_ICO + '</button></div><div class="ih-nt"><p>Cierres semanales (viernes) de FRED y Yahoo Finance, contrastados entre sí cuando hay dos fuentes. La media es de 20 semanas. Los niveles son los de José Luis Cava (y los que guardes en la Bitácora). Es una lectura con datos, no una recomendación.</p></div>';
+  return h;
+}
+
+/* ---------- bitácora: base privada ---------- */
+function mcDB() {
+  return new Promise(function (ok, ko) {
+    if (!window.indexedDB) { ko(new Error('idb')); return; }
+    var r = indexedDB.open('cartera_cava', 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore('videos', { keyPath: 'id' }); r.result.createObjectStore('kv'); };
+    r.onsuccess = function () { ok(r.result); };
+    r.onerror = function () { ko(r.error); };
+  });
+}
+function mcTx(st, modo, fn) {
+  return mcDB().then(function (db) { return new Promise(function (ok, ko) { var tx = db.transaction(st, modo), res = fn(tx); tx.oncomplete = function () { ok(res && res.result !== undefined ? res.result : undefined); }; tx.onerror = function () { ko(tx.error); }; }); });
+}
+function mcBCargar() {
+  return mcDB().then(function (db) {
+    return new Promise(function (ok) {
+      var tx = db.transaction(['videos', 'kv']), a = tx.objectStore('videos').getAll(), b = tx.objectStore('kv').get('niveles'), c = tx.objectStore('kv').get('historial');
+      tx.oncomplete = function () { MC_B.videos = a.result || []; MC_B.niveles = b.result || {}; MC_B.historial = c.result || []; ok(); };
+      tx.onerror = function () { ok(); };
+    });
+  }).catch(function () {}).then(function () { MC_B.listo = true; mcPintar(); });
+}
+function mcSaveV(v) { return mcTx('videos', 'readwrite', function (tx) { return tx.objectStore('videos').put(v); }).catch(function () {}); }
+function mcDelV(id) { return mcTx('videos', 'readwrite', function (tx) { return tx.objectStore('videos').delete(id); }).catch(function () {}); }
+function mcSaveKV() {
+  return mcTx('kv', 'readwrite', function (tx) { tx.objectStore('kv').put(MC_B.niveles, 'niveles'); tx.objectStore('kv').put(MC_B.historial, 'historial'); }).catch(function () {});
+}
+function mcVideo(id) { for (var i = 0; i < MC_B.videos.length; i++) if (MC_B.videos[i].id === id) return MC_B.videos[i]; return null; }
+
+/* ---------- bitácora: búsqueda ---------- */
+function mcNorm(s) {
+  var o = '', i, ch, z;
+  s = String(s || '');
+  for (i = 0; i < s.length; i++) { ch = s.charAt(i); z = ch.normalize ? ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : ch; o += z.length === 1 ? z.toLowerCase() : ch.toLowerCase(); }
+  return o;
+}
+function mcPalabras(q) { return mcNorm(q).split(/\s+/).filter(function (x) { return x.length > 0; }); }
+function mcResalta(txt, pal) {
+  var n = mcNorm(txt), r = [], i;
+  pal.forEach(function (p) { var k = 0, z; while ((z = n.indexOf(p, k)) >= 0) { r.push([z, z + p.length]); k = z + p.length; } });
+  r.sort(function (a, b) { return a[0] - b[0]; });
+  var out = '', pos = 0;
+  r.forEach(function (x) { if (x[0] < pos) { if (x[1] > pos) { out += '<mark>' + esc(txt.slice(pos, x[1])) + '</mark>'; pos = x[1]; } return; } out += esc(txt.slice(pos, x[0])) + '<mark>' + esc(txt.slice(x[0], x[1])) + '</mark>'; pos = x[1]; });
+  return out + esc(txt.slice(pos));
+}
+function mcSnips(v, pal) {
+  var fuente = (v.texto || ''), n = mcNorm(fuente), out = [], k = 0, z, p = pal[0], ult = -999;
+  while (out.length < 3 && (z = n.indexOf(p, k)) >= 0) {
+    if (z - ult > 140) { var a = Math.max(0, z - 70), b = Math.min(fuente.length, z + 110); out.push((a > 0 ? '…' : '') + mcResalta(fuente.slice(a, b), pal) + (b < fuente.length ? '…' : '')); ult = z; }
+    k = z + p.length;
+  }
+  return out;
+}
+function mcCoincide(v, pal) {
+  var n = mcNorm([v.titulo, v.tesis, (v.lecciones || []).join(' '), v.texto].join(' '));
+  return pal.every(function (p) { return n.indexOf(p) >= 0; });
+}
+
+/* ---------- bitácora: predicciones ---------- */
+function mcPredEstado(v, p) {
+  var I = mcInd(p.activo);
+  if (p.nivel == null || !I || !I.semanal || (p.direccion !== 'sube' && p.direccion !== 'baja') || p.activo === 'otro') return { man: true, e: p.estado || 'pend' };
+  var lim = p.plazo || '', tope = lim ? rsSum(lim, 6) : '', ok = false, i;
+  function llega(x) { return p.direccion === 'sube' ? x >= p.nivel : x <= p.nivel; }
+  for (i = 0; i < I.semanal.t.length; i++) { var t = I.semanal.t[i]; if (t >= v.fecha && (!tope || t <= tope) && llega(I.semanal.c[i])) ok = true; }
+  if (I.ultimo && I.ultimo.fecha >= v.fecha && (!lim || I.ultimo.fecha <= lim) && llega(I.ultimo.valor)) ok = true;
+  return { man: false, e: ok ? 'ok' : (lim && mcHoy() > lim ? 'ko' : 'pend') };
+}
+var MC_PL = { ok: ['Acertó', 'ok'], ko: ['Falló', 'ko'], pend: ['Pendiente', 'md'] };
+
+/* ---------- bitácora: pantalla ---------- */
+function mcHtmlForm() {
+  var f = MC_ST.form; if (!f) return '';
+  return '<div class="mc-vd mc-f"><label>Fecha del video</label><input type="date" data-mf="fecha" value="' + esc(f.fecha) + '"><label>Título</label><input type="text" data-mf="titulo" value="' + esc(f.titulo) + '" placeholder="Ej. Dólar y liquidez de diciembre">' +
+    '<label>Texto completo</label><textarea data-mf="texto" rows="9" placeholder="Pega aquí la transcripción">' + esc(f.texto) + '</textarea>' +
+    '<div class="mc-bs"><button type="button" class="mc-bt p" data-mc="guardarvideo">Guardar</button><button type="button" class="mc-bt" data-mc="cancelarform">Cancelar</button></div></div>';
+}
+function mcSel(path, val, op, cls) {
+  return '<select data-rv="' + path + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + op.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === val ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+}
+function mcInp(path, val, tipo, ph) { return '<input type="text"' + (tipo === 'n' ? ' inputmode="decimal"' : '') + ' data-rv="' + path + '" value="' + esc(val == null ? '' : tipo === 'n' ? String(val).replace('.', ',') : val) + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '>'; }
+function mcHtmlRev() {
+  var R = MC_ST.rev; if (!R) return '';
+  var d = R.datos, h = '<div class="mc-vd mc-f"><h4>Revisa lo que encontró Claude</h4><div class="f">Corrige lo que haga falta y confirma.</div>';
+  h += '<label>Fecha</label><input type="date" data-rv="fecha" value="' + esc(d.fecha) + '"><label>Tesis</label><textarea data-rv="tesis" rows="4">' + esc(d.tesis) + '</textarea>';
+  h += '<label>Niveles</label>';
+  d.niveles.forEach(function (n, i) {
+    h += '<div class="mc-it"><div class="mc-g2">' + mcSel('niveles.' + i + '.activo', n.activo, MC_ACT.map(function (a) { return [a, MC_NOM[a]]; })) + mcSel('niveles.' + i + '.tipo', n.tipo, [['soporte', 'Soporte'], ['resistencia', 'Resistencia'], ['objetivo', 'Objetivo'], ['otro', 'Otro']]) + '</div>' +
+      '<div class="mc-g2" style="margin-top:6px">' + mcInp('niveles.' + i + '.desde', n.desde, 'n', 'Desde') + mcInp('niveles.' + i + '.hasta', n.hasta, 'n', 'Hasta (opcional)') + '</div>' +
+      '<div style="margin-top:6px">' + mcInp('niveles.' + i + '.comentario', n.comentario, 't', 'Comentario') + '</div><div class="mc-bs"><button type="button" class="mc-bt r" data-mc="delnv" data-i="' + i + '">Quitar</button></div></div>';
+  });
+  h += '<div class="mc-bs"><button type="button" class="mc-bt" data-mc="addnv">Agregar nivel</button></div><label>Predicciones</label>';
+  d.predicciones.forEach(function (p, i) {
+    h += '<div class="mc-it">' + mcInp('predicciones.' + i + '.texto', p.texto, 't', 'Qué dijo') + '<div class="mc-g2" style="margin-top:6px">' + mcSel('predicciones.' + i + '.activo', p.activo, MC_ACT.map(function (a) { return [a, MC_NOM[a]]; })) + mcSel('predicciones.' + i + '.direccion', p.direccion, [['sube', 'Sube'], ['baja', 'Baja'], ['otro', 'Otro']]) + '</div>' +
+      '<div class="mc-g2" style="margin-top:6px">' + mcInp('predicciones.' + i + '.nivel', p.nivel, 'n', 'Nivel') + '<input type="date" data-rv="predicciones.' + i + '.plazo" value="' + esc(p.plazo || '') + '"></div>' +
+      '<div class="mc-bs"><button type="button" class="mc-bt r" data-mc="delpr" data-i="' + i + '">Quitar</button></div></div>';
+  });
+  h += '<div class="mc-bs"><button type="button" class="mc-bt" data-mc="addpr">Agregar predicción</button></div>';
+  h += '<label>Lecciones (una por línea)</label><textarea data-rv="lecciones" rows="4">' + esc(d.lecciones.join('\n')) + '</textarea>';
+  h += '<div class="mc-bs"><button type="button" class="mc-bt p" data-mc="confirmar">Confirmar</button><button type="button" class="mc-bt" data-mc="descartar">Descartar</button></div></div>';
+  return h;
+}
+function mcHtmlVideo(v, pal) {
+  var ab = MC_ST.abre === v.id || (pal && pal.length), m = MC_ST.msg && MC_ST.msg.id === v.id ? MC_ST.msg : null;
+  var h = '<div class="mc-vd"><div data-mc="ver" data-id="' + v.id + '" role="button" tabindex="0" style="cursor:pointer"><div class="f">' + fFecha(v.fecha) + (v.extraido ? ' · listo' : '') + '</div><h4>' + (pal && pal.length ? mcResalta(v.titulo || 'Sin título', pal) : esc(v.titulo || 'Sin título')) + '</h4>' +
+    (v.tesis && !ab ? '<p style="color:var(--mut)">' + esc(v.tesis.length > 130 ? v.tesis.slice(0, 130) + '…' : v.tesis) + '</p>' : '') + '</div>';
+  if (pal && pal.length) mcSnips(v, pal).forEach(function (s) { h += '<div class="mc-sn">' + s + '</div>'; });
+  if (ab) {
+    if (v.tesis) h += '<p>' + (pal && pal.length ? mcResalta(v.tesis, pal) : esc(v.tesis)) + '</p>';
+    if ((v.niveles || []).length) h += '<div class="mc-nv">' + v.niveles.map(function (n) { return '<span class="am">' + esc(MC_NOM[n.activo] || n.activo) + ' · ' + (MC_TIPO[n.tipo] || 'Nivel').toLowerCase() + ' ' + mcRango(n) + '</span>'; }).join('<br>') + '</div>';
+    h += '<div class="mc-bs"><button type="button" class="mc-bt p" data-mc="extraer" data-id="' + v.id + '"' + (MC_ST.busy ? ' disabled' : '') + '>' + (MC_ST.busy === v.id ? 'Leyendo…' : 'Extraer con Claude') + '</button><button type="button" class="mc-bt" data-mc="editar" data-id="' + v.id + '">Editar</button><button type="button" class="mc-bt r" data-mc="borrar" data-id="' + v.id + '">Borrar</button></div>';
+    if (m) h += '<div class="mc-ms' + (m.er ? ' er' : '') + '">' + esc(m.t) + '</div>';
+    h += mcDet('t' + v.id, 'Ver texto completo', '<div style="white-space:pre-wrap;color:var(--mut)">' + (pal && pal.length ? mcResalta(v.texto || '', pal) : esc(v.texto || '')) + '</div>');
+  }
+  return h + '</div>';
+}
+function mcHtmlLista() {
+  var pal = mcPalabras(MC_ST.busca), l = MC_B.videos.slice().sort(function (a, b) { return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0; }), h = '';
+  if (pal.length) l = l.filter(function (v) { return mcCoincide(v, pal); });
+  if (!l.length) return '<div class="mc-vac">' + (pal.length ? 'Sin resultados.' : MC_B.videos.length ? '' : 'Aún no hay videos guardados.') + '</div>';
+  l.forEach(function (v) { h += mcHtmlVideo(v, pal); });
+  return h;
+}
+function mcPreds() {
+  var out = [];
+  MC_B.videos.forEach(function (v) { (v.predicciones || []).forEach(function (p, i) { out.push({ v: v, p: p, i: i, est: mcPredEstado(v, p) }); }); });
+  out.sort(function (a, b) { return a.v.fecha < b.v.fecha ? 1 : -1; });
+  return out;
+}
+function mcHtmlBit() {
+  var h = '';
+  h += '<div class="mc-bs" style="margin-top:4px"><button type="button" class="mc-bt p" data-mc="nuevo">Nuevo video</button></div>';
+  if (MC_ST.msg && !MC_ST.msg.id) h += '<div class="mc-ms' + (MC_ST.msg.er ? ' er' : '') + '">' + esc(MC_ST.msg.t) + '</div>';
+  h += mcHtmlForm() + mcHtmlRev();
+  if (MC_B.videos.length) h += '<input type="text" class="mc-bx" id="mcBusca" data-mbusca placeholder="Buscar en los videos" value="' + esc(MC_ST.busca) + '" style="margin-top:12px" autocomplete="off">';
+  h += '<div id="mcRes">' + mcHtmlLista() + '</div>';
+  var P = mcPreds();
+  if (P.length) {
+    var ac = P.filter(function (x) { return x.est.e === 'ok'; }).length;
+    h += mcDet('pred', 'Predicciones · ' + ac + ' de ' + P.length + ' acertadas', P.map(function (x) {
+      var pl = MC_PL[x.est.e];
+      return '<div class="mc-pr"><span>' + esc(x.p.texto) + '<small>' + fFecha(x.v.fecha) + (x.p.activo && x.p.activo !== 'otro' ? ' · ' + esc(MC_NOM[x.p.activo]) : '') + (x.p.nivel != null ? ' · ' + (x.p.direccion === 'sube' ? 'sube a ' : x.p.direccion === 'baja' ? 'baja a ' : '') + mcNv(x.p.nivel) : '') + (x.p.plazo ? ' · hasta ' + fFecha(x.p.plazo) : '') + '</small></span>' +
+        (x.est.man ? '<button type="button" class="mc-pl ' + pl[1] + '" data-mc="estado" data-id="' + x.v.id + '" data-i="' + x.i + '">' + pl[0] + '</button>' : '<span class="mc-pl ' + pl[1] + '">' + pl[0] + '</span>') + '</div>';
+    }).join(''));
+  }
+  var L = [];
+  MC_B.videos.slice().sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; }).forEach(function (v) { (v.lecciones || []).forEach(function (x) { L.push('<div class="mc-hi"><span>' + fFecha(v.fecha) + '</span><b style="font-weight:600;text-align:right">' + esc(x) + '</b></div>'); }); });
+  if (L.length) h += mcDet('lec', 'Lecciones · ' + L.length, L.join(''));
+  var tg = MC_B.videos.filter(function (v) { return v.tesis; }).sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
+  if (tg.length) h += mcDet('tes', 'Tesis por video', tg.map(function (v) { return '<div class="mc-hi"><span>' + fFecha(v.fecha) + '</span><b style="font-weight:600;text-align:right">' + esc(v.tesis) + '</b></div>'; }).join(''));
+  h += '<div class="mc-bs" style="margin-top:14px"><button type="button" class="mc-bt" data-mc="compartir">Compartir niveles para avisos</button><button type="button" class="mc-bt" data-mc="exportar">Exportar bitácora</button><label class="mc-bt">Importar<input type="file" accept="application/json,.json" id="mcImp" style="display:none"></label></div>';
+  return h;
+}
+function mcPaint() {
+  var hoja = document.querySelector('.mc-hoja'); if (!hoja) return;
+  var bd = hoja.querySelector('.mc-bd'), y = hoja.scrollTop, a = document.activeElement, tag = a && a.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  bd.innerHTML = MC_ST.vista === 'ind' ? mcHtmlInd() : mcHtmlBit();
+  var bs = hoja.querySelectorAll('.mc-top .seg button'), i;
+  for (i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-v') === MC_ST.vista);
+  hoja.scrollTop = y; mcScroll();
+}
+function abrirMacro() {
+  cerrarEsfSel(true);
+  var d = document.createElement('div'), f = mcFechaDatos();
+  d.id = 'esfSel'; d.className = 'esfsel';
+  d.innerHTML = '<div class="esfsel-fondo"></div><div class="esfsel-hoja lm-hoja mc-hoja" role="dialog" aria-label="Liquidez y macro"><div class="esfsel-asa"></div><div class="mc-top"><div class="esfsel-t"><b>Liquidez y macro</b><span>' + (f ? indFechaC(f) : '') + '</span></div>' +
+    '<div class="seg"><button type="button" data-mc="vista" data-v="ind">Indicadores</button><button type="button" data-mc="vista" data-v="bit">Bitácora</button></div></div><div class="mc-bd"></div></div>';
+  document.body.appendChild(d);
+  d.querySelector('.esfsel-fondo').addEventListener('click', function () { cerrarEsfSel(); });
+  mcPaint();
+  requestAnimationFrame(function () { d.classList.add('ab'); });
+}
+
+/* ---------- extracción con Claude ---------- */
+var MC_SYS = 'Eres un asistente que ordena apuntes de videos de José Luis Cava sobre liquidez, dólar, tasas, crédito y mercados. ' +
+  'Extrae SOLO lo que el expositor dice en el texto: no inventes números, niveles, fechas ni predicciones. Si algo no aparece, déjalo vacío o en null. ' +
+  'Responde en español de Chile, con frases simples. Los niveles son precios o valores concretos de soporte, resistencia u objetivo; ' +
+  'usa "hasta" solo si menciona una banda o rango. Las predicciones son cosas que dice que pasarán (con nivel y plazo solo si los menciona). ' +
+  'Las lecciones son enseñanzas generales que deja el video. La tesis es el mensaje central en 2 a 4 frases.';
+function mcEsquema() {
+  var num = { anyOf: [{ type: 'number' }, { type: 'null' }] }, act = { type: 'string', enum: MC_ACT };
+  return { type: 'object', additionalProperties: false, required: ['fecha', 'tesis', 'niveles', 'predicciones', 'lecciones'], properties: {
+    fecha: { type: 'string' }, tesis: { type: 'string' },
+    niveles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['activo', 'tipo', 'desde', 'hasta', 'comentario'], properties: {
+      activo: act, tipo: { type: 'string', enum: ['soporte', 'resistencia', 'objetivo', 'otro'] }, desde: { type: 'number' }, hasta: num, comentario: { type: 'string' } } } },
+    predicciones: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['texto', 'activo', 'direccion', 'nivel', 'plazo'], properties: {
+      texto: { type: 'string' }, activo: act, direccion: { type: 'string', enum: ['sube', 'baja', 'otro'] }, nivel: num, plazo: { anyOf: [{ type: 'string' }, { type: 'null' }] } } } },
+    lecciones: { type: 'array', items: { type: 'string' } } } };
+}
+function mcLlave() { try { return localStorage.getItem('cartera_claude_key') || ''; } catch (e) { return ''; } }
+function mcModelo() { try { return localStorage.getItem('cartera_claude_modelo') || 'claude-sonnet-5-5'; } catch (e) { return 'claude-sonnet-5-5'; } }
+function mcMsg(id, t, er) { MC_ST.msg = { id: id, t: t, er: er ? 1 : 0 }; mcPaint(); }
+function mcNum(x) {
+  if (x == null || x === '') return null;
+  if (typeof x === 'number') return x;
+  var s = String(x).replace(/\s/g, '');
+  if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  var n = parseFloat(s); return isNaN(n) ? null : n;
+}
+function mcNormaliza(d, v) {
+  var re = /^\d{4}-\d\d-\d\d$/;
+  return { fecha: re.test(d.fecha || '') ? d.fecha : v.fecha, tesis: String(d.tesis || ''), lecciones: (d.lecciones || []).map(String),
+    niveles: (d.niveles || []).map(function (n) { return { activo: MC_ACT.indexOf(n.activo) >= 0 ? n.activo : 'otro', tipo: n.tipo || 'otro', desde: mcNum(n.desde), hasta: mcNum(n.hasta), comentario: String(n.comentario || '') }; }),
+    predicciones: (d.predicciones || []).map(function (p) { return { texto: String(p.texto || ''), activo: MC_ACT.indexOf(p.activo) >= 0 ? p.activo : 'otro', direccion: p.direccion || 'otro', nivel: mcNum(p.nivel), plazo: re.test(p.plazo || '') ? p.plazo : '' }; }) };
+}
+function mcExtraer(id) {
+  var v = mcVideo(id), key = mcLlave();
+  if (!v || MC_ST.busy) return;
+  if (!key) { mcMsg(id, 'Falta tu llave de Claude. Agrégala en Ajustes → Mi llave de Claude.', 1); return; }
+  if (!(v.texto || '').trim()) { mcMsg(id, 'Este video no tiene texto para leer.', 1); return; }
+  MC_ST.busy = id; mcMsg(id, 'Leyendo el video… puede tardar un par de minutos.');
+  var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 600000);
+  fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST', signal: ctl ? ctl.signal : undefined,
+    headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: mcModelo(), max_tokens: 16000, system: MC_SYS,
+      messages: [{ role: 'user', content: 'Fecha del video: ' + v.fecha + '\nTítulo: ' + (v.titulo || '') + '\n\nTexto completo:\n' + v.texto }],
+      output_config: { format: { type: 'json_schema', schema: mcEsquema() } } })
+  }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, ok: r.ok, j: j }; }); })
+    .then(function (x) {
+      clearTimeout(tm); MC_ST.busy = null;
+      if (!x.ok) {
+        mcMsg(id, x.s === 401 || x.s === 403 ? 'La llave no funciona. Revísala en Ajustes.' : x.s === 429 ? 'Se alcanzó el límite de uso. Intenta de nuevo en unos minutos.' : x.s === 413 ? 'El texto es demasiado largo.' : x.s >= 500 ? 'Claude está ocupado. Intenta de nuevo en un momento.' : 'No se pudo leer el video.', 1); return;
+      }
+      if (x.j.stop_reason === 'refusal') { mcMsg(id, 'Claude no pudo procesar este texto.', 1); return; }
+      var b = (x.j.content || []).filter(function (c) { return c.type === 'text'; })[0], d = null;
+      try { d = JSON.parse(b && b.text); } catch (e) {}
+      if (!d) { mcMsg(id, x.j.stop_reason === 'max_tokens' ? 'El texto es muy largo para leerlo de una vez.' : 'Claude respondió algo que no se pudo leer. Intenta de nuevo.', 1); return; }
+      MC_ST.msg = null; MC_ST.rev = { id: id, datos: mcNormaliza(d, v) }; mcPaint();
+    }, function () { clearTimeout(tm); MC_ST.busy = null; mcMsg(id, 'Sin conexión o la llave no es válida.', 1); });
+}
+function mcConfirmar() {
+  var R = MC_ST.rev, v = R && mcVideo(R.id); if (!v) return;
+  var d = R.datos, por = {};
+  v.fecha = d.fecha || v.fecha; v.tesis = d.tesis; v.lecciones = d.lecciones.filter(function (x) { return x.trim(); });
+  v.niveles = d.niveles.filter(function (n) { return n.desde != null; });
+  v.predicciones = d.predicciones.filter(function (p) { return p.texto.trim(); });
+  v.extraido = true;
+  v.niveles.forEach(function (n) {
+    if (n.activo === 'otro') return;
+    (por[n.activo] = por[n.activo] || []).push({ tipo: n.tipo, desde: n.desde, hasta: n.hasta != null && n.hasta !== n.desde ? n.hasta : null, comentario: n.comentario || '', fuente: 'video ' + v.fecha });
+  });
+  Object.keys(por).forEach(function (k) {
+    var antes = mcNivTxt(mcNivelesAct(k)), hid = v.id + '|' + k, prev = MC_B.historial.filter(function (x) { return x.id === hid; })[0];
+    if (prev) antes = prev.antes;
+    por[k].sort(function (a, b) { return a.desde - b.desde; });
+    MC_B.niveles[k] = por[k];
+    MC_B.historial = MC_B.historial.filter(function (x) { return x.id !== hid; });
+    MC_B.historial.push({ id: hid, fecha: v.fecha, activo: k, antes: antes, ahora: mcNivTxt(por[k]) });
+  });
+  MC_ST.rev = null; MC_ST.abre = v.id;
+  mcSaveV(v); mcSaveKV(); mcPintar();
+}
+function mcNivelesJson() {
+  var o = {};
+  MC_META.forEach(function (m) {
+    if (m.k === 'liq') return;
+    var l = mcNivelesAct(m.k).filter(function (x) { return x.tipo !== 'nota' && typeof x.desde === 'number'; });
+    if (l.length) o[m.k] = l.map(function (x) { return { tipo: x.tipo, desde: x.desde, hasta: x.hasta != null ? x.hasta : null, fuente: x.fuente || 'José Luis Cava' }; });
+  });
+  return JSON.stringify({ actualizado: mcHoy(), niveles: o }, null, 2);
+}
+function mcDescargar(nombre, txt) {
+  var b = new Blob([txt], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+function mcImportar(txt) {
+  var j; try { j = JSON.parse(txt); } catch (e) { MC_ST.msg = { t: 'Ese archivo no se pudo leer.', er: 1 }; mcPaint(); return; }
+  var n = 0;
+  (j.videos || []).forEach(function (v) {
+    if (!v || !v.id) return;
+    var o = mcVideo(v.id);
+    if (!o) { MC_B.videos.push(v); mcSaveV(v); n++; } else if ((v.mod || 0) > (o.mod || 0)) { MC_B.videos[MC_B.videos.indexOf(o)] = v; mcSaveV(v); n++; }
+  });
+  Object.keys(j.niveles || {}).forEach(function (k) { if (!(MC_B.niveles[k] && MC_B.niveles[k].length)) MC_B.niveles[k] = j.niveles[k]; });
+  (j.historial || []).forEach(function (x) { if (x && x.id && !MC_B.historial.some(function (y) { return y.id === x.id; })) MC_B.historial.push(x); });
+  mcSaveKV(); MC_ST.msg = { t: n ? 'Se sumaron ' + n + (n === 1 ? ' video.' : ' videos.') : 'No había nada nuevo.' }; mcPintar();
+}
+
+/* ---------- Ajustes: llave ---------- */
+function mcHtmlLlave() {
+  var k = mcLlave(), mo = mcModelo();
+  return '<div class="sec"><div class="lbl">Mi llave de Claude</div><p class="i" style="margin-top:5px">ⓘ Se guarda solo en este teléfono. Usa una llave con tope de gasto.</p>' +
+    (k ? '<div class="mc-pr"><span>Llave guardada<small>•••• ' + esc(k.slice(-4)) + '</small></span><button type="button" class="mc-bt r" data-mc="borrarllave">Borrar</button></div>'
+      : '<input type="password" id="mcKeyIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega tu llave"><div class="mc-bs"><button type="button" class="mc-bt p" data-mc="guardarllave">Guardar</button></div>') +
+    '<div class="mc-f"><label>Modelo</label><select id="mcModelo"><option value="claude-sonnet-5-5"' + (mo === 'claude-sonnet-5-5' ? ' selected' : '') + '>Sonnet 5.5 · rápido</option><option value="claude-opus-5-5"' + (mo === 'claude-opus-5-5' ? ' selected' : '') + '>Opus 5.5 · más preciso</option></select></div></div>';
+}
+
+/* ---------- eventos ---------- */
+function mcSetPath(o, path, val) {
+  var p = path.split('.'), i;
+  for (i = 0; i < p.length - 1; i++) o = o[p[i]];
+  o[p[p.length - 1]] = val;
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-mc]');
+  if (!t) {
+    var g = e.target.closest && e.target.closest('svg.mc-gs');
+    if (g && MC) {
+      var I = mcInd(g.getAttribute('data-gk')), m = mcMeta(g.getAttribute('data-gk')), r = g.getBoundingClientRect(), i = Math.round((e.clientX - r.left - 8) / 7), lec = document.querySelector('.mc-lec');
+      if (I && lec && i >= 0 && i < I.semanal.c.length) lec.textContent = fFecha(I.semanal.t[i]) + ' · ' + mcVal(m, I.semanal.c[i]);
+    }
+    return;
+  }
+  var a = t.getAttribute('data-mc'), id = t.getAttribute('data-id'), i2 = +t.getAttribute('data-i'), v;
+  if (a === 'abrir') { abrirMacro(); return; }
+  if (a === 'vista') { MC_ST.vista = t.getAttribute('data-v'); MC_ST.msg = null; mcPaint(); return; }
+  if (a === 'fila') { MC_ST.fila = MC_ST.fila === t.getAttribute('data-k') ? null : t.getAttribute('data-k'); mcPaint(); return; }
+  if (a === 'nota') { var n = t.nextElementSibling; if (n) n.classList.toggle('ab'); return; }
+  if (a === 'nuevo') { MC_ST.form = { id: '', fecha: mcHoy(), titulo: '', texto: '' }; MC_ST.rev = null; mcPaint(); return; }
+  if (a === 'cancelarform') { MC_ST.form = null; mcPaint(); return; }
+  if (a === 'guardarvideo') {
+    var f = MC_ST.form; if (!f || !(f.texto || '').trim()) { MC_ST.msg = { t: 'Pega el texto del video para guardarlo.', er: 1 }; MC_ST.form = f; mcPaint(); return; }
+    v = f.id ? mcVideo(f.id) : null;
+    if (!v) { v = { id: 'v' + Date.now().toString(36), niveles: [], predicciones: [], lecciones: [], tesis: '', extraido: false }; MC_B.videos.push(v); }
+    v.fecha = f.fecha || mcHoy(); v.titulo = f.titulo; v.texto = f.texto; v.mod = Date.now();
+    MC_ST.form = null; MC_ST.msg = null; MC_ST.abre = v.id; mcSaveV(v); mcPaint(); return;
+  }
+  if (a === 'ver') { MC_ST.abre = MC_ST.abre === id ? null : id; mcPaint(); return; }
+  if (a === 'editar') { v = mcVideo(id); if (v) { MC_ST.form = { id: v.id, fecha: v.fecha, titulo: v.titulo || '', texto: v.texto || '' }; mcPaint(); } return; }
+  if (a === 'borrar') { if (window.confirm('¿Borrar este video de la bitácora?')) { MC_B.videos = MC_B.videos.filter(function (x) { return x.id !== id; }); mcDelV(id); MC_ST.abre = null; mcPaint(); } return; }
+  if (a === 'extraer') { mcExtraer(id); return; }
+  if (a === 'confirmar') { mcConfirmar(); return; }
+  if (a === 'descartar') { MC_ST.rev = null; mcPaint(); return; }
+  if (a === 'delnv' && MC_ST.rev) { MC_ST.rev.datos.niveles.splice(i2, 1); mcPaint(); return; }
+  if (a === 'delpr' && MC_ST.rev) { MC_ST.rev.datos.predicciones.splice(i2, 1); mcPaint(); return; }
+  if (a === 'addnv' && MC_ST.rev) { MC_ST.rev.datos.niveles.push({ activo: 'dxy', tipo: 'resistencia', desde: null, hasta: null, comentario: '' }); mcPaint(); return; }
+  if (a === 'addpr' && MC_ST.rev) { MC_ST.rev.datos.predicciones.push({ texto: '', activo: 'otro', direccion: 'otro', nivel: null, plazo: '' }); mcPaint(); return; }
+  if (a === 'estado') {
+    v = mcVideo(id); var p = v && v.predicciones[i2];
+    if (p) { p.estado = { pend: 'ok', ok: 'ko', ko: 'pend' }[p.estado || 'pend']; v.mod = Date.now(); mcSaveV(v); mcPaint(); }
+    return;
+  }
+  if (a === 'compartir') {
+    var txt = mcNivelesJson(), listo = function () { MC_ST.msg = { t: 'Listo. Envíale este archivo a Claude para activar los avisos al teléfono.' }; mcPaint(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(listo, function () { mcDescargar('niveles_cava.json', txt); listo(); });
+    else { mcDescargar('niveles_cava.json', txt); listo(); }
+    return;
+  }
+  if (a === 'exportar') { mcDescargar('bitacora-cava-' + mcHoy() + '.json', JSON.stringify({ version: 1, videos: MC_B.videos, niveles: MC_B.niveles, historial: MC_B.historial })); MC_ST.msg = { t: 'Copia descargada.' }; mcPaint(); return; }
+  if (a === 'guardarllave') { var inp = document.getElementById('mcKeyIn'); if (inp && inp.value.trim()) { try { localStorage.setItem('cartera_claude_key', inp.value.trim()); } catch (er) {} render(); } return; }
+  if (a === 'borrarllave') { try { localStorage.removeItem('cartera_claude_key'); } catch (er) {} render(); return; }
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target.closest && e.target.closest('[data-mc="abrir"],[data-mc="fila"],[data-mc="ver"]');
+  if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.click(); }
+});
+document.addEventListener('input', function (e) {
+  var t = e.target, k;
+  if (!t.getAttribute) return;
+  if ((k = t.getAttribute('data-mf')) && MC_ST.form) { MC_ST.form[k] = t.value; return; }
+  if (t.hasAttribute('data-mbusca')) { MC_ST.busca = t.value; var r = document.getElementById('mcRes'); if (r) r.innerHTML = mcHtmlLista(); return; }
+  if ((k = t.getAttribute('data-rv')) && MC_ST.rev) {
+    var d = MC_ST.rev.datos, last = k.split('.').pop(), val = t.value;
+    if (k === 'lecciones') val = val.split('\n');
+    else if (last === 'desde' || last === 'hasta' || last === 'nivel') val = mcNum(val);
+    mcSetPath(d, k, val);
+  }
+});
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (t.id === 'mcModelo') { try { localStorage.setItem('cartera_claude_modelo', t.value); } catch (er) {} return; }
+  if (t.id === 'mcImp' && t.files && t.files[0]) { var fr = new FileReader(); fr.onload = function () { mcImportar(String(fr.result)); }; fr.readAsText(t.files[0]); t.value = ''; return; }
+  if (t.tagName === 'SELECT' && t.hasAttribute('data-rv') && MC_ST.rev) { mcSetPath(MC_ST.rev.datos, t.getAttribute('data-rv'), t.value); }
+});
+document.addEventListener('toggle', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('data-did')) MC_ST.det[t.getAttribute('data-did')] = t.open; }, true);
+mcBCargar();
+
 var estatico = document.getElementById('estatico');
 if (estatico && estatico.parentNode) estatico.parentNode.removeChild(estatico);
 cargar();
@@ -7041,7 +7664,7 @@ function cargarSemana() {
   }, function () { RS.sm = null; });
 }
 
-if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias(); cargarAnalisis(); cargarEeffData(); cargarHistoria(); cargarDividendos(); cargarSemana(); setTimeout(vivoTick, 1500); vivoProgramar(); indCargar(); lmCargar(); setTimeout(function () { indTick(true); }, 2500); indProgramar(); }
+if (window.fetch && window.Promise) { actualizarPrecios(false); cargarNoticias(); cargarAnalisis(); cargarEeffData(); cargarHistoria(); cargarDividendos(); cargarSemana(); setTimeout(vivoTick, 1500); vivoProgramar(); indCargar(); lmCargar(); mcCargar(); setTimeout(function () { indTick(true); }, 2500); indProgramar(); }
 </script>
 <script>
 /* Deslizar por los gráficos: funciona con dedo o mouse. Vibración suave al cambiar de mes (iPhone con iOS 18+). */
