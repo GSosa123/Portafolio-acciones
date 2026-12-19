@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T00:28:02Z",
+ "actualizado": "2026-12-19T05:18:26Z",
  "oficial": {
   "dolar": {
    "valor": 1012.7,
@@ -170,13 +170,12 @@
    }
   },
   "uf": {
-   "valor": 41574.08,
-   "fecha": "2026-12-18",
-   "ant": 41566.06,
-   "fechaAnt": "2026-12-17",
+   "valor": 41582.1,
+   "fecha": "2026-12-19",
+   "ant": 41574.08,
+   "fechaAnt": "2026-12-18",
    "fuente": "Banco Central de Chile (vía mindicador.cl)",
    "t": [
-    "2026-11-18",
     "2026-11-19",
     "2026-11-20",
     "2026-11-21",
@@ -206,10 +205,10 @@
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19"
    ],
    "c": [
-    41357.3,
     41364.17,
     41371.05,
     41377.93,
@@ -239,17 +238,18 @@
     41550.02,
     41558.04,
     41566.06,
-    41574.08
+    41574.08,
+    41582.1
    ],
    "contraste": {
     "fuente": "findic.cl",
-    "valor": 41574.08,
+    "valor": 41582.1,
     "difPct": 0.0,
     "serie": {
      "n": 31,
      "maxDifPct": 0.0,
-     "desde": "2026-11-18",
-     "hasta": "2026-12-18"
+     "desde": "2026-11-19",
+     "hasta": "2026-12-19"
     }
    }
   },
@@ -868,8 +868,9 @@
    "ant": 5.481,
    "ts": 1797631185,
    "c": [
+    5.4425,
     5.441,
-    5.434,
+    5.4335,
     5.434,
     5.4385,
     5.443,
@@ -927,7 +928,7 @@
     5.4615,
     5.463,
     5.463,
-    5.4615,
+    5.462,
     5.462,
     5.46,
     5.458,
@@ -946,22 +947,79 @@
     5.464,
     5.467,
     5.4685,
-    5.4665,
     5.4665
    ],
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 45691.26,
+   "valor": 46870.3,
    "ant": 45702.73,
-   "ts": 1797639880,
+   "ts": 1797657335,
    "c": [
     45788.359375,
-    45789.019531,
-    45784.46875,
-    45743.898438,
-    45692.699219,
-    45691.261719
+    45783.558594,
+    45783.449219,
+    45738.949219,
+    45709.039062,
+    45733.171875,
+    46228.101562,
+    46132.269531,
+    46171.011719,
+    46064.179688,
+    46151.191406,
+    46215.679688,
+    46266.371094,
+    46314.78125,
+    46270.621094,
+    46263.46875,
+    46279.378906,
+    46722.390625,
+    46716.320312,
+    46993.480469,
+    47092.070312,
+    46910.398438,
+    46990.859375,
+    46970.328125,
+    46991.671875,
+    46998.078125,
+    47143.480469,
+    46978.941406,
+    46982.820312,
+    46901.46875,
+    46890.53125,
+    46910.460938,
+    46881.308594,
+    46772.230469,
+    46710.820312,
+    46730.171875,
+    46658.648438,
+    46754.160156,
+    46723.460938,
+    46770.160156,
+    46777.859375,
+    46843.320312,
+    46879.949219,
+    46852.949219,
+    46876.808594,
+    46866.511719,
+    46890.601562,
+    46893.839844,
+    46961.210938,
+    46941.300781,
+    46976.058594,
+    47006.140625,
+    46926.210938,
+    46935.628906,
+    46953.210938,
+    46944.75,
+    46890.71875,
+    46903.941406,
+    46854.5,
+    46863.761719,
+    46856.210938,
+    46873.429688,
+    46855.148438,
+    46870.300781
    ],
    "simbolo": "BTC-USD"
   },
@@ -970,6 +1028,7 @@
    "ant": 87.71,
    "ts": 1797631170,
    "c": [
+    88.260002,
     88.470001,
     88.510002,
     88.449997,
@@ -1048,7 +1107,6 @@
     88.290001,
     88.209999,
     88.160004,
-    88.230003,
     88.230003
    ],
    "simbolo": "BZ=F"
@@ -1058,6 +1116,7 @@
    "ant": 80.91,
    "ts": 1797631193,
    "c": [
+    81.449997,
     81.370003,
     81.440002,
     81.400002,
@@ -1082,7 +1141,7 @@
     80.800003,
     80.839996,
     80.910004,
-    80.970001,
+    80.980003,
     81.080002,
     81.129997,
     81.199997,
@@ -1097,11 +1156,11 @@
     81.239998,
     81.290001,
     81.209999,
-    81.089996,
+    81.080002,
     81.150002,
     81.080002,
     81.169998,
-    80.839996,
+    80.830002,
     80.910004,
     80.860001,
     80.82,
@@ -1130,13 +1189,12 @@
     81.019997,
     81.0,
     80.949997,
-    81.019997,
+    81.029999,
     80.940002,
     80.919998,
     81.080002,
-    81.029999,
+    81.040001,
     81.019997,
-    81.050003,
     81.050003
    ],
    "simbolo": "CL=F"
@@ -1146,7 +1204,8 @@
    "ant": 3.3471,
    "ts": 1797631198,
    "c": [
-    3.3518,
+    3.3403,
+    3.3519,
     3.35,
     3.349,
     3.3413,
@@ -1196,7 +1255,7 @@
     3.3413,
     3.3372,
     3.3355,
-    3.3361,
+    3.3356,
     3.3413,
     3.3398,
     3.3424,
@@ -1224,7 +1283,6 @@
     3.3569,
     3.3554,
     3.3546,
-    3.3539,
     3.3539
    ],
    "simbolo": "HO=F"
@@ -3519,7 +3577,6 @@
  "histMer": {
   "cobre": {
    "t": [
-    "2026-06-18",
     "2026-06-22",
     "2026-06-23",
     "2026-06-24",
@@ -3649,7 +3706,6 @@
     "2026-12-18"
    ],
    "c": [
-    6.3745,
     6.3565,
     6.141,
     5.943,
@@ -3776,20 +3832,19 @@
     5.2435,
     5.2225,
     5.4115,
-    5.4665
+    5.383
    ],
    "simbolo": "HG=F",
    "contraste": {
     "fuente": "Banco Central (precio Bolsa de Metales de Londres)",
     "n": 30,
     "maxDifPct": 6.25,
-    "medDifPct": 2.537,
+    "medDifPct": 2.533,
     "hasta": "2026-12-18"
    }
   },
   "brent": {
    "t": [
-    "2026-06-18",
     "2026-06-22",
     "2026-06-23",
     "2026-06-24",
@@ -3919,7 +3974,6 @@
     "2026-12-18"
    ],
    "c": [
-    79.85,
     77.9,
     77.08,
     73.74,
@@ -4046,7 +4100,7 @@
     83.17,
     86.18,
     89.66,
-    88.23
+    90.02
    ],
    "simbolo": "BZ=F",
    "contraste": {
@@ -4057,7 +4111,6 @@
   },
   "wti": {
    "t": [
-    "2026-06-18",
     "2026-06-22",
     "2026-06-23",
     "2026-06-24",
@@ -4187,7 +4240,6 @@
     "2026-12-18"
    ],
    "c": [
-    76.6,
     74.82,
     73.21,
     70.34,
@@ -4314,7 +4366,7 @@
     76.08,
     78.34,
     81.51,
-    81.05
+    81.25
    ],
    "simbolo": "CL=F",
    "contraste": {
@@ -4325,7 +4377,6 @@
   },
   "diesel": {
    "t": [
-    "2026-06-18",
     "2026-06-22",
     "2026-06-23",
     "2026-06-24",
@@ -4455,7 +4506,6 @@
     "2026-12-18"
    ],
    "c": [
-    3.1273,
     3.0931,
     3.1546,
     3.1762,
@@ -4582,7 +4632,7 @@
     3.1343,
     3.2417,
     3.3443,
-    3.3539
+    3.3316
    ],
    "simbolo": "HO=F",
    "contraste": {
@@ -4874,7 +4924,6 @@
   },
   "ipsa": {
    "t": [
-    "2026-06-12",
     "2026-06-15",
     "2026-06-16",
     "2026-06-17",
@@ -5003,10 +5052,10 @@
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
    ],
    "c": [
-    10922.98,
     10878.98,
     10903.59,
     10811.51,
@@ -5135,7 +5184,8 @@
     10910.83,
     10751.08,
     10626.19,
-    10639.11
+    10639.11,
+    10470.25
    ],
    "fuente": "findic.cl (cierre Bolsa de Santiago)",
    "contraste": {
@@ -5146,6 +5196,18 @@
   }
  },
  "ormuz": [
+  {
+   "titulo": "Ataca Irán ocho petroleros en Ormuz - Periodismo digital",
+   "fuente": "Periodismo digital",
+   "fecha": "2026-12-19",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5MV1FwVTVRb0JwU0p5Y3ZFWm9iUjhXYXFUZU5YTDFRdVZiM0ZQVWM3MUxJaDR4WXRlSUEzWG5seDE3eG56Xzc1ZWo1cC1WdGtBZjRDOWE4OTZYek9pZ2JoN2k1dVFTeUF0dzM5UFVhcjFGNU1tQWc?oc=5"
+  },
+  {
+   "titulo": "Petróleo repunta en la semana por ataques en Ormuz - Extra News Mundo",
+   "fuente": "Extra News Mundo",
+   "fecha": "2026-12-19",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBxczJ4T3A1LUdQZUVSNlVIbV9YMjhPcUJ5Y3JKMnB6WHBkTnZNdlhoRTMwbG00c25yZnRESXZJam1lTmh6UnRGY2hHRm9KVHFqNzIzMlNsUW1zWUpDTDQzSnY4enFaMTh2LWhqX2FzY1lPMVk?oc=5"
+  },
   {
    "titulo": "Escalada en Ormuz dispara precio del petróleo - El Periodista",
    "fuente": "El Periodista",
@@ -5159,8 +5221,8 @@
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOV3l5RVJ5MUxaMVk0SzROX3NneWEwQjl4Y0N2dVBGTERJbF9HT3R3NTNFeGlMekxVWmhGeFUwRG5SbHB0OEkzOU9oN0h0bHFsWDBxQW1aaUNuT3VtUzFsM2c3aTZxRHJ1a0RmVlM1ZVRVZkI0cjYyQjhGZ05pRldiRFpqU3l5NWUyNUk4ZVlHR2V5bEExR2x5ampPYkI?oc=5"
   },
   {
-   "titulo": "Al menos 6 petroleros atacados en Ormuz bajo el nuevo control iraní - Euronews",
-   "fuente": "Euronews",
+   "titulo": "Al menos 6 petroleros atacados en Ormuz bajo el nuevo control iraní - Euronews.com",
+   "fuente": "Euronews.com",
    "fecha": "2026-12-18",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQVldiRVRVaHhtQWhJVFZQWGNfQlFtVEtsQXhhNEVPcktLb1FxcUdCRU5CX0U2TlZYM00zWFpxc1AtblZQdlIxNmZiek9wOFlyZFBBZWNnNXFabEFXbDNYUFR2T2k3WllUQXkyRk41RXVVU2l0eVJUYi1kQTc5RUhtWUd6anpvbzk1ZTM1QS1CRElkQlFUZXhfSi1Ha3RpTVc5V21aQmh2YkU3LU0td2VnRnZRSmZ5b3FiUjJiZW5pZFFYeU0?oc=5"
   },
@@ -5169,18 +5231,6 @@
    "fuente": "La Tercera",
    "fecha": "2026-12-18",
    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPdzhzekhfcVVzUXpPNDRXOVF2X2ljN1c3d29QV040NURDOExDXzZWcTJmV24zNWh5bk9feVdkZE9EMFpDdEFBbHBPcTAzZXNUdkNMNk5vMWVaRHptRUx2RmR4c3dONkJQQzhpTDhRWUdQMU5Cb0Z2MFNid0tJNEhCalQ2VlNObnZydUdYZXIwZ0lBNWFQaFhVUjFQczR3M1lCUTJ6STV0Z21CRTJLMGlfbm9vQzBybHBkeGZqM3gyeENXTzlJMUM5NW16Z3JiLS1LQVdJblVZQ1h2TVh6VlHSAf8BQVVfeXFMTmJfUF9NMmlRV2NJZ0ZxQTBvbFhRV3NuQ01sbjd5dzUxRUwwM3RucU1CSzhsUFBWRTY0TVZoYk4xNm1VcGxQV3JoOVE0WUpMWDI4VUxvYVBHVnprWmk4SUtIMmp1NVZMajZzZV91MTJhTjNKNWlCLXViTm5KaXM0SVJWWXUtVWZBcGpESzIwdEN3Xy1VOXlzeWlTbkNzX09QMU5LNHhVUEdvTXlSQ0FhT2tyYWRLU1RLUmxzR09FN0h5bVRFVmFiazd0NjAxcC1nVWhwMEhVWjV3NlFqY2t4QnFnVU9ENlhQMzlmVDY0RmplQ3IzM21jRG51QXdDcUJB?oc=5"
-  },
-  {
-   "titulo": "Ormuz en llamas: Irán golpea ocho barcos en un día y el petróleo vuelve a acercarse a los 90 dólares - Howl.link",
-   "fuente": "Howl.link",
-   "fecha": "2026-12-18",
-   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBKNEtJS1pKSTZ4Y1pXekE4N3hjczhNZ0Z3WUFvTEZxdG9yZTYwRmktZFpFUmxfdG1SMkFN?oc=5"
-  },
-  {
-   "titulo": "Irán atacó al menos ocho buques petroleros en 24 horas y desató la mayor escalada marítima desde el inicio de la guerra - Infobae",
-   "fuente": "Infobae",
-   "fecha": "2026-12-18",
-   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNTFJEaVp6ZG1RVFVRb3ljcHowSzcxdGhBR1FFTGNkRllGOXhZSHhkd1VpUXJfM1hWT2pGNGVRd05YWVhrYVZKME0wS1dlMl9LcHp6QkNPMElyb1ExTW5yM2R6NUsyTklwNFp2MUpRRjV1d0FPdGlnaHZTWmxQMHhKT2NzblRCS1dnVWJhdUFwX1l4dkgxdm5mN2o3WEhhdjRuRElNVkhka3RUSWx1aFNhR2MtZWtVbFViZjBTU0ZPcXVqMF9kOUFMNlE5c1UtZXgtbVh1czk2NXlXUy1JTE1PNU5hVERDdG01RGd4N1FuN09PZ1hTU29MQWptTXlDd9IBmAJBVV95cUxPQ09rYkxLTk5SR29vWDI0NFAwUU1iZmJVWjdBdXFsenk5eS1OblhyZ0wyc3VQRHZpeTJXMVMwdEhsMmt2YWh4YVdLOXZ5TE0zVUdBck9sYXp1bTZjNGVlV2FBRVJELUhWaUJwekR2bG5NMnVQVl9NS2JRb2V3MVB0S1FjQkU0bkpPMHdxUFpFMTA0M0U5eGhtVkt1SUZ0bjBOdW8wdnBYR09Jc19VbHBfOXhSSkphdWlnRjJTalN1OURxS0lKdEwxWjZTaUg2RGJpNk1SWHV1SDREbktJZUZ0LVNkVUlJa1BUbkQtZjNqMDVSdzF5UE1LeWFoenVTaGhnVWp2dEw5TmszbEJVVElzMlJSd1AxSmVR?oc=5"
   }
  ]
 }
