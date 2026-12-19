@@ -12,8 +12,9 @@ Reconoce tres tipos de PDF:
   * Estado de Inversiones (cartola mensual): cuadra cantidades, precio costo del broker,
     precio de cierre y caja con lo que informa el banco (fuente de verdad).
 
-Cada correo se aplica una sola vez (sync/procesados.json). Todo cambio queda anotado en
-sync/registro.md. Al cambiar algo sube MAESTRO.version para que la app en el navegador
+Cada correo se aplica una sola vez (sync/procesados.json). Si existe cartera.cifrada, la cartera real
+se lee y se guarda cifrada (variable CARTERA_LLAVE) y index.html solo recibe el bloque público en ceros.
+Cada corrida queda anotada en sync/registro.md, sin montos. Al cambiar algo sube MAESTRO.version para que la app en el navegador
 tome las cantidades nuevas sin borrar lo que el usuario escribió (criterio, beta, etc.).
 La clave del PDF se lee de la variable BANCHILE_PDF_CLAVE; nunca se guarda en el repo.
 Solo biblioteca estándar + pdftotext (poppler-utils).
@@ -23,10 +24,13 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I no incluye la carpeta del script
+import cartera
 HTML = RAIZ / "index.html"
 SYNC = RAIZ / "sync"
 PROC = SYNC / "procesados.json"
 REG = SYNC / "registro.md"
+CIFRADA = RAIZ / "cartera.cifrada"
 CL = timezone(timedelta(hours=-3))
 MESES = {m: i + 1 for i, m in enumerate(
     "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split())}
@@ -339,6 +343,10 @@ def main():
         print("Ya aplicado antes: %s" % a.id)
         return
 
+    privada = CIFRADA.exists()
+    llave = os.environ.get("CARTERA_LLAVE", "")
+    if privada and not llave:
+        sys.exit("Falta la variable de entorno CARTERA_LLAVE: la cartera está cifrada (cartera.cifrada).")
     dato = clasificar(pdf_a_texto(a.pdf))
     if not dato:
         print("PDF no reconocido; no cambia nada.")
@@ -346,7 +354,7 @@ def main():
         fecha, cambio = "", False
         M = None
     else:
-        M = Maestro(HTML.read_text(encoding="utf-8"))
+        M = Maestro(cartera.leer_privado(llave) if privada else HTML.read_text(encoding="utf-8"))
         antes = M.html
         notas = []
         fecha = aplicar(M, dato, notas)
@@ -361,14 +369,25 @@ def main():
     if a.probar:
         return
     if cambio:
-        HTML.write_text(M.html, encoding="utf-8")
+        if privada:
+            cartera.guardar_privado(M.html, llave)
+            html = HTML.read_text(encoding="utf-8")
+            HTML.write_text(cartera.reemplazar_bloque(html, cartera.publico(M.html)), encoding="utf-8")
+        else:
+            HTML.write_text(M.html, encoding="utf-8")
     proc["procesados"].append(a.id)
     PROC.write_text(json.dumps(proc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     nuevo = not REG.exists()
     with REG.open("a", encoding="utf-8") as f:
         if nuevo:
             f.write("# Registro de sincronización con Banchile\n\n")
-        f.write("- %s · %s: %s\n" % (datetime.now(CL).strftime("%Y-%m-%d %H:%M"), a.asunto or Path(a.pdf).name, " ".join(notas)))
+        if not dato:
+            estado = "PDF no reconocido"
+        elif cambio:
+            estado = "aplicado (detalle solo en la cartera privada)"
+        else:
+            estado = "sin cambios"
+        f.write("- %s · %s: %s.\n" % (datetime.now(CL).strftime("%Y-%m-%d %H:%M"), "correo Banchile", estado))
 
 
 if __name__ == "__main__":
