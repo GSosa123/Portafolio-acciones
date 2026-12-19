@@ -9,7 +9,7 @@ Datos gratuitos y automáticos:
   - Titulares sobre seguros de impago (CDS) de tecnológicas: Google News. Los CDS de empresas no son dato gratuito.
 Solo usa la biblioteca estándar. Si una fuente falla, conserva el dato anterior.
 """
-import csv, io, json, re, sys, time, urllib.request, urllib.parse
+import csv, io, json, os, re, subprocess, sys, time, urllib.request, urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta, date
 from email.utils import parsedate_to_datetime
@@ -27,19 +27,68 @@ def abrir(url, t=30):
         return r.read()
 
 
-def fred(sid, dias=1200):
-    desde = (datetime.now(timezone.utc) - timedelta(days=dias)).strftime("%Y-%m-%d")
-    txt = abrir(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={desde}").decode("utf-8", "replace")
+def _desde(dias):
+    return (datetime.now(timezone.utc) - timedelta(days=dias)).strftime("%Y-%m-%d")
+
+
+def _fred_csv(txt, desde):
     d = {}
     for row in csv.reader(io.StringIO(txt)):
-        if len(row) >= 2 and re.match(r"\d{4}-\d\d-\d\d$", row[0]):
+        if len(row) >= 2 and re.match(r"\d{4}-\d\d-\d\d$", row[0]) and row[0] >= desde:
             try:
-                d[row[0]] = float(row[1])
+                d[row[0]] = float(row[1])  # los días sin dato vienen como "." o vacío y se saltan
             except ValueError:
                 pass
-    if len(d) < 10:
-        raise ValueError("serie corta")
     return d
+
+
+def _fred_curl(sid, desde):
+    # En los runners de GitHub urllib se queda colgado con FRED; curl por HTTP/1.1 sí responde.
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+    r = subprocess.run(["curl", "-sS", "-g", "--http1.1", "--retry", "2", "-m", "60", url],
+                       capture_output=True, timeout=240)
+    if r.returncode != 0:
+        raise RuntimeError("curl: " + r.stderr.decode("utf-8", "replace").strip()[:150])
+    return _fred_csv(r.stdout.decode("utf-8", "replace"), desde)
+
+
+def _fred_api(sid, desde, llave):
+    url = ("https://api.stlouisfed.org/fred/series/observations?" +
+           urllib.parse.urlencode({"series_id": sid, "api_key": llave, "file_type": "json", "observation_start": desde}))
+    d = {}
+    for o in json.loads(abrir(url, 60)).get("observations", []):
+        try:
+            d[o["date"]] = float(o["value"])
+        except (ValueError, KeyError):
+            pass
+    return d
+
+
+def _fred_urllib(sid, desde):
+    req = urllib.request.Request(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}",
+                                 headers={"User-Agent": "curl/8.5.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return _fred_csv(r.read().decode("utf-8", "replace"), desde)
+
+
+def fred(sid, dias=1200):
+    """Orden: curl -> API de FRED (si hay FRED_API_KEY) -> urllib. Nunca se imprime la llave."""
+    desde = _desde(dias)
+    llave = os.environ.get("FRED_API_KEY", "").strip()
+    metodos = [("curl", lambda: _fred_curl(sid, desde))]
+    if llave:
+        metodos.append(("API", lambda: _fred_api(sid, desde, llave)))
+    metodos.append(("urllib", lambda: _fred_urllib(sid, desde)))
+    errs = []
+    for nombre, fn in metodos:
+        try:
+            d = fn()
+            if len(d) >= 10:
+                return d
+            errs.append(f"{nombre}: serie corta")
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{nombre}: {e}".replace(llave, "***") if llave else f"{nombre}: {e}")
+    raise ValueError(" | ".join(errs))
 
 
 def yahoo(sym, rango="1y"):

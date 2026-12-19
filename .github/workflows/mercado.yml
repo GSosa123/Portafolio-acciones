@@ -22,6 +22,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/mercado.py
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       - name: Commit si hay cambios
         run: |
           if [ -n "$(git status --porcelain mercado.json)" ]; then

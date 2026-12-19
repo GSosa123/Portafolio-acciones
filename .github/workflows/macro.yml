@@ -1,0 +1,38 @@
+name: Liquidez y macro
+
+on:
+  schedule:
+    # Lun-Vie después del cierre de EE.UU. y viernes en la mañana (la Fed publica sus datos semanales el jueves)
+    - cron: "15 22 * * 1-5"
+    - cron: "30 13 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro
+  cancel-in-progress: false
+
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/macro.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      - name: Commit si hay cambios
+        run: |
+          if [ -n "$(git status --porcelain macro.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+            git add macro.json
+            git commit -m "Macro $(date -u +%Y-%m-%d)"
+            git pull --rebase -q || true
+            git push
+          fi
