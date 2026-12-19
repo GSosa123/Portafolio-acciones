@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T00:47:38Z",
+ "actualizado": "2026-12-19T16:11:01Z",
  "semana": {
   "desde": "2026-12-14",
   "hasta": "2026-12-18"
@@ -8,67 +8,67 @@
   "transadas": [
    {
     "tk": "LTM",
-    "mm": 109991
+    "mm": 74677
    },
    {
     "tk": "CHILE",
-    "mm": 64881
+    "mm": 37588
    },
    {
     "tk": "SQM-B",
-    "mm": 61266
+    "mm": 34170
    },
    {
     "tk": "FALABELLA",
-    "mm": 45824
+    "mm": 27095
    },
    {
-    "tk": "BCI",
-    "mm": 42136
+    "tk": "BSANTANDER",
+    "mm": 26402
    }
   ],
   "mejor": [
    {
     "tk": "SMU",
-    "pct": 8.78
-   },
-   {
-    "tk": "ENELAM",
-    "pct": 5.16
-   },
-   {
-    "tk": "ECL",
-    "pct": 2.93
-   },
-   {
-    "tk": "AGUAS-A",
-    "pct": 2.69
+    "pct": 9.78
    },
    {
     "tk": "CAP",
-    "pct": 2.67
+    "pct": 6.69
+   },
+   {
+    "tk": "ECL",
+    "pct": 4.88
+   },
+   {
+    "tk": "ITAUCL",
+    "pct": 4.02
+   },
+   {
+    "tk": "BCI",
+    "pct": 2.89
    }
   ],
   "peor": [
-   {
-    "tk": "MALLPLAZA",
-    "pct": -8.1
-   },
    {
     "tk": "LTM",
     "pct": -7.57
    },
    {
-    "tk": "SONDA",
-    "pct": -6.2
-   },
-   {
-    "tk": "PARAUCO",
-    "pct": -5.07
+    "tk": "MALLPLAZA",
+    "pct": -5.96
    },
    {
     "tk": "VAPORES",
     "pct": -4.14
+   },
+   {
+    "tk": "FALABELLA",
+    "pct": -3.6
+   },
+   {
+    "tk": "ENTEL",
+    "pct": -3.28
    }
   ],
   "n": 30
@@ -90,7 +90,7 @@
    {
     "nom": "Nasdaq 100",
     "sim": "^NDX",
-    "cierre": 27826.7617,
+    "cierre": 27826.7598,
     "semana": 5.75,
     "mes": 2.62,
     "anio": 10.21,
@@ -110,11 +110,11 @@
    {
     "nom": "Russell 2000",
     "sim": "^RUT",
-    "cierre": 2687.1677,
+    "cierre": 2687.1699,
     "semana": 1.55,
     "mes": -1.0,
     "anio": 8.27,
-    "vsmax": -12.43,
+    "vsmax": -12.42,
     "unidad": "pct"
    },
    {
@@ -150,11 +150,11 @@
    {
     "nom": "Dólar (DXY)",
     "sim": "DX-Y.NYB",
-    "cierre": 106.441,
-    "semana": 0.88,
-    "mes": 2.49,
-    "anio": 8.3,
-    "vsmax": -6.72,
+    "cierre": 106.29,
+    "semana": 0.74,
+    "mes": 2.34,
+    "anio": 8.15,
+    "vsmax": -6.85,
     "unidad": "pct"
    },
    {
