@@ -1,7 +1,67 @@
 {
- "actualizado": "2026-12-18 20:51",
+ "actualizado": "2026-12-19 20:24",
  "usdclp": 1009.05,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "Chócale",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "Banco de Chile inaugura su primer centro de atención para clientes pyme - Chócale",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQM1BYVFFjOG9neXNqSmFwTVVfcDRFTUdwX1o2Q0Z6aENwMTVRS3NlVmFRZ1RxY3QydDRib21XbnRfbkhxTDdrYjJzVmo3TTZkLWZhZ2Z1cUdxMjAtTFU3a3NJWW9EOUJzV0dvSXkyLXRidlpLMkduWnpBWFNDYVpSZjFNdVE3N3lIaGQ1Q2VrMGQwOEZJdERCeFNsajIwR05U?oc=5",
+   "importante": false,
+   "id": "CHILE|Chócale|bancodechileinaugurasuprimercentrodeatenciónparaclientespymechócale"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "veredictum.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "Banco de Chile pierde demanda de cobro de $6,7 millones - veredictum.cl",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQOEJlS05GTjZ4bjZicVRyZWpjc3FLcEdUQ2JPV0ZYTlV2LTFBa3VSWFNWOUVsb3ljNVZ0X0NTbklobnlXb3lBTVBySm03aHFoTExqeUNPZjYwRmdPb3lfajdHQ0Z2aHJkbjhhMzJEZDhCeVR0Tm9tQkdXVmFETVhiQjBrQnE5eTFPVHRRcU5TNjY2NmduZElUT2tvdUlDU0k1M1h4eA?oc=5",
+   "importante": false,
+   "id": "CHILE|veredictum.cl|bancodechilepierdedemandadecobrode67millonesveredictumcl"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Diario El Heraldo · Linares Chile",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "Vecinos protestan por mayor seguridad vial en ruta Linares – Colbún - Diario El Heraldo · Linares Chile",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxORlp3YmxobE5EWWpwanRrNkdDRWs4akdrV0pfcVlUTWNpQmU5cXB4R01NS19lckJSbWFGQ1QzNXg4MW5UNzZnR3ZvcnVPNm9jLUVvMEc4NWxsRjRFYjI5N29KaC1JQS1XNm9yalN2X3ZGWUVKX1NULWpMZWFTektrWkRzNS1HZDVQa3dnNGg0SDNsRTQ1YXF4akw3VFFXRGI5UV8yakUxRQ?oc=5",
+   "importante": false,
+   "id": "COLBUN|Diario El Heraldo · Linares Chile|vecinosprotestanpormayorseguridadvialenrutalinarescolbúndiarioelheraldolinaresch"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Linares en Línea",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "Joven de 18 años intentó huir de la PDI y fue detenido con drogas en Colbún - Linares en Línea",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZFIzTWNiQXA1TUc3Uk55QklSYVEzbnAyMWwyeU84T3BxZ2gxSHU2dzdONGcya0JjVWVTYVdmbE9vU090NGlsUjR5MmRNd0ExRFhFS1JzY0VKd3VnU3ZhNF83WVdEZTJ5OW5mSzRza0Rob19HbnAyZF9XQ3VPcnBtWDUta0VWMEw2ZHI4OUwtZzIxWGlwaUxGU0FzcHdvV2lWVWlVcXgwYXBKS05yT29BTkZIbWY2bjlD?oc=5",
+   "importante": false,
+   "id": "COLBUN|Linares en Línea|jovende18añosintentóhuirdelapdiyfuedetenidocondrogasencolbúnlinaresenlínea"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "musicaynoticias.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "Joven de 18 años fue detenido con drogas tras intentar huir de la PDI en Colbún - musicaynoticias.cl",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOTWo5N3F3Rkxib2R1ckY3YVY5TnJlcmtpTU9KMXpNYzR2cEREV2xWTTUxTDdvZlB6RFlxZGdhZ3hiMnNlN0ExY1hwa1oxUmw3VDBwVnAxcUZzS1N6aENQT25WZGZFT2ZEZGhEbW52TmQ2T0NKLThJUDA4YVNZVjNmYmJKT1AxclZxNkdXX0p0V24wWVlyM1FDOEJ0NkVlNXhCcHl4RVRnakxwbHBralhIZGU5WmZSd19mbzM3UjdXN19hYjZoOTdPOHN0b2VqLTJXd3BhRi04NmRYSjY1ZkdUcm1GSTluZW8?oc=5",
+   "importante": false,
+   "id": "COLBUN|musicaynoticias.cl|jovende18añosfuedetenidocondrogastrasintentarhuirdelapdiencolbúnmusicaynoticiasc"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "LATAM Airlines alcanza una flota de 400 aviones y se posiciona entre las 20 más grandes del mundo - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMitgJBVV95cUxPVEdFZEtPT2NIYmJWYjhEWGpUMlNjc2hXdEhfbWwzYnRJR1hRa09TUHNpNERkTXFHd2VGd0FoeERVRkJVaElDd2FpYS1NTTl1SVA1M1Q3RTNfOHgwVHpFTnd3dGdIMkFzemxXeUE1Yl8xVFRxUFg5WjJkSEo5QkZ5aW85WDJabHFMeGRrRlpGVzI3ZTF1ejZqUFh6WXNmamRkV09kcmRqdjVVbDNEUnFTazg1Szd2QzNQdHdZN2xqNExtM1g4NHdVZkZQTXFNSEdVOC1SRWR1VUtWSUx4T3p0QjE5WmlGblJ0UkpaVTdVSW1YWmVJQ09BMWw2Ty1Rc3NOV2YxODVCVHoyUGhQVmg1ZkNubldCUEJDN0VuNGRRVjVWNXJJb09mTDNZVHk2SmxIZVlQSmpB?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesalcanzaunaflotade400avionesyseposicionaentrelas20másgrandesdelmundo"
+  },
   {
    "ticker": "CHILE",
    "fuente": "Diario Sustentable",
@@ -74,6 +134,16 @@
   },
   {
    "ticker": "LTM",
+   "fuente": "Aviación al Día",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "LATAM Airlines Brasil inaugura su ruta directa estacional entre Natal y Buenos Aires - Aviación al Día",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNYmNydnk4SU8xUXZrUlFjRnBnNExwM1RveFFvVkQ3b1J1RmJOWVlKY1VEbEQ0ZmQ1STVzNTdfQUFkMnEwNzkxLTVlUFFHWnBEblhLMlFScmpieWV5Wjd0eGkteW41d3FCbWpfZFRjRnNVT1o3YUlwTkxoaW5ULXN5X09ZZEtWM0FlOW1lSlBLaEx6akpBeUl3X24wcGpQM2VaRTBDbm5ueUJYN2xOY0hZdnRrdnVoYXYxZUhoa19RYkXSAcYBQVVfeXFMTTJ4RHQ5RXYyNTJPZV9od0d5VG1GYnJmSlJXR2NnVFE0c0ZYUkJIdTZvT25aN1NvSFg3VkdUUXFUR2Uta29YNWZCMFRJUTIwcTBMNHF1Z2xDZ05CN3d4bEFQaHBvaEstb2xWMTQ5QWsyOWZIUnJlTXctcGxnU0kxblozSWhtaWNZQTNIb0RuOGFhMWRMSzdIUllsdDNkZmdRUW01MEQyYndTS2FBdU1MNUNWR0MyTUNiRGJCT24tWDQ2VFdXSmZn?oc=5",
+   "importante": false,
+   "id": "LTM|Aviación al Día|latamairlinesbrasilinaugurasurutadirectaestacionalentrenatalybuenosairesaviación"
+  },
+  {
+   "ticker": "LTM",
    "fuente": "Ladevi",
    "tipo": "Noticia",
    "fecha": "2026-12-17",
@@ -101,6 +171,16 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOLWpDWlExQm5nWHZjbUFuZTlDaVpubl9JUDh4azRPVnMzc09EVU9xLVJicGItWm9kQll1eHQ1MFFqOGdJTEc3bTl3M2dDT2VoOHJ6b0RHbmdiZGxZMk5lTmtlRVdOX3hEN3lFM0UzRDJ4RlhJbGNUZWh3Y1VqUHEzQmpXelNuS2tDMXFBTEJMeXFqazd4a1JyTTlWd01PUQ?oc=5",
    "importante": false,
    "id": "COLBUN|Enfoque Digital TV|exponor2026neutraliza7300tnco2econcolbúnenfoquedigitaltv"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Ladevi Medios y Soluciones",
+   "tipo": "Noticia",
+   "fecha": "2026-12-17",
+   "titulo": "LATAM Airlines recibe su avión número 400: un Embraer E195-E2 - Ladevi Medios y Soluciones",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWTZuMEhCMTE5ZVVWNml5NTFuYW1GemwweXJSV3N3enltYnJNQWVtYVBJMmtETVpzcGdrcEVJQmM3MThBM3Y0TjVBcFFLaDFEWG5WRU84ZF9VaTQ1YW45cG9aQzFDZllRUWsyeTljQmVCZUZJU3lQa0ZrSjVVbm55ZmdkTmRiYzF5M3JUMUJEUjRxQjE1eWJoZTNUdDdZVjN1c0tHb3hmaXNPU1M3VzhSVmtab3FWbjgxcFNzddIBvAFBVV95cUxQWTZuMEhCMTE5ZVVWNml5NTFuYW1GemwweXJSV3N3enltYnJNQWVtYVBJMmtETVpzcGdrcEVJQmM3MThBM3Y0TjVBcFFLaDFEWG5WRU84ZF9VaTQ1YW45cG9aQzFDZllRUWsyeTljQmVCZUZJU3lQa0ZrSjVVbm55ZmdkTmRiYzF5M3JUMUJEUjRxQjE1eWJoZTNUdDdZVjN1c0tHb3hmaXNPU1M3VzhSVmtab3FWbjgxcFNzdQ?oc=5",
+   "importante": false,
+   "id": "LTM|Ladevi Medios y Soluciones|latamairlinesrecibesuaviónnúmero400unembraere195e2ladevimediosysoluciones"
   },
   {
    "ticker": "CHILE",
@@ -231,6 +311,16 @@
    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNa0kxVTUzaVlLZnhDNnBxdmF5OVB3dnItS0MzcFJRTUk0RXhNSnloZ2l2ZEVFbG1LUVE2MGhUajN3VWVoQnR3aDJRZ3l4MXZpOEQ5VTlaRjFyNTVGZlg1cXZwQUd0aWZteWZtYkk3RUZjNjJROXJ0RDcxUHI2WjM4bFBLdm44QWxCMmdBYzl2cmh3MUtDbjVwNVdDNS1oSElRd2M0eTFRMVZXeHQtX3JFSUFRa1ptMm9IcXRjMFZsYWxHMGdLR2ZsR2RoWkdvYU0wOUEyb1ZYaXQ1MHlsRzBr0gHfAUFVX3lxTE1rSTFVNTNpWUtmeEM2cHF2YXk5UHd2ci1LQzNwUlFNSTRFeE1KeWhnaXZkRUVsbUtRUTYwaFRqM3dVZWhCdHdoMlFneXgxdmk4RDlVOVpGMXI1NUZmWDVxdnBBR3RpZm15Zm1iSTdFRmM2MlE5cnRENzFQcjZaMzhsUEt2bjhBbEIyZ0FjOXZyaHcxS0NuNXA1V0M1LWhISVF3YzR5MVExVld4dC1fckVJQVFrWm0yb0hxdGMwVmxhbEcwZ0tHZmxHZGhaR29hTTA5QTJvVlhpdDUweWxHMGs?oc=5",
    "importante": true,
    "id": "LTM|Ladevi Medios y Soluciones|latamairlinesenfrentafallasensusplataformasdigitalesqueafectanlacompradepasajesl"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Ladevi",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "LATAM Airlines enfrenta fallas en sus plataformas digitales que afectan la compra de pasajes - Ladevi",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOYV81bFYzUjJSNE1oVkhFQkMwazFmcTN1YWdiaG1kdkppa2ViVzdRb04tQzdxazNwRVlxNV9aaXExUjc1ZlQxWHE4NkRuR2daSlpBbFdXMERDWWtDZW9WS3VZbkJnZkNUU0tTaFl6YzBHVlIxYzRmVzdlQW9tWGgzaGJ5Q2U0Wnd2WGI1VGZiU1JwQ1MtRDk2ODFQYXVuOFFxQXVHRU1KckNyeGZ2a19OZnZYRHFNWElKUDk1QlRFanhTWmhhLVBaQXJJa3JSSnM2c2xIUElWajU3MzF1WDF0c2F3cjM5VU3SAecBQVVfeXFMTmFfNWxWM1IyUjRNaFZIRUJDMGsxZnEzdWFnYmhtZHZKaWtlYlc3UW9OLUM3cWszcEVZcTVfWmlxMVI3NWZUMVhxODZEbkdnWkpaQWxXVzBEQ1lrQ2VvVkt1WW5CZ2ZDVFNLU2hZemMwR1ZSMWM0Zlc3ZUFvbVhoM2hieUNlNFp3dlhiNVRmYlNScENTLUQ5NjgxUGF1bjhRcUF1R0VNSnJDcnhmdmtfTmZ2WERxTVhJSlA5NUJURWp4U1poYS1QWkFySWtyUkpzNnNsSFBJVmo1NzMxdVgxdHNhd3IzOVVN?oc=5",
+   "importante": true,
+   "id": "LTM|Ladevi|latamairlinesenfrentafallasensusplataformasdigitalesqueafectanlacompradepasajesl"
   },
   {
    "ticker": "CHILE",
