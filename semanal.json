@@ -1,130 +1,130 @@
 {
- "actualizado": "2026-12-16T09:34:13Z",
+ "actualizado": "2026-12-19T00:47:38Z",
  "semana": {
-  "desde": "2026-12-07",
-  "hasta": "2026-12-11"
+  "desde": "2026-12-14",
+  "hasta": "2026-12-18"
  },
  "acciones": {
   "transadas": [
    {
     "tk": "LTM",
-    "mm": 137110
+    "mm": 109991
    },
    {
     "tk": "CHILE",
-    "mm": 54557
+    "mm": 64881
    },
    {
     "tk": "SQM-B",
-    "mm": 46086
+    "mm": 61266
    },
    {
     "tk": "FALABELLA",
-    "mm": 37997
+    "mm": 45824
    },
    {
     "tk": "BCI",
-    "mm": 30041
+    "mm": 42136
    }
   ],
   "mejor": [
    {
-    "tk": "LTM",
-    "pct": 8.92
+    "tk": "SMU",
+    "pct": 8.78
    },
    {
-    "tk": "QUINENCO",
-    "pct": 1.46
+    "tk": "ENELAM",
+    "pct": 5.16
    },
    {
-    "tk": "ENTEL",
-    "pct": 0.51
+    "tk": "ECL",
+    "pct": 2.93
    },
    {
-    "tk": "SALFACORP",
-    "pct": 0.35
+    "tk": "AGUAS-A",
+    "pct": 2.69
    },
    {
-    "tk": "ITAUCL",
-    "pct": 0.12
+    "tk": "CAP",
+    "pct": 2.67
    }
   ],
   "peor": [
    {
-    "tk": "CAP",
-    "pct": -6.54
+    "tk": "MALLPLAZA",
+    "pct": -8.1
    },
    {
-    "tk": "COLBUN",
-    "pct": -5.68
+    "tk": "LTM",
+    "pct": -7.57
    },
    {
-    "tk": "CCU",
-    "pct": -5.01
+    "tk": "SONDA",
+    "pct": -6.2
    },
    {
-    "tk": "AGUAS-A",
-    "pct": -4.82
+    "tk": "PARAUCO",
+    "pct": -5.07
    },
    {
-    "tk": "COPEC",
-    "pct": -4.3
+    "tk": "VAPORES",
+    "pct": -4.14
    }
   ],
   "n": 30
  },
  "numeros": {
-  "fecha": "2026-12-11",
-  "mes_desde": "2026-11-11",
+  "fecha": "2026-12-18",
+  "mes_desde": "2026-11-18",
   "filas": [
    {
     "nom": "S&P 500",
     "sim": "^GSPC",
-    "cierre": 7066.1699,
-    "semana": -3.16,
-    "mes": -7.26,
-    "anio": 3.22,
-    "vsmax": -9.63,
+    "cierre": 7301.3301,
+    "semana": 3.33,
+    "mes": -0.3,
+    "anio": 6.66,
+    "vsmax": -6.62,
     "unidad": "pct"
    },
    {
     "nom": "Nasdaq 100",
     "sim": "^NDX",
-    "cierre": 26312.8496,
-    "semana": -2.17,
-    "mes": -7.27,
-    "anio": 4.21,
-    "vsmax": -15.73,
+    "cierre": 27826.7617,
+    "semana": 5.75,
+    "mes": 2.62,
+    "anio": 10.21,
+    "vsmax": -10.88,
     "unidad": "pct"
    },
    {
     "nom": "Dow Jones",
     "sim": "^DJI",
-    "cierre": 48993.8789,
-    "semana": -3.48,
-    "mes": -6.65,
-    "anio": 1.94,
-    "vsmax": -9.85,
+    "cierre": 49574.6289,
+    "semana": 1.19,
+    "mes": -1.24,
+    "anio": 3.14,
+    "vsmax": -8.78,
     "unidad": "pct"
    },
    {
     "nom": "Russell 2000",
     "sim": "^RUT",
-    "cierre": 2646.1599,
-    "semana": -4.57,
-    "mes": -7.03,
-    "anio": 6.62,
-    "vsmax": -13.76,
+    "cierre": 2687.1677,
+    "semana": 1.55,
+    "mes": -1.0,
+    "anio": 8.27,
+    "vsmax": -12.43,
     "unidad": "pct"
    },
    {
     "nom": "Semiconductores",
     "sim": "SMH",
-    "cierre": 427.03,
-    "semana": -3.12,
-    "mes": -15.77,
-    "anio": 18.58,
-    "vsmax": -36.16,
+    "cierre": 470.61,
+    "semana": 10.21,
+    "mes": 2.41,
+    "anio": 30.68,
+    "vsmax": -29.65,
     "unidad": "pct"
    },
    {
@@ -150,31 +150,31 @@
    {
     "nom": "Dólar (DXY)",
     "sim": "DX-Y.NYB",
-    "cierre": 105.51,
-    "semana": 0.58,
-    "mes": 2.53,
-    "anio": 7.36,
-    "vsmax": -7.54,
+    "cierre": 106.441,
+    "semana": 0.88,
+    "mes": 2.49,
+    "anio": 8.3,
+    "vsmax": -6.72,
     "unidad": "pct"
    },
    {
     "nom": "VIX",
     "sim": "^VIX",
-    "cierre": 23.25,
-    "semana": 7.29,
-    "mes": 32.93,
-    "anio": 55.52,
-    "vsmax": -71.88,
+    "cierre": 17.39,
+    "semana": -25.2,
+    "mes": -29.19,
+    "anio": 16.32,
+    "vsmax": -78.97,
     "unidad": "pct"
    },
    {
     "nom": "Bono del Tesoro 10 años",
     "sim": "^TNX",
-    "cierre": 4.883,
-    "semana": -13.9,
-    "mes": -11.5,
-    "anio": 72.0,
-    "vsmax": -42.8,
+    "cierre": 4.979,
+    "semana": 9.6,
+    "mes": -8.7,
+    "anio": 81.6,
+    "vsmax": -33.2,
     "unidad": "pb"
    }
   ]
