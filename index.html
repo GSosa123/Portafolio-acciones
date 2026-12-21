@@ -328,6 +328,7 @@ svg[data-sc]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webki
 .mc-lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0 2px;font-size:11.5px;color:var(--mut)}
 .mc-lg i{display:inline-block;width:14px;height:0;border-top:2px solid var(--acc);vertical-align:3px;margin-right:5px}.mc-lg i.m{border-top:2px dashed var(--warn)}.mc-lg i.n{border-top:2px solid var(--warn);opacity:.6}.mc-lg i.r{border-top:2px dotted var(--mut)}
 .mc-lec{font-size:12px;color:var(--mut);min-height:17px;margin-top:4px}
+.mc-que{font-size:12.5px;line-height:1.45;color:var(--mut);background:rgba(127,127,127,.1);border-radius:10px;padding:8px 10px;margin:4px 0 10px}.mc-que b{color:var(--tx);font-weight:700}
 .mc-nv{font-size:12.5px;line-height:1.5;color:var(--txt);margin-top:6px}.mc-nv .am{color:var(--warn)}
 .mc-al{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:5px 0}.mc-al span{color:var(--txt)}
 .mc-det{margin-top:8px;border-top:1px solid var(--line)}
@@ -6650,7 +6651,7 @@ document.addEventListener('keydown', function (e) {
 var MC_URL = 'https://raw.githubusercontent.com/GSosa123/Portafolio-acciones/main/macro.json';
 var MC = null, MC_TS = 0, MC_CARGANDO = false, MC_FALLO = false;
 var MC_B = { videos: [], niveles: {}, historial: [], listo: false };
-var MC_ST = { vista: 'ind', fila: null, form: null, rev: null, abre: null, busca: '', msg: null, busy: null, det: {} };
+var MC_ST = { vista: 'ind', fila: null, con: null, form: null, rev: null, abre: null, busca: '', msg: null, busy: null, det: {} };
 var MC_META = [
   { k: 'dxy', n: 'Dólar global', s: 'DXY', d: 2, ch: 'pct' },
   { k: 'hy', n: 'Riesgo de crédito', s: 'high yield', d: 2, suf: '%', ch: 'abs', cu: ' pts' },
@@ -6667,6 +6668,27 @@ var MC_META = [
   { k: 'liq', n: 'Liquidez neta', d: 0, pre: 'US$ ', suf: ' mil M', ch: 'pct', sub: 1 },
   { k: 'tga', n: 'Caja del Tesoro', d: 0, pre: 'US$ ', suf: ' mil M', ch: 'pct' }
 ];
+var MC_QUE = {
+  dxy: '<b>Qué es:</b> el valor del dólar frente a seis monedas grandes (euro, yen, libra, etc.). <b>Por qué importa:</b> si el dólar sube, falta liquidez en el mundo y caen bolsas, oro y Bitcoin. Para Cava, el suelo llega cuando el dólar haga techo (107–107,7).',
+  hy: '<b>Qué es:</b> lo que pagan de más las empresas más riesgosas para endeudarse, comparado con el Tesoro de EE.UU. <b>Por qué importa:</b> si sube, hay miedo en el crédito. Cuando gire a la baja, es una de las señales de suelo.',
+  vix: '<b>Qué es:</b> el "índice del miedo": cuánto espera el mercado que se mueva el S&amp;P 500 en los próximos 30 días. <b>Por qué importa:</b> sobre 20 hay nervios y sobre 30 pánico. Si baja mientras cae la bolsa, el mercado está cubierto con seguros (puts).',
+  curva: '<b>Qué es:</b> la tasa del bono a 10 años menos la del bono a 5 años. <b>Por qué importa:</b> si es baja o negativa, nadie pide premio por prestar a largo plazo: el mercado anticipa un frenazo y bajas de tasas.',
+  repo: '<b>Qué es:</b> la tasa a la que los bancos se prestan por un día con garantía (SOFR) menos la tasa de la Fed (EFFR). <b>Por qué importa:</b> si sube, a los bancos les falta efectivo: hay tensión de liquidez.',
+  btc: '<b>Qué es:</b> la criptomoneda más grande. <b>Por qué importa:</b> para Cava es el termómetro de la liquidez mundial: es lo primero que cae cuando falta dinero y lo primero que sube cuando la Fed inyecta.',
+  sp: '<b>Qué es:</b> las 500 empresas más grandes de EE.UU. <b>Por qué importa:</b> la bolsa depende de la liquidez, no de las utilidades: hace suelo cuando la Fed cambia de política.',
+  ndx: '<b>Qué es:</b> las 100 empresas no financieras más grandes del Nasdaq, sobre todo tecnológicas y de IA. <b>Por qué importa:</b> sube y cae con más fuerza que el S&amp;P 500; es lo más sensible a la liquidez.',
+  oro: '<b>Qué es:</b> el refugio clásico contra la pérdida de valor del dinero. <b>Por qué importa:</b> sube con fuerza cuando bajan las tasas y la Fed imprime, como en 2008 y 2020.',
+  gdxOro: '<b>Qué es:</b> el precio de las mineras de oro (ETF GDX) dividido por el precio del oro. <b>Por qué importa:</b> si sube, las mineras le ganan al metal. Si supera su máximo de 2013, favorecería a las mineras.',
+  brent: '<b>Qué es:</b> el precio del petróleo de referencia mundial. <b>Por qué importa:</b> si sube, empuja la inflación y la Fed tarda más en bajar tasas.',
+  walcl: '<b>Qué es:</b> todo lo que tiene la Fed en su balance, sobre todo bonos que compró. <b>Por qué importa:</b> si crece, la Fed está imprimiendo e inyectando liquidez; si baja, la está retirando.',
+  liq: '<b>Qué es:</b> el balance de la Fed menos la caja del Tesoro y el repo inverso. <b>Por qué importa:</b> es el dinero que de verdad circula en los mercados; las bolsas y Bitcoin suelen seguirla.',
+  tga: '<b>Qué es:</b> la cuenta corriente del Gobierno de EE.UU. en la Fed. <b>Por qué importa:</b> si sube, el Tesoro saca dinero del mercado; si baja (por ejemplo, al chocar con el techo de deuda), lo devuelve y suma liquidez.'
+};
+var MC_QUE_CON = {
+  dxyTecho: 'El dólar deja de subir y cae bajo su media de 20 semanas. Para Cava, mientras el dólar suba no hay suelo en bolsas, oro ni Bitcoin.',
+  hyBaja: 'El riesgo de crédito (high yield) baja de su media: el miedo a que las empresas no paguen empieza a ceder.',
+  fedExpansiva: 'La liquidez neta (balance de la Fed menos caja del Tesoro y repo inverso) está sobre su media: entra dinero al sistema.'
+};
 var MC_ACT = ['dxy', 'hy', 'vix', 'curva', 'repo', 'btc', 'sp', 'ndx', 'oro', 'gdxOro', 'brent', 'walcl', 'tga', 'otro'];
 var MC_NOM = { dxy: 'Dólar global', hy: 'Riesgo de crédito', vix: 'Miedo (VIX)', curva: 'Curva de tasas', repo: 'Tensión de repo', btc: 'Bitcoin', sp: 'Bolsa EE.UU.',
   ndx: 'Tecnológicas', oro: 'Oro', gdxOro: 'Mineras de oro', brent: 'Petróleo', walcl: 'Balance de la Fed', tga: 'Caja del Tesoro', otro: 'Otro' };
@@ -6811,7 +6833,7 @@ function mcFila(m, al) {
     var info = '<p>Fuente: ' + esc(I.fuente || '') + '. Datos al ' + fFecha(I.ultimo.fecha) + '.</p>';
     if (I.contraste) info += '<p>' + (I.contraste.alerta ? '<span style="color:var(--warn)">⚠️ </span>' : '') + 'Contraste con ' + esc(I.contraste.fuente) + ' (' + fFecha(I.contraste.fecha) + '): ' + mcN(I.contraste.valor, m.d) + ', diferencia ' + fmtDec(Math.abs(I.contraste.difPct), 2) + '%.</p>';
     if (I.ref2013) info += '<p>Máximo semanal de 2013: ' + mcN(I.ref2013.valor, m.d) + ' (' + fFecha(I.ref2013.fecha) + ').</p>';
-    h += '<div class="mc-ex">' + mcGrafico(m.k) + nt +
+    h += '<div class="mc-ex">' + (MC_QUE[m.k] ? '<div class="mc-que">' + MC_QUE[m.k] + '</div>' : '') + mcGrafico(m.k) + nt +
       '<button type="button" class="nota-i" data-mc="nota">Fuente · ' + indFechaC(I.ultimo.fecha) + MC_ICO + '</button><div class="ih-nt">' + info + '</div>' +
       (m.k === 'liq' ? '' : mcDet('h' + m.k, 'Historial de niveles', mcHistTxt(m.k))) + '</div>';
   }
@@ -6821,7 +6843,7 @@ function mcHtmlInd() {
   if (!MC || !MC.semaforo) return '<div class="mc-vac"><b>Datos en camino</b><br>Los indicadores aparecen aquí apenas se actualicen. La Bitácora funciona igual.</div>';
   var sm = MC.semaforo, al = mcAlertas(), h = '';
   h += '<div class="ih-v"><span class="mc-sem ' + esc(sm.estado) + '" style="font-size:14px"><i></i>' + esc(sm.etiqueta) + '</span></div>';
-  MC_CON.forEach(function (c) { var x = sm[c[0]] || {}; h += '<div class="mc-c"><b class="' + (x.ok ? 'ok' : 'no') + '">' + (x.ok ? '✓' : '✗') + '</b><span>' + c[1] + '<small>' + esc(x.detalle || '') + (c[0] === 'dxyTecho' && x.techoConfirmado ? '. Techo confirmado: llegó a 107 en las últimas 8 semanas' : '') + '</small></span></div>'; });
+  MC_CON.forEach(function (c) { var x = sm[c[0]] || {}; h += '<div class="mc-c"><b class="' + (x.ok ? 'ok' : 'no') + '">' + (x.ok ? '✓' : '✗') + '</b><span>' + c[1] + '<small>' + esc(x.detalle || '') + (c[0] === 'dxyTecho' && x.techoConfirmado ? '. Techo confirmado: llegó a 107 en las últimas 8 semanas' : '') + '</small>' + (MC_ST.con === c[0] && MC_QUE_CON[c[0]] ? '<div class="mc-que">' + MC_QUE_CON[c[0]] + '</div>' : '') + '</span></div>'; });
   if (al.length) {
     h += '<div class="ix-sub">Avisos</div>';
     al.forEach(function (a) { var m = mcMeta(a.k); h += '<div class="mc-al">⚠️<span><b>' + (m ? m.n : a.k) + '</b> está en ' + esc(MC_TIPO[a.tipo] ? MC_TIPO[a.tipo].toLowerCase() : 'nivel') + ' ' + esc(a.nv) + '</span></div>'; });
@@ -7142,6 +7164,7 @@ document.addEventListener('click', function (e) {
   var a = t.getAttribute('data-mc'), id = t.getAttribute('data-id'), i2 = +t.getAttribute('data-i'), v;
   if (a === 'abrir') { abrirMacro(); return; }
   if (a === 'vista') { MC_ST.vista = t.getAttribute('data-v'); MC_ST.msg = null; mcPaint(); return; }
+  if (a === 'con') { var kc = t.getAttribute('data-k'); MC_ST.con = MC_ST.con === kc ? null : kc; mcPaint(); return; }
   if (a === 'fila') { MC_ST.fila = MC_ST.fila === t.getAttribute('data-k') ? null : t.getAttribute('data-k'); mcPaint(); return; }
   if (a === 'nota') { var n = t.nextElementSibling; if (n) n.classList.toggle('ab'); return; }
   if (a === 'nuevo') { MC_ST.form = { id: '', fecha: mcHoy(), titulo: '', texto: '' }; MC_ST.rev = null; mcPaint(); return; }
@@ -7179,7 +7202,7 @@ document.addEventListener('click', function (e) {
   if (a === 'borrarllave') { try { localStorage.removeItem('cartera_claude_key'); } catch (er) {} render(); return; }
 });
 document.addEventListener('keydown', function (e) {
-  var t = e.target.closest && e.target.closest('[data-mc="abrir"],[data-mc="fila"],[data-mc="ver"]');
+  var t = e.target.closest && e.target.closest('[data-mc="abrir"],[data-mc="fila"],[data-mc="con"],[data-mc="ver"]');
   if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.click(); }
 });
 document.addEventListener('input', function (e) {
