@@ -1,11 +1,13 @@
 {
-  "actualizado": "2026-12-18",
+  "actualizado": "2026-12-21",
   "niveles": {
     "dxy": [{"tipo": "resistencia", "desde": 107, "hasta": 107.7, "fuente": "José Luis Cava"}],
     "btc": [{"tipo": "soporte", "desde": 40780, "hasta": 41950, "fuente": "José Luis Cava"}],
     "sp": [
+      {"tipo": "objetivo", "desde": 6400, "hasta": null, "fuente": "José Luis Cava"},
       {"tipo": "objetivo", "desde": 6700, "hasta": null, "fuente": "José Luis Cava"},
-      {"tipo": "objetivo", "desde": 6400, "hasta": null, "fuente": "José Luis Cava"}
+      {"tipo": "objetivo", "desde": 7170, "hasta": 7200, "fuente": "José Luis Cava, video 2026-12-17"},
+      {"tipo": "resistencia", "desde": 7250, "hasta": null, "fuente": "José Luis Cava, video 2026-12-17"}
     ],
     "ndx": [{"tipo": "objetivo", "desde": 23300, "hasta": null, "fuente": "José Luis Cava"}],
     "oro": [{"tipo": "soporte", "desde": 3280, "hasta": null, "fuente": "José Luis Cava"}],
