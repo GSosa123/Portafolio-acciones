@@ -1,7 +1,37 @@
 {
- "actualizado": "2026-12-20 20:48",
- "usdclp": 1009.05,
+ "actualizado": "2026-12-21 23:21",
+ "usdclp": 1004.43,
  "items": [
+  {
+   "ticker": "LTM",
+   "fuente": "Radio Polar",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "MEGACAMPAÑA DE CORMAG, HYST Y LATAM AIRLINES SUPERA LAS 68 MILLONES DE IMPRESIONES EN EE.UU. PARA IMPULSAR EL TURISMO DE MAGALLANES EN INVIERNO - Radio Polar",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbk5xaC1KQi0xaUt0bGRXNjh4c2hJU0tIbmR1alA4bW1pTjc1dzliNFNRVko1ZVlMekhNSTJJT0RfTXpyWGgtOGcyXzk1Z3o3VnFRZ0E5eFYwbkJZQjlfc0lFamswelBtM3FWMkRweC1YcHFZMnBGNU51ZUh5SjFYSVdUNDdqT2dwNUtXdUEzbndOcWpjc2VYbVBFZEFxVkxMckt4d3dxWDhkYzY4eE1FV0dpSVhEMmdpcFRJdW9Jc3VXS0E4NG40ZDY1VHBrbHd6aWU1cw?oc=5",
+   "importante": false,
+   "id": "LTM|Radio Polar|megacampañadecormaghystylatamairlinessuperalas68millonesdeimpresioneseneeuuparai"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "LATAM Airlines aumentó 11,6% su capacidad en noviembre y transporta 7,7 millones de pasajeros - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxOelo2LUV3VlIzVmVnaXFISjJVTmpqZWNKZjNkbVY5YldIYzU0aUJJYkVsdDBIUjZOREE5eW55dmZOQzFhRGVuMDhCVXg4eG04a3NDRXdtQVJXVmRFTXJ2QncyeWdTaGdiMmpOeThQbU5KVjZVRDlXTzBQV196YS1EZlhjVDZOVHdQZHlxSDNKdWNnS256N2RGRFhKQ2JfT3JaQzZraWZoVDJEc2wxTTNaMmZPdkdydGxfRVZlX1lCaVlBUjRlcjE5cGtzU2xINnVTREE0TENJMkREZzZtQlZtNG1rUDU2U3V1dGNZVkhJcWVPUWVNLVNkNU9hYy1RRC1wNHBic0RjdC1MMktxVTVvTmxiZzRQRlplUHlXdjd6VjJfNFBEelhUZ19Pb0JfS3M?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesaumentó116sucapacidadennoviembreytransporta77millonesdepasajerosavi"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Publimark.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-20",
+   "titulo": "Apuesta del Banco de Chile para abordar a pequeñas y medianas empresas - Publimark.cl",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOREtPNi1NaWcwaEJxbG5vRm9CckZrVGxpTEVRTU9Fb2tqMmJXM3lWQWNUWHgtLTFiU3JKc3BsMjZ4YVN6ZnJXdGxORnROb1E4QU5kZG1iRmRDQ1RwenlaVWt1aU0wVVBMazlDWjh2TVNBRmJpWGg4YmMtNjgyMjF0SHVNZlpCTmhCQnQ5TzRrWGN4ZDFCSnMwdlF5eFRqLVp3c2lkUXJ6UmRxZTRIUExDNXVn?oc=5",
+   "importante": false,
+   "id": "CHILE|Publimark.cl|apuestadelbancodechileparaabordarapequeñasymedianasempresaspublimarkcl"
+  },
   {
    "ticker": "CHILE",
    "fuente": "Chócale",
