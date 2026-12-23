@@ -1,7 +1,27 @@
 {
- "actualizado": "2026-12-21 23:21",
- "usdclp": 1004.43,
+ "actualizado": "2026-12-22 21:42",
+ "usdclp": 1016.6,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "El Líbero",
+   "tipo": "Noticia",
+   "fecha": "2026-12-22",
+   "titulo": "Eduardo Ebensperger repasa sus 11 años en Banco de Chile en un nuevo encuentro de Libre Mercado - El Líbero",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTHpsUlQ2eWl1OUtONWEtRVBZRU5QVkZyMlo2QzRsaXdZZy0wTEc5RnlPalgxS2FOcXNBQzItNDNZWl9iOUM0S0Nrd1VjbGdKVUh4ZUkwbURscDctV2dZeUdVWjd3Wk5VT2N5Z21CSE5MallyTS1JdHJTczFaS0I0MThwQlFVTTNQXzE5ZDBuaHByV3RuNmVINURCQlAtYlJ2WWhwRmNXck9DTXlMa2NudkE3eU5QNmpxRWRDZENGTVBsM0U?oc=5",
+   "importante": false,
+   "id": "CHILE|El Líbero|eduardoebenspergerrepasasus11añosenbancodechileenunnuevoencuentrodelibremercadoe"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Septima Pagina",
+   "tipo": "Noticia",
+   "fecha": "2026-12-22",
+   "titulo": "Plan Chile Despega comienza a concretar sus primeras obras en el Maule: inician construcción de nueva infraestructura deportiva en Colbún - Septima Pagina",
+   "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxObFFOMFpSdDRrbmVoajZaX2daRVpqSjExRXRjc05FOUp4d2cxd1BJM1dVQTRRa08xWkZHTFpZOTdwLWVkdWgyNEVraEhyNzlJMlNaMFY1M0tjSlZ6Tmk1Z2FXQnpQaW9saktReG1sWXR6WkpJNEtsUm84b1lXbFlxdjR3TXU3ZmdvQWpsRVdhTXljMnpIc1FHci1HbzN4dnJSellqWWRpVWNSUWxRdmU5d0dUNzJES0REb3lRZXpnSHdDa0lGb19NVXFVQzE1QmhsS3JadzduYkhISi1GblZzelRBSHJqQWh5SERTVUp5NEdXSnpUaC1TOVFmVVVGVnFOVXJr?oc=5",
+   "importante": false,
+   "id": "COLBUN|Septima Pagina|planchiledespegacomienzaaconcretarsusprimerasobrasenelmauleinicianconstrucciónde"
+  },
   {
    "ticker": "LTM",
    "fuente": "Radio Polar",
@@ -21,6 +41,26 @@
    "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxOelo2LUV3VlIzVmVnaXFISjJVTmpqZWNKZjNkbVY5YldIYzU0aUJJYkVsdDBIUjZOREE5eW55dmZOQzFhRGVuMDhCVXg4eG04a3NDRXdtQVJXVmRFTXJ2QncyeWdTaGdiMmpOeThQbU5KVjZVRDlXTzBQV196YS1EZlhjVDZOVHdQZHlxSDNKdWNnS256N2RGRFhKQ2JfT3JaQzZraWZoVDJEc2wxTTNaMmZPdkdydGxfRVZlX1lCaVlBUjRlcjE5cGtzU2xINnVTREE0TENJMkREZzZtQlZtNG1rUDU2U3V1dGNZVkhJcWVPUWVNLVNkNU9hYy1RRC1wNHBic0RjdC1MMktxVTVvTmxiZzRQRlplUHlXdjd6VjJfNFBEelhUZ19Pb0JfS3M?oc=5",
    "importante": false,
    "id": "LTM|Aviacionline|latamairlinesaumentó116sucapacidadennoviembreytransporta77millonesdepasajerosavi"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "LATAM Airlines increases capacity 11.6% in November and carries 7.7 million passengers - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOTXJxNUtSVHVJU0k0dG9GbGh2bW5GSkppZUtBVkY3bk1jNm5TMXd3MS1sLV9vNnFvQlVmZ0psZkxHaEtIcm9LNWVGa0g1X3ZkVWRuZGp2clRiLW9JTVI0MHJvX28wM2J0RzVaR3NSN1Q2dy1QMHMtampuWHJZQ0dzcnRERU0yNFp1MDVrZXhlTlUweldTY0o1VnVsR3pEQnVNdThycW1jODVMR2lTV1BaMm9oTWZsR3cxWVRFS3ltd0lwcC1kaG1LUkk5dXFWV2hod1BuQkppX1FmMWhtSk9tSlVyUVlSZmpaSDl2NHluRzJ4VDZqSFVINkxHVE4wOVJGTUJ6aklZdm5FSjNQUXViMEw0S0hBaXBCZXMxdlRvVE9uTGZnUjl0SERB?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesincreasescapacity116innovemberandcarries77millionpassengersaviacion"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "LATAM Airlines volará de Buenos Aires a Asunción, Curitiba, Brasilia y Fortaleza: días, horarios y con quién compite - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxOUVhRcXFXSGZ0RS1SUTRBUUlpTmVFcmRNaFFucmpES1N0YVlxRTJ1WGV0SGFuX3VDbDNlVW5sMEFsUnBudy0ySy11VW9BTkMtZHpGUDA3dlJmZmxFWDYwbTFDR1RrcUF4VUJkTDB5TU9fekJncUlQUzd6OGh3T2x2czJLU2k0aE5JbE1HelYxWG93T3RVUEdKMnh0dmdSVkVZV2VNN2VZQTBLdk1SM3ZXbFQ3T2pTMHhWSDc2ME5USkxNWE1OSkFXc19wdjlRcDUyMUUwRVI2eDJtSDFBMVVpaUcyQVhoNWhOZko4NEVOUjF4NjBmUVBhYi1GNmRzdDg0NjlhZ19OZjJpaWhUSWg0WkxMdTMxX3NNcjdQempoN09yY050WS0yeE90NS1zUjVMY0NrSHNaR0w5dTlmcHFkRTVYQmhIRERHUXRfMEVuZw?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesvolarádebuenosairesaasuncióncuritibabrasiliayfortalezadíashorariosy"
   },
   {
    "ticker": "CHILE",
@@ -91,6 +131,16 @@
    "url": "https://news.google.com/rss/articles/CBMitgJBVV95cUxPVEdFZEtPT2NIYmJWYjhEWGpUMlNjc2hXdEhfbWwzYnRJR1hRa09TUHNpNERkTXFHd2VGd0FoeERVRkJVaElDd2FpYS1NTTl1SVA1M1Q3RTNfOHgwVHpFTnd3dGdIMkFzemxXeUE1Yl8xVFRxUFg5WjJkSEo5QkZ5aW85WDJabHFMeGRrRlpGVzI3ZTF1ejZqUFh6WXNmamRkV09kcmRqdjVVbDNEUnFTazg1Szd2QzNQdHdZN2xqNExtM1g4NHdVZkZQTXFNSEdVOC1SRWR1VUtWSUx4T3p0QjE5WmlGblJ0UkpaVTdVSW1YWmVJQ09BMWw2Ty1Rc3NOV2YxODVCVHoyUGhQVmg1ZkNubldCUEJDN0VuNGRRVjVWNXJJb09mTDNZVHk2SmxIZVlQSmpB?oc=5",
    "importante": false,
    "id": "LTM|Aviacionline|latamairlinesalcanzaunaflotade400avionesyseposicionaentrelas20másgrandesdelmundo"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "LATAM Airlines reaches 400 aircraft and ranks among the world's 20 largest fleets - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPSGlURDdHblE5M09ncF9tN2dIVm5JOTBRUEtnaE1yZVVNaFlRQk5WTTUzZDh6a3NfVzZhTUEzRW9yOTlGMDdaR25FWUlSXzFIYWFOaTRWOWk4Q1phT3ZUOTN0TDNUcTRzQk5vVzZwNDRLTmpIS3k3aEkyUk9wSkxoa1lVejdKS2ZEQnBxX0FLMmk5QzJLTWpKdVd0di0tTlRJRzlQcGtBZXZFWFpiUVJwY0JNeDN6NTZUT2F0ZnZla0ZvYlJIWjNSc2NodXltZjZzNXp3V0xzbDlUcWZUYXFCODEtQk9WOXUzMGZaM3hKaWtqdXhjTkRUSHlIM3pwamZUcEdMaTdVRnFaTVJRVEpMRVpyMUlMSVNXN3pic0U5ZkY4X3E3?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesreaches400aircraftandranksamongtheworlds20largestfleetsaviacionline"
   },
   {
    "ticker": "CHILE",
@@ -181,6 +231,16 @@
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQMXowQ2NEd0Rka05pclIwb3FyeUJ3TldfTmxvZ1d2TE1LY21LaV8zOXlQczFSU1dtcXdLVC02ckFvWDJnUmNrWWlHYkROZGc4alNRU0Z2bzFIX3JVNEtqZlNoSEM5QjZpYjJHT001ZE5DbFdhTUZWZFdGdXk0UmxWSkVXcFBSMTBKbUNqNENfZldPR1NYZ0E?oc=5",
    "importante": false,
    "id": "LTM|Monitoreamos|latamairlinestransportó77millonesdepasajerosennoviembreaumentando116sucapacidadm"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "www.soy-chile.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "Banco de Chile inaugura su primer centro para pymes y anuncia nuevas sedes en regiones - www.soy-chile.cl",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOX0paUHpjOTdWOXJOSGRkSWVxM0cwcW50S3pXY2Rma1psc2FfZE56STdfUFdveE1ZRWZjWDFQcWJrZS1mSFBCZ2EyT0NpOHZRY1M4TVZfX3hidmpPdGh1SVowVkE2TzlfV1lTNjE2Vno1VFlqNzU2aWhPS0JaUlpaVjhBa2t1ZmEwV0w5ZDJHcWo5VXlRVXAxZkREVUZ6NTk4VXhpcndxcmdNdw?oc=5",
+   "importante": false,
+   "id": "CHILE|www.soy-chile.cl|bancodechileinaugurasuprimercentroparapymesyanuncianuevassedesenregioneswwwsoych"
   },
   {
    "ticker": "LTM",
