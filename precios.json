@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24T17:59:44Z",
+  "actualizado": "2026-12-24T18:10:17Z",
   "fuente": "Yahoo Finance",
   "precios": {
     "AGUAS-A": {
@@ -6867,7 +6867,7 @@
       "ant": 10514.02,
       "min52": 10163.75,
       "fecha": "2026-12-23",
-      "ts": 1798135176,
+      "ts": 1798135800,
       "max": 0,
       "min": 0,
       "vol": 0,
@@ -7866,11 +7866,11 @@
       "nombre": "S&P IPSA (Bolsa de Santiago, vía findic.cl)"
     },
     "^GSPC": {
-      "precio": 7426.7,
+      "precio": 7430.93,
       "ant": 7378.4399,
       "min52": 6343.7202,
       "fecha": "2026-12-24",
-      "ts": 1798135176,
+      "ts": 1798135801,
       "max": 0,
       "min": 0,
       "vol": 0,
@@ -8540,16 +8540,16 @@
         7349.1602,
         7318.0698,
         7378.4399,
-        7426.7
+        7430.93
       ],
       "nombre": "S&P 500 (EE.UU., USD) · Yahoo Finance"
     },
     "^IXIC": {
-      "precio": 25176.78,
+      "precio": 25187.15,
       "ant": 25028.9609,
       "min52": 20794.6406,
       "fecha": "2026-12-24",
-      "ts": 1798135176,
+      "ts": 1798135799,
       "max": 0,
       "min": 0,
       "vol": 0,
@@ -9219,7 +9219,7 @@
         25017.2793,
         24745.9805,
         25028.9609,
-        25176.78
+        25187.15
       ],
       "nombre": "Nasdaq Composite (EE.UU., USD) · Yahoo Finance"
     },
@@ -9228,7 +9228,7 @@
       "ant": 1010.87,
       "min52": 854.25,
       "fecha": "2026-12-24",
-      "ts": 1798135182,
+      "ts": 1798135814,
       "max": 0,
       "min": 0,
       "vol": 0,
@@ -9897,11 +9897,11 @@
       "nombre": "Dólar observado (Banco Central de Chile, vía mindicador.cl)"
     },
     "^COBRE": {
-      "precio": 5.513,
+      "precio": 5.509,
       "ant": 5.411,
       "min52": 5.2225,
       "fecha": "2026-12-24",
-      "ts": 1798134580,
+      "ts": 1798135212,
       "max": 0,
       "min": 0,
       "vol": 0,
@@ -10571,7 +10571,7 @@
         5.416,
         5.3885,
         5.411,
-        5.513
+        5.509
       ],
       "nombre": "Cobre COMEX (USD/libra) · Yahoo Finance"
     }
