@@ -1,7 +1,217 @@
 {
- "actualizado": "2026-12-18 20:51",
- "usdclp": 1009.05,
+ "actualizado": "2026-12-23 21:43",
+ "usdclp": 1013.6,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "El Ecosistema Startup",
+   "tipo": "Noticia",
+   "fecha": "2026-12-23",
+   "titulo": "Banco de Chile: 30 finalistas de Desafío Emprendedor - El Ecosistema Startup",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOdkNuREJ0WkJreXdkb256bU1RcU12MjFsOEJkSzZHb09pRDYxd29fNTVCTGI5YWNILTFFR3YwWmRCNnZLVHJZMk5jU25UMlV2MHdFMEdPZENGaGVYVEg3MUl6UHU4TWpCd3AwUEFQbHUzb205RFpUTHBIcDNJQ2RJbnNDZ1RhaDBocFE?oc=5",
+   "importante": false,
+   "id": "CHILE|El Ecosistema Startup|bancodechile30finalistasdedesafíoemprendedorelecosistemastartup"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Portal Metropolitano",
+   "tipo": "Noticia",
+   "fecha": "2026-12-23",
+   "titulo": "Banco de Chile anuncia a los 30 finalistas de Desafío Emprendedor - Portal Metropolitano",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOeXdwTWs5clYxU3JPbHRYNkVsc1RwQWxBOXpZOVhzS2JpRGhqd0g4OFA5QmFWdFdEZnFkWE9ISFY2U2czRmp4QzlUOTVvOWw3d1M2NVlvN0wtNGpBU2FNMWRHaXZQU0xmdUc2V0ZuZnRfTUw3ajF6N1VWZGxRcWtIWmhBZE1hLWg3M3dXV0dhWTc5MWpaTENnLThCX0RYZw?oc=5",
+   "importante": false,
+   "id": "CHILE|Portal Metropolitano|bancodechileanunciaalos30finalistasdedesafíoemprendedorportalmetropolitano"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Chócale",
+   "tipo": "Noticia",
+   "fecha": "2026-12-23",
+   "titulo": "Banco de Chile anuncia a los 30 finalistas del 11° Concurso Nacional Desafío Emprendedor, que este año entregará más de $200 millones en premios - Chócale",
+   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPUkE4VU94WXo4ekpwLWd4MHYtWWVMN0thU2RsTXUzUXZCQXduMXRJZUhVUFV3LVdOcGF5d0tNdTNuRkRRRlk1aEpBZ2NDYmItRXVZT25CMFF2dUZ6ZW9jZGo0YjVvN2ZaNF9rTzc2bzhzcXpOZU5ROGt4dUtjQWZFa3A3RGtSSTNPUzlhcmVIY1p6c3RONzE4QXhSMGtlSUF0bWd2c09mT3dxWHZmY0hJb0ZHMnYtQVg5anZlRjV2VlNsWVdKdndVd3BPU29MZUZFcGtPNWwyX3l3RXJvRlZWWHYtRlB1Rl9Dby1KemxDMGJJaW5Uc2lnZWRfdmtoQQ?oc=5",
+   "importante": false,
+   "id": "CHILE|Chócale|bancodechileanunciaalos30finalistasdel11concursonacionaldesafíoemprendedorqueest"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Electrominería",
+   "tipo": "Noticia",
+   "fecha": "2026-12-23",
+   "titulo": "Colbún y Acciona acuden al Panel de Expertos por proyecto BESS de US$71,1 millones en subestación Tineo - Electrominería",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPLUFaZ3ZBdUJEeTgyS252SWtSLTdTcmluMnlJWXdHbzMyNG03VGVHajRfb2NhQXZLcTZmWUVBdHBaVjZTYWw1SzVqY1dHeC1XWXpCYVpkQmtwMTZrOHZWUnN1YkxSbm9FeDQ2NjFLWGNxMHN2XzNqZkUwNDktTTdlTU1UQWhKdlAxMHV5NVhON2VzZw?oc=5",
+   "importante": false,
+   "id": "COLBUN|Electrominería|colbúnyaccionaacudenalpaneldeexpertosporproyectobessdeus711millonesensubestación"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "El Líbero",
+   "tipo": "Noticia",
+   "fecha": "2026-12-22",
+   "titulo": "Eduardo Ebensperger repasa sus 11 años en Banco de Chile en un nuevo encuentro de Libre Mercado - El Líbero",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTHpsUlQ2eWl1OUtONWEtRVBZRU5QVkZyMlo2QzRsaXdZZy0wTEc5RnlPalgxS2FOcXNBQzItNDNZWl9iOUM0S0Nrd1VjbGdKVUh4ZUkwbURscDctV2dZeUdVWjd3Wk5VT2N5Z21CSE5MallyTS1JdHJTczFaS0I0MThwQlFVTTNQXzE5ZDBuaHByV3RuNmVINURCQlAtYlJ2WWhwRmNXck9DTXlMa2NudkE3eU5QNmpxRWRDZENGTVBsM0U?oc=5",
+   "importante": false,
+   "id": "CHILE|El Líbero|eduardoebenspergerrepasasus11añosenbancodechileenunnuevoencuentrodelibremercadoe"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Septima Pagina",
+   "tipo": "Noticia",
+   "fecha": "2026-12-22",
+   "titulo": "Plan Chile Despega comienza a concretar sus primeras obras en el Maule: inician construcción de nueva infraestructura deportiva en Colbún - Septima Pagina",
+   "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxObFFOMFpSdDRrbmVoajZaX2daRVpqSjExRXRjc05FOUp4d2cxd1BJM1dVQTRRa08xWkZHTFpZOTdwLWVkdWgyNEVraEhyNzlJMlNaMFY1M0tjSlZ6Tmk1Z2FXQnpQaW9saktReG1sWXR6WkpJNEtsUm84b1lXbFlxdjR3TXU3ZmdvQWpsRVdhTXljMnpIc1FHci1HbzN4dnJSellqWWRpVWNSUWxRdmU5d0dUNzJES0REb3lRZXpnSHdDa0lGb19NVXFVQzE1QmhsS3JadzduYkhISi1GblZzelRBSHJqQWh5SERTVUp5NEdXSnpUaC1TOVFmVVVGVnFOVXJr?oc=5",
+   "importante": false,
+   "id": "COLBUN|Septima Pagina|planchiledespegacomienzaaconcretarsusprimerasobrasenelmauleinicianconstrucciónde"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "volavi",
+   "tipo": "Noticia",
+   "fecha": "2026-12-22",
+   "titulo": "LATAM Airlines aumentó su capacidad un 11,6% en noviembre - volavi",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOaHMwWXhubzVqMW1ISTlSc0FNWkpXTzdMeXRDdzhmU0pwazd6SHE0a0d1dVNTa1dDM2w3N1dzcWVxaGxxa1lqUklLOWtMWlY3UkFzbUhQLXZEVG5sajFmVGdjWm1qZEZpTXItZmFKMjBiWTZLN2xhZndJOHB0RDBGZGVDY0pJcS050gGQAUFVX3lxTE5XYXRuZEFVOEl3NmtQOVBBUlVzLUVkU3BHcXhFLUZReDFvNGhobWQ0LWl6V282MjVlcVpBN1k0eTh3TEZXaFRrY29jYlVpeTlsVEhTOWJManpaQVpzNjU5Z3NVQnBybnViSl9jVjBVNDl1ekVQTC1xbGJUQmZidHBDZkNuM2xfMmdSUW9qYmxVWA?oc=5",
+   "importante": false,
+   "id": "LTM|volavi|latamairlinesaumentósucapacidadun116ennoviembrevolavi"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Radio Polar",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "MEGACAMPAÑA DE CORMAG, HYST Y LATAM AIRLINES SUPERA LAS 68 MILLONES DE IMPRESIONES EN EE.UU. PARA IMPULSAR EL TURISMO DE MAGALLANES EN INVIERNO - Radio Polar",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbk5xaC1KQi0xaUt0bGRXNjh4c2hJU0tIbmR1alA4bW1pTjc1dzliNFNRVko1ZVlMekhNSTJJT0RfTXpyWGgtOGcyXzk1Z3o3VnFRZ0E5eFYwbkJZQjlfc0lFamswelBtM3FWMkRweC1YcHFZMnBGNU51ZUh5SjFYSVdUNDdqT2dwNUtXdUEzbndOcWpjc2VYbVBFZEFxVkxMckt4d3dxWDhkYzY4eE1FV0dpSVhEMmdpcFRJdW9Jc3VXS0E4NG40ZDY1VHBrbHd6aWU1cw?oc=5",
+   "importante": false,
+   "id": "LTM|Radio Polar|megacampañadecormaghystylatamairlinessuperalas68millonesdeimpresioneseneeuuparai"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "LATAM Airlines aumentó 11,6% su capacidad en noviembre y transporta 7,7 millones de pasajeros - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxOelo2LUV3VlIzVmVnaXFISjJVTmpqZWNKZjNkbVY5YldIYzU0aUJJYkVsdDBIUjZOREE5eW55dmZOQzFhRGVuMDhCVXg4eG04a3NDRXdtQVJXVmRFTXJ2QncyeWdTaGdiMmpOeThQbU5KVjZVRDlXTzBQV196YS1EZlhjVDZOVHdQZHlxSDNKdWNnS256N2RGRFhKQ2JfT3JaQzZraWZoVDJEc2wxTTNaMmZPdkdydGxfRVZlX1lCaVlBUjRlcjE5cGtzU2xINnVTREE0TENJMkREZzZtQlZtNG1rUDU2U3V1dGNZVkhJcWVPUWVNLVNkNU9hYy1RRC1wNHBic0RjdC1MMktxVTVvTmxiZzRQRlplUHlXdjd6VjJfNFBEelhUZ19Pb0JfS3M?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesaumentó116sucapacidadennoviembreytransporta77millonesdepasajerosavi"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "LATAM Airlines increases capacity 11.6% in November and carries 7.7 million passengers - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOTXJxNUtSVHVJU0k0dG9GbGh2bW5GSkppZUtBVkY3bk1jNm5TMXd3MS1sLV9vNnFvQlVmZ0psZkxHaEtIcm9LNWVGa0g1X3ZkVWRuZGp2clRiLW9JTVI0MHJvX28wM2J0RzVaR3NSN1Q2dy1QMHMtampuWHJZQ0dzcnRERU0yNFp1MDVrZXhlTlUweldTY0o1VnVsR3pEQnVNdThycW1jODVMR2lTV1BaMm9oTWZsR3cxWVRFS3ltd0lwcC1kaG1LUkk5dXFWV2hod1BuQkppX1FmMWhtSk9tSlVyUVlSZmpaSDl2NHluRzJ4VDZqSFVINkxHVE4wOVJGTUJ6aklZdm5FSjNQUXViMEw0S0hBaXBCZXMxdlRvVE9uTGZnUjl0SERB?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesincreasescapacity116innovemberandcarries77millionpassengersaviacion"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "LATAM Airlines volará de Buenos Aires a Asunción, Curitiba, Brasilia y Fortaleza: días, horarios y con quién compite - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxOUVhRcXFXSGZ0RS1SUTRBUUlpTmVFcmRNaFFucmpES1N0YVlxRTJ1WGV0SGFuX3VDbDNlVW5sMEFsUnBudy0ySy11VW9BTkMtZHpGUDA3dlJmZmxFWDYwbTFDR1RrcUF4VUJkTDB5TU9fekJncUlQUzd6OGh3T2x2czJLU2k0aE5JbE1HelYxWG93T3RVUEdKMnh0dmdSVkVZV2VNN2VZQTBLdk1SM3ZXbFQ3T2pTMHhWSDc2ME5USkxNWE1OSkFXc19wdjlRcDUyMUUwRVI2eDJtSDFBMVVpaUcyQVhoNWhOZko4NEVOUjF4NjBmUVBhYi1GNmRzdDg0NjlhZ19OZjJpaWhUSWg0WkxMdTMxX3NNcjdQempoN09yY050WS0yeE90NS1zUjVMY0NrSHNaR0w5dTlmcHFkRTVYQmhIRERHUXRfMEVuZw?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesvolarádebuenosairesaasuncióncuritibabrasiliayfortalezadíashorariosy"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviación News",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "LATAM Airlines inauguró una ruta directa entre Natal y Buenos Aires para la temporada de verano - Aviación News",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQeGI2Wjh4YzBMOUFtMHJ1Snl3RmZXZEJLaWg1WEJldGVGOWVLRm5sa0RfZlJkV0xLdGZ2dlF4MEp6S0NoX3NZS3B5V181OGhBX2s4RDVNR3JlRENuMExwV0tMc0VlNmpXWnZlRjB6eVhQcGVKZ0NJekFMSkRxV0lLWEN3R2J5cGpGcHVNM2RQaWRXUVV4UndCTG9yTWV6eHI1R2RqblJ6X1djd1RZSjJIQzlsaFhUVWIzTlJxcGdkeWt4WHktSGNYdzcxZXl4QQ?oc=5",
+   "importante": false,
+   "id": "LTM|Aviación News|latamairlinesinauguróunarutadirectaentrenatalybuenosairesparalatemporadadeverano"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Ladevi",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "LATAM Airlines sumará 4 rutas a Brasil y Paraguay desde Buenos Aires - Ladevi",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPU1BOLWtQcndWUTJUYjZMalhxNWZBTDItU0dRSXc0RVFQalNkUjhpcWo5MzBudUhQdGUxd2FnSHhWejVReFE1R2NOTWVBMC1EQUgzVzMwTHRBamVUNTkyNzVGRHU0bU05c0FQcWR2M210aFZ0SlpmQWJPUzZta1VSVTdxSFBpdl9CT0NEbEE2LUpXdTVyeXh0STBCWm9YeGNkYnJia3RzRFZpc2JINXBXNGJYQWgzYzE5T2dqcHpIRzR6RHpT0gHEAUFVX3lxTE9TUE4ta1Byd1ZRMlRiNkxqWHE1ZkFMMi1TR1FJdzRFUVBqU2RSOGlxajkzMG51SFB0ZTF3YWdIeFZ6NVF4UTVHY05NZUEwLURBSDNXMzBMdEFqZVQ1OTI3NUZEdTRtTTlzQVBxZHYzbXRoVnRKWmZBYk9TNm1rVVJVN3FIUGl2X0JPQ0RsQTYtSld1NXJ5eHRJMEJab1h4Y2RicmJrdHNEVmlzYkg1cFc0YlhBaDNjMTlPZ2pwekhHNHpEelM?oc=5",
+   "importante": false,
+   "id": "LTM|Ladevi|latamairlinessumará4rutasabrasilyparaguaydesdebuenosairesladevi"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Publimark.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-20",
+   "titulo": "Apuesta del Banco de Chile para abordar a pequeñas y medianas empresas - Publimark.cl",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOREtPNi1NaWcwaEJxbG5vRm9CckZrVGxpTEVRTU9Fb2tqMmJXM3lWQWNUWHgtLTFiU3JKc3BsMjZ4YVN6ZnJXdGxORnROb1E4QU5kZG1iRmRDQ1RwenlaVWt1aU0wVVBMazlDWjh2TVNBRmJpWGg4YmMtNjgyMjF0SHVNZlpCTmhCQnQ5TzRrWGN4ZDFCSnMwdlF5eFRqLVp3c2lkUXJ6UmRxZTRIUExDNXVn?oc=5",
+   "importante": false,
+   "id": "CHILE|Publimark.cl|apuestadelbancodechileparaabordarapequeñasymedianasempresaspublimarkcl"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Chócale",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "Banco de Chile inaugura su primer centro de atención para clientes pyme - Chócale",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQM1BYVFFjOG9neXNqSmFwTVVfcDRFTUdwX1o2Q0Z6aENwMTVRS3NlVmFRZ1RxY3QydDRib21XbnRfbkhxTDdrYjJzVmo3TTZkLWZhZ2Z1cUdxMjAtTFU3a3NJWW9EOUJzV0dvSXkyLXRidlpLMkduWnpBWFNDYVpSZjFNdVE3N3lIaGQ1Q2VrMGQwOEZJdERCeFNsajIwR05U?oc=5",
+   "importante": false,
+   "id": "CHILE|Chócale|bancodechileinaugurasuprimercentrodeatenciónparaclientespymechócale"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "veredictum.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "Banco de Chile pierde demanda de cobro de $6,7 millones - veredictum.cl",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQOEJlS05GTjZ4bjZicVRyZWpjc3FLcEdUQ2JPV0ZYTlV2LTFBa3VSWFNWOUVsb3ljNVZ0X0NTbklobnlXb3lBTVBySm03aHFoTExqeUNPZjYwRmdPb3lfajdHQ0Z2aHJkbjhhMzJEZDhCeVR0Tm9tQkdXVmFETVhiQjBrQnE5eTFPVHRRcU5TNjY2NmduZElUT2tvdUlDU0k1M1h4eA?oc=5",
+   "importante": false,
+   "id": "CHILE|veredictum.cl|bancodechilepierdedemandadecobrode67millonesveredictumcl"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Diario El Heraldo · Linares Chile",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "Vecinos protestan por mayor seguridad vial en ruta Linares – Colbún - Diario El Heraldo · Linares Chile",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxORlp3YmxobE5EWWpwanRrNkdDRWs4akdrV0pfcVlUTWNpQmU5cXB4R01NS19lckJSbWFGQ1QzNXg4MW5UNzZnR3ZvcnVPNm9jLUVvMEc4NWxsRjRFYjI5N29KaC1JQS1XNm9yalN2X3ZGWUVKX1NULWpMZWFTektrWkRzNS1HZDVQa3dnNGg0SDNsRTQ1YXF4akw3VFFXRGI5UV8yakUxRQ?oc=5",
+   "importante": false,
+   "id": "COLBUN|Diario El Heraldo · Linares Chile|vecinosprotestanpormayorseguridadvialenrutalinarescolbúndiarioelheraldolinaresch"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Linares en Línea",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "Joven de 18 años intentó huir de la PDI y fue detenido con drogas en Colbún - Linares en Línea",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZFIzTWNiQXA1TUc3Uk55QklSYVEzbnAyMWwyeU84T3BxZ2gxSHU2dzdONGcya0JjVWVTYVdmbE9vU090NGlsUjR5MmRNd0ExRFhFS1JzY0VKd3VnU3ZhNF83WVdEZTJ5OW5mSzRza0Rob19HbnAyZF9XQ3VPcnBtWDUta0VWMEw2ZHI4OUwtZzIxWGlwaUxGU0FzcHdvV2lWVWlVcXgwYXBKS05yT29BTkZIbWY2bjlD?oc=5",
+   "importante": false,
+   "id": "COLBUN|Linares en Línea|jovende18añosintentóhuirdelapdiyfuedetenidocondrogasencolbúnlinaresenlínea"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "musicaynoticias.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "Joven de 18 años fue detenido con drogas tras intentar huir de la PDI en Colbún - musicaynoticias.cl",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOTWo5N3F3Rkxib2R1ckY3YVY5TnJlcmtpTU9KMXpNYzR2cEREV2xWTTUxTDdvZlB6RFlxZGdhZ3hiMnNlN0ExY1hwa1oxUmw3VDBwVnAxcUZzS1N6aENQT25WZGZFT2ZEZGhEbW52TmQ2T0NKLThJUDA4YVNZVjNmYmJKT1AxclZxNkdXX0p0V24wWVlyM1FDOEJ0NkVlNXhCcHl4RVRnakxwbHBralhIZGU5WmZSd19mbzM3UjdXN19hYjZoOTdPOHN0b2VqLTJXd3BhRi04NmRYSjY1ZkdUcm1GSTluZW8?oc=5",
+   "importante": false,
+   "id": "COLBUN|musicaynoticias.cl|jovende18añosfuedetenidocondrogastrasintentarhuirdelapdiencolbúnmusicaynoticiasc"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "LATAM Airlines alcanza una flota de 400 aviones y se posiciona entre las 20 más grandes del mundo - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMitgJBVV95cUxPVEdFZEtPT2NIYmJWYjhEWGpUMlNjc2hXdEhfbWwzYnRJR1hRa09TUHNpNERkTXFHd2VGd0FoeERVRkJVaElDd2FpYS1NTTl1SVA1M1Q3RTNfOHgwVHpFTnd3dGdIMkFzemxXeUE1Yl8xVFRxUFg5WjJkSEo5QkZ5aW85WDJabHFMeGRrRlpGVzI3ZTF1ejZqUFh6WXNmamRkV09kcmRqdjVVbDNEUnFTazg1Szd2QzNQdHdZN2xqNExtM1g4NHdVZkZQTXFNSEdVOC1SRWR1VUtWSUx4T3p0QjE5WmlGblJ0UkpaVTdVSW1YWmVJQ09BMWw2Ty1Rc3NOV2YxODVCVHoyUGhQVmg1ZkNubldCUEJDN0VuNGRRVjVWNXJJb09mTDNZVHk2SmxIZVlQSmpB?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesalcanzaunaflotade400avionesyseposicionaentrelas20másgrandesdelmundo"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-19",
+   "titulo": "LATAM Airlines reaches 400 aircraft and ranks among the world's 20 largest fleets - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPSGlURDdHblE5M09ncF9tN2dIVm5JOTBRUEtnaE1yZVVNaFlRQk5WTTUzZDh6a3NfVzZhTUEzRW9yOTlGMDdaR25FWUlSXzFIYWFOaTRWOWk4Q1phT3ZUOTN0TDNUcTRzQk5vVzZwNDRLTmpIS3k3aEkyUk9wSkxoa1lVejdKS2ZEQnBxX0FLMmk5QzJLTWpKdVd0di0tTlRJRzlQcGtBZXZFWFpiUVJwY0JNeDN6NTZUT2F0ZnZla0ZvYlJIWjNSc2NodXltZjZzNXp3V0xzbDlUcWZUYXFCODEtQk9WOXUzMGZaM3hKaWtqdXhjTkRUSHlIM3pwamZUcEdMaTdVRnFaTVJRVEpMRVpyMUlMSVNXN3pic0U5ZkY4X3E3?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesreaches400aircraftandranksamongtheworlds20largestfleetsaviacionline"
+  },
   {
    "ticker": "CHILE",
    "fuente": "Diario Sustentable",
@@ -74,6 +284,36 @@
   },
   {
    "ticker": "LTM",
+   "fuente": "Aviación al Día",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "LATAM Airlines Brasil inaugura su ruta directa estacional entre Natal y Buenos Aires - Aviación al Día",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNYmNydnk4SU8xUXZrUlFjRnBnNExwM1RveFFvVkQ3b1J1RmJOWVlKY1VEbEQ0ZmQ1STVzNTdfQUFkMnEwNzkxLTVlUFFHWnBEblhLMlFScmpieWV5Wjd0eGkteW41d3FCbWpfZFRjRnNVT1o3YUlwTkxoaW5ULXN5X09ZZEtWM0FlOW1lSlBLaEx6akpBeUl3X24wcGpQM2VaRTBDbm5ueUJYN2xOY0hZdnRrdnVoYXYxZUhoa19RYkXSAcYBQVVfeXFMTTJ4RHQ5RXYyNTJPZV9od0d5VG1GYnJmSlJXR2NnVFE0c0ZYUkJIdTZvT25aN1NvSFg3VkdUUXFUR2Uta29YNWZCMFRJUTIwcTBMNHF1Z2xDZ05CN3d4bEFQaHBvaEstb2xWMTQ5QWsyOWZIUnJlTXctcGxnU0kxblozSWhtaWNZQTNIb0RuOGFhMWRMSzdIUllsdDNkZmdRUW01MEQyYndTS2FBdU1MNUNWR0MyTUNiRGJCT24tWDQ2VFdXSmZn?oc=5",
+   "importante": false,
+   "id": "LTM|Aviación al Día|latamairlinesbrasilinaugurasurutadirectaestacionalentrenatalybuenosairesaviación"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Monitoreamos",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "LATAM Airlines transportó 7,7 millones de pasajeros en noviembre, aumentando 11,6% su capacidad - Monitoreamos",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQMXowQ2NEd0Rka05pclIwb3FyeUJ3TldfTmxvZ1d2TE1LY21LaV8zOXlQczFSU1dtcXdLVC02ckFvWDJnUmNrWWlHYkROZGc4alNRU0Z2bzFIX3JVNEtqZlNoSEM5QjZpYjJHT001ZE5DbFdhTUZWZFdGdXk0UmxWSkVXcFBSMTBKbUNqNENfZldPR1NYZ0E?oc=5",
+   "importante": false,
+   "id": "LTM|Monitoreamos|latamairlinestransportó77millonesdepasajerosennoviembreaumentando116sucapacidadm"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "www.soy-chile.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-18",
+   "titulo": "Banco de Chile inaugura su primer centro para pymes y anuncia nuevas sedes en regiones - www.soy-chile.cl",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOX0paUHpjOTdWOXJOSGRkSWVxM0cwcW50S3pXY2Rma1psc2FfZE56STdfUFdveE1ZRWZjWDFQcWJrZS1mSFBCZ2EyT0NpOHZRY1M4TVZfX3hidmpPdGh1SVowVkE2TzlfV1lTNjE2Vno1VFlqNzU2aWhPS0JaUlpaVjhBa2t1ZmEwV0w5ZDJHcWo5VXlRVXAxZkREVUZ6NTk4VXhpcndxcmdNdw?oc=5",
+   "importante": false,
+   "id": "CHILE|www.soy-chile.cl|bancodechileinaugurasuprimercentroparapymesyanuncianuevassedesenregioneswwwsoych"
+  },
+  {
+   "ticker": "LTM",
    "fuente": "Ladevi",
    "tipo": "Noticia",
    "fecha": "2026-12-17",
@@ -101,6 +341,16 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOLWpDWlExQm5nWHZjbUFuZTlDaVpubl9JUDh4azRPVnMzc09EVU9xLVJicGItWm9kQll1eHQ1MFFqOGdJTEc3bTl3M2dDT2VoOHJ6b0RHbmdiZGxZMk5lTmtlRVdOX3hEN3lFM0UzRDJ4RlhJbGNUZWh3Y1VqUHEzQmpXelNuS2tDMXFBTEJMeXFqazd4a1JyTTlWd01PUQ?oc=5",
    "importante": false,
    "id": "COLBUN|Enfoque Digital TV|exponor2026neutraliza7300tnco2econcolbúnenfoquedigitaltv"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Ladevi Medios y Soluciones",
+   "tipo": "Noticia",
+   "fecha": "2026-12-17",
+   "titulo": "LATAM Airlines recibe su avión número 400: un Embraer E195-E2 - Ladevi Medios y Soluciones",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWTZuMEhCMTE5ZVVWNml5NTFuYW1GemwweXJSV3N3enltYnJNQWVtYVBJMmtETVpzcGdrcEVJQmM3MThBM3Y0TjVBcFFLaDFEWG5WRU84ZF9VaTQ1YW45cG9aQzFDZllRUWsyeTljQmVCZUZJU3lQa0ZrSjVVbm55ZmdkTmRiYzF5M3JUMUJEUjRxQjE1eWJoZTNUdDdZVjN1c0tHb3hmaXNPU1M3VzhSVmtab3FWbjgxcFNzddIBvAFBVV95cUxQWTZuMEhCMTE5ZVVWNml5NTFuYW1GemwweXJSV3N3enltYnJNQWVtYVBJMmtETVpzcGdrcEVJQmM3MThBM3Y0TjVBcFFLaDFEWG5WRU84ZF9VaTQ1YW45cG9aQzFDZllRUWsyeTljQmVCZUZJU3lQa0ZrSjVVbm55ZmdkTmRiYzF5M3JUMUJEUjRxQjE1eWJoZTNUdDdZVjN1c0tHb3hmaXNPU1M3VzhSVmtab3FWbjgxcFNzdQ?oc=5",
+   "importante": false,
+   "id": "LTM|Ladevi Medios y Soluciones|latamairlinesrecibesuaviónnúmero400unembraere195e2ladevimediosysoluciones"
   },
   {
    "ticker": "CHILE",
@@ -231,6 +481,16 @@
    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNa0kxVTUzaVlLZnhDNnBxdmF5OVB3dnItS0MzcFJRTUk0RXhNSnloZ2l2ZEVFbG1LUVE2MGhUajN3VWVoQnR3aDJRZ3l4MXZpOEQ5VTlaRjFyNTVGZlg1cXZwQUd0aWZteWZtYkk3RUZjNjJROXJ0RDcxUHI2WjM4bFBLdm44QWxCMmdBYzl2cmh3MUtDbjVwNVdDNS1oSElRd2M0eTFRMVZXeHQtX3JFSUFRa1ptMm9IcXRjMFZsYWxHMGdLR2ZsR2RoWkdvYU0wOUEyb1ZYaXQ1MHlsRzBr0gHfAUFVX3lxTE1rSTFVNTNpWUtmeEM2cHF2YXk5UHd2ci1LQzNwUlFNSTRFeE1KeWhnaXZkRUVsbUtRUTYwaFRqM3dVZWhCdHdoMlFneXgxdmk4RDlVOVpGMXI1NUZmWDVxdnBBR3RpZm15Zm1iSTdFRmM2MlE5cnRENzFQcjZaMzhsUEt2bjhBbEIyZ0FjOXZyaHcxS0NuNXA1V0M1LWhISVF3YzR5MVExVld4dC1fckVJQVFrWm0yb0hxdGMwVmxhbEcwZ0tHZmxHZGhaR29hTTA5QTJvVlhpdDUweWxHMGs?oc=5",
    "importante": true,
    "id": "LTM|Ladevi Medios y Soluciones|latamairlinesenfrentafallasensusplataformasdigitalesqueafectanlacompradepasajesl"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Ladevi",
+   "tipo": "Noticia",
+   "fecha": "2026-12-15",
+   "titulo": "LATAM Airlines enfrenta fallas en sus plataformas digitales que afectan la compra de pasajes - Ladevi",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOYV81bFYzUjJSNE1oVkhFQkMwazFmcTN1YWdiaG1kdkppa2ViVzdRb04tQzdxazNwRVlxNV9aaXExUjc1ZlQxWHE4NkRuR2daSlpBbFdXMERDWWtDZW9WS3VZbkJnZkNUU0tTaFl6YzBHVlIxYzRmVzdlQW9tWGgzaGJ5Q2U0Wnd2WGI1VGZiU1JwQ1MtRDk2ODFQYXVuOFFxQXVHRU1KckNyeGZ2a19OZnZYRHFNWElKUDk1QlRFanhTWmhhLVBaQXJJa3JSSnM2c2xIUElWajU3MzF1WDF0c2F3cjM5VU3SAecBQVVfeXFMTmFfNWxWM1IyUjRNaFZIRUJDMGsxZnEzdWFnYmhtZHZKaWtlYlc3UW9OLUM3cWszcEVZcTVfWmlxMVI3NWZUMVhxODZEbkdnWkpaQWxXVzBEQ1lrQ2VvVkt1WW5CZ2ZDVFNLU2hZemMwR1ZSMWM0Zlc3ZUFvbVhoM2hieUNlNFp3dlhiNVRmYlNScENTLUQ5NjgxUGF1bjhRcUF1R0VNSnJDcnhmdmtfTmZ2WERxTVhJSlA5NUJURWp4U1poYS1QWkFySWtyUkpzNnNsSFBJVmo1NzMxdVgxdHNhd3IzOVVN?oc=5",
+   "importante": true,
+   "id": "LTM|Ladevi|latamairlinesenfrentafallasensusplataformasdigitalesqueafectanlacompradepasajesl"
   },
   {
    "ticker": "CHILE",

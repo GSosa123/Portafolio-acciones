@@ -328,6 +328,9 @@ svg[data-sc]{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webki
 .mc-lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:7px 0 2px;font-size:11.5px;color:var(--mut)}
 .mc-lg i{display:inline-block;width:14px;height:0;border-top:2px solid var(--acc);vertical-align:3px;margin-right:5px}.mc-lg i.m{border-top:2px dashed var(--warn)}.mc-lg i.n{border-top:2px solid var(--warn);opacity:.6}.mc-lg i.r{border-top:2px dotted var(--mut)}
 .mc-lec{font-size:12px;color:var(--mut);min-height:17px;margin-top:4px}
+.mc-lc{font-size:13px;line-height:1.45;border-radius:10px;padding:9px 11px;margin:4px 0 8px;border-left:3px solid var(--mut)}.mc-lc>div+div{margin-top:5px}.mc-lc b{font-weight:700}.mc-lc.ok{background:var(--up-bg);border-left-color:var(--up)}.mc-lc.ko{background:var(--dn-bg);border-left-color:var(--dn)}.mc-lc.md{background:var(--warn-bg);border-left-color:var(--warn)}
+.mc-sn2{white-space:nowrap;display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:8px;margin-left:4px}.mc-sn2.ok{color:var(--up);background:var(--up-bg)}.mc-sn2.ko{color:var(--dn);background:var(--dn-bg)}
+.mc-que{font-size:12.5px;line-height:1.45;color:var(--mut);background:rgba(127,127,127,.1);border-radius:10px;padding:8px 10px;margin:4px 0 10px}.mc-que b{color:var(--tx);font-weight:700}
 .mc-nv{font-size:12.5px;line-height:1.5;color:var(--txt);margin-top:6px}.mc-nv .am{color:var(--warn)}
 .mc-al{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:5px 0}.mc-al span{color:var(--txt)}
 .mc-det{margin-top:8px;border-top:1px solid var(--line)}
@@ -6660,7 +6663,7 @@ document.addEventListener('keydown', function (e) {
 var MC_URL = 'https://raw.githubusercontent.com/GSosa123/Portafolio-acciones/main/macro.json';
 var MC = null, MC_TS = 0, MC_CARGANDO = false, MC_FALLO = false;
 var MC_B = { videos: [], niveles: {}, historial: [], listo: false };
-var MC_ST = { vista: 'ind', fila: null, form: null, rev: null, abre: null, busca: '', msg: null, busy: null, det: {} };
+var MC_ST = { vista: 'ind', fila: null, con: null, form: null, rev: null, abre: null, busca: '', msg: null, busy: null, det: {} };
 var MC_META = [
   { k: 'dxy', n: 'Dólar global', s: 'DXY', d: 2, ch: 'pct' },
   { k: 'hy', n: 'Riesgo de crédito', s: 'high yield', d: 2, suf: '%', ch: 'abs', cu: ' pts' },
@@ -6677,6 +6680,27 @@ var MC_META = [
   { k: 'liq', n: 'Liquidez neta', d: 0, pre: 'US$ ', suf: ' mil M', ch: 'pct', sub: 1 },
   { k: 'tga', n: 'Caja del Tesoro', d: 0, pre: 'US$ ', suf: ' mil M', ch: 'pct' }
 ];
+var MC_QUE = {
+  dxy: '<b>Qué es:</b> el valor del dólar frente a seis monedas grandes (euro, yen, libra, etc.). <b>Por qué importa:</b> si el dólar sube, falta liquidez en el mundo y caen bolsas, oro y Bitcoin. Para Cava, el suelo llega cuando el dólar haga techo (107–107,7).',
+  hy: '<b>Qué es:</b> lo que pagan de más las empresas más riesgosas para endeudarse, comparado con el Tesoro de EE.UU. <b>Por qué importa:</b> si sube, hay miedo en el crédito. Cuando gire a la baja, es una de las señales de suelo.',
+  vix: '<b>Qué es:</b> el "índice del miedo": cuánto espera el mercado que se mueva el S&amp;P 500 en los próximos 30 días. <b>Por qué importa:</b> sobre 20 hay nervios y sobre 30 pánico. Si baja mientras cae la bolsa, el mercado está cubierto con seguros (puts).',
+  curva: '<b>Qué es:</b> la tasa del bono a 10 años menos la del bono a 5 años. <b>Por qué importa:</b> si es baja o negativa, nadie pide premio por prestar a largo plazo: el mercado anticipa un frenazo y bajas de tasas.',
+  repo: '<b>Qué es:</b> la tasa a la que los bancos se prestan por un día con garantía (SOFR) menos la tasa de la Fed (EFFR). <b>Por qué importa:</b> si sube, a los bancos les falta efectivo: hay tensión de liquidez.',
+  btc: '<b>Qué es:</b> la criptomoneda más grande. <b>Por qué importa:</b> para Cava es el termómetro de la liquidez mundial: es lo primero que cae cuando falta dinero y lo primero que sube cuando la Fed inyecta.',
+  sp: '<b>Qué es:</b> las 500 empresas más grandes de EE.UU. <b>Por qué importa:</b> la bolsa depende de la liquidez, no de las utilidades: hace suelo cuando la Fed cambia de política.',
+  ndx: '<b>Qué es:</b> las 100 empresas no financieras más grandes del Nasdaq, sobre todo tecnológicas y de IA. <b>Por qué importa:</b> sube y cae con más fuerza que el S&amp;P 500; es lo más sensible a la liquidez.',
+  oro: '<b>Qué es:</b> el refugio clásico contra la pérdida de valor del dinero. <b>Por qué importa:</b> sube con fuerza cuando bajan las tasas y la Fed imprime, como en 2008 y 2020.',
+  gdxOro: '<b>Qué es:</b> el precio de las mineras de oro (ETF GDX) dividido por el precio del oro. <b>Por qué importa:</b> si sube, las mineras le ganan al metal. Si supera su máximo de 2013, favorecería a las mineras.',
+  brent: '<b>Qué es:</b> el precio del petróleo de referencia mundial. <b>Por qué importa:</b> si sube, empuja la inflación y la Fed tarda más en bajar tasas.',
+  walcl: '<b>Qué es:</b> todo lo que tiene la Fed en su balance, sobre todo bonos que compró. <b>Por qué importa:</b> si crece, la Fed está imprimiendo e inyectando liquidez; si baja, la está retirando.',
+  liq: '<b>Qué es:</b> el balance de la Fed menos la caja del Tesoro y el repo inverso. <b>Por qué importa:</b> es el dinero que de verdad circula en los mercados; las bolsas y Bitcoin suelen seguirla.',
+  tga: '<b>Qué es:</b> la cuenta corriente del Gobierno de EE.UU. en la Fed. <b>Por qué importa:</b> si sube, el Tesoro saca dinero del mercado; si baja (por ejemplo, al chocar con el techo de deuda), lo devuelve y suma liquidez.'
+};
+var MC_QUE_CON = {
+  dxyTecho: 'El dólar deja de subir y cae bajo su media de 20 semanas. Para Cava, mientras el dólar suba no hay suelo en bolsas, oro ni Bitcoin.',
+  hyBaja: 'El riesgo de crédito (high yield) baja de su media: el miedo a que las empresas no paguen empieza a ceder.',
+  fedExpansiva: 'La liquidez neta (balance de la Fed menos caja del Tesoro y repo inverso) está sobre su media: entra dinero al sistema.'
+};
 var MC_ACT = ['dxy', 'hy', 'vix', 'curva', 'repo', 'btc', 'sp', 'ndx', 'oro', 'gdxOro', 'brent', 'walcl', 'tga', 'otro'];
 var MC_NOM = { dxy: 'Dólar global', hy: 'Riesgo de crédito', vix: 'Miedo (VIX)', curva: 'Curva de tasas', repo: 'Tensión de repo', btc: 'Bitcoin', sp: 'Bolsa EE.UU.',
   ndx: 'Tecnológicas', oro: 'Oro', gdxOro: 'Mineras de oro', brent: 'Petróleo', walcl: 'Balance de la Fed', tga: 'Caja del Tesoro', otro: 'Otro' };
@@ -6704,6 +6728,98 @@ function mcCambio(m, I) {
   var c = v > 0.00005 ? 'up' : v < -0.00005 ? 'dn' : 'mut';
   var txt = m.ch === 'pct' ? fmtDec(Math.abs(v), 1) + '%' : fmtDec(Math.abs(v), m.d) + m.cu;
   return '<span class="' + c + '">' + (c === 'up' ? '▲ +' : c === 'dn' ? '▼ −' : '') + txt + '</span>';
+}
+/* ---------- lectura de hoy: qué dice cada indicador y qué significa para ti ---------- */
+function mcPct(a, b) { return (a - b) / b * 100; }
+function mcDist(v, nv) {
+  var lo = nv.hasta != null ? Math.min(nv.desde, nv.hasta) : nv.desde, hi = nv.hasta != null ? Math.max(nv.desde, nv.hasta) : nv.desde;
+  if (v >= lo && v <= hi) return 'ya está dentro de la zona ' + mcRango(nv);
+  var p = v > hi ? mcPct(v, hi) : mcPct(lo, v);
+  return v > hi ? 'está ' + fmtDec(p, 1) + '% sobre ' + mcRango(nv) : 'le falta subir ' + fmtDec(p, 1) + '% para llegar a ' + mcRango(nv);
+}
+function mcNivTipo(k, tipo) { return mcNivelesAct(k).filter(function (x) { return x.tipo === tipo && typeof x.desde === 'number'; }); }
+function mcLec(k) {
+  var I = mcInd(k); if (!I || !I.ultimo) return null;
+  var v = I.ultimo.valor, up = I.tendencia === 'alcista', ma = I.ma20, s = 0, hoy = '', ti = '', l, i;
+  switch (k) {
+    case 'dxy':
+      l = mcNivTipo('dxy', 'resistencia')[0];
+      if (up) { s = -1; hoy = 'El dólar sube y está sobre su media' + (l ? '; ' + mcDist(v, l) + ', el techo que marca Cava' : '') + '. Falta liquidez en el mundo.'; ti = 'Mientras el dólar suba, Cava no ve suelo en bolsas, oro ni Bitcoin. No te apures en comprar: la señal será que toque la zona del techo y se dé vuelta. En Chile, un dólar fuerte suele subir el dólar local y castigar a LATAM.'; }
+      else { s = 1; hoy = 'El dólar perdió fuerza y está bajo su media.'; ti = 'Es una de las tres señales de suelo de Cava: entra liquidez al mundo. Favorece a bolsas, oro, Bitcoin y monedas como el peso chileno.'; }
+      break;
+    case 'hy':
+      if (up) { s = -1; hoy = 'El riesgo de crédito está en ' + fmtDec(v, 2) + '%, sobre su media de ' + fmtDec(ma, 2) + '%' + (I.cambio < 0 ? ', aunque esta semana bajó un poco' : '') + '.'; ti = 'El miedo a que las empresas no paguen sigue alto. Para Cava, hasta que esto gire a la baja no hay suelo.' + (I.cambio < 0 ? ' Si sigue bajando varias semanas y cruza su media, sería buena señal.' : ''); }
+      else { s = 1; hoy = 'El riesgo de crédito bajó de su media (' + fmtDec(v, 2) + '% vs ' + fmtDec(ma, 2) + '%).'; ti = 'El miedo en el crédito cede: es una de las tres señales de suelo.'; }
+      break;
+    case 'vix':
+      hoy = 'El VIX está en ' + fmtDec(v, 1) + (v < 15 ? ': mucha calma' : v < 20 ? ': nivel normal' : v < 30 ? ': hay nervios' : ': hay pánico') + '.';
+      if (v >= 30) { s = 1; ti = 'El pánico suele dar oportunidades de compra, sobre todo si la Fed acompaña. Compra por partes, no todo de una.'; }
+      else if (v < 20) { s = 0; ti = 'Calma con la bolsa bajista: el mercado está cubierto con seguros. Cava espera que el VIX suba en enero cuando venzan esas coberturas, y con eso una caída.'; }
+      else { s = 0; ti = 'Nervios, pero sin pánico todavía. Aún no es la zona de miedo extremo donde suelen aparecer los suelos.'; }
+      break;
+    case 'curva':
+      hoy = 'La diferencia entre el bono a 10 y a 5 años es de ' + fmtDec(v, 2) + ' puntos' + (v < 0.3 ? ', casi plana' : '') + (up ? ' y se está empinando' : ' y se está aplanando') + '.';
+      s = v < 0.3 ? -1 : 0; ti = v < 0.3 ? 'El mercado no pide premio por prestar a largo plazo: anticipa frenazo de la economía. Señal de cautela.' : 'El mercado vuelve a pedir premio por el largo plazo. Si se empina rápido porque la Fed baja tasas, suele venir recesión primero y recuperación después.';
+      break;
+    case 'repo':
+      hoy = 'La tensión de repo está en ' + fmtDec(v, 1) + ' pb' + (up ? ' y subió sobre su media' : '') + '.';
+      if (v > 5) { s = -1; ti = 'A los bancos les falta efectivo. Es una alarma de liquidez: suele obligar a la Fed a inyectar.'; }
+      else if (v > 0) { s = 0; ti = 'Hay una tensión leve. Si sigue subiendo, es señal de que la liquidez se aprieta.'; }
+      else { s = 1; ti = 'No hay tensión: a los bancos no les falta efectivo.'; }
+      break;
+    case 'btc': case 'sp': case 'ndx': case 'oro':
+      var nom = { btc: 'Bitcoin', sp: 'El S&P 500', ndx: 'El Nasdaq', oro: 'El oro' }[k], bajo = mcNivelesAct(k).filter(function (x) { return x.tipo !== 'nota' && typeof x.desde === 'number' && Math.max(x.desde, x.hasta == null ? x.desde : x.hasta) < v; }).sort(function (a, b) { return b.desde - a.desde; });
+      var techo = mcNivTipo(k, 'resistencia').filter(function (x) { return x.desde < v; })[0];
+      s = up ? 1 : -1;
+      hoy = nom + (up ? ' sube y está sobre su media de 20 semanas.' : ' está bajo su media de 20 semanas: tendencia bajista.');
+      if (techo) hoy += ' Ya superó ' + mcRango(techo) + ', el techo que esperaba Cava.';
+      if (bajo.length) {
+        var meta = bajo[bajo.length - 1], zona = bajo.length > 1 ? bajo[bajo.length - 2] : null;
+        ti = 'Zona de compra de Cava: ' + (zona && k === 'sp' ? mcRango(zona) + ' a ' + mcRango(meta) : mcRango(meta)) + '. Hoy ' + mcDist(v, zona && k === 'sp' ? zona : meta) + '. ';
+      }
+      ti += up ? 'La tendencia acompaña.' : { btc: 'Cava compraría en esa zona y solo cuando forme una figura de agotamiento, no en la primera subida.', sp: 'Cava espera caída en enero; la oportunidad grande la ve en esa zona, comprando por partes.', ndx: 'Es lo más sensible a la liquidez: cae más que el S&P cuando falta dinero.', oro: 'Cava lo ve alcista a mediano plazo: cuando la Fed inyecte, el oro sube con fuerza (2008, 2020).' }[k];
+      break;
+    case 'gdxOro':
+      var r = I.ref2013 ? I.ref2013.valor : null;
+      s = up ? 1 : -1;
+      hoy = 'Las mineras ' + (up ? 'le están ganando' : 'le están perdiendo') + ' al oro' + (r ? '; están ' + fmtDec(Math.abs(mcPct(v, r)), 0) + '% ' + (v < r ? 'bajo' : 'sobre') + ' el máximo de 2013' : '') + '.';
+      ti = r && v >= r ? 'Superó el máximo de 2013: Cava lo ve como señal fuerte a favor de las mineras de oro.' : 'La señal que espera Cava es que supere el máximo de 2013. Mientras no lo haga, el oro físico es más seguro que las mineras.';
+      break;
+    case 'brent':
+      l = mcNivTipo('brent', 'objetivo')[0];
+      s = 0; hoy = 'El petróleo está ' + (up ? 'sobre' : 'bajo') + ' su media' + (l ? ' y ' + mcDist(v, l) : '') + '.';
+      ti = (l ? 'Cava espera un rebote de corto plazo hasta ' + mcRango(l) + '. ' : '') + 'Un petróleo más caro sube la inflación y retrasa que la Fed baje tasas.';
+      break;
+    case 'walcl': case 'liq':
+      s = up ? 1 : -1;
+      hoy = (k === 'liq' ? 'La liquidez neta' : 'El balance de la Fed') + (up ? ' crece y está sobre su media.' : ' baja y está bajo su media.');
+      ti = up ? 'Está entrando dinero al sistema. Es lo que más empuja a bolsas y Bitcoin, aunque por ahora es poco: Cava espera la inyección grande en 2027.' : 'Se está retirando dinero del sistema: viento en contra para bolsas y Bitcoin.';
+      break;
+    case 'tga':
+      s = up ? -1 : 1;
+      hoy = 'La caja del Tesoro ' + (up ? 'sube: el Gobierno está sacando dinero del mercado.' : 'baja: el Gobierno está soltando dinero al mercado.');
+      ti = up ? 'Resta liquidez. Ojo con el techo de deuda: cuando se alcance, el Tesoro gastará esta caja y sumará liquidez.' : 'Suma liquidez. Cava lo liga al techo de deuda: mientras no se suba el techo, el Tesoro gasta su caja.';
+      break;
+    default: return null;
+  }
+  return { s: s, hoy: hoy, ti: ti };
+}
+function mcLecHtml(k) {
+  var L = mcLec(k); if (!L) return '';
+  return '<div class="mc-lc ' + (L.s > 0 ? 'ok' : L.s < 0 ? 'ko' : 'md') + '"><div><b>Hoy dice:</b> ' + esc(L.hoy) + '</div><div><b>Para ti:</b> ' + esc(L.ti) + '</div></div>';
+}
+function mcSenal(k) {
+  var L = mcLec(k); if (!L || !L.s) return '';
+  return ' <span class="mc-sn2 ' + (L.s > 0 ? 'ok' : 'ko') + '">' + (L.s > 0 ? 'a favor' : 'en contra') + '</span>';
+}
+function mcResumen() {
+  var a = 0, c = 0, sm = MC.semaforo || {};
+  MC_META.forEach(function (m) { var L = mcLec(m.k); if (L) { if (L.s > 0) a++; else if (L.s < 0) c++; } });
+  var n = sm.cuenta || 0, txt;
+  if (n === 3) txt = 'Se cumplen las tres señales de Cava: dólar con techo, crédito a la baja y Fed inyectando. Es el momento que él espera para comprar bolsa, oro y Bitcoin, por partes.';
+  else if (n === 2) txt = 'Hay señales mixtas: se cumplen 2 de las 3 condiciones de suelo. Prepara tu lista de compras y tu caja, pero espera la tercera.';
+  else txt = 'Todavía no hay suelo: se cumple ' + n + ' de las 3 condiciones de Cava. Lo prudente es no comprar todo de una, tener caja disponible y esperar a que el dólar y el crédito se den vuelta. Cava espera una caída en enero y ve la gran oportunidad en el S&P entre 6.700 y 6.400.';
+  return '<div class="mc-lc md" style="margin-top:10px"><div><b>¿Qué significa para mí?</b> ' + esc(txt) + '</div><div style="margin-top:4px;color:var(--mut)">Hoy ' + a + ' indicadores juegan a favor y ' + c + ' en contra. Toca cada uno para ver por qué.</div></div>';
 }
 function mcNivelesAct(k) {
   var u = MC_B.niveles && MC_B.niveles[k];
@@ -6813,7 +6929,7 @@ function mcFila(m, al) {
   var I = mcInd(m.k); if (!I || !I.ultimo) return '';
   var ab = MC_ST.fila === m.k, tend = I.tendencia === 'alcista' ? '<span class="mc-tr up">▲ alcista</span>' : I.tendencia === 'bajista' ? '<span class="mc-tr dn">▼ bajista</span>' : '<span class="mut">—</span>';
   var cruce = I.cruce && I.cruce.hubo ? ' <span class="mut">· cruzó ' + (I.cruce.direccion === 'arriba' ? 'hacia arriba' : 'hacia abajo') + ' su media</span>' : '';
-  var h = '<div class="mc-row"><div class="mc-r' + (m.sub ? ' sub' : '') + '" data-mc="fila" data-k="' + m.k + '" role="button" tabindex="0"><span><b>' + m.n + (m.s ? ' <small>' + m.s + '</small>' : '') + (mcAl(m.k, al) ? ' ⚠️' : '') + '</b>' + (m.sub ? '' : '<small>') + tend + cruce + (m.sub ? '' : '</small>') + '</span>' +
+  var h = '<div class="mc-row"><div class="mc-r' + (m.sub ? ' sub' : '') + '" data-mc="fila" data-k="' + m.k + '" role="button" tabindex="0"><span><b>' + m.n + (m.s ? ' <small>' + m.s + '</small>' : '') + (mcAl(m.k, al) ? ' ⚠️' : '') + '</b>' + (m.sub ? '' : '<small>') + tend + cruce + mcSenal(m.k) + (m.sub ? '' : '</small>') + '</span>' +
     '<div><b class="num">' + mcVal(m, I.ultimo.valor) + '</b><small>' + mcCambio(m, I) + ' <span class="mut">sem.</span></small></div></div>';
   if (ab) {
     var nv = (m.k === 'liq' ? [] : mcNivelesAct(m.k)), nt = '';
@@ -6821,7 +6937,7 @@ function mcFila(m, al) {
     var info = '<p>Fuente: ' + esc(I.fuente || '') + '. Datos al ' + fFecha(I.ultimo.fecha) + '.</p>';
     if (I.contraste) info += '<p>' + (I.contraste.alerta ? '<span style="color:var(--warn)">⚠️ </span>' : '') + 'Contraste con ' + esc(I.contraste.fuente) + ' (' + fFecha(I.contraste.fecha) + '): ' + mcN(I.contraste.valor, m.d) + ', diferencia ' + fmtDec(Math.abs(I.contraste.difPct), 2) + '%.</p>';
     if (I.ref2013) info += '<p>Máximo semanal de 2013: ' + mcN(I.ref2013.valor, m.d) + ' (' + fFecha(I.ref2013.fecha) + ').</p>';
-    h += '<div class="mc-ex">' + mcGrafico(m.k) + nt +
+    h += '<div class="mc-ex">' + mcLecHtml(m.k) + (MC_QUE[m.k] ? '<div class="mc-que">' + MC_QUE[m.k] + '</div>' : '') + mcGrafico(m.k) + nt +
       '<button type="button" class="nota-i" data-mc="nota">Fuente · ' + indFechaC(I.ultimo.fecha) + MC_ICO + '</button><div class="ih-nt">' + info + '</div>' +
       (m.k === 'liq' ? '' : mcDet('h' + m.k, 'Historial de niveles', mcHistTxt(m.k))) + '</div>';
   }
@@ -6831,7 +6947,8 @@ function mcHtmlInd() {
   if (!MC || !MC.semaforo) return '<div class="mc-vac"><b>Datos en camino</b><br>Los indicadores aparecen aquí apenas se actualicen. La Bitácora funciona igual.</div>';
   var sm = MC.semaforo, al = mcAlertas(), h = '';
   h += '<div class="ih-v"><span class="mc-sem ' + esc(sm.estado) + '" style="font-size:14px"><i></i>' + esc(sm.etiqueta) + '</span></div>';
-  MC_CON.forEach(function (c) { var x = sm[c[0]] || {}; h += '<div class="mc-c"><b class="' + (x.ok ? 'ok' : 'no') + '">' + (x.ok ? '✓' : '✗') + '</b><span>' + c[1] + '<small>' + esc(x.detalle || '') + (c[0] === 'dxyTecho' && x.techoConfirmado ? '. Techo confirmado: llegó a 107 en las últimas 8 semanas' : '') + '</small></span></div>'; });
+  MC_CON.forEach(function (c) { var x = sm[c[0]] || {}; h += '<div class="mc-c"><b class="' + (x.ok ? 'ok' : 'no') + '">' + (x.ok ? '✓' : '✗') + '</b><span>' + c[1] + '<small>' + esc(x.detalle || '') + (c[0] === 'dxyTecho' && x.techoConfirmado ? '. Techo confirmado: llegó a 107 en las últimas 8 semanas' : '') + '</small>' + (MC_ST.con === c[0] && MC_QUE_CON[c[0]] ? '<div class="mc-que">' + MC_QUE_CON[c[0]] + '</div>' : '') + '</span></div>'; });
+  h += mcResumen();
   if (al.length) {
     h += '<div class="ix-sub">Avisos</div>';
     al.forEach(function (a) { var m = mcMeta(a.k); h += '<div class="mc-al">⚠️<span><b>' + (m ? m.n : a.k) + '</b> está en ' + esc(MC_TIPO[a.tipo] ? MC_TIPO[a.tipo].toLowerCase() : 'nivel') + ' ' + esc(a.nv) + '</span></div>'; });
@@ -7152,6 +7269,7 @@ document.addEventListener('click', function (e) {
   var a = t.getAttribute('data-mc'), id = t.getAttribute('data-id'), i2 = +t.getAttribute('data-i'), v;
   if (a === 'abrir') { abrirMacro(); return; }
   if (a === 'vista') { MC_ST.vista = t.getAttribute('data-v'); MC_ST.msg = null; mcPaint(); return; }
+  if (a === 'con') { var kc = t.getAttribute('data-k'); MC_ST.con = MC_ST.con === kc ? null : kc; mcPaint(); return; }
   if (a === 'fila') { MC_ST.fila = MC_ST.fila === t.getAttribute('data-k') ? null : t.getAttribute('data-k'); mcPaint(); return; }
   if (a === 'nota') { var n = t.nextElementSibling; if (n) n.classList.toggle('ab'); return; }
   if (a === 'nuevo') { MC_ST.form = { id: '', fecha: mcHoy(), titulo: '', texto: '' }; MC_ST.rev = null; mcPaint(); return; }
@@ -7189,7 +7307,7 @@ document.addEventListener('click', function (e) {
   if (a === 'borrarllave') { try { localStorage.removeItem('cartera_claude_key'); } catch (er) {} render(); return; }
 });
 document.addEventListener('keydown', function (e) {
-  var t = e.target.closest && e.target.closest('[data-mc="abrir"],[data-mc="fila"],[data-mc="ver"]');
+  var t = e.target.closest && e.target.closest('[data-mc="abrir"],[data-mc="fila"],[data-mc="con"],[data-mc="ver"]');
   if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.click(); }
 });
 document.addEventListener('input', function (e) {

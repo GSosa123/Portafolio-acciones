@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18 20:51",
+ "actualizado": "2026-12-23 21:43",
  "fuente": "Registro de dividendos de la Bolsa de Santiago (vía findata.cl) + hechos esenciales CMF",
  "tickers": {
   "AGUAS-A": [
@@ -72,6 +72,13 @@
    }
   ],
   "ANDINA-B": [
+   {
+    "pago": "2027-02-25",
+    "limite": "",
+    "monto": 63.0,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   },
    {
     "pago": "2026-12-17",
     "limite": "2026-12-11",
@@ -568,6 +575,15 @@
     "pago": "2026-10-23",
     "limite": "2026-10-17",
     "monto": 62.81,
+    "moneda": "CLP",
+    "clase": "provisorio"
+   }
+  ],
+  "PROVIDA": [
+   {
+    "pago": "2026-12-28",
+    "limite": "",
+    "monto": 301.0,
     "moneda": "CLP",
     "clase": "provisorio"
    }

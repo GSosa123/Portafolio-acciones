@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T00:47:38Z",
+ "actualizado": "2026-12-22T02:47:55Z",
  "semana": {
   "desde": "2026-12-14",
   "hasta": "2026-12-18"
@@ -8,67 +8,67 @@
   "transadas": [
    {
     "tk": "LTM",
-    "mm": 109991
+    "mm": 118009
    },
    {
     "tk": "CHILE",
-    "mm": 64881
+    "mm": 77861
    },
    {
     "tk": "SQM-B",
-    "mm": 61266
+    "mm": 62359
+   },
+   {
+    "tk": "BSANTANDER",
+    "mm": 43688
    },
    {
     "tk": "FALABELLA",
-    "mm": 45824
-   },
-   {
-    "tk": "BCI",
-    "mm": 42136
+    "mm": 41970
    }
   ],
   "mejor": [
    {
     "tk": "SMU",
-    "pct": 8.78
-   },
-   {
-    "tk": "ENELAM",
-    "pct": 5.16
-   },
-   {
-    "tk": "ECL",
-    "pct": 2.93
-   },
-   {
-    "tk": "AGUAS-A",
-    "pct": 2.69
+    "pct": 9.78
    },
    {
     "tk": "CAP",
-    "pct": 2.67
+    "pct": 6.69
+   },
+   {
+    "tk": "ECL",
+    "pct": 4.88
+   },
+   {
+    "tk": "ITAUCL",
+    "pct": 4.02
+   },
+   {
+    "tk": "BCI",
+    "pct": 2.89
    }
   ],
   "peor": [
-   {
-    "tk": "MALLPLAZA",
-    "pct": -8.1
-   },
    {
     "tk": "LTM",
     "pct": -7.57
    },
    {
-    "tk": "SONDA",
-    "pct": -6.2
-   },
-   {
-    "tk": "PARAUCO",
-    "pct": -5.07
+    "tk": "MALLPLAZA",
+    "pct": -5.96
    },
    {
     "tk": "VAPORES",
     "pct": -4.14
+   },
+   {
+    "tk": "FALABELLA",
+    "pct": -3.6
+   },
+   {
+    "tk": "ENTEL",
+    "pct": -3.28
    }
   ],
   "n": 30
@@ -90,7 +90,7 @@
    {
     "nom": "Nasdaq 100",
     "sim": "^NDX",
-    "cierre": 27826.7617,
+    "cierre": 27826.7598,
     "semana": 5.75,
     "mes": 2.62,
     "anio": 10.21,
@@ -110,11 +110,11 @@
    {
     "nom": "Russell 2000",
     "sim": "^RUT",
-    "cierre": 2687.1677,
+    "cierre": 2687.1699,
     "semana": 1.55,
     "mes": -1.0,
     "anio": 8.27,
-    "vsmax": -12.43,
+    "vsmax": -12.42,
     "unidad": "pct"
    },
    {
@@ -130,31 +130,31 @@
    {
     "nom": "Bitcoin",
     "sim": "BTC-USD",
-    "cierre": 47585.7734,
-    "semana": 2.54,
-    "mes": -30.28,
-    "anio": -45.62,
-    "vsmax": -61.86,
+    "cierre": 46406.3281,
+    "semana": -2.48,
+    "mes": -21.08,
+    "anio": -46.97,
+    "vsmax": -62.8,
     "unidad": "pct"
    },
    {
     "nom": "Ethereum",
     "sim": "ETH-USD",
-    "cierre": 1469.5276,
-    "semana": 2.67,
-    "mes": -23.76,
-    "anio": -50.47,
-    "vsmax": -69.58,
+    "cierre": 1540.1575,
+    "semana": 4.81,
+    "mes": -4.9,
+    "anio": -48.09,
+    "vsmax": -68.12,
     "unidad": "pct"
    },
    {
     "nom": "Dólar (DXY)",
     "sim": "DX-Y.NYB",
-    "cierre": 106.441,
-    "semana": 0.88,
-    "mes": 2.49,
-    "anio": 8.3,
-    "vsmax": -6.72,
+    "cierre": 106.29,
+    "semana": 0.74,
+    "mes": 2.34,
+    "anio": 8.15,
+    "vsmax": -6.85,
     "unidad": "pct"
    },
    {
