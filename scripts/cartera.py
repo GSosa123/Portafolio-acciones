@@ -110,7 +110,7 @@ def publico(bloque):
         if seccion == "posiciones":
             campos = ("acciones", "ppc", "pcb", "divAcum", "gpPer")
         elif seccion == "cfg":
-            campos = ("caja", "twrBroker12M", "limPerdida", "limVaR", "comFija")
+            campos = ("caja", "twrBroker12M", "limPerdida", "limVaR", "comFija", "fondo")
         elif seccion == "eventos":
             campos = ("monto",)
         for c in campos:
