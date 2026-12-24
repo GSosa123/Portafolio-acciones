@@ -272,8 +272,11 @@ def aplicar(M, dato, notas):
             notas.append("Factura sin acciones (p. ej. dólares o fondos): no cambia la cartera.")
     elif dato["tipo"] == "dividendo":
         nuevo = True
-        # Ya cargado a mano (mismo papel y monto): no sumar dos veces.
-        if "ticker: '%s', monto: %s," % (dato["ticker"], fmt(dato["monto"], 0)) in M.html:
+        # Ya cargado a mano (mismo papel y monto, a 20 días o menos): no sumar dos veces.
+        fechas = re.findall(r"\{ fecha: '(\d{4}-\d{2}-\d{2})', ticker: '%s', monto: %s, acciones: " % (
+            re.escape(dato["ticker"]), re.escape(fmt(dato["monto"], 0))), M.html)
+        if any(not dato.get("fecha") or abs((datetime.fromisoformat(f) - datetime.fromisoformat(dato["fecha"])).days) <= 20
+               for f in fechas):
             nuevo = False
             notas.append("Dividendo %s por %s ya estaba registrado." % (dato["ticker"], fmt(dato["monto"], 0)))
         elif dato.get("fecha"):
