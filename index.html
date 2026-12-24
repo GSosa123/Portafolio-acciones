@@ -1146,11 +1146,11 @@ function escUrl(u) {
    ============================================================ */
 var KEY = 'cartera_apalancada';
 var MAESTRO = {
-  version: '2026-12-15T00:01',
+  version: '2026-12-24T12:00',
   cfg: {
     hoy: '2026-11-30', costoCredito: 19.87, tasaMensual: 1.52, wacc: 16.92,
     rf: 5.6, erp: 6, capmUmbral: 9.38, spreadMin: 2, comision: 0.7,
-    tpm: 4.75, inflacion: 4.0, topeConc: 45, dpMax: 75, caja: 291, twrBroker12M: 10.26,
+    tpm: 4.75, inflacion: 4.0, topeConc: 45, dpMax: 75, caja: 291, fondo: 184821, twrBroker12M: 10.26,
     cartolaCorte: '2026-11-26', comFija: 5640, limPerdida: 1000000, limVaR: 800000, limDD: 15, ltvMax: 60
   },
   /* Crédito: los datos del pagaré NO van en la app pública. Se ingresan en Ajustes → Mi crédito
@@ -1164,7 +1164,7 @@ var MAESTRO = {
   },
   posiciones: [
     { ticker: 'CHILE', nombre: 'Banco de Chile', acciones: 24268, ppc: 185.07, pcb: 182.89, precio: 198.96, beta: 1.04, tipo: 'Core', desde: '2026-02-09', est: true, dy: 6.5, dyTipo: 'recurrente', divAcum: 183555, min52: 0, criterio: '', gpPer: 184437 },
-    { ticker: 'ANDINA-B', nombre: 'Embotelladora Andina B', acciones: 896, ppc: 4602.81, pcb: 4563.65, precio: 4780, beta: 0.97, tipo: 'Core', desde: '2026-02-09', est: true, dy: 4.6, dyTipo: 'recurrente', divAcum: 188223, min52: 0, criterio: '', gpPer: -44710 },
+    { ticker: 'ANDINA-B', nombre: 'Embotelladora Andina B', acciones: 896, ppc: 4602.81, pcb: 4563.65, precio: 4780, beta: 0.97, tipo: 'Core', desde: '2026-02-09', est: true, dy: 4.6, dyTipo: 'recurrente', divAcum: 238489, min52: 0, criterio: '', gpPer: -44710 },
     { ticker: 'COLBUN', nombre: 'Colbún', acciones: 16730, ppc: 132.76, pcb: 131.98, precio: 155.3, beta: 0.55, tipo: 'Core', desde: '2026-06-19', est: true, dy: 5.2, dyTipo: 'recurrente', divAcum: 134371, min52: 0, criterio: '', gpPer: 56882 },
     { ticker: 'LTM', nombre: 'LATAM Airlines Group', acciones: 32497, ppc: 21.7185, pcb: 21.59, precio: 26, beta: 1, tipo: 'En revisión', desde: '2026-10-26', est: false, dy: 0, dyTipo: 'extraordinario', divAcum: 0, min52: 0, criterio: '', gpPer: 124464 },
     { ticker: 'SCHWAGER', nombre: 'Schwager', acciones: 219047, ppc: 5.2813, pcb: 5.25, precio: 4.55, beta: 1, tipo: 'En revisión', desde: '2026-09-15', est: false, dy: 0, dyTipo: 'extraordinario', divAcum: 6571, min52: 0, criterio: '', gpPer: 92000 }
@@ -1182,7 +1182,7 @@ var MAESTRO = {
     { ticker: 'VAPORES', monto: 4561, fecha: '2026-10-01' },
     { ticker: 'AGUAS-A', monto: -19131, fecha: '2026-11-24' }
   ],
-  /* Dividendos cobrados según cartolas Banchile oct-2025 a nov-2026 (incluye papeles ya vendidos). */
+  /* Dividendos cobrados según cartolas Banchile oct-2025 a dic-2026 (incluye papeles ya vendidos). */
   dividendos: [
     { fecha: '2025-10-23', ticker: 'ANDINA-B', monto: 924, acciones: 24 },
     { fecha: '2025-11-21', ticker: 'CFMITNIPSA', monto: 47, acciones: 40 },
@@ -1221,7 +1221,8 @@ var MAESTRO = {
     { fecha: '2026-08-27', ticker: 'ANDINA-B', monto: 50266, acciones: 896 },
     { fecha: '2026-10-29', ticker: 'ANDINA-B', monto: 35974, acciones: 896 },
     { fecha: '2026-11-20', ticker: 'SCHWAGER', monto: 6571, acciones: 219047 },
-    { fecha: '2026-12-11', ticker: 'COLBUN', monto: 134371, acciones: 16730 }
+    { fecha: '2026-12-11', ticker: 'COLBUN', monto: 134371, acciones: 16730 },
+    { fecha: '2026-12-17', ticker: 'ANDINA-B', monto: 50266, acciones: 896 }
   ],
   /* Operaciones ejecutadas (facturas Banchile): q + compra / − venta, m = caja neta con comisiones (− paga, + recibe). */
   operaciones: [
@@ -1300,6 +1301,12 @@ function guardar() {
     }));
   } catch (e) {}
 }
+/* Mismo papel y monto con fecha a 20 días o menos: es el mismo dividendo guardado con otra fecha. */
+function divCercano(lista, x) {
+  return lista.some(function (y) {
+    return y.ticker === x.ticker && num(y.monto) === num(x.monto) && Math.abs(new Date(y.fecha) - new Date(x.fecha)) <= 20 * 864e5;
+  });
+}
 function cargar() {
   try {
     var raw = localStorage.getItem(KEY);
@@ -1320,7 +1327,7 @@ function cargar() {
     if (d.dividendos && d.dividendos.length) {
       var yd = {};
       S.dividendos.forEach(function (x) { yd[x.ticker + x.fecha] = 1; });
-      d.dividendos.forEach(function (x) { if (!yd[x.ticker + x.fecha]) { S.dividendos.push(x); yd[x.ticker + x.fecha] = 1; } });
+      d.dividendos.forEach(function (x) { if (!yd[x.ticker + x.fecha] && !divCercano(S.dividendos, x)) { S.dividendos.push(x); yd[x.ticker + x.fecha] = 1; } });
     }
     if (String(d.version || '') < MAESTRO.version) migrarCartola(d);
     S.version = MAESTRO.version;
@@ -1391,6 +1398,7 @@ function migrarCartola(d) {
   }
   if (String(S.cfg.hoy) < MAESTRO.cfg.hoy) S.cfg.hoy = MAESTRO.cfg.hoy;
   S.cfg.caja = MAESTRO.cfg.caja;
+  S.cfg.fondo = MAESTRO.cfg.fondo;
   S.migrado = true;
 }
 
@@ -1438,7 +1446,7 @@ function calc() {
   var gastosCr = num(cr.gastos);
   var neto = CALC.resultadoRealNeto({ gp: gp, div: div, rot: rot, intPag: num(cr.interesesPagados), intDev: devengado }) - gastosCr;
 
-  var patrimonio = valor + num(cfg.caja) - num(cr.saldo) - devengado;
+  var patrimonio = valor + num(cfg.caja) + num(cfg.fondo) - num(cr.saldo) - devengado;
   var propio = costo - num(cr.montoOriginal) + num(cr.interesesPagados) + num(cr.capitalAmortizado);
 
   var fp = [{ fecha: cr.cursado, monto: -(costo - num(cr.montoOriginal)) }];
@@ -1892,10 +1900,10 @@ function htmlMisInv(k) {
   var divA = 0, rotA = 0;
   (S.dividendos || []).forEach(function (d) { if (String(d.fecha).slice(0, 4) === y) divA += num(d.monto); });
   (S.rotaciones || []).forEach(function (r) { if (String(r.fecha).slice(0, 4) === y) rotA += num(r.monto); });
-  var ganado = k.gp + divA + rotA, saldo = k.valor + num(S.cfg.caja);
+  var ganado = k.gp + divA + rotA, saldo = k.valor + num(S.cfg.caja) + num(S.cfg.fondo);
   if (T) { var finG = T.fechas[T.fechas.length - 1]; if (hoy > finG) finG = hoy; var gA = rentInvertido((+y - 1) + '-12-31', finG); if (gA) ganado = gA.gan; }
   var h = '<div class="w mi"><div class="lbl" style="text-align:center">Mis inversiones</div>' + ojoBtn() +
-    '<div class="mi-saldo num">' + clp(saldo) + '</div><div class="mi-sub">Saldo total (acciones + caja)' + (S.miUF && ufEn(hoy) > 0 ? ' · ' + (OCULTO ? 'UF \u2022\u2022\u2022' : 'UF ' + indNum(saldo / ufEn(hoy), 2)) : '') + '</div>' +
+    '<div class="mi-saldo num">' + clp(saldo) + '</div><div class="mi-sub">Saldo total (acciones + caja' + (num(S.cfg.fondo) > 0 ? ' + fondo mutuo ' + clp(num(S.cfg.fondo)) : '') + ')' + (S.miUF && ufEn(hoy) > 0 ? ' · ' + (OCULTO ? 'UF \u2022\u2022\u2022' : 'UF ' + indNum(saldo / ufEn(hoy), 2)) : '') + '</div>' +
     '<div class="mi-2"><div><span>Invertido (costo)</span><b class="num">' + clp(k.costo) + '</b></div>' +
     '<div><span>Ganado este año</span><b class="num ' + (ganado >= 0 ? 'up' : 'dn') + '">' + clpS(ganado) + '</b><small>precio + dividendos + ventas</small></div></div>';
   if (T) {
