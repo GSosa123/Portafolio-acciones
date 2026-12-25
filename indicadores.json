@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T01:24:33Z",
+ "actualizado": "2026-12-25T10:39:58Z",
  "oficial": {
   "dolar": {
    "valor": 1017.05,
@@ -170,13 +170,12 @@
    }
   },
   "uf": {
-   "valor": 41622.24,
-   "fecha": "2026-12-24",
-   "ant": 41614.21,
-   "fechaAnt": "2026-12-23",
+   "valor": 41630.28,
+   "fecha": "2026-12-25",
+   "ant": 41622.24,
+   "fechaAnt": "2026-12-24",
    "fuente": "Banco Central de Chile (vía mindicador.cl)",
    "t": [
-    "2026-11-24",
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
@@ -206,10 +205,10 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
    "c": [
-    41398.57,
     41405.45,
     41412.34,
     41419.22,
@@ -239,17 +238,18 @@
     41598.15,
     41606.18,
     41614.21,
-    41622.24
+    41622.24,
+    41630.28
    ],
    "contraste": {
     "fuente": "findic.cl",
-    "valor": 41622.24,
+    "valor": 41630.28,
     "difPct": 0.0,
     "serie": {
      "n": 31,
      "maxDifPct": 0.0,
-     "desde": "2026-11-24",
-     "hasta": "2026-12-24"
+     "desde": "2026-11-25",
+     "hasta": "2026-12-25"
     }
    }
   },
@@ -510,28 +510,90 @@
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 49408.53,
+   "valor": 50613.76,
    "ant": 49192.812,
-   "ts": 1798161698,
+   "ts": 1798195028,
    "c": [
-    49159.308594,
-    49100.898438,
-    49102.960938,
-    49253.070312,
-    49201.191406,
-    49176.148438,
-    49229.988281,
-    49145.171875,
-    49264.371094,
-    49370.339844,
-    49312.820312,
-    49311.011719,
-    49357.429688,
-    49461.171875,
-    49477.738281,
-    49392.96875,
-    49377.921875,
-    49408.53125
+    49282.609375,
+    49269.5,
+    49283.308594,
+    49252.300781,
+    49235.71875,
+    49311.460938,
+    49292.039062,
+    49305.21875,
+    49350.191406,
+    49310.671875,
+    49326.160156,
+    49452.859375,
+    49455.730469,
+    49527.109375,
+    49656.140625,
+    49586.738281,
+    49688.339844,
+    49728.179688,
+    49663.550781,
+    49704.089844,
+    49706.800781,
+    49630.671875,
+    49664.550781,
+    49776.53125,
+    49727.539062,
+    49687.578125,
+    49718.019531,
+    49719.140625,
+    49710.640625,
+    49758.890625,
+    49706.191406,
+    49663.710938,
+    49675.308594,
+    49728.199219,
+    49709.898438,
+    49705.230469,
+    49777.699219,
+    49754.03125,
+    49775.148438,
+    49679.578125,
+    49451.25,
+    49597.398438,
+    49569.378906,
+    49503.789062,
+    49758.941406,
+    50114.300781,
+    49805.949219,
+    49895.121094,
+    49890.289062,
+    49692.71875,
+    49636.601562,
+    49677.121094,
+    49797.511719,
+    49816.109375,
+    49796.230469,
+    49843.75,
+    49948.890625,
+    50000.691406,
+    50044.0,
+    49958.769531,
+    49925.769531,
+    49964.191406,
+    50002.390625,
+    50014.46875,
+    50069.628906,
+    50103.980469,
+    50143.421875,
+    50235.699219,
+    50385.910156,
+    50188.621094,
+    50342.78125,
+    50313.808594,
+    50270.789062,
+    50373.011719,
+    50322.441406,
+    50408.109375,
+    50473.261719,
+    50513.558594,
+    50589.75,
+    50613.761719
    ],
    "simbolo": "BTC-USD"
   },
@@ -3229,14 +3291,14 @@
     5.416,
     5.3885,
     5.411,
-    5.5135
+    5.455
    ],
    "simbolo": "HG=F",
    "contraste": {
     "fuente": "Banco Central (precio Bolsa de Metales de Londres)",
     "n": 30,
     "maxDifPct": 6.25,
-    "medDifPct": 2.291,
+    "medDifPct": 2.193,
     "hasta": "2026-12-24"
    }
   },
@@ -3499,7 +3561,7 @@
     90.61,
     93.9,
     90.65,
-    88.22
+    90.8
    ],
    "simbolo": "BZ=F",
    "contraste": {
@@ -4035,7 +4097,7 @@
     3.3242,
     3.4213,
     3.2865,
-    3.1708
+    3.16
    ],
    "simbolo": "HO=F",
    "contraste": {
@@ -4327,7 +4389,6 @@
   },
   "ipsa": {
    "t": [
-    "2026-06-18",
     "2026-06-19",
     "2026-06-22",
     "2026-06-23",
@@ -4456,10 +4517,10 @@
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "c": [
-    10836.99,
     10888.43,
     10900.52,
     10769.51,
@@ -4588,7 +4649,8 @@
     10470.25,
     10501.12,
     10514.02,
-    10516.23
+    10516.23,
+    10540.01
    ],
    "fuente": "findic.cl (cierre Bolsa de Santiago)",
    "contraste": {
@@ -4612,6 +4674,12 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOd1BEaWdPT21lclE4Q1NmbnpfTnNTNmhTUW8yQUdTU2Z6TzJpTzFacFlfUE1DOXRBR0tZMFIwcWlvcWxtRTNocFE2ai1TT2k4dlRlbFp6QUwtRlotWU8zTkcxQXZFZEFyRXdGSjV1bkFEcUxfcGpxVEN6c3JvQnJiMHdVSmxDMTJwMGgwNXNUYzZPN0lkZnpJaDR5OXRzM1FCLUpxX3N4VGFnbXZSUXBWbVRfX3Mwb0czNWpr?oc=5"
   },
   {
+   "titulo": "Vídeo. Irán informa de 4 petroleros incendiados por minas en Ormuz - Euronews.com",
+   "fuente": "Euronews.com",
+   "fecha": "2026-12-24",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNWFdfb1JzMk5rZElvNkZZS0tXdnd1bUxzRUFsY0ctc1dYa3MwYTZ0bS1EQk1FQUtxZzZtc3pzcUFPVlVvT1p0eUM0ck12NWJSSGhJbFY0T29NU0ZRRFBlallKQjF5UnhJSlRsMVpueFk1Q2lKT2JvMGwyUlFXMkM0Q19EcVIzR3h0WEJnc1g0dnEyaV9yODAwX0lpazktTkdBRzhzQy1fWi1EQ1Z4Q0o0VWR0RkpfTHN3VmZWXzZHZTlsMjQ?oc=5"
+  },
+  {
    "titulo": "Dos nuevos ataques contra petroleros frente a Omán dejan varias víctimas en plena crisis de Ormuz - El Periódico de la Energía",
    "fuente": "El Periódico de la Energía",
    "fecha": "2026-12-24",
@@ -4628,12 +4696,6 @@
    "fuente": "Investing.com España",
    "fecha": "2026-12-24",
    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOSGxteFloNWIwWnd0YTJVLVhMRFZtYVFCbmlqbGx6Wl92Qk1TUVRGTGViTWFkRnFVTzFNZlJDYUtmMFI5aUhncFp6QXVNWTBpcnZrdDhmT0h2OXpyNE5GTDJFWWotNlU5WjV3bXplbzA4NVVOSVgxWE10d182dDB5QUNRNTZDS3ZUak1QOERac0pYam92bHozdlJiajhXOXZkZ0s4ZS1xMHJ6ak1oeVlRU3h0Q2MyU1NGNnpvazhzN0tHUzN3NFJ0YkNtYWhqNzgxWkxEUmxIOA?oc=5"
-  },
-  {
-   "titulo": "El petróleo cae por debajo de los US$88 en medio de una mayor circulación de crudo en el Golfo Pérsico - Diario El Día de La Plata",
-   "fuente": "Diario El Día de La Plata",
-   "fecha": "2026-12-24",
-   "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQeEY4NXcyLXAwVzczRjJfQmdjX1E5OGtfZ3NRRThnTGpfZW42eEFQYkJNMWg5WlRRLXRzVW1BblB2Y2JlTXVpb0MzUnVZNk9jRGdVTzF4aWtSODBtbVdSNUk1TTNyQUtXRFE0ZUJjVzRUd1dnSU1nUF9uclpCdVR0dk1wYmJjdEppa2pjdnpvQmZ2T2RMb2sxNDdYdXhaaFVBNkdyWmktMUhydEllV0tYeXhGT3M3dmlwalRkTWFjVE9uSzQzRUNNd3paclZveVN2anlJVjdOX1Bid1U5d0hPTFM3WU9YeGVOOXpvdzBCOGVXNmt0T1FZTTNEOTVJSlZPazRjWWd3?oc=5"
   }
  ]
 }
