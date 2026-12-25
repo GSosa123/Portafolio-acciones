@@ -1,7 +1,97 @@
 {
- "actualizado": "2026-12-23 21:43",
- "usdclp": 1013.6,
+ "actualizado": "2026-12-24 21:38",
+ "usdclp": 1012.93,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "El Ecosistema Startup",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Banco de Chile elige 30 finalistas del Desafío Emprendedor - El Ecosistema Startup",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNnk4N18yN2NYMjBtSnhkY2RCcjJFTDdENGRWN2h5T1RjUTZpRkZBU0h4bW1SSTVuRkhvODVqTERWOXcyWml5UnNKclRzQi04Wk1PdFJHal83Nl82Q1ZYalc2UmZxX085Y2h5N1JPdUpwTkJQczd2bl9yalRQRTFtSjl3a3dOZ0FVeUVpZzdOVmhnQU0?oc=5",
+   "importante": false,
+   "id": "CHILE|El Ecosistema Startup|bancodechileelige30finalistasdeldesafíoemprendedorelecosistemastartup"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Diario Sustentable",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Banco de Chile anuncia a los 30 finalistas del Desafío Emprendedor, que repartirá más de $200 millones en premios - Diario Sustentable",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQTlJTMGplTDNmWFFNNXJEeUtHRDE3R2RtQnpNSmtUcDI3aEs1VGdNVm1KN21LTDFmVUFCa2tNeVFuY0Y2UWY5bGd1TXFZVlA5TFpocmo0NXpBdG0xZ2lObmNTYk02TjRMNFdYZ2xTUnhFM1NoQTY1TEhYa2tRZTNLb1U4YWVkQVIyZ19ZUHYwOHMtZG5zWnVnNjR5ajQ1ZGJhV2p2VHhxVXpHekh0Sl9laXotSTFPSDdKNXVXMUJJUVBLMmEwS2swYi1WYnpEcWFFSkVXQmo5OWxWeGpPVzlBV3ByNzBiN2VsYnc?oc=5",
+   "importante": false,
+   "id": "CHILE|Diario Sustentable|bancodechileanunciaalos30finalistasdeldesafíoemprendedorquerepartirámásde200mill"
+  },
+  {
+   "ticker": "ANDINA-B",
+   "fuente": "Diario Estrategia",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Embotelladora Andina distibuye dividendo provisorio - Diario Estrategia",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYkUyZnpFMkFNNHdCU2xyOWtVMUU3TXViaUNlMWVqQmstYzR4TTk3cXZUX3F6cVp4YmRVbjBZZmlMcGpTWWlFNEJRMlA5dzUwYnQwT25OWjJUNG1MaDFiUGRNeU5obU16ZUxRWlJ2TE1kSU1lQ2U3VjFSeFNGMzJBTTZWUzU2LVBLUF9NaVVIWUs3dGxNcTJzVDJPRTdBOFJqTkFHd3VFblZzdWp6YUtxWGNB?oc=5",
+   "importante": true,
+   "id": "ANDINA-B|Diario Estrategia|embotelladoraandinadistibuyedividendoprovisoriodiarioestrategia"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "pv magazine Latinoamérica",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Colbún obtiene una concesión temporal para un parque solar de 400 MW en Perú - pv magazine Latinoamérica",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNa1c1cFNZVjM5LTktTkVHakt5V3BQdHg1SnVfZUg3ZWtJTkJ2b2l3VEhlRFJleGRwRXpKNTJNMXdoOUltQjdWSXpiYzZ3Mk9pUGh3cDM5VXFHajFRTGpHbjlFQV9WSXpyRDZleDFhWTFKd3VHZW9zNE5obzh1VkZQTU9MLW0wZUZyS3cxbXhleE5nMGliYzlGUEJUejlJcXZDNXByMTVfZ2dWLVhRdy1tb2xwdkoxdER4WW5RQVUzMA?oc=5",
+   "importante": false,
+   "id": "COLBUN|pv magazine Latinoamérica|colbúnobtieneunaconcesióntemporalparaunparquesolarde400mwenperúpvmagazinelatinoa"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Sala de Prensa",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Centro de Emprendimiento Colbún realizó inédita capacitación para microempresarios de la isla Santa María - Sala de Prensa",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOSDVzRjBMLWljYzNyRGpPYnBmbFhMVF9VUTJMUXZMWWttdTJ0LURYUEFFWW1iYmExYTM2cngwcXJuSFM1MGdMRW9xbzF5dDFGMUFtcWc2RG5RMDBISVhSQnNsU1c3MWlqOXJQY1NxUFlEWWxJcmMwS04xcEJUaWlIbDJEMXRyYnQtYlVNUzE3Zy1WUDdvTFJIX3ZXVThHV08yamROWHR5cHhYRFc2dk5jSE0wY2VoN0FmY3NsU3J2Z3M3UWZ0ZVl3NThCOUZKQzg?oc=5",
+   "importante": false,
+   "id": "COLBUN|Sala de Prensa|centrodeemprendimientocolbúnrealizóinéditacapacitaciónparamicroempresariosdelais"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "VLN Radio",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Presidio perpetuo calificado arriesga autor de robo con homicidio en Colbún - VLN Radio",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNelM3Z05Pb3lCWEdzSWZmdjNNQld6dDBsa2t6ZmFSbDRfVFR3TWJTWEs2eHZIbGw1aXJfOU1PYXBtTkFhWFAxVmxhcExseXpGbVltck1TYmtRc09hUEktLW5YMmtWdGxsUjVZSmdZWEJ1aXphNHZ3TDdIYnpjOVlPLTFhcW9ndDliZnJISDhGMEpTUTgwWEd6T1JuNmJhTDlfOGdpWGxxQ3FpYTJjNm1lelBOTWg1V2JGVV9tZHpUQWM2Z3B6VVEyMg?oc=5",
+   "importante": false,
+   "id": "COLBUN|VLN Radio|presidioperpetuocalificadoarriesgaautorderoboconhomicidioencolbúnvlnradio"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Puranoticia",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Condenado por robo con homicidio en Colbún arriesga presidio perpetuo calificado - Puranoticia",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNd1Q4NnZ0cEVoMGp1a1VZTVJzQVN4a25oZkZ2T0Z3UHZZX3ZPVzJLbjI3SXd4cnJvZ0NVS0RJRFI0MmF2MEtnRnl0dnJJS2RTbWh6TXRBbUVyYkNQQzYyaXprc2FCQUVyZFJnV1VTOGFWNkgzY3pKNzlMTHp0WWJGMGZURWZmMDNhU0k4bXVjQUh1aDByWEJJbWIwZ0dzTzNFSlM5Zm5sRFg?oc=5",
+   "importante": false,
+   "id": "COLBUN|Puranoticia|condenadoporroboconhomicidioencolbúnarriesgapresidioperpetuocalificadopuranotici"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Linares en Línea",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Autor de robo con homicidio en Colbún arriesga presidio perpetuo calificado tras veredicto condenatorio - Linares en Línea",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxONzVCVU1fM19TZEZfY0JubjFQekdjcHhqNHdja3B0UGtLUE9VYWtUd3BlSC1nR2ZhTlluY2pWU3BjTWxUNTlKSzRsbmk1UDlBM0xrZzFCRXMtVUZMR0tiQ253MVpqOWl0MkZqM01rc3NBcUhISGo5OGlyeU05SldvSG5DYUdZRmVNTmFnbkVFNmU0TkNsbVBXMFZWZ0NzZS04UFM5TVdOVm5XLW5CaXBmb0prbGpjNFI3aHNONHlyQkNFU2ZjMVVYN0tOVVpZSndkMk1remhMX3BEOUVGU0E?oc=5",
+   "importante": false,
+   "id": "COLBUN|Linares en Línea|autorderoboconhomicidioencolbúnarriesgapresidioperpetuocalificadotrasveredictoco"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Diario El Centro",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Condenan a hombre por robo con homicidio y otro asalto en Colbún: Fiscalía pide presidio perpetuo calificado - Diario El Centro",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPeW80NDRiMEsyZldzbU8wZTB1TkdIQjF5U3dvWnZUMV9TTk9nMV9YUnJ2UmRTOHV2NjkwRHNLUmh2aDJMN3pSbE5PZGNJMXRzZjhwSzllRDQ5OGJnVGh4UW91MXBtUzF5QWxlcHExTXVmYlBxSmJOTm02ZVhmUUs5UE5hR3dLNks5NFRIUzM4S1ZIRWNoZ0IwWjFUcndyVGd4VlJ1SUxnMG9yc04zOVUtR096VDZpVGJYdjhNV2FsZ2hVTWhJMHc1NUlnXzFMSndjdFp0ZWJVejgxaEJPQzVTWmY2cw?oc=5",
+   "importante": false,
+   "id": "COLBUN|Diario El Centro|condenanahombreporroboconhomicidioyotroasaltoencolbúnfiscalíapidepresidioperpetu"
+  },
   {
    "ticker": "CHILE",
    "fuente": "El Ecosistema Startup",
@@ -41,6 +131,16 @@
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPLUFaZ3ZBdUJEeTgyS252SWtSLTdTcmluMnlJWXdHbzMyNG03VGVHajRfb2NhQXZLcTZmWUVBdHBaVjZTYWw1SzVqY1dHeC1XWXpCYVpkQmtwMTZrOHZWUnN1YkxSbm9FeDQ2NjFLWGNxMHN2XzNqZkUwNDktTTdlTU1UQWhKdlAxMHV5NVhON2VzZw?oc=5",
    "importante": false,
    "id": "COLBUN|Electrominería|colbúnyaccionaacudenalpaneldeexpertosporproyectobessdeus711millonesensubestación"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Noticias Ambientales",
+   "tipo": "Noticia",
+   "fecha": "2026-12-23",
+   "titulo": "Reclaman a LATAM Airlines que elimine los huevos de gallinas enjauladas de sus servicios gastronómicos - Noticias Ambientales",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPZ0hEdkY0S1FWTUVkbkkwb2stbEU3V0lWYXhtaEVvVG50RXhNUkdkOVNLb3RKalB5NDBCWWxVUUVDMnlFWFlGZFRZOF9PWVBwM0VkVXVJQlcyRmpnUk1hTW1KTmZ5UHo1WklFZmEzSHVmanYyNEFybTFCUEhOQXNNNlB4ZUNhaFpMNGF2MC0tbE5ISkJ0Qm5IMklXZVZDQXNZZ2lZVGVWaWhpZGhsR2YtaUpGcjhMVnZvN0pnbVphYlhteDJLaUZrZXM2dW9LTUdlbHlpRnRkZkZzaGRE0gHiAUFVX3lxTFBkV2xHZmU1blBXRWFzQk1ocng3aTNsZ1c0cUhzNEtzQkZQckVDYVhDODZqaG16S1NTa3lybUNEbVUyQ1FEc1BYZXNhcmFBREwzMm92QUJIdTNhMWFWSUZob09NQWYwM3RLbDBOcFpMNnZGTFBrcEM3NHRIb2YxOHY4TTRrZG82YTJsc2NoaEFHbk1fMi1sVjc2WTBubGphSFBlanFEalNBVkxCOGVyYlV2djBFMUwzM1FNbXBMdm9BaDFwUlBJeDdxVG5sa3p3RGwyYU9Xcl8zeGt6NVlHd2lPcnc?oc=5",
+   "importante": false,
+   "id": "LTM|Noticias Ambientales|reclamanalatamairlinesqueelimineloshuevosdegallinasenjauladasdesusserviciosgastr"
   },
   {
    "ticker": "CHILE",
