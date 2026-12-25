@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T18:47:28Z",
+ "actualizado": "2026-12-25T22:48:08Z",
  "oficial": {
   "dolar": {
    "valor": 1017.05,
@@ -426,24 +426,33 @@
   "dolar": {
    "valor": 1012.93,
    "ant": 1012.93,
-   "ts": 1798196293,
+   "ts": 1798236603,
    "c": [
+    1012.929993,
+    1012.929993,
     1012.929993,
     1012.929993
    ],
    "simbolo": "CLP=X"
   },
   "euro": {
-   "valor": 1084.6,
+   "valor": 1084.04,
    "ant": 1084.6,
-   "ts": 1798151290,
-   "c": [],
+   "ts": 1798237690,
+   "c": [
+    1084.040039,
+    1084.040039,
+    1084.040039,
+    1084.040039,
+    1084.040039,
+    1084.040039
+   ],
    "simbolo": "EURCLP=X"
   },
   "libra": {
    "valor": 1296.95,
    "ant": 1295.9,
-   "ts": 1798198089,
+   "ts": 1798237690,
    "c": [
     1296.599976,
     1295.939941,
@@ -451,14 +460,19 @@
     1295.939941,
     1296.949951,
     1296.949951,
+    1296.949951,
+    1296.949951,
+    1296.949951,
+    1296.949951,
+    1296.949951,
     1296.949951
    ],
    "simbolo": "GBPCLP=X"
   },
   "real": {
-   "valor": 179.12,
+   "valor": 179.07,
    "ant": 179.12,
-   "ts": 1798198089,
+   "ts": 1798238290,
    "c": [
     179.119995,
     179.119995,
@@ -466,15 +480,30 @@
     179.119995,
     179.119995,
     179.119995,
-    179.119995
+    179.070007,
+    179.070007,
+    179.070007,
+    179.070007,
+    179.070007,
+    179.070007,
+    179.070007,
+    179.070007
    ],
    "simbolo": "BRLCLP=X"
   },
   "yen": {
-   "valor": 6.2543,
+   "valor": 6.2569,
    "ant": 6.2543,
-   "ts": 1798151590,
-   "c": [],
+   "ts": 1798237690,
+   "c": [
+    6.2569,
+    6.2569,
+    6.2569,
+    6.2569,
+    6.2569,
+    6.2569,
+    6.2569
+   ],
    "simbolo": "JPYCLP=X"
   },
   "cobre": {
@@ -529,58 +558,10 @@
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 49453.55,
+   "valor": 49843.44,
    "ant": 49192.812,
-   "ts": 1798224260,
+   "ts": 1798238717,
    "c": [
-    50277.820312,
-    50190.921875,
-    50231.160156,
-    50356.871094,
-    50381.390625,
-    50334.101562,
-    50301.921875,
-    50211.421875,
-    50245.878906,
-    50244.238281,
-    49953.761719,
-    49623.0,
-    49628.671875,
-    49512.871094,
-    49492.851562,
-    49548.058594,
-    49613.960938,
-    49595.699219,
-    49599.871094,
-    49782.398438,
-    49738.230469,
-    49753.859375,
-    49726.171875,
-    49781.449219,
-    49809.089844,
-    49793.648438,
-    49598.46875,
-    49613.679688,
-    49559.671875,
-    49470.71875,
-    49512.710938,
-    49413.871094,
-    49539.449219,
-    49445.320312,
-    49483.328125,
-    49273.328125,
-    49175.761719,
-    49261.738281,
-    49337.160156,
-    49268.921875,
-    49285.890625,
-    49269.96875,
-    49205.0,
-    49276.878906,
-    49314.410156,
-    49441.371094,
-    49370.191406,
-    49327.558594,
     49375.128906,
     49460.878906,
     49401.238281,
@@ -611,8 +592,56 @@
     49439.808594,
     49465.859375,
     49409.160156,
-    49426.25,
-    49453.550781
+    49448.171875,
+    49421.058594,
+    49457.78125,
+    49459.851562,
+    49437.890625,
+    49410.839844,
+    49373.628906,
+    49377.390625,
+    49390.628906,
+    49376.089844,
+    49464.011719,
+    49426.96875,
+    49424.050781,
+    49456.871094,
+    49432.078125,
+    49424.648438,
+    49434.148438,
+    49433.378906,
+    49327.609375,
+    49302.910156,
+    49368.25,
+    49327.929688,
+    49251.199219,
+    49353.480469,
+    49382.511719,
+    49336.570312,
+    49349.359375,
+    49365.460938,
+    49380.058594,
+    49431.328125,
+    49426.261719,
+    49429.230469,
+    49480.878906,
+    49703.410156,
+    49754.339844,
+    49927.769531,
+    49758.078125,
+    49737.871094,
+    49649.511719,
+    49777.449219,
+    50047.539062,
+    50167.230469,
+    50090.261719,
+    50105.371094,
+    50095.089844,
+    49803.320312,
+    49854.710938,
+    49855.328125,
+    49864.578125,
+    49843.441406
    ],
    "simbolo": "BTC-USD"
   },
@@ -4681,6 +4710,12 @@
  },
  "ormuz": [
   {
+   "titulo": "Irán amenaza con paralizar la producción de petróleo y gas de Oriente Medio si Estados Unidos reanuda los ataques - Clarin.com",
+   "fuente": "Clarin.com",
+   "fecha": "2026-12-25",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPTTNJbnZ5ZjEyZWxEVVB2czRoVDJzclUzaVJfcUFVN1ZDd1JyNzJ5c05MOXdJN28wWEpCRGpHY01qQ3doTDBuaW9wRkd4bW5sTm9xT09vYXctSks4bUMyaFJEZGdUcnNnc2x0NTkzeEdEZzB4UGkzVW5TOXRfaXRHdjdnTXBJMGVYcWxUbmZPUGx0R0pXTXJrQzNsb2lDeUxZbEZCb2ZUUVhsbi13ZzhVQm9pZ0lVb1hkdEhtNzQzRzBwektkWmhZN3pvQkNUVUlGdURudg?oc=5"
+  },
+  {
    "titulo": "Irán asegura que otros cuatro petroleros sufrieron “incendios” tras chocar con minas en el estrecho de Ormuz - La Tercera",
    "fuente": "La Tercera",
    "fecha": "2026-12-24",
@@ -4709,12 +4744,6 @@
    "fuente": "IDNFinancials",
    "fecha": "2026-12-24",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMlRmeklhYndvNG9CQmxER1NwUnRaMzI5S1pHZm5MVGE1Uzl2TTB5bFIyWVZ1X1FuSlpxTGRKNEptTVl1dXN3UWR6dEx3R2d4ZGtCZEtfTzhZamFJLXEzeHItdWpjSGhzSXphTzFYM1o1WHNqSXdrRjhGazdWRjNvaUZTbEN5M3JNZ0dXV3J3bko5MEtSYk1adm9QUkd1Mmk2RUVIQkhKNE1PTjVmT3NFUTFidGM0Zw?oc=5"
-  },
-  {
-   "titulo": "El petróleo extiende pérdidas mientras los flujos por Ormuz siguen firmes - Investing.com España",
-   "fuente": "Investing.com España",
-   "fecha": "2026-12-24",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOSGxteFloNWIwWnd0YTJVLVhMRFZtYVFCbmlqbGx6Wl92Qk1TUVRGTGViTWFkRnFVTzFNZlJDYUtmMFI5aUhncFp6QXVNWTBpcnZrdDhmT0h2OXpyNE5GTDJFWWotNlU5WjV3bXplbzA4NVVOSVgxWE10d182dDB5QUNRNTZDS3ZUak1QOERac0pYam92bHozdlJiajhXOXZkZ0s4ZS1xMHJ6ak1oeVlRU3h0Q2MyU1NGNnpvazhzN0tHUzN3NFJ0YkNtYWhqNzgxWkxEUmxIOA?oc=5"
   }
  ]
 }
