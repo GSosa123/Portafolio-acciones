@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25T18:09:27Z",
+  "actualizado": "2026-12-25T18:20:19Z",
   "fuente": "Yahoo Finance",
   "precios": {
     "AGUAS-A": {
@@ -6869,7 +6869,7 @@
       "ant": 10516.23,
       "min52": 10163.75,
       "fecha": "2026-12-24",
-      "ts": 1798222131,
+      "ts": 1798222783,
       "max": 0,
       "min": 0,
       "vol": 0,
