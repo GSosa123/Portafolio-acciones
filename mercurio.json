@@ -1,6 +1,110 @@
 {
- "actualizado": "2026-12-24 03:21",
+ "actualizado": "2026-12-25 03:19",
  "items": [
+  {
+   "fecha": "2026-12-24",
+   "titulo": "Los temas abiertos que dejó MK4 tras su paso por el Congreso",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075434/mk4-congreso-temas-abiertos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "Trump evalúa ataques militares en Cuba mientras sus principales asesores piden cautela",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075449/cuba-militares-cautela.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "América Latina se está quedando sin trabajadores para alimentar al mundo",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075447/america-latina-trabajadores-agricolas.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "Por qué las exitosas OPI de este año no fueron una victoria para los mercados bursátiles",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075448/opi-wall-street.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "¿Puede Cuba resistir una eventual invasión militar de Trump?",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075445/cuba-invasion-militar.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "China extiende tregua comercial con EE.UU. pese a amenaza de nuevas restricciones a chips",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075446/china-tregua-comercial-estados-unidos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "Perú enfrenta deslaves mortales y presión sobre su red eléctrica ante avance de El Niño",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075444/peru-fenomeno-el-nino.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "Nissan retoma las conversaciones para fusionarse con Honda, según el Financial Times",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075443/nissan-honda-fusion.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "El salto en los libros del IPSA que la Bolsa no reconoce",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075464/salto-libros-no-traduce-bolsa.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "Cómo las estafas en línea se convirtieron en el delito más rentable del mundo",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075460/estafas-en-linea.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "Exsuperintendente de Pensiones Osvaldo Macías se suma como asesor al proyecto de AFP de Fintual",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075455/fintual-proyecto-pensiones-afp.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "La IA está destruyendo empleos, solo que no de la forma que esperábamos",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075458/inteligencia-artificial-empleos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "titulo": "Países Bajos prohíbe la venta de lentes inteligentes de Meta por violar la privacidad",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/24/1075459/paises-bajos-lentes-meta.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
   {
    "fecha": "2026-12-23",
    "titulo": "Cinco claves de LATAM después de su examen ante Wall Street",
@@ -160,6 +264,24 @@
    "recomendacion": false
   },
   {
+   "fecha": "2026-12-23",
+   "titulo": "Cómo Saieh sigue al mando de SMU con menos acciones y un nuevo vecino",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/23/1075426/saieh-sigue-mando-smu-vecino.aspx",
+   "tickers": [
+    "SMU"
+   ],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-23",
+   "titulo": "Apostar contra el peso chileno todavía sale barato",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/23/1075412/proyecciones-dolar-primer-trimestre-2027.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
    "fecha": "2026-12-22",
    "titulo": "Empresas chilenas emiten deuda al ritmo más rápido desde antes de la pandemia",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/22/1075336/empresas-chilenas-emision-deuda.aspx",
@@ -299,6 +421,14 @@
    "fecha": "2026-12-22",
    "titulo": "Fondo de Penta Las Américas cierra crédito con Itaú por $123 mil millones para ruta en Puerto Montt",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/22/1075380/fondo-penta-infraestructura-credito-ruta.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-22",
+   "titulo": "Lo que cuesta el APV de fin de año: las AGF más baratas y más caras",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/22/1075378/comisiones-apv-fondos-mutuos-noviembre.aspx",
    "tickers": [],
    "mia": false,
    "recomendacion": false
@@ -1566,140 +1696,6 @@
     "COLBUN"
    ],
    "mia": true,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "Alpine macro recomienda una “fuerte sobreponderación” para las acciones chilenas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074994/alpine-fuerte-sobreponderacion-acciones-chilenas.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "",
-   "postura": "Comprar / sube"
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "Morgan Stanley cambia precio objetivo de CAP",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074973/morgan-stanley-recorta-precio-cap.aspx",
-   "tickers": [
-    "CAP"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "Morgan Stanley",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "Las acciones chilenas que rozan sus máximos históricos y el potencial que les ven los analistas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074984/acciones-que-rozan-maximos-historicos.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "IPC de EE.UU. cae 0,1% en noviembre y la inflación subyacente se modera, en línea con lo esperado",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074989/inflacion-estados-unidos.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "Operadores financieros ven el dólar sobre los $1.000 y anticipan alzas en la TPM",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074977/encuesta-operadores-financieros-diciembre.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "Nvidia reduce a US$1 el salario anual de Jensen Huang hasta 2028",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074975/nvidia-jensen-huang.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "Nscale pausa construcción de centro de datos para Anthropic ante crisis de liquidez",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074978/nscale-centro-de-datos-claude.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "Warsh desoye a Trump y lanza un firme mensaje sobre inflación",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074974/kevin-warsh-fed-inflacion-trump.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "Warsh lo dejó muy claro: le importa más su cuenta del supermercado que el S&P 500",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1074981/kevin-warsh-sp-500.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "Wall Street cae mientras las apuestas sobre la Fed y el nerviosismo por la IA sacuden las operaciones",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075005/resumen-mercados-wall-street.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "El dólar sube a su máximo en 20 meses mientras el IPC afianza las apuestas por alzas de tasas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075006/dolar-fed-ipc.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "La caída de la gasolina modera la inflación de noviembre, pero no libera a la Fed de seguir subiendo las tasas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075002/reserva-federal-gasolina-inflacion.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "Anthropic es una opción de compra, pero podría necesitar más de US$900.000 millones en gasto en IA",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075003/anthropic-claude-inteligencia-artificial.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "El mes en que las AFP se volcaron a las acciones del grupo Luksic",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075024/portafolio-acciones-chilenas-afp-noviembre.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "La temida fuga de extranjeros que podría remecer a la renta fija chilena",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075012/fed-pone-prueba-bonos-chilenos.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-10",
-   "titulo": "Bice y Kaufmann llevan su negocio de crédito automotriz en Perú al inversionista chileno a través de nuevo fondo",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/10/1075025/bice-fondo-credito-automotriz-peru.aspx",
-   "tickers": [],
-   "mia": false,
    "recomendacion": false
   }
  ]
