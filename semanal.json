@@ -1,130 +1,67 @@
 {
- "actualizado": "2026-12-22T02:47:55Z",
+ "actualizado": "2026-12-26T01:28:18Z",
  "semana": {
-  "desde": "2026-12-14",
-  "hasta": "2026-12-18"
+  "desde": "2026-12-21",
+  "hasta": "2026-12-25"
  },
  "acciones": {
-  "transadas": [
-   {
-    "tk": "LTM",
-    "mm": 118009
-   },
-   {
-    "tk": "CHILE",
-    "mm": 77861
-   },
-   {
-    "tk": "SQM-B",
-    "mm": 62359
-   },
-   {
-    "tk": "BSANTANDER",
-    "mm": 43688
-   },
-   {
-    "tk": "FALABELLA",
-    "mm": 41970
-   }
-  ],
-  "mejor": [
-   {
-    "tk": "SMU",
-    "pct": 9.78
-   },
-   {
-    "tk": "CAP",
-    "pct": 6.69
-   },
-   {
-    "tk": "ECL",
-    "pct": 4.88
-   },
-   {
-    "tk": "ITAUCL",
-    "pct": 4.02
-   },
-   {
-    "tk": "BCI",
-    "pct": 2.89
-   }
-  ],
-  "peor": [
-   {
-    "tk": "LTM",
-    "pct": -7.57
-   },
-   {
-    "tk": "MALLPLAZA",
-    "pct": -5.96
-   },
-   {
-    "tk": "VAPORES",
-    "pct": -4.14
-   },
-   {
-    "tk": "FALABELLA",
-    "pct": -3.6
-   },
-   {
-    "tk": "ENTEL",
-    "pct": -3.28
-   }
-  ],
-  "n": 30
+  "transadas": [],
+  "mejor": [],
+  "peor": [],
+  "n": 0
  },
  "numeros": {
-  "fecha": "2026-12-18",
-  "mes_desde": "2026-11-18",
+  "fecha": "2026-12-25",
+  "mes_desde": "2026-11-25",
   "filas": [
    {
     "nom": "S&P 500",
     "sim": "^GSPC",
-    "cierre": 7301.3301,
-    "semana": 3.33,
-    "mes": -0.3,
-    "anio": 6.66,
-    "vsmax": -6.62,
+    "cierre": 7430.9302,
+    "semana": 1.78,
+    "mes": 3.45,
+    "anio": 8.55,
+    "vsmax": -4.96,
     "unidad": "pct"
    },
    {
     "nom": "Nasdaq 100",
     "sim": "^NDX",
-    "cierre": 27826.7598,
-    "semana": 5.75,
-    "mes": 2.62,
-    "anio": 10.21,
-    "vsmax": -10.88,
+    "cierre": 28003.5098,
+    "semana": 0.64,
+    "mes": 7.51,
+    "anio": 10.91,
+    "vsmax": -10.32,
     "unidad": "pct"
    },
    {
     "nom": "Dow Jones",
     "sim": "^DJI",
-    "cierre": 49574.6289,
-    "semana": 1.19,
-    "mes": -1.24,
-    "anio": 3.14,
-    "vsmax": -8.78,
+    "cierre": 50539.1484,
+    "semana": 1.95,
+    "mes": 0.71,
+    "anio": 5.15,
+    "vsmax": -7.01,
     "unidad": "pct"
    },
    {
     "nom": "Russell 2000",
     "sim": "^RUT",
-    "cierre": 2687.1699,
-    "semana": 1.55,
-    "mes": -1.0,
-    "anio": 8.27,
-    "vsmax": -12.42,
+    "cierre": 2701.3999,
+    "semana": 0.53,
+    "mes": -0.1,
+    "anio": 8.84,
+    "vsmax": -11.96,
     "unidad": "pct"
    },
    {
     "nom": "Semiconductores",
     "sim": "SMH",
-    "cierre": 470.61,
-    "semana": 10.21,
-    "mes": 2.41,
-    "anio": 30.68,
-    "vsmax": -29.65,
+    "cierre": 448.65,
+    "semana": -4.67,
+    "mes": 6.2,
+    "anio": 24.58,
+    "vsmax": -32.93,
     "unidad": "pct"
    },
    {
@@ -150,31 +87,31 @@
    {
     "nom": "Dólar (DXY)",
     "sim": "DX-Y.NYB",
-    "cierre": 106.29,
-    "semana": 0.74,
-    "mes": 2.34,
-    "anio": 8.15,
-    "vsmax": -6.85,
+    "cierre": 106.06,
+    "semana": -0.22,
+    "mes": 2.31,
+    "anio": 7.92,
+    "vsmax": -7.05,
     "unidad": "pct"
    },
    {
     "nom": "VIX",
     "sim": "^VIX",
-    "cierre": 17.39,
-    "semana": -25.2,
-    "mes": -29.19,
-    "anio": 16.32,
-    "vsmax": -78.97,
+    "cierre": 14.82,
+    "semana": -14.78,
+    "mes": -47.61,
+    "anio": -0.87,
+    "vsmax": -82.08,
     "unidad": "pct"
    },
    {
     "nom": "Bono del Tesoro 10 años",
     "sim": "^TNX",
-    "cierre": 4.979,
-    "semana": 9.6,
-    "mes": -8.7,
-    "anio": 81.6,
-    "vsmax": -33.2,
+    "cierre": 5.028,
+    "semana": 4.9,
+    "mes": 18.0,
+    "anio": 86.5,
+    "vsmax": -28.3,
     "unidad": "pb"
    }
   ]
