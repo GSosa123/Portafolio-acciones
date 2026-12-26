@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24 21:38",
+ "actualizado": "2026-12-25 21:29",
  "usdclp": 1012.93,
  "items": [
   {
@@ -93,6 +93,16 @@
    "id": "COLBUN|Diario El Centro|condenanahombreporroboconhomicidioyotroasaltoencolbúnfiscalíapidepresidioperpetu"
   },
   {
+   "ticker": "LTM",
+   "fuente": "Prensa Animal -",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Usa LATAM Airlines huevos de gallinas en jaulas - Prensa Animal -",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9WQlV6c1JwUGRRSHM1eDhtNVhJR0NRZ1hXY0dqRzhmQ016cF9wS3VEMUxFSndvd3V2ZmlRdnpBYzY2dTc3NDRkTER0cklLOEtidjI5U0JaZDNFeGd4bERnS0JlNjRjYk9VNzJaVVJzd1pTTGt6enh4aFV4VU9jQQ?oc=5",
+   "importante": false,
+   "id": "LTM|Prensa Animal -|usalatamairlineshuevosdegallinasenjaulasprensaanimal"
+  },
+  {
    "ticker": "CHILE",
    "fuente": "El Ecosistema Startup",
    "tipo": "Noticia",
@@ -141,6 +151,16 @@
    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPZ0hEdkY0S1FWTUVkbkkwb2stbEU3V0lWYXhtaEVvVG50RXhNUkdkOVNLb3RKalB5NDBCWWxVUUVDMnlFWFlGZFRZOF9PWVBwM0VkVXVJQlcyRmpnUk1hTW1KTmZ5UHo1WklFZmEzSHVmanYyNEFybTFCUEhOQXNNNlB4ZUNhaFpMNGF2MC0tbE5ISkJ0Qm5IMklXZVZDQXNZZ2lZVGVWaWhpZGhsR2YtaUpGcjhMVnZvN0pnbVphYlhteDJLaUZrZXM2dW9LTUdlbHlpRnRkZkZzaGRE0gHiAUFVX3lxTFBkV2xHZmU1blBXRWFzQk1ocng3aTNsZ1c0cUhzNEtzQkZQckVDYVhDODZqaG16S1NTa3lybUNEbVUyQ1FEc1BYZXNhcmFBREwzMm92QUJIdTNhMWFWSUZob09NQWYwM3RLbDBOcFpMNnZGTFBrcEM3NHRIb2YxOHY4TTRrZG82YTJsc2NoaEFHbk1fMi1sVjc2WTBubGphSFBlanFEalNBVkxCOGVyYlV2djBFMUwzM1FNbXBMdm9BaDFwUlBJeDdxVG5sa3p3RGwyYU9Xcl8zeGt6NVlHd2lPcnc?oc=5",
    "importante": false,
    "id": "LTM|Noticias Ambientales|reclamanalatamairlinesqueelimineloshuevosdegallinasenjauladasdesusserviciosgastr"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Contacto News",
+   "tipo": "Noticia",
+   "fecha": "2026-12-23",
+   "titulo": "LATAM Airlines conectará Asunción con Buenos Aires mediante vuelos diarios a partir de marzo de 2027 - Contacto News",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQS1ozeV9QSVQ1ZU12c0lpbTY2WV9lWGczNXZWaEpZTkNGTjZDeVY5R2FienZFSzdOYTg4TGozRGxGcXluVHY1UTJmRmZQVzJkc0EtZ2hUTXVpcHduOXV1NEVQbXM2aFdfS2ZfNXA3aUdFV3VPZDNBUFppbkx5bXJvX2RWRGFSaHZvWlBJeTA2djZ0TXFKcjVlUDlBeTZvR0pJZS0tYmpVdGIwRm9sWGx2RGxZcnlBNXpaNDBnS1gzbUN6YWZHOS02YzYzMA?oc=5",
+   "importante": false,
+   "id": "LTM|Contacto News|latamairlinesconectaráasunciónconbuenosairesmediantevuelosdiariosapartirdemarzod"
   },
   {
    "ticker": "CHILE",
@@ -231,6 +251,16 @@
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPU1BOLWtQcndWUTJUYjZMalhxNWZBTDItU0dRSXc0RVFQalNkUjhpcWo5MzBudUhQdGUxd2FnSHhWejVReFE1R2NOTWVBMC1EQUgzVzMwTHRBamVUNTkyNzVGRHU0bU05c0FQcWR2M210aFZ0SlpmQWJPUzZta1VSVTdxSFBpdl9CT0NEbEE2LUpXdTVyeXh0STBCWm9YeGNkYnJia3RzRFZpc2JINXBXNGJYQWgzYzE5T2dqcHpIRzR6RHpT0gHEAUFVX3lxTE9TUE4ta1Byd1ZRMlRiNkxqWHE1ZkFMMi1TR1FJdzRFUVBqU2RSOGlxajkzMG51SFB0ZTF3YWdIeFZ6NVF4UTVHY05NZUEwLURBSDNXMzBMdEFqZVQ1OTI3NUZEdTRtTTlzQVBxZHYzbXRoVnRKWmZBYk9TNm1rVVJVN3FIUGl2X0JPQ0RsQTYtSld1NXJ5eHRJMEJab1h4Y2RicmJrdHNEVmlzYkg1cFc0YlhBaDNjMTlPZ2pwekhHNHpEelM?oc=5",
    "importante": false,
    "id": "LTM|Ladevi|latamairlinessumará4rutasabrasilyparaguaydesdebuenosairesladevi"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Panorama Ecuador",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "LATAM Airlines volará desde Buenos Aires a Asunción, Curitiba, Brasilia y Fortaleza en 2027 - Panorama Ecuador",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd1R6VjJUaWd0TGgtQWQtMG9TQzhaSkJQQ0RKbTdCT192TzBRcXU5dFdQdl80NkczTk9jbk5YUWxfdWxuSmlnZ0E0VzV5RnFEN183ZnpGRVZrUVpXaGdZQjE1QzIzeWZ1TTRUTERiNEJSYmRCSElVb0hva1ptMXFLM0NPY3JkYjdGLTdVd0hadkJ6NFB6MU9NZEJkMm0zUmdLbUQzOFZKUEdVLUhOMDk4R2o3SDE5SS1LMk5ud0xtNA?oc=5",
+   "importante": false,
+   "id": "LTM|Panorama Ecuador|latamairlinesvolarádesdebuenosairesaasuncióncuritibabrasiliayfortalezaen2027pano"
   },
   {
    "ticker": "CHILE",
