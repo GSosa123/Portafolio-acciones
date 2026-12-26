@@ -1,7 +1,47 @@
 {
- "actualizado": "2026-12-25 21:29",
+ "actualizado": "2026-12-26 20:57",
  "usdclp": 1012.93,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "Chócale",
+   "tipo": "Noticia",
+   "fecha": "2026-12-26",
+   "titulo": "Banco de Chile obtiene el primer lugar del sector Bancos en Merco 2026 - Chócale",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSWFScVMyQ1dId3FLMWJXZjVkcExDY0FBRXYxdE1FRkJQSC16YjFPLUViakVVNnNVOUJETllCSkRab214X1lqNm9DUDhRLVlkTnBuMFhkNkh4dkZYQUJLTVVQVGpmQVVmV3FCQVhGS3owS2dhT0RqNHExUEZ6VVBsREFaRXJKR2h5YnVDWXZwdHQ4WURTYi1uWTdhOEg3eXM?oc=5",
+   "importante": false,
+   "id": "CHILE|Chócale|bancodechileobtieneelprimerlugardelsectorbancosenmerco2026chócale"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "G5noticias",
+   "tipo": "Noticia",
+   "fecha": "2026-12-26",
+   "titulo": "Programa de apoyo al emprendimiento de Colbún celebró 15 años con más de 900 graduados - G5noticias",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPa1lGZHFPbFJ5bnpwY0xJOENPVkpFYVMyOGdrMXZuay1FY0ZlOWVMNC1OM2lBdlJSbVZRVXMzMWU1a2huSFVPUFhQR1F1cm1XRGhnckk4WHFrSmRlME1wRWtna1I3TzduYjBaNURJWkRzQXRRa01WUkdZY0R4bDY4OWYydF85VGp0UmtudFhwcGxhNFJibVNRcnptRWNKQXh1QWxDMTVCalhSemVDTWpMd29qTnJjRjhhVTJGbA?oc=5",
+   "importante": false,
+   "id": "COLBUN|G5noticias|programadeapoyoalemprendimientodecolbúncelebró15añosconmásde900graduadosg5notici"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Diario El Heraldo · Linares Chile",
+   "tipo": "Noticia",
+   "fecha": "2026-12-26",
+   "titulo": "Colbún: cuantioso robo afectó a local comercial en Panimávida - Diario El Heraldo · Linares Chile",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONkRKNE5LQ1BWSjZ1TTBNV1ZCS0RMSi1VbVVFX3FtbVZSRHh2ZW5yZTZpSFR3aDNwa1NtVms4SlotYTI5RzRfbUNNR2hlWWhkeHQ0Ujl6M004Z3RGUk9oSjZQOGtGMGlXZkVEdVlRQVJKOTNtMnVub3ZZbC1Ncm9pTGFkTVNQMG9FcEVsaHNhRTc4Q1hPbGZmSlIyRHNubEtX?oc=5",
+   "importante": false,
+   "id": "COLBUN|Diario El Heraldo · Linares Chile|colbúncuantiosoroboafectóalocalcomercialenpanimávidadiarioelheraldolinareschile"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Diario El Heraldo · Linares Chile",
+   "tipo": "Noticia",
+   "fecha": "2026-12-25",
+   "titulo": "Presidio perpetuo calificado arriesga autor de robo con homicidio en Colbún - Diario El Heraldo · Linares Chile",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOT0NXc2hZNklWNUpPZ3Y1cEtJalY1NEZDUjcwZkVsa1dsVkYtSkRVMnBjSm5MUlJPM281U0U3ZV84ZDZsejR5QUlVOUhvUGlhMjZoNWM0M3ZGMmpRNnNkeGlmZ0lMRUhtaW1UOVYwT1ZDVjk2NFg4U0xRVWVVN3EwcTJ4STNPV2ZNd0xkRmJEcXlqalU3ZjM4UEJaeEJ6SGtKQkQ0MGFVRFNqaWhBRlRzeHZfaHY?oc=5",
+   "importante": false,
+   "id": "COLBUN|Diario El Heraldo · Linares Chile|presidioperpetuocalificadoarriesgaautorderoboconhomicidioencolbúndiarioelheraldo"
+  },
   {
    "ticker": "CHILE",
    "fuente": "El Ecosistema Startup",
@@ -101,6 +141,26 @@
    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9WQlV6c1JwUGRRSHM1eDhtNVhJR0NRZ1hXY0dqRzhmQ016cF9wS3VEMUxFSndvd3V2ZmlRdnpBYzY2dTc3NDRkTER0cklLOEtidjI5U0JaZDNFeGd4bERnS0JlNjRjYk9VNzJaVVJzd1pTTGt6enh4aFV4VU9jQQ?oc=5",
    "importante": false,
    "id": "LTM|Prensa Animal -|usalatamairlineshuevosdegallinasenjaulasprensaanimal"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Portal Innova",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Banco de Chile anuncia a los 30 finalistas del 11° Concurso Nacional Desafío Emprendedor, que este año entregará más de $200 millones en premios - Portal Innova",
+   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQcDZkZGJUZmFLM05KMmVMRzZXQ3Z4UVpRRGpMdGpyRjg5RUhBREpONGtSRThkT3l2Y0RNQnRxWHNIMGZ3NDFuQ1NaQkpXZE43eWd5UWVObkgySmJkOUVNUVdsbGt6cGJ6U0M1RlJLWVcyODZzSXBGMGFwaXdKM2p0VFZwZ0JVeklOaFE1SEh3RDRKUzFKbVJ1dDV5Y3hPV3p5YXNKY1pBNUMxZEMyUjlqSldrTzZvMlNyLWhvbEpjampYcFdQU3NKZ0Z6NS1mb3VTWWpBRFJGSTJ2WnZjX2tqX3pDbDNZSFg5TldZS3NYN2xFdExVRzFJUURR?oc=5",
+   "importante": false,
+   "id": "CHILE|Portal Innova|bancodechileanunciaalos30finalistasdel11concursonacionaldesafíoemprendedorqueest"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Columna Digital",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Analistas recomiendan 24 acciones para Navidad: LATAM Airlines, Microsoft y bancos entre las favoritas para… - Columna Digital",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbEtUbENnS2o1QWtNSVdFT3IxUlg2OURoTzY3WWdPZ2FLRUFWcVdJNXRQa3ZYVEppSS1UUE1KOTR0ZVdaY2lqZmZ5aXd3TmdVMERNMVFCUlUwajVhQVE3LWMycDduc1FxSFVBSmRWa2wxWFBnMDNuUHFZRlcwLXloRmRjNTc5VUM1R29BbkVEZXhlS2M3djE2NDhB?oc=5",
+   "importante": false,
+   "id": "LTM|Columna Digital|analistasrecomiendan24accionesparanavidadlatamairlinesmicrosoftybancosentrelasfa"
   },
   {
    "ticker": "CHILE",
@@ -261,6 +321,16 @@
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd1R6VjJUaWd0TGgtQWQtMG9TQzhaSkJQQ0RKbTdCT192TzBRcXU5dFdQdl80NkczTk9jbk5YUWxfdWxuSmlnZ0E0VzV5RnFEN183ZnpGRVZrUVpXaGdZQjE1QzIzeWZ1TTRUTERiNEJSYmRCSElVb0hva1ptMXFLM0NPY3JkYjdGLTdVd0hadkJ6NFB6MU9NZEJkMm0zUmdLbUQzOFZKUEdVLUhOMDk4R2o3SDE5SS1LMk5ud0xtNA?oc=5",
    "importante": false,
    "id": "LTM|Panorama Ecuador|latamairlinesvolarádesdebuenosairesaasuncióncuritibabrasiliayfortalezaen2027pano"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "MiOriente",
+   "tipo": "Noticia",
+   "fecha": "2026-12-21",
+   "titulo": "LATAM alcanza las 400 aeronaves y entra al grupo de las 15 flotas comerciales más grandes del mundo - MiOriente",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPemNtN0c3SUZLRkhTelY4dmJWRUJmRDI3ektwaEFJS3ZRSXpMckhBU21OSUYtSUU5c2V0UG5Tbm9vYTRNYy04R1ZNRVc2VmxjYWJQdW1hempZcUhsTlRrX3hTYXA5MENxaXNiRnNtWm5FNFg5OVRWUV9RdWlKUW1TREYzS1NRMnp0bG5vRXppelFhUmF0dzdz?oc=5",
+   "importante": false,
+   "id": "LTM|MiOriente|latamalcanzalas400aeronavesyentraalgrupodelas15flotascomercialesmásgrandesdelmun"
   },
   {
    "ticker": "CHILE",
@@ -2168,32 +2238,6 @@
    "importante": true,
    "resumen": "Multa de la CMF de 238,14 UF (Res. Exenta 8941) por infringir el art. 28 de la Ley 14.908",
    "id": "CHILE|Bolsa|RESOLUCION%20EXENTA%208941%20CHILE%20MULTA%20CMF-01092026.pdf"
-  },
-  {
-   "ticker": "CHILE",
-   "fuente": "Bolsa",
-   "tipo": "Hecho esencial",
-   "fecha": "2026-08-27",
-   "titulo": "Hecho esencial",
-   "generico": true,
-   "url": "https://cibe.bolsadesantiago.com/Documentos/Noticias/Hechos%20Esenciales/hes_2026080558908.pdf",
-   "doc": "hes_2026080558908.pdf",
-   "importante": true,
-   "resumen": "Colocó bonos Serie FT por UF 1.100.000 a una tasa de 2,92%",
-   "id": "CHILE|Bolsa|hes_2026080558908.pdf"
-  },
-  {
-   "ticker": "CHILE",
-   "fuente": "Bolsa",
-   "tipo": "Hecho esencial",
-   "fecha": "2026-08-27",
-   "titulo": "Hecho esencial",
-   "generico": true,
-   "url": "https://cibe.bolsadesantiago.com/Documentos/Noticias/Hechos%20Esenciales/hes_2026080558840.pdf",
-   "doc": "hes_2026080558840.pdf",
-   "importante": true,
-   "resumen": "El directorio modificó la Política de Operaciones Habituales (operaciones con partes relacionadas)",
-   "id": "CHILE|Bolsa|hes_2026080558840.pdf"
   }
  ],
  "errores": []
