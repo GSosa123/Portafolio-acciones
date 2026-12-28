@@ -2191,7 +2191,10 @@ function estructuraPlata(k) {
   var cobrado = Math.max(0, num(k.div)) + Math.max(0, num(k.rot));
   var reinv = Math.max(0, Math.min(cobrado - num(cfg.caja), libre));
   var divR = Math.min(reinv, Math.max(0, num(k.div))), venR = reinv - divR;
-  var bols = libre - reinv, cuotas = num(cr.interesesPagados) + num(cr.capitalAmortizado);
+  /* Capital del crédito ya pagado con tus cuotas: salió de tu bolsillo, así que pasa del préstamo al bolsillo. */
+  var amort = Math.max(0, Math.min(num(cr.capitalAmortizado), prest));
+  prest -= amort;
+  var bols = libre - reinv + amort, cuotas = num(cr.interesesPagados) + num(cr.capitalAmortizado);
   return { activos: activos, deuda: deuda, pat: pat, pDeuda: activos > 0 ? deuda / activos * 100 : 0, pPat: activos > 0 ? Math.max(0, pat) / activos * 100 : 0,
     bols: bols, prest: prest, reinv: reinv, divR: divR, venR: venR, cuotas: cuotas, base: k.costo };
 }
@@ -2212,7 +2215,7 @@ function htmlGanoCredito(k) {
     '<p><b>Ganancia</b> = precio ' + clpS(k.gp) + ' + dividendos ' + clp(k.div) + ' + ventas cerradas ' + clpS(k.rot) + ' − comisión de venta ' + clp(g.comVenta) + '.</p>' +
     '<p><b>Costo del préstamo</b> = intereses pagados ' + clp(num(S.credito.interesesPagados)) + ' + por pagar ' + clp(k.devengado) + (num(k.gastos) ? ' + seguros y gastos ' + clp(num(k.gastos)) : '') + '.</p>' +
     '<p><b>Deuda</b> = saldo del crédito + intereses por pagar. <b>Patrimonio</b> = acciones + caja + fondo − deuda. Deuda / patrimonio: ' + fmtPct(k.dp, 0) + ' (tu límite ' + fmtPct(cfg.dpMax, 0) + ').</p>' +
-    '<p><b>De dónde salió lo invertido</b> reparte el costo de las acciones (' + clp(E.base) + '): préstamo = monto del crédito; reinversión = dividendos y ganancias de ventas cobrados que no quedaron en caja; tu bolsillo = el resto. Las cuotas que ya pagaste (' + clp(E.cuotas) + ') también salieron de tu bolsillo, pero pagan el préstamo, no compran acciones.</p>') +
+    '<p><b>De dónde salió lo invertido</b> reparte el costo de las acciones (' + clp(E.base) + '): préstamo = lo que aún debes del capital; reinversión = dividendos y ganancias de ventas cobrados que no quedaron en caja; tu bolsillo = el resto, incluido el capital del crédito que ya pagaste con tus cuotas. Los intereses no cuentan: son costo, no compran acciones.</p>') +
     '</div>';
   h += '<details class="rk-d"><summary>Ver más ▾</summary>';
   h += '<div class="minis" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">' +
