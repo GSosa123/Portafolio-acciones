@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T21:29:47Z",
+ "actualizado": "2026-12-28T22:33:46Z",
  "oficial": {
   "dolar": {
    "valor": 1015.18,
@@ -426,10 +426,8 @@
   "dolar": {
    "valor": 1016.52,
    "ant": 1012.93,
-   "ts": 1798492309,
+   "ts": 1798495247,
    "c": [
-    1020.340027,
-    1020.469971,
     1020.200012,
     1020.02002,
     1020.48999,
@@ -507,24 +505,17 @@
     1016.549988,
     1016.650024,
     1016.650024,
+    1016.52002,
+    1016.52002,
     1016.52002
    ],
    "simbolo": "CLP=X"
   },
   "euro": {
-   "valor": 1084.96,
+   "valor": 1085.07,
    "ant": 1084.04,
-   "ts": 1798493145,
+   "ts": 1798496741,
    "c": [
-    1085.77002,
-    1085.699951,
-    1085.550049,
-    1086.150024,
-    1086.119995,
-    1085.640015,
-    1085.829956,
-    1085.859985,
-    1086.709961,
     1087.160034,
     1086.819946,
     1087.030029,
@@ -595,24 +586,24 @@
     1084.839966,
     1084.819946,
     1084.77002,
-    1084.959961
+    1084.959961,
+    1084.949951,
+    1084.930054,
+    1084.849976,
+    1084.810059,
+    1084.939941,
+    1084.930054,
+    1085.050049,
+    1085.050049,
+    1085.069946
    ],
    "simbolo": "EURCLP=X"
   },
   "libra": {
    "valor": 1299.03,
    "ant": 1296.95,
-   "ts": 1798493145,
+   "ts": 1798496741,
    "c": [
-    1299.459961,
-    1299.609985,
-    1299.819946,
-    1300.640015,
-    1300.099976,
-    1299.670044,
-    1300.160034,
-    1300.01001,
-    1301.130005,
     1301.569946,
     1301.300049,
     1301.660034,
@@ -683,24 +674,24 @@
     1298.800049,
     1299.01001,
     1298.890015,
+    1299.030029,
+    1298.969971,
+    1298.910034,
+    1298.939941,
+    1298.640015,
+    1298.569946,
+    1298.859985,
+    1298.98999,
+    1299.0,
     1299.030029
    ],
    "simbolo": "GBPCLP=X"
   },
   "real": {
-   "valor": 178.82,
+   "valor": 178.77,
    "ant": 179.07,
-   "ts": 1798493145,
+   "ts": 1798496741,
    "c": [
-    179.0,
-    178.820007,
-    178.830002,
-    178.910004,
-    178.949997,
-    179.169998,
-    179.179993,
-    179.160004,
-    179.190002,
     179.220001,
     179.220001,
     179.25,
@@ -771,24 +762,24 @@
     178.759995,
     178.830002,
     178.839996,
-    178.820007
+    178.820007,
+    178.770004,
+    178.770004,
+    178.770004,
+    178.850006,
+    178.800003,
+    178.770004,
+    178.770004,
+    178.770004,
+    178.770004
    ],
    "simbolo": "BRLCLP=X"
   },
   "yen": {
-   "valor": 6.2471,
+   "valor": 6.2472,
    "ant": 6.2569,
-   "ts": 1798493145,
+   "ts": 1798496741,
    "c": [
-    6.2537,
-    6.2542,
-    6.2548,
-    6.2589,
-    6.2574,
-    6.2553,
-    6.2559,
-    6.2584,
-    6.2626,
     6.2662,
     6.2641,
     6.2651,
@@ -859,23 +850,24 @@
     6.2473,
     6.2464,
     6.2466,
-    6.2471
+    6.2471,
+    6.2465,
+    6.2466,
+    6.2466,
+    6.2467,
+    6.2476,
+    6.247,
+    6.2473,
+    6.2472,
+    6.2472
    ],
    "simbolo": "JPYCLP=X"
   },
   "cobre": {
-   "valor": 5.48,
+   "valor": 5.477,
    "ant": 5.5135,
-   "ts": 1798492622,
+   "ts": 1798495182,
    "c": [
-    5.447,
-    5.452,
-    5.447,
-    5.4495,
-    5.446,
-    5.447,
-    5.456,
-    5.46,
     5.462,
     5.4665,
     5.4585,
@@ -947,27 +939,23 @@
     5.4795,
     5.4785,
     5.479,
-    5.48
+    5.4785,
+    5.477,
+    5.4745,
+    5.4745,
+    5.4735,
+    5.477,
+    5.478,
+    5.477,
+    5.477
    ],
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 48857.07,
+   "valor": 48529.42,
    "ant": 49241.266,
-   "ts": 1798493220,
+   "ts": 1798497020,
    "c": [
-    48480.800781,
-    48605.828125,
-    48421.378906,
-    48546.398438,
-    48492.78125,
-    48562.0,
-    48777.988281,
-    48784.308594,
-    48682.5,
-    48584.78125,
-    48573.480469,
-    48554.101562,
     48501.050781,
     48455.878906,
     48468.300781,
@@ -1034,23 +1022,28 @@
     48602.269531,
     48739.421875,
     48757.339844,
-    48835.859375,
-    48857.070312
+    48753.039062,
+    48746.011719,
+    48693.300781,
+    48703.128906,
+    48626.929688,
+    48609.261719,
+    48588.800781,
+    48623.488281,
+    48664.988281,
+    48636.738281,
+    48581.691406,
+    48565.519531,
+    48548.140625,
+    48529.421875
    ],
    "simbolo": "BTC-USD"
   },
   "brent": {
-   "valor": 88.18,
+   "valor": 88.07,
    "ant": 88.22,
-   "ts": 1798492550,
+   "ts": 1798495170,
    "c": [
-    88.279999,
-    88.099998,
-    88.139999,
-    88.169998,
-    88.050003,
-    87.690002,
-    87.5,
     87.669998,
     87.470001,
     87.489998,
@@ -1123,23 +1116,22 @@
     88.150002,
     88.199997,
     88.169998,
-    88.18
+    88.160004,
+    88.120003,
+    88.110001,
+    88.07,
+    88.050003,
+    88.0,
+    88.07,
+    88.07
    ],
    "simbolo": "BZ=F"
   },
   "wti": {
-   "valor": 80.19,
+   "valor": 80.12,
    "ant": 80.93,
-   "ts": 1798492609,
+   "ts": 1798495199,
    "c": [
-    80.269997,
-    80.339996,
-    80.379997,
-    80.209999,
-    79.860001,
-    79.690002,
-    79.830002,
-    79.68,
     79.559998,
     79.5,
     79.57,
@@ -1211,23 +1203,23 @@
     80.199997,
     80.220001,
     80.199997,
-    80.190002
+    80.199997,
+    80.190002,
+    80.169998,
+    80.110001,
+    80.120003,
+    80.110001,
+    80.089996,
+    80.120003,
+    80.120003
    ],
    "simbolo": "CL=F"
   },
   "diesel": {
-   "valor": 3.1819,
+   "valor": 3.17,
    "ant": 3.1708,
-   "ts": 1798492571,
+   "ts": 1798495197,
    "c": [
-    3.1792,
-    3.1843,
-    3.1889,
-    3.1894,
-    3.1802,
-    3.17,
-    3.1746,
-    3.1695,
     3.1656,
     3.1626,
     3.1642,
@@ -1299,7 +1291,15 @@
     3.1846,
     3.1843,
     3.1837,
-    3.1819
+    3.1831,
+    3.179,
+    3.1767,
+    3.173,
+    3.1731,
+    3.1715,
+    3.1704,
+    3.17,
+    3.17
    ],
    "simbolo": "HO=F"
   }
@@ -3842,7 +3842,7 @@
     5.3885,
     5.411,
     5.455,
-    5.48
+    5.477
    ],
    "simbolo": "HG=F",
    "contraste": {
@@ -4110,7 +4110,7 @@
     93.9,
     90.65,
     90.8,
-    88.18
+    88.07
    ],
    "simbolo": "BZ=F",
    "contraste": {
@@ -4376,7 +4376,7 @@
     84.34,
     81.29,
     80.93,
-    80.19
+    80.12
    ],
    "simbolo": "CL=F",
    "contraste": {
@@ -4642,7 +4642,7 @@
     3.4213,
     3.2865,
     3.16,
-    3.1825
+    3.17
    ],
    "simbolo": "HO=F",
    "contraste": {
@@ -5207,16 +5207,22 @@
  },
  "ormuz": [
   {
-   "titulo": "Tensión en Ormuz: Irán reporta incidentes con tres petroleros - Radio Ancoa",
-   "fuente": "Radio Ancoa",
+   "titulo": "Tensión en Ormuz: Irán reporta incidentes con tres petroleros - FM Plus",
+   "fuente": "FM Plus",
    "fecha": "2026-12-28",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTEN2UXFSbzVBdmpObU1ncDJ6Q054Y01Mc20ydVdJdnJGT3g3Rlg0NFVCRUluNjE4aTg5VW1KWks4RTh5NldicEg3TlFpam5yU3c5S3h5dWF5cmFQQjVqa2NpamtXMUswaGVQRTNQRENMNmhMZmRSWnpBSjIzdER3amxVQ1dFY1hiMUh6cFRqTDFtbmd2SGdiWFFNeWxaNmdJbDBBbWhnUWdmZzU1a1Mw?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQR2xtbzFibFlheXZXZ2FXNEpYT28tTUhJVkNQYURwTHpCZXlVLV9SU3BRZ3dIeVlIdDVESWt4bXZWN3lLelpYaEl4cUhBSkxRal94eE1vVlhDX0pnRDdmZFRTZHR2UzNscWJZZWZmTkcxTE9ZdnlkczJ5YXFsSkFXWm8zZFc0cWRFRDg5clFTNWVZNmQ5S2VTRWN5cWxHaTVMUzR3cE5YLTlkUQ?oc=5"
   },
   {
    "titulo": "El petróleo de Texas baja de 80 dólares tras decir Trump que controla Ormuz y no busca más ataques en Cuba - El Periódico de la Energía",
    "fuente": "El Periódico de la Energía",
    "fecha": "2026-12-28",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObjRxLUlfdm9Idlh0T1B0RDV2cGVYMjdwQmk1dzd3VklZbGxybWdzNEhVek1RS1RJUnN0N3NvdXlTT0o4THo2UGc5OC1wWERYSGVwZHpmVXJETDhDamFtSHJTc1JmSmdhdDB3eDZIWjg5ZmxyckRFdjdzRUo0YmZFU2g0US1vUDNmNlUtZVIzZDN1dVRicU5odHZoaFNrVlpFVFdfRWxLcWRlM0RoSEFmOHJnc3JneXpWNU9wXzh1LWVrVmRH?oc=5"
+  },
+  {
+   "titulo": "Estados Unidos ataca La Habana y el petróleo sigue pendiente de Ormuz - energynews.pro",
+   "fuente": "energynews.pro",
+   "fecha": "2026-12-28",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOV3RHYVRxdmRyTDFjajFZZDR3Vm5CbkZYM3VHcHFNMC1KWEx2LXMxNHFHVjJXVWdBWmc4N2VCSF9xRGhyeG9vaFNUMTU4UHpIclp6aHhvcVJxNVBLRHVjVFkyVkQ3ckxoVmRHZzhtMEc3b3RaWWIwS0pMeWRTZndYdkhZdklfT1ZBQmlRd3N1NDMxdlRWOThIakdKWQ?oc=5"
   },
   {
    "titulo": "Irán asegura que otros tres petroleros chocaron con minas navales en el estrecho de Ormuz - Infobae",
@@ -5235,12 +5241,6 @@
    "fuente": "El Boletín",
    "fecha": "2026-12-28",
    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPeVF5cnA5Qmp4RDQydEM3UmNwRTUzR1o1aTBKMks0M21zVDkyUVp4RDBGNTE5R3BQSDZkUnVOWm9hWmNKUHg5NWtNNkRia2d0MGFOQlFra1BmeXF2ZlplZmpRWWllS1FKNUxzQkN3NXJkNlFMc3JzVFRSc3NIWkFYTW9SY3huQ2FrNVNIeUlfanBaZlNIUDFWcVdKc1JWc0lLdndPbXk0aTg2U1RTVW80ejdLMXBObTg4SkdsZU9Kd0M0TmN0T2VDUTdqcXc1Q0FTSlHSAdcBQVVfeXFMT0xPZGhXWF9qUnktSEhMTEtweVlmTjYwVDZhaWZUdUdxNmVINjlOcmtZSjFNUzlYcEQ0cTFOclp2MEI0MkhKbHRTdEc2MWs2MTh3dWVNaUpsdHg3V0dYVFc0STZuMVF0dGNDSkdOM2JKY0RvbUM3NXFsYXZQaXdhMXRfc0Y5LXI5Vms3LTAxYkFQX1dieUpsal94ZHpFbUJFZGJTdVVFMTRNWFZNaDMwT21kdFVSa2tZalZlN2o5ci1Qb2QtMHFzckh3b0ZVTDU2Q1MtVjBZXzA?oc=5"
-  },
-  {
-   "titulo": "El petróleo WTI sube cerca de 81.00$ ante los ataques en el Estrecho de Ormuz y el bloqueo de puertos - FXStreet",
-   "fuente": "FXStreet",
-   "fecha": "2026-12-28",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNEJsNlBGT2FfcGhrUm1RMnU5WHVzSnlRblk3VjFhSlFiQlhaNTNIOXJ1QnpqZzN2N1ZOZkNfWlF6VnNaeTlxUjJzbWN2UjZTcm1uNXlPcDZDWU9OcnpDRlhiajg3ZmRGWGpjN2Z4QUNjYjVZUmI5aVdmVWFZeXVJejFMYUFQYnJmZXcwbDNQZ00tWnpTZnR0a0JSWVhweHQ2Q2lhaElnUXNzY2t2TXRDY1RHOEE3RFlhd0oxclVmczNpN1IySF9QM0swWGRIMlRa?oc=5"
   }
  ]
 }
