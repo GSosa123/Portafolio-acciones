@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T19:52:52Z",
+ "actualizado": "2026-12-28T01:10:26Z",
  "oficial": {
   "dolar": {
    "valor": 1017.05,
@@ -427,200 +427,190 @@
    "valor": 1012.93,
    "ant": 1012.93,
    "ts": 1798282693,
-   "c": [
-    1012.929993,
-    1012.929993,
-    1012.929993,
-    1012.929993
-   ],
+   "c": [],
    "simbolo": "CLP=X"
   },
   "euro": {
    "valor": 1084.04,
-   "ant": 1084.6,
+   "ant": 1084.04,
    "ts": 1798237544,
-   "c": [
-    1084.040039,
-    1084.040039,
-    1084.040039,
-    1084.040039,
-    1084.040039,
-    1084.040039
-   ],
+   "c": [],
    "simbolo": "EURCLP=X"
   },
   "libra": {
    "valor": 1296.95,
-   "ant": 1295.9,
+   "ant": 1296.95,
    "ts": 1798237844,
-   "c": [
-    1296.599976,
-    1295.939941,
-    1295.939941,
-    1295.939941,
-    1296.949951,
-    1296.949951,
-    1296.949951,
-    1296.949951,
-    1296.949951,
-    1296.949951,
-    1296.949951,
-    1296.949951,
-    1296.949951
-   ],
+   "c": [],
    "simbolo": "GBPCLP=X"
   },
   "real": {
    "valor": 179.07,
-   "ant": 179.12,
+   "ant": 179.07,
    "ts": 1798284342,
-   "c": [
-    179.119995,
-    179.119995,
-    179.119995,
-    179.119995,
-    179.119995,
-    179.119995,
-    179.070007,
-    179.070007,
-    179.070007,
-    179.070007,
-    179.070007,
-    179.070007,
-    179.070007,
-    179.070007,
-    179.070007
-   ],
+   "c": [],
    "simbolo": "BRLCLP=X"
   },
   "yen": {
    "valor": 6.2569,
-   "ant": 6.2543,
+   "ant": 6.2569,
    "ts": 1798237544,
-   "c": [
-    6.2569,
-    6.2569,
-    6.2569,
-    6.2569,
-    6.2569,
-    6.2569
-   ],
+   "c": [],
    "simbolo": "JPYCLP=X"
   },
   "cobre": {
-   "valor": 5.5125,
+   "valor": 5.5355,
    "ant": 5.5135,
-   "ts": 1798137895,
-   "c": [],
+   "ts": 1798419459,
+   "c": [
+    5.5595,
+    5.5545,
+    5.5515,
+    5.5475,
+    5.5505,
+    5.5525,
+    5.5455,
+    5.5455,
+    5.549,
+    5.5375,
+    5.536,
+    5.5295,
+    5.523,
+    5.526,
+    5.531,
+    5.533,
+    5.5315,
+    5.529,
+    5.5275,
+    5.5285,
+    5.523,
+    5.529,
+    5.534,
+    5.537,
+    5.5355
+   ],
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 50171.49,
-   "ant": 49297.465,
-   "ts": 1798400991,
+   "valor": 49294.84,
+   "ant": 49241.266,
+   "ts": 1798420063,
    "c": [
-    49793.28125,
-    49853.980469,
-    49796.949219,
-    49534.28125,
-    49399.570312,
-    49432.039062,
-    49433.710938,
-    49520.71875,
-    49568.828125,
-    49671.261719,
-    49691.171875,
-    49794.910156,
-    49726.820312,
-    49709.261719,
-    49739.410156,
-    49780.558594,
-    50012.46875,
-    49873.28125,
-    49923.421875,
-    49893.300781,
-    49809.148438,
-    49793.449219,
-    49784.011719,
-    49816.039062,
-    49851.660156,
-    49900.488281,
-    49928.351562,
-    49932.621094,
-    49853.46875,
-    49868.929688,
-    49904.25,
-    49881.429688,
-    49909.839844,
-    49986.039062,
-    49931.871094,
-    49971.441406,
-    49875.898438,
-    49891.261719,
-    49820.488281,
-    49847.539062,
-    49847.878906,
-    49895.289062,
-    49854.03125,
-    49874.371094,
-    49865.289062,
-    49907.238281,
-    49903.851562,
-    49896.671875,
-    49865.699219,
-    49906.238281,
-    49873.328125,
-    49902.769531,
-    49903.71875,
-    49942.640625,
-    49982.28125,
-    49965.308594,
-    50149.308594,
-    50144.710938,
-    50109.949219,
-    50186.769531,
-    50242.851562,
-    50174.03125,
-    50148.300781,
-    50141.199219,
-    50108.261719,
-    50132.390625,
-    50118.53125,
-    50167.949219,
-    50170.390625,
-    50130.648438,
-    50124.398438,
-    50127.050781,
-    50132.949219,
-    50212.058594,
-    50203.171875,
-    50130.011719,
-    50137.238281,
-    50144.410156,
-    50173.640625,
-    50171.488281
+    49139.261719,
+    49136.390625,
+    49025.941406,
+    49238.589844,
+    49213.628906,
+    49142.078125,
+    49086.710938,
+    49096.308594,
+    49060.011719,
+    49058.070312,
+    49110.910156,
+    49176.699219,
+    49230.320312,
+    49302.199219,
+    49294.839844
    ],
    "simbolo": "BTC-USD"
   },
   "brent": {
-   "valor": 87.94,
+   "valor": 87.3,
    "ant": 88.22,
-   "ts": 1798137817,
-   "c": [],
+   "ts": 1798419433,
+   "c": [
+    87.839996,
+    87.849998,
+    87.599998,
+    87.470001,
+    87.519997,
+    87.620003,
+    87.639999,
+    87.620003,
+    87.580002,
+    87.559998,
+    87.519997,
+    87.449997,
+    87.360001,
+    87.349998,
+    87.330002,
+    87.330002,
+    87.330002,
+    87.489998,
+    87.410004,
+    87.389999,
+    87.300003,
+    87.209999,
+    87.279999,
+    87.300003,
+    87.300003
+   ],
    "simbolo": "BZ=F"
   },
   "wti": {
-   "valor": 80.63,
+   "valor": 80.07,
    "ant": 80.93,
-   "ts": 1798137899,
-   "c": [],
+   "ts": 1798419465,
+   "c": [
+    80.599998,
+    80.610001,
+    80.400002,
+    80.330002,
+    80.470001,
+    80.480003,
+    80.470001,
+    80.440002,
+    80.410004,
+    80.370003,
+    80.239998,
+    80.300003,
+    80.230003,
+    80.18,
+    80.169998,
+    80.18,
+    80.169998,
+    80.279999,
+    80.260002,
+    80.239998,
+    80.089996,
+    79.970001,
+    80.019997,
+    80.099998,
+    80.07
+   ],
    "simbolo": "CL=F"
   },
   "diesel": {
-   "valor": 3.1781,
+   "valor": 3.1499,
    "ant": 3.1708,
-   "ts": 1798137899,
-   "c": [],
+   "ts": 1798419465,
+   "c": [
+    3.1657,
+    3.1687,
+    3.1603,
+    3.1614,
+    3.1643,
+    3.1689,
+    3.1676,
+    3.1649,
+    3.1678,
+    3.1637,
+    3.1579,
+    3.1561,
+    3.1527,
+    3.1509,
+    3.1512,
+    3.1514,
+    3.1482,
+    3.1518,
+    3.148,
+    3.1451,
+    3.1418,
+    3.1405,
+    3.143,
+    3.1498,
+    3.1499
+   ],
    "simbolo": "HO=F"
   }
  },
@@ -2093,7 +2083,6 @@
  "hist": {
   "dolar": {
    "t": [
-    "2026-08-04",
     "2026-08-05",
     "2026-08-06",
     "2026-08-07",
@@ -2192,10 +2181,10 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "c": [
-    924.89,
     914.46,
     911.58,
     913.86,
@@ -2294,19 +2283,19 @@
     1013.92,
     1005.62,
     1010.87,
-    1017.05
+    1017.05,
+    1015.18
    ],
    "contraste": {
-    "n": 100,
+    "n": 99,
     "maxDifPct": 0.0,
-    "desde": "2026-08-04",
+    "desde": "2026-08-05",
     "hasta": "2026-12-24",
     "fuente": "findic.cl"
    }
   },
   "euro": {
    "t": [
-    "2026-08-04",
     "2026-08-05",
     "2026-08-06",
     "2026-08-07",
@@ -2405,10 +2394,10 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "c": [
-    1064.56,
     1054.01,
     1053.36,
     1053.08,
@@ -2507,12 +2496,13 @@
     1083.48,
     1075.64,
     1081.49,
-    1085.55
+    1085.55,
+    1087.15
    ],
    "contraste": {
-    "n": 100,
+    "n": 99,
     "maxDifPct": 0.0,
-    "desde": "2026-08-04",
+    "desde": "2026-08-05",
     "hasta": "2026-12-24",
     "fuente": "findic.cl"
    }
@@ -2856,7 +2846,7 @@
   },
   "tpm": {
    "valor": 4.75,
-   "fecha": "2026-12-24",
+   "fecha": "2026-12-28",
    "ant": 4.75,
    "fechaAnt": "2026-12-16",
    "t": [
@@ -2875,7 +2865,7 @@
     "2025-07-30",
     "2025-12-17",
     "2026-12-16",
-    "2026-12-24"
+    "2026-12-28"
    ],
    "c": [
     11.25,
@@ -3032,7 +3022,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "c": [
     6.0975,
@@ -3160,14 +3151,15 @@
     5.416,
     5.3885,
     5.411,
-    5.5125
+    5.455,
+    5.538
    ],
    "simbolo": "HG=F",
    "contraste": {
     "fuente": "Banco Central (precio Bolsa de Metales de Londres)",
     "n": 30,
     "maxDifPct": 6.25,
-    "medDifPct": 2.273,
+    "medDifPct": 2.193,
     "hasta": "2026-12-24"
    }
   },
@@ -3298,7 +3290,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "c": [
     73.15,
@@ -3426,7 +3419,8 @@
     90.61,
     93.9,
     90.65,
-    87.94
+    90.8,
+    87.3
    ],
    "simbolo": "BZ=F",
    "contraste": {
@@ -3562,7 +3556,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "c": [
     70.75,
@@ -3690,7 +3685,8 @@
     81.94,
     84.34,
     81.29,
-    80.63
+    80.93,
+    80.1
    ],
    "simbolo": "CL=F",
    "contraste": {
@@ -3826,7 +3822,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "c": [
     3.3317,
@@ -3954,7 +3951,8 @@
     3.3242,
     3.4213,
     3.2865,
-    3.1781
+    3.16,
+    3.1515
    ],
    "simbolo": "HO=F",
    "contraste": {
@@ -4531,28 +4529,28 @@
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPRGs0eTB6ODd5eXlGQzFMVFkwRzhmSThldENXMkRaOUNiLUQwd0dUMldJam44VzgyUEM2RjF0dlFoT0ltTE1RWDMtZi1KMWszZC1SdkN6TTZGOHIwV0tjWFpTMDJzbnc3QUhCUGNNQzczSGpFOWRFbk1kX1A3MTF0bGRxeC1aWmR3MW5lUnJtS2dGal9TcHFobzVOd1RTaDk0WmNfNG1CR1pQakRyUHBMcTJHemFTSVM4UHlzUVdwQU8?oc=5"
   },
   {
-   "titulo": "Incendiados dos petroleros tras chocar con minas en el estrecho de Ormuz - El Periódico",
-   "fuente": "El Periódico",
+   "titulo": "Al menos cuatro petroleros chocaron con minas marinas y se incendiaron en el estrecho de Ormuz, según Irán - LatinUS",
+   "fuente": "LatinUS",
    "fecha": "2026-12-27",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQMGFDb252YnQ2bFV1Wk92eXRFR3VOTjJIRi1BbHkzVzB2N3puTEw2Slk1Z2lxNDhMMjFaT011WFQ0RHdOR2I1RldxNF9abGpVMnMwcFdfQnVMLXhvR21WTzV3RmFCZnFQamxRaHRCZDBqSk9IWFhsWHVpTGF5OXNZUEc4NW9zZzdZOHVkS1l2SU10cGxpc0FnSXBseDFOdmc4UTVEN2RIb0xNVXBhVFdSYUZKdnpnZ3drVG03eFJ2Tmsxak85Ujl6MXpZakg3VGRhMml3VtIB1AFBVV95cUxNbHhIcVNDYzRJN2NLT1RVUmpCN0FIX1N0ZzJzMG44aUJGQklQN19vUDI3SFFwUWVQeE93NUt5RXdjYTZSeGRkSnpoenFheHViQXpTeTRvMzZyQ05PWWxVeVVPMTl4VXlYYk1zNTNudG1WYUc0TFA4S3U4VGlrQUViR0E1Tm1WeEg5WG42YzhPeXZCYjdKeWRwajdYajVRT29YMGZSM1BnOWthNTludXJUdFUxbm8xdl9Cd2NVWG9rUjg4UGNiTGhsVER0bVNneXJtTjJSag?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPVXozMGF2SUgwVkdpMTM1RnJtc29kajFiVndnWkpWZGNLbDFxdmZrS0MwejU3MXdUU0I2YzluSElxMHA1RVZUWktiT2xWMlBES01QZThFNFhvaW1aVU1YNXY3YWxiM2Z2U3YwN1I1aFJ6Mk5xRlV4d255aGNfcFdsNkVRMnhwcmdYNWNsUXNMM3FtVGUzMlBjVDh6X2xSQ2VNV0hxQnZkeExYVkVwSk1HdHNwNEppSUhMMG1nTC1NZmJGNWxoQzRLemZjelRkNXA5SXRCOEVQSWl5OWV2Uk82cjFpZ3J3TjhL?oc=5"
   },
   {
-   "titulo": "Irán afirma que otros cuatro petroleros han chocado con minas en plena escalada en Ormuz - El Debate",
-   "fuente": "El Debate",
+   "titulo": "Incendiados dos petroleros tras chocar con minas en el estrecho de Ormuz - Europa Press",
+   "fuente": "Europa Press",
    "fecha": "2026-12-27",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPYTgwUzQ0WEhCS1MxZFV1dGhOMm1jcmF5b0VYUzVSZ3pBcjJsSzJ5MGhqbkxZRU1na0tJNlc1N0lSa1diUllhOFg5UTBzUTROSS10cGROR1htRE43dUJGcno1ejRrc29QeFljd1ZzdjJscnpIRGh1anRtWm9jV1hyNjFPUHFta0Q4SUM3QjllR3FtN2FUNVhoM0N3bWcweVg1SFhtaDdvV0stR3dDcDdEM3Q0RmJvQ1BYU0VzZV9lNGZLNW9uQnF4RlpMSExUUGvSAdQBQVVfeXFMUGg2QTF2ZVBxNnRBZXhaWng1VVFwLW1uWEliSHJwNWp6YzVpMUtDQ25uQUJZQUpFSXI2eXN5WW10dW1sOVc2ckRkUC1EdDF0NFZQTkxjdDRtalI3YUVWR3dicEloOWl1RXAzS256WXFlNVZDa0c5andJX0ZuYkd5Z3JoaHl6dlpRSEVHRUxRNmxZNklTemtpRWRBYzJjbENZSkNQX1lfVkwwS2dlVDVXVGpWcFdNazBGeExUU3ZhempDWEhIcUNOLVlIVnVqRmljRXIwU1Q?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOdXRUc2VuREFydkR5R19aZFg1UTdoelN3YXhCNFhULWpNZWFhUTRhUWVmM2Y5Q3ZWMTdIeXdsMkFlbVVZSE9qcGVlQl81TXRTRkNJY0lHbXk5c2Fvb1FCVTZfQ0xDZUZ5NkVfWnRQTHRCSEpCZ3dVV2kyYjMyWVJoN2JZb1FqRmI2NjdYc1dWNThZNWpkWmJoSUJ4V082MEVocDlmeVh2c2lWdnhtRkdsNVlySEZZQTNrVmFpR1dEMTY?oc=5"
   },
   {
-   "titulo": "Dos petroleros se incendian al chocar con minas navales en el estrecho de Ormuz - Demócrata",
-   "fuente": "Demócrata",
+   "titulo": "El estrecho de Ormuz eleva el riesgo del petróleo: 39 buques atacados en un mes, récord desde el inicio de la guerra - Merca2.es",
+   "fuente": "Merca2.es",
    "fecha": "2026-12-27",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQel9ReEgzVHZQdWIxVjZZOFJlUlJjTElzRlVRZDhRNFlsTGYwQlBheTV3Mlp0VUkyd0RQdmZfRF90WDFCcWpfaFZwYV84Slc0Nno2d1dNdkpzQWprMHZSaElxRWktQTJEUHRIRVJkLTRtb1dDVDlYd1lUaVBqbzJkM01ZV01aRVNlRFVGcGRuRDVRbXo1X0ppclNLYmI5aEFDOFV4UzJZM216am5OQTJpWUc4VkNpQTRBMDEw0gHAAUFVX3lxTE1ka2ViWjhoeXFZcGg0cmR6OFB0ZW5GRExMRzhCVFpPeHdVZjd0QllKS051VjRzNURQSlV4UjF5ZVNGTkxIT21ub0prckp4Q3RybFpvN2JrNW1SUXBqWThuM2lpSk5sd24tT29oUENYS1IyZDQzMlFlVE05MHo5TzB0SmtNTnBzOVhrSkVvNUp0LWxBUmpwem9fYXlWaUIwTko5b0YzcEVhNUxDUDZmRTZ2TU9KOEhRY29vZ3V1eUVLLQ?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOMldTMnRIYXd5RW92SmhJNE5FU1VpZlJzWTBqMXBWeGRFS0xUbXRUVndWZ3FTSGlrWHljNjZVa3RDbXhvdVdKYUZadHdKb3JIbzh2MlAwOGxic2xyME0wbUxVdEllM2xwdC1KNV9VaW91eHpXWWlXLXFvd3Y0ZkozaVNkVWw1TUNB?oc=5"
   },
   {
-   "titulo": "Irán amenaza con paralizar por años la producción de petróleo y gas de todo Oriente Medio - LA17",
-   "fuente": "LA17",
+   "titulo": "Ormuz vuelve a arder: Irán anuncia daños en otros dos petroleros - Negocios.com",
+   "fuente": "Negocios.com",
    "fecha": "2026-12-27",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNU01lSmJPUXh3aTc1RGh1NHBhb0t1YUFkLUpFanRyUzhSY2tnZm9YVTFNOFEyLWR2VDFPa2dhb3ZpbUxkdE1yNFJQMExDeU1paVhzVFpEdkoySERwRjJiUHI5aEJuUVlkb3dvQXdsQWVSeWU4eGtGVU5EWlhmZVdjWm5abVB0Z2lkaThqX2lFR3FKbVZvUGFkbXdwbnJPLXNqeXdadU5NWUI4NFJwRVVkM1dYSTdyenVhbzFobTBZcFI?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaDB6SnhUblgzWmNzdEdFclV0VlNDV3JHVWNiWnhzYXF3S1dUcFFuT2pvVnVfOW5BNDl0UUdubHgzeXZQSUdleV9YdlczV3BsdGI2Q25CLXd5UWpjZ1hodXhwMVJ0Nk5zMUxXb0VOOEtVajZ2MWl0SFJvQTdqeVpLUHlFWmg1bWJhanB4MFJQNjltblNwczRTZ2JRaWlLQmNZbEhUMXRoczZteGxnb1E0amtmQWNEOXdmQ1BPTklR0gHDAUFVX3lxTE1VbGM3SnB5cV9RMUsxMnBYTDZ0TXRxYjFsMC1vUlBFZEFIakxOeGozRFhucGJIQUVwY2JXQl9VT19TdHRibkI5NWhnMEg3S3Y5c2NOLTU4NGRtSGlDQloxOU5xV0hSY1NUQWRxaVZJdEdnc2lVaV8yRUVLRHBZaHMyT1ZBd0R2U25OeFFQT2w0TWlZX0hILWt6NHdLTHBwamZXVy1WTTByNFdycGFCOFBUaFU0V2RmZlNtaWZYN2Y3MjVBOA?oc=5"
   }
  ]
 }
