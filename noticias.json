@@ -1,7 +1,17 @@
 {
- "actualizado": "2026-12-26 20:57",
+ "actualizado": "2026-12-27 21:11",
  "usdclp": 1012.93,
  "items": [
+  {
+   "ticker": "LTM",
+   "fuente": "Noticias24hrs.com.ve",
+   "tipo": "Noticia",
+   "fecha": "2026-12-27",
+   "titulo": "LATAM Airlines retomará los vuelos directos entre Caracas y Santiago de Chile en enero de 2027 - Noticias24hrs.com.ve",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPd3VPTXBaMzJISDE4azN2ZHpGc2psYzk0cm8xT1pZZzJKdEF1QjlFal94NFRibG5VbVczaTlzUnVQaGhBOFhYUXpqeGJCUmJtelpYdU1neEdPY1lCYjBnM0tNQlJwbnRmMVFFNlFRS1QxOW9VSnpxN215bHZPc3ZqX2tDY2hmak1Venl4bm91YlRwSzlCT3F1ZkxjcU9wUDBIbE9UWnljcmJaV0Q1ZWkzTVdMaGFQTm5GNVdmZ0ZxWUlDYVM0UVkw?oc=5",
+   "importante": false,
+   "id": "LTM|Noticias24hrs.com.ve|latamairlinesretomarálosvuelosdirectosentrecaracasysantiagodechileenenerode2027n"
+  },
   {
    "ticker": "CHILE",
    "fuente": "Chócale",
@@ -31,6 +41,16 @@
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONkRKNE5LQ1BWSjZ1TTBNV1ZCS0RMSi1VbVVFX3FtbVZSRHh2ZW5yZTZpSFR3aDNwa1NtVms4SlotYTI5RzRfbUNNR2hlWWhkeHQ0Ujl6M004Z3RGUk9oSjZQOGtGMGlXZkVEdVlRQVJKOTNtMnVub3ZZbC1Ncm9pTGFkTVNQMG9FcEVsaHNhRTc4Q1hPbGZmSlIyRHNubEtX?oc=5",
    "importante": false,
    "id": "COLBUN|Diario El Heraldo · Linares Chile|colbúncuantiosoroboafectóalocalcomercialenpanimávidadiarioelheraldolinareschile"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "cedarnews.net",
+   "tipo": "Noticia",
+   "fecha": "2026-12-26",
+   "titulo": "Sismo de magnitud 4,0 cerca de Colbún, Chile - cedarnews.net",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObFhvTDNSN0RBeW5WWExlRGlpcmsxUE5LNjNhWmJ5dllnNHk0dWpOQWdjNi0xcEVsbkhTOUJ3MXVxdjRjM0gxaENkTFpTd0ZqRWw3cmNESVJVZF9VMjFmTTNXYnB5OHFyODhXdTM2cG5SRXI5SmxMbmlvU09QUFB5R0FRbVc0Z0ZLWi1HY3pn?oc=5",
+   "importante": false,
+   "id": "COLBUN|cedarnews.net|sismodemagnitud40cercadecolbúnchilecedarnewsnet"
   },
   {
    "ticker": "COLBUN",
@@ -221,6 +241,16 @@
    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQS1ozeV9QSVQ1ZU12c0lpbTY2WV9lWGczNXZWaEpZTkNGTjZDeVY5R2FienZFSzdOYTg4TGozRGxGcXluVHY1UTJmRmZQVzJkc0EtZ2hUTXVpcHduOXV1NEVQbXM2aFdfS2ZfNXA3aUdFV3VPZDNBUFppbkx5bXJvX2RWRGFSaHZvWlBJeTA2djZ0TXFKcjVlUDlBeTZvR0pJZS0tYmpVdGIwRm9sWGx2RGxZcnlBNXpaNDBnS1gzbUN6YWZHOS02YzYzMA?oc=5",
    "importante": false,
    "id": "LTM|Contacto News|latamairlinesconectaráasunciónconbuenosairesmediantevuelosdiariosapartirdemarzod"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Diario El Heraldo · Linares Chile",
+   "tipo": "Noticia",
+   "fecha": "2026-12-23",
+   "titulo": "Inician construcción de nueva infraestructura deportiva en Colbún - Diario El Heraldo · Linares Chile",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSEY5Yzh5MEJHOWNsMnFRX25GM0VsMzZxOWtnQi1qcFQtTndsOFYwS3IxM3h2TWp1STBwdThCZEVFa0Y1eGwyY1NGOHc3dmx5cTZuZUJLbVJiMXVnQjF3ZnJNc3RIQWlENGVJQkdmNkJlUENLeVczMkIzMkk2ZU43VldFZ2J2aThkVDFGRnlwUExHUXVxZzlId3ZYQkVqNWNUNUhteGdBbw?oc=5",
+   "importante": false,
+   "id": "COLBUN|Diario El Heraldo · Linares Chile|inicianconstruccióndenuevainfraestructuradeportivaencolbúndiarioelheraldolinares"
   },
   {
    "ticker": "CHILE",
