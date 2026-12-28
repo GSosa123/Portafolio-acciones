@@ -162,9 +162,14 @@ textarea.red{border-color:var(--dn)}
 .ojo:active{transform:scale(.9);background:var(--acc-bg)}.ojo svg{width:19px;height:19px}
 .mi-saldo{text-align:center;font-size:34px;font-weight:900;letter-spacing:-.02em;margin-top:6px}
 .mi-sub{text-align:center;font-size:12px;color:var(--mut);margin-top:2px}
-.mi-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mi-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mi-pl+.mi-pl{padding-bottom:14px;border-bottom:1px solid var(--line)}
 .mi-2>div,.mi-3>div{text-align:center;min-width:0}.mi-2 span,.mi-3 span{display:block;font-size:12px;color:var(--mut);font-weight:700}
 .mi-2 b{display:block;font-size:20px;font-weight:900;margin-top:4px}.mi-2 small{display:block;font-size:10.5px;color:var(--mut2,var(--mut));margin-top:2px}
+.mi-pl{margin-top:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}.mi-pl .pl-bar{height:10px;margin-top:0}
+.mi-lg{display:flex;justify-content:space-between;gap:6px;margin-top:6px;font-size:11px;color:var(--mut);font-weight:700;white-space:nowrap}
+.mi-lg i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px;vertical-align:0}.mi-lg b{color:var(--tx);font-weight:800}
+.mi-2+.mi-pl{margin-top:14px}
 .mi-gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}.mi-gh>b{font-size:15px}
 .mi-uf{display:flex;justify-content:center;margin-top:14px}.mi-uf .seg{margin-top:0}.mi-uf .seg button{flex:none;white-space:nowrap;padding:5px 16px;min-height:30px;font-size:12.5px}
 .mi-3{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
@@ -1907,6 +1912,17 @@ document.addEventListener('click', function (ev) {
   try { localStorage.setItem('cartera_oculto', OCULTO ? '1' : '0'); } catch (e) {}
   var y0 = window.scrollY; render(); window.scrollTo(0, y0);
 });
+/* Mini resumen dentro de "Mis inversiones": deuda vs patrimonio y de dónde salió lo invertido. */
+function clpM(n) { return OCULTO ? MASK : '$' + fmtDec(n / 1e6, 1) + ' M'; }
+function htmlMiPlata(k) {
+  var E = estructuraPlata(k), cDeu = 'var(--warn)', cPat = 'var(--acc)', cRei = '#8db8f0';
+  function lg(c, t, v) { return '<span><i style="background:' + c + '"></i>' + t + ' <b class="num">' + v + '</b></span>'; }
+  var h = '<div class="mi-pl" data-plb="mi-dp"><div class="pl-bar">' + plSeg(Math.max(0, E.pat), E.activos, cPat, 0) + plSeg(E.deuda, E.activos, cDeu, 1) + '</div>' +
+    '<div class="mi-lg">' + lg(cPat, 'Patrimonio', plCnt(E.pPat, 'pct0') + ' · ' + clpM(E.pat)) + lg(cDeu, 'Deuda', plCnt(E.pDeuda, 'pct0') + ' · ' + clpM(E.deuda)) + '</div></div>';
+  h += '<div class="mi-pl" data-plb="mi-fu"><div class="pl-bar">' + plSeg(E.bols, E.base, cPat, 0) + plSeg(E.prest, E.base, cDeu, 1) + plSeg(E.reinv, E.base, cRei, 2) + '</div>' +
+    '<div class="mi-lg">' + lg(cPat, 'Bolsillo', clpM(E.bols)) + lg(cDeu, 'Préstamo', clpM(E.prest)) + lg(cRei, 'Dividendos', clpM(E.reinv)) + '</div></div>';
+  return h;
+}
 function htmlMisInv(k) {
   var hoy = String(S.cfg.hoy || '').slice(0, 10), y = hoy.slice(0, 4), mesN = +hoy.slice(5, 7) - 1, i;
   var T = serieTWR();
@@ -1916,9 +1932,9 @@ function htmlMisInv(k) {
   var ganado = k.gp + divA + rotA, saldo = k.valor + num(S.cfg.caja) + num(S.cfg.fondo);
   if (T) { var finG = T.fechas[T.fechas.length - 1]; if (hoy > finG) finG = hoy; var gA = rentInvertido((+y - 1) + '-12-31', finG); if (gA) ganado = gA.gan; }
   var h = '<div class="w mi"><div class="lbl" style="text-align:center">Mis inversiones</div>' + ojoBtn() +
-    '<div class="mi-saldo num">' + clp(saldo) + '</div><div class="mi-sub">Saldo total (acciones + caja' + (num(S.cfg.fondo) > 0 ? ' + fondo mutuo ' + clp(num(S.cfg.fondo)) : '') + ')' + (S.miUF && ufEn(hoy) > 0 ? ' · ' + (OCULTO ? 'UF \u2022\u2022\u2022' : 'UF ' + indNum(saldo / ufEn(hoy), 2)) : '') + '</div>' +
+    '<div class="mi-saldo num">' + clp(saldo) + '</div><div class="mi-sub">Acciones + caja' + (num(S.cfg.fondo) > 0 ? ' + fondo' : '') + (S.miUF && ufEn(hoy) > 0 ? ' · ' + (OCULTO ? 'UF \u2022\u2022\u2022' : 'UF ' + indNum(saldo / ufEn(hoy), 2)) : '') + '</div>' +
     '<div class="mi-2"><div><span>Invertido (costo)</span><b class="num">' + clp(k.costo) + '</b></div>' +
-    '<div><span>Ganado este año</span><b class="num ' + (ganado >= 0 ? 'up' : 'dn') + '">' + clpS(ganado) + '</b><small>precio + dividendos + ventas</small></div></div>';
+    '<div><span>Ganado este año</span><b class="num ' + (ganado >= 0 ? 'up' : 'dn') + '">' + clpS(ganado) + '</b></div></div>' + htmlMiPlata(k);
   if (T) {
     var per = S.miPer || 'anio', base, tit;
     if (per === 'mes') { base = hoy.slice(0, 8) + '01'; tit = MESES_L[mesN] + ' ' + y; }
@@ -1927,7 +1943,7 @@ function htmlMisInv(k) {
     var R = retDesde(T, base), xs = T.fechas.slice(R.b), vs = T.idx.slice(R.b).map(function (v) { return (v / T.idx[R.b] - 1) * 100; });
     var real = S.miUF && ufEn(xs[0]) > 0;
     if (real) { var u0 = ufEn(xs[0]); vs = vs.map(function (v, j) { var u = ufEn(xs[j]); return u > 0 ? ((1 + v / 100) / (u / u0) - 1) * 100 : v; }); }
-    h += '<div class="mi-gh"><b>Evolución de rentabilidad</b><div class="tk-dd dd-mi"><span>' + tit + '</span><select data-miper aria-label="Período">' +
+    h += '<div class="mi-gh"><b>Rentabilidad</b><div class="tk-dd dd-mi"><span>' + tit + '</span><select data-miper aria-label="Período">' +
       [['mes', 'Este mes'], ['anio', 'Este año'], ['12m', 'Últimos 12 meses']].map(function (o) { return '<option value="' + o[0] + '"' + (per === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>' +
       svgRent(xs, vs);
     var rM = retDesde(T, hoy.slice(0, 8) + '01').r, rA = retDesde(T, y + '-01-01').r, r12 = retDesde(T, (+y - 1) + hoy.slice(4)).r;
@@ -1945,9 +1961,8 @@ function htmlMisInv(k) {
       return '<div><span>' + t + '</span><b class="num ' + (r >= 0 ? 'up' : 'dn') + '">' + (r >= 0 ? '▲ ' : '▼ ') + fmtPct(Math.abs(r)) + '</b><small style="display:block;font-size:10.5px;color:var(--mut2);margin-top:2px">' + sub + '</small></div>'; }
     h += '<div class="mi-uf"><div class="seg" role="group" aria-label="Pesos o UF"><button type="button" data-miuf="0" class="' + (S.miUF ? '' : 'on') + '">Pesos</button><button type="button" data-miuf="1" class="' + (S.miUF ? 'on' : '') + '">Real (UF)</button></div></div>';
     h += '<div class="mi-3">' + cel(MESES_L[mesN], iM ? iM.r : rM, rM, finMes(hoy.slice(0, 8) + '01')) + cel(y, iA ? iA.r : rA, rA, (+y - 1) + '-12-31') + cel('Últimos 12 meses', i12 ? i12.r : r12, r12, (+y - 1) + fin.slice(4)) + '</div>';
-    h += '<p class="expl" style="margin-top:6px;text-align:center">' + (real ? 'Rentabilidad real: descontada la inflación (lo que subió la UF)' : 'Rentabilidad sobre lo invertido, comparable con Banchile' + (iA ? ' · Ganado en ' + y + ': ' + clpS(iA.gan) : '')) + '</p>';
   }
-  h += '<div style="margin-top:10px">' + htmlNota('Rentabilidad ponderada por tiempo', 'Cómo se calcula', '<p>Cifra grande: rentabilidad sobre lo invertido (Dietz modificado). Es la ganancia en pesos (precio + dividendos + ventas, menos comisiones) dividida por la plata promedio que tuviste invertida en el período. Se compara con la cartola de Banchile.</p><p>Cifra chica (TWR): rentabilidad ponderada por tiempo. Le da el mismo peso a cada día, aunque hubiera poca plata invertida, como en enero de 2026, antes del crédito.</p><p>Puede diferir de Banchile porque Banchile no descuenta comisiones y también mide la caja.</p><p><b>Real (UF):</b> la rentabilidad se divide por lo que subió la UF en el mismo período: (1 + rentabilidad) ÷ (1 + variación UF) − 1. Así ves si le ganaste a la inflación. UF oficial del Banco Central (mindicador.cl).</p>' + (avisoHistTxt() ? '<p>' + avisoHistTxt() + '</p>' : '')) + '</div></div>';
+  h += '<div style="margin-top:10px">' + htmlNota('Cómo se calcula', 'Cómo se calcula', '<p>Saldo = acciones + caja' + (num(S.cfg.fondo) > 0 ? ' + fondo mutuo ' + clp(num(S.cfg.fondo)) : '') + '. Ganado este año = precio + dividendos + ventas.</p><p>Cifra grande: rentabilidad sobre lo invertido (Dietz modificado). Es la ganancia en pesos (precio + dividendos + ventas, menos comisiones) dividida por la plata promedio que tuviste invertida en el período. Se compara con la cartola de Banchile.</p><p>Cifra chica (TWR): rentabilidad ponderada por tiempo. Le da el mismo peso a cada día, aunque hubiera poca plata invertida, como en enero de 2026, antes del crédito.</p><p>Puede diferir de Banchile porque Banchile no descuenta comisiones y también mide la caja.</p><p><b>Real (UF):</b> la rentabilidad se divide por lo que subió la UF en el mismo período: (1 + rentabilidad) ÷ (1 + variación UF) − 1. Así ves si le ganaste a la inflación. UF oficial del Banco Central (mindicador.cl).</p>' + (avisoHistTxt() ? '<p>' + avisoHistTxt() + '</p>' : '')) + '</div></div>';
   return h;
 }
 /* ============================================================
@@ -1983,7 +1998,7 @@ function svgPrecio(tk) {
     scCapa(id) + '</svg><div class="sc-tip"></div>' + avisoHistFix(tk) + '</div>';
 }
 function svgRent(xs, vs) {
-  var W = 640, Hh = 300, pl = 78, pr = 10, pt = 14, pb = 40, n = vs.length;
+  var W = 640, Hh = 220, pl = 78, pr = 10, pt = 12, pb = 36, n = vs.length;
   if (n < 2) return '';
   var mn = Math.min.apply(null, vs.concat([0])), mx = Math.max.apply(null, vs.concat([0])), pad = (mx - mn) * 0.12 || 1; mn -= pad; mx += pad;
   function X(i) { return pl + i / (n - 1) * (W - pl - pr); }
@@ -2043,6 +2058,7 @@ function fmtValor(v, f) {
   if (f === 'pp') return pp(v);
   if (f === 'pct') return fmtPct(v);
   if (f === 'pct1') return fmtPct(v, 1);
+  if (f === 'pct0') return fmtPct(v, 0);
   if (f === 'dec') return fmtDec(v, 2);
   return String(v);
 }
@@ -2192,17 +2208,6 @@ function htmlGanoCredito(k) {
   h += g.gana
     ? '<div class="banda ok">Sí: te sobran ' + clp(-g.falta) + '.</div>'
     : '<div class="banda ko">No: faltan ' + clp(g.falta) + ' (la cartera tendría que subir ' + fmtPct(k.valor ? g.falta / k.valor * 100 : 0, 1) + ').</div>';
-  /* Deuda vs patrimonio */
-  h += '<div class="pl-b" data-plb="dp"><div class="pl-t"><b>Deuda y patrimonio</b><span class="num">' + clp(E.activos) + '</span></div>' +
-    '<div class="pl-bar">' + plSeg(Math.max(0, E.pat), E.activos, cPat, 0) + plSeg(E.deuda, E.activos, cDeu, 1) + '</div>' +
-    '<div class="pl-l"><div><i style="background:' + cPat + '"></i><span>Patrimonio</span><b class="num">' + plCnt(E.pPat, 'pct1') + '</b><small class="num">' + clp(E.pat) + '</small></div>' +
-    '<div><i style="background:' + cDeu + '"></i><span>Deuda</span><b class="num">' + plCnt(E.pDeuda, 'pct1') + '</b><small class="num">' + clp(E.deuda) + '</small></div></div></div>';
-  /* De dónde salió la plata invertida */
-  h += '<div class="pl-b" data-plb="fu"><div class="pl-t"><b>De dónde salió lo invertido</b><span class="num">' + clp(E.base) + '</span></div>' +
-    '<div class="pl-bar">' + plSeg(E.bols, E.base, cBol, 0) + plSeg(E.prest, E.base, cPre, 1) + plSeg(E.reinv, E.base, cRei, 2) + '</div>' +
-    '<div class="pl-l pl-3"><div><i style="background:' + cBol + '"></i><span>Tu bolsillo</span><b class="num">' + plCnt(E.bols, 'clp') + '</b>' + (E.cuotas ? '<small class="num">+ cuotas ' + clp(E.cuotas) + '</small>' : '') + '</div>' +
-    '<div><i style="background:' + cPre + '"></i><span>Préstamo</span><b class="num">' + plCnt(E.prest, 'clp') + '</b></div>' +
-    '<div><i style="background:' + cRei + '"></i><span>Dividendos reinvertidos</span><b class="num">' + plCnt(E.reinv, 'clp') + '</b>' + (E.venR > 0 ? '<small class="num">incl. ventas ' + clp(E.venR) + '</small>' : '') + '</div></div></div>';
   h += '<div class="pl-pie">' + htmlNota('Cómo se calcula', 'Cómo se calcula',
     '<p><b>Ganancia</b> = precio ' + clpS(k.gp) + ' + dividendos ' + clp(k.div) + ' + ventas cerradas ' + clpS(k.rot) + ' − comisión de venta ' + clp(g.comVenta) + '.</p>' +
     '<p><b>Costo del préstamo</b> = intereses pagados ' + clp(num(S.credito.interesesPagados)) + ' + por pagar ' + clp(k.devengado) + (num(k.gastos) ? ' + seguros y gastos ' + clp(num(k.gastos)) : '') + '.</p>' +
@@ -2232,34 +2237,38 @@ var PL_REPLAY = false;
 function plCnt(v, f) { return '<span class="plc" data-to="' + v + '" data-fmt="' + f + '">' + fmtValor(v, f) + '</span>'; }
 var PL_HECHO = {};
 function plMovOk() { return !!Element.prototype.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
-function plAnimar(b) {
+/* t0 = cuándo partió la animación de esta barra: si la pantalla se redibuja a mitad de camino, sigue desde donde iba. */
+function plAnimar(b, t0) {
   if (!plMovOk()) return;
-  var segs = b.querySelectorAll('.pl-bar i'), cs = b.querySelectorAll('.plc'), t = 120, i;
+  var segs = b.querySelectorAll('.pl-bar i'), cs = b.querySelectorAll('.plc'), t = 120, i, ya = t0 ? performance.now() - t0 : 0;
+  if (!t0) t0 = performance.now();
   for (i = 0; i < segs.length; i++) {
     var w = +segs[i].getAttribute('data-plw'), d = Math.max(380, Math.min(1100, w * 13));
     segs[i].style.width = w + '%';
-    segs[i].animate([{ width: '0%' }, { width: w + '%' }], { duration: d, delay: t, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' });
+    var an = segs[i].animate([{ width: '0%' }, { width: w + '%' }], { duration: d, delay: t, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' });
+    if (ya) an.currentTime = ya;
     t += d * 0.82;
   }
-  var tot = t + 200, t0 = null;
-  function paso(ts) {
-    if (t0 === null) t0 = ts;
-    var p = Math.max(0, Math.min(1, (ts - t0) / tot)), e = 1 - Math.pow(1 - p, 3);
+  var tot = t + 200;
+  function paso() {
+    var p = Math.max(0, Math.min(1, (performance.now() - t0) / tot)), e = 1 - Math.pow(1 - p, 3);
     for (var j = 0; j < cs.length; j++) cs[j].textContent = fmtValor(+cs[j].getAttribute('data-to') * e, cs[j].getAttribute('data-fmt'));
-    if (p < 1) requestAnimationFrame(paso);
+    if (p < 1 && b.isConnected) requestAnimationFrame(paso);
   }
-  if (cs.length) requestAnimationFrame(paso);
+  if (cs.length) paso();
+  return tot;
 }
-/* Cada barra se anima la primera vez que aparece en pantalla (y otra vez si eliges la tarjeta en "Más detalle"). */
+/* Cada barra se anima la primera vez que aparece en pantalla (y otra vez al tocarla o al elegir la tarjeta en "Más detalle"). */
 function plIniciar(root, forzar) {
   var bs = root.querySelectorAll('[data-plb]'), i;
   if (!bs.length || !plMovOk() || !window.IntersectionObserver) return;
   if (forzar) PL_HECHO = {};
   var io = new IntersectionObserver(function (en) {
-    en.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); PL_HECHO[x.target.getAttribute('data-plb')] = 1; plAnimar(x.target); } });
+    en.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); PL_HECHO[x.target.getAttribute('data-plb')] = performance.now(); plAnimar(x.target); } });
   }, { threshold: 0.45 });
   for (i = 0; i < bs.length; i++) {
-    if (PL_HECHO[bs[i].getAttribute('data-plb')]) continue;
+    var t0 = PL_HECHO[bs[i].getAttribute('data-plb')];
+    if (t0) { if (performance.now() - t0 < 3000) plAnimar(bs[i], t0); continue; }
     var sg = bs[i].querySelectorAll('.pl-bar i');
     for (var j = 0; j < sg.length; j++) sg[j].style.width = '0%';
     io.observe(bs[i]);
