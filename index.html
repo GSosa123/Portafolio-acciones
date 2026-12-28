@@ -405,6 +405,19 @@ display:flex;align-items:center;justify-content:center;transition:opacity .45s,t
 .rk-r{font-size:13px;font-weight:800}
 .rk-f{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;margin-top:6px}
 .rk-f b{white-space:nowrap}.rk-f small,.lim-v small{color:var(--mut);font-weight:600}
+.pl-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.pl-vs>div>span,.pl-l>div>span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mut2)}
+.pl-vs>div>b{display:block;margin-top:4px;font-size:21px;font-weight:900;letter-spacing:-.02em}
+.pl .banda{margin-top:10px;padding:8px 12px;font-size:12.5px}
+.pl-b{margin-top:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pl-t{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px}.pl-t span{color:var(--mut2);font-size:11.5px;font-weight:700}
+.pl-bar{display:flex;gap:2px;height:14px;margin-top:8px;border-radius:999px;overflow:hidden;background:rgba(148,163,198,.12)}
+.pl-bar i{display:block;height:100%;flex:none}
+.pl-l{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}.pl-l.pl-3{grid-template-columns:repeat(3,1fr)}
+.pl-l>div{position:relative;padding-left:13px;min-width:0}.pl-l>div>i{position:absolute;left:0;top:2px;width:8px;height:8px;border-radius:3px}
+.pl-l b{display:block;margin-top:3px;font-size:15px;font-weight:900;letter-spacing:-.01em}.pl-l small{display:block;margin-top:1px;font-size:10.5px;color:var(--mut2)}
+.pl-pie{margin-top:12px}
+:root[data-tema="claro"] .pl-bar{background:rgba(25,35,47,.09)}
 .rk-d summary{margin-top:8px;font-size:12px;font-weight:800;color:var(--mut);cursor:pointer;list-style:none}
 .rk-d summary::-webkit-details-marker{display:none}
 .lim-b i.rk-i{background:var(--gold)}.lim-b i.rk-i.ko{background:var(--dn)}
@@ -2150,36 +2163,112 @@ function ganoCredito(k) {
   var costoCr = k.intTotal + num(k.gastos);
   return { total: total, comVenta: comVenta, int: costoCr, gana: total >= costoCr, falta: costoCr - total, filas: filas };
 }
+/* Estructura de la plata: cuánto es deuda y cuánto patrimonio, y de dónde salió lo invertido.
+   Reinversión = dividendos y ganancias de ventas ya cobrados que no quedaron en caja (se usaron para comprar). */
+function estructuraPlata(k) {
+  var cr = S.credito, cfg = S.cfg;
+  var activos = k.valor + num(cfg.caja) + num(cfg.fondo);
+  var deuda = Math.max(0, num(cr.saldo) + num(k.devengado));
+  var pat = activos - deuda;
+  var prest = Math.max(0, Math.min(num(cr.montoOriginal), k.costo));
+  var libre = Math.max(0, k.costo - prest);
+  var cobrado = Math.max(0, num(k.div)) + Math.max(0, num(k.rot));
+  var reinv = Math.max(0, Math.min(cobrado - num(cfg.caja), libre));
+  var divR = Math.min(reinv, Math.max(0, num(k.div))), venR = reinv - divR;
+  var bols = libre - reinv, cuotas = num(cr.interesesPagados) + num(cr.capitalAmortizado);
+  return { activos: activos, deuda: deuda, pat: pat, pDeuda: activos > 0 ? deuda / activos * 100 : 0, pPat: activos > 0 ? Math.max(0, pat) / activos * 100 : 0,
+    bols: bols, prest: prest, reinv: reinv, divR: divR, venR: venR, cuotas: cuotas, base: k.costo };
+}
+function plSeg(v, base, col, ix) {
+  var w = base > 0 ? Math.max(0, v) / base * 100 : 0;
+  return w > 0 ? '<i data-plw="' + w.toFixed(2) + '" data-pli="' + ix + '" style="width:' + w.toFixed(2) + '%;background:' + col + '"></i>' : '';
+}
 function htmlGanoCredito(k) {
-  var cfg = S.cfg, g = ganoCredito(k), h = '', i;
-  var mx = Math.max(Math.abs(g.total), g.int, 1);
-  h += '<div class="w' + (g.gana ? '' : ' rojo') + '"><h3>¿Le gano al crédito? <small>desde que pediste el préstamo</small></h3>';
-  h += '<div class="vs"><div><div class="k">Ganancia total real</div><div class="v num ' + (g.total >= 0 ? 'up' : 'dn') + '">' + clpS(g.total) + '</div>' +
-    '<div class="n">precio ' + clpS(k.gp) + ' + dividendos ' + clp(k.div) + ' + ventas cerradas ' + clpS(k.rot) + ' − comisión de venta ' + clp(g.comVenta) + '</div></div>' +
-    '<div class="vsx">vs</div><div><div class="k">Costo del préstamo</div><div class="v num dn">' + clp(g.int) + '</div><div class="n">intereses pagados ' + clp(num(S.credito.interesesPagados)) + ' + por pagar ' + clp(k.devengado) + (num(k.gastos) ? ' + seguros y gastos ' + clp(num(k.gastos)) : '') + '</div></div></div>';
-  h += '<div class="hb" style="margin-top:12px">' +
-    '<div class="hb-r"><span>Ganancia</span><div class="t"><i style="left:0;width:' + (Math.max(0, g.total) / mx * 100).toFixed(1) + '%;background:' + (g.gana ? '#5fd39a' : '#4d8fe5') + '"></i></div><b class="num">' + fmtDec(g.total / 1e6, 2) + ' M</b></div>' +
-    '<div class="hb-r"><span>Costo crédito</span><div class="t"><i style="left:0;width:' + (g.int / mx * 100).toFixed(1) + '%;background:#ff6b6b"></i></div><b class="num">' + fmtDec(g.int / 1e6, 2) + ' M</b></div></div>';
+  var cfg = S.cfg, g = ganoCredito(k), E = estructuraPlata(k), h = '', i;
+  var cDeu = 'var(--warn)', cPat = 'var(--acc)', cBol = 'var(--acc)', cPre = 'var(--warn)', cRei = '#8db8f0';
+  h += '<div class="w pl' + (g.gana ? '' : ' rojo') + '"><h3>¿Le gano al crédito?</h3>';
+  h += '<div class="pl-vs"><div><span>Ganancia</span><b class="num ' + (g.total >= 0 ? 'up' : 'dn') + '">' + plCnt(g.total, 'clpS') + '</b></div>' +
+    '<div><span>Costo del préstamo</span><b class="num dn">' + plCnt(g.int, 'clp') + '</b></div></div>';
   h += g.gana
-    ? '<div class="banda ok">Sí. Tu ganancia cubre el costo del crédito y te sobran ' + clp(-g.falta) + '.</div>'
-    : '<div class="banda ko">No. Te faltan ' + clp(g.falta) + ' para cubrir el costo del crédito: la cartera tendría que subir ' + fmtPct(k.valor ? g.falta / k.valor * 100 : 0, 1) + ' más.</div>';
+    ? '<div class="banda ok">Sí: te sobran ' + clp(-g.falta) + '.</div>'
+    : '<div class="banda ko">No: faltan ' + clp(g.falta) + ' (la cartera tendría que subir ' + fmtPct(k.valor ? g.falta / k.valor * 100 : 0, 1) + ').</div>';
+  /* Deuda vs patrimonio */
+  h += '<div class="pl-b" data-plb="dp"><div class="pl-t"><b>Deuda y patrimonio</b><span class="num">' + clp(E.activos) + '</span></div>' +
+    '<div class="pl-bar">' + plSeg(Math.max(0, E.pat), E.activos, cPat, 0) + plSeg(E.deuda, E.activos, cDeu, 1) + '</div>' +
+    '<div class="pl-l"><div><i style="background:' + cPat + '"></i><span>Patrimonio</span><b class="num">' + plCnt(E.pPat, 'pct1') + '</b><small class="num">' + clp(E.pat) + '</small></div>' +
+    '<div><i style="background:' + cDeu + '"></i><span>Deuda</span><b class="num">' + plCnt(E.pDeuda, 'pct1') + '</b><small class="num">' + clp(E.deuda) + '</small></div></div></div>';
+  /* De dónde salió la plata invertida */
+  h += '<div class="pl-b" data-plb="fu"><div class="pl-t"><b>De dónde salió lo invertido</b><span class="num">' + clp(E.base) + '</span></div>' +
+    '<div class="pl-bar">' + plSeg(E.bols, E.base, cBol, 0) + plSeg(E.prest, E.base, cPre, 1) + plSeg(E.reinv, E.base, cRei, 2) + '</div>' +
+    '<div class="pl-l pl-3"><div><i style="background:' + cBol + '"></i><span>Tu bolsillo</span><b class="num">' + plCnt(E.bols, 'clp') + '</b>' + (E.cuotas ? '<small class="num">+ cuotas ' + clp(E.cuotas) + '</small>' : '') + '</div>' +
+    '<div><i style="background:' + cPre + '"></i><span>Préstamo</span><b class="num">' + plCnt(E.prest, 'clp') + '</b></div>' +
+    '<div><i style="background:' + cRei + '"></i><span>Dividendos reinvertidos</span><b class="num">' + plCnt(E.reinv, 'clp') + '</b>' + (E.venR > 0 ? '<small class="num">incl. ventas ' + clp(E.venR) + '</small>' : '') + '</div></div></div>';
+  h += '<div class="pl-pie">' + htmlNota('Cómo se calcula', 'Cómo se calcula',
+    '<p><b>Ganancia</b> = precio ' + clpS(k.gp) + ' + dividendos ' + clp(k.div) + ' + ventas cerradas ' + clpS(k.rot) + ' − comisión de venta ' + clp(g.comVenta) + '.</p>' +
+    '<p><b>Costo del préstamo</b> = intereses pagados ' + clp(num(S.credito.interesesPagados)) + ' + por pagar ' + clp(k.devengado) + (num(k.gastos) ? ' + seguros y gastos ' + clp(num(k.gastos)) : '') + '.</p>' +
+    '<p><b>Deuda</b> = saldo del crédito + intereses por pagar. <b>Patrimonio</b> = acciones + caja + fondo − deuda. Deuda / patrimonio: ' + fmtPct(k.dp, 0) + ' (tu límite ' + fmtPct(cfg.dpMax, 0) + ').</p>' +
+    '<p><b>De dónde salió lo invertido</b> reparte el costo de las acciones (' + clp(E.base) + '): préstamo = monto del crédito; reinversión = dividendos y ganancias de ventas cobrados que no quedaron en caja; tu bolsillo = el resto. Las cuotas que ya pagaste (' + clp(E.cuotas) + ') también salieron de tu bolsillo, pero pagan el préstamo, no compran acciones.</p>') +
+    '</div>';
+  h += '<details class="rk-d"><summary>Ver más ▾</summary>';
   h += '<div class="minis" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">' +
     '<div><div class="k">Rentabilidad anual</div><div class="v num ' + (k.anualizado >= 0 ? 'up' : 'dn') + '">' + fmtPct(k.anualizado, 1) + '</div><div class="n">lo que rinde hoy</div></div>' +
-    '<div><div class="k">Esperada por riesgo (CAPM)</div><div class="v num ' + '' + '">' + fmtPct(k.keCartera, 1) + '</div><div class="n">' + fmtPct(cfg.rf, 1) + ' + beta ' + fmtDec(k.beta, 2) + ' × ' + fmtPct(cfg.erp, 0) + '</div></div>' +
+    '<div><div class="k">Esperada por riesgo (CAPM)</div><div class="v num">' + fmtPct(k.keCartera, 1) + '</div><div class="n">' + fmtPct(cfg.rf, 1) + ' + beta ' + fmtDec(k.beta, 2) + ' × ' + fmtPct(cfg.erp, 0) + '</div></div>' +
     '<div><div class="k">Costo del crédito</div><div class="v num dn">' + fmtPct(cfg.costoCredito, 2) + '</div><div class="n">anual' + (num(S.credito.gastos) ? ', con seguros y gastos' : '') + '</div></div></div>';
-  h += '<p class="expl">' + (k.keCartera < cfg.costoCredito
-    ? '⚠️ Incluso en un año normal, el mercado le paga a acciones con este riesgo ' + fmtPct(k.keCartera, 1) + ', menos que el ' + fmtPct(cfg.costoCredito, 2) + ' del crédito. Para ganarle al préstamo necesitas que tus acciones lo hagan mucho mejor que el promedio.'
-    : 'Lo que el mercado paga por este riesgo alcanza a cubrir el crédito.') + '</p>';
-  h += '<h3 style="margin-top:16px">Precio de equilibrio por acción <small>cubre compra + comisiones + su parte de intereses</small></h3><div class="tb"><table><thead><tr><th>Acción</th><th>Precio hoy</th><th>Equilibrio</th><th>Distancia</th><th>Comisión pagada</th></tr></thead><tbody>';
+  if (k.keCartera < cfg.costoCredito) h += '<p class="expl">⚠️ En un año normal el mercado paga ' + fmtPct(k.keCartera, 1) + ' por este riesgo, menos que el ' + fmtPct(cfg.costoCredito, 2) + ' del crédito.</p>';
+  h += '<h3 style="margin-top:14px">Precio de equilibrio <small>cubre compra, comisiones e intereses</small></h3><div class="tb"><table><thead><tr><th>Acción</th><th>Hoy</th><th>Equilibrio</th><th>Distancia</th><th>Comisión</th></tr></thead><tbody>';
   for (i = 0; i < g.filas.length; i++) {
     var f = g.filas[i];
     h += '<tr><td><b>' + esc(f.p.ticker) + '</b></td><td class="num">' + precioTxt(f.p.precio) + '</td><td class="num">' + precioTxt(f.be) + '</td>' +
       '<td class="num ' + (f.dist <= 0 ? 'up' : 'dn') + '">' + (f.dist <= 0 ? 'sobre ✓' : 'falta ' + pp(f.dist, 1)) + '</td>' +
-      '<td class="num ' + (f.com > num(cfg.comision) ? 'dn' : '') + '">' + fmtPct(f.com, 2) + (f.com > num(cfg.comision) ? ' ⚠' : '') + '</td></tr>';
+      '<td class="num ' + (f.com > num(cfg.comision) ? 'dn' : '') + '">' + fmtPct(f.com, 2) + (f.com > num(cfg.comision) ? ' ⚠️' : '') + '</td></tr>';
   }
-  h += '</tbody></table></div><p class="expl">Equilibrio = (costo con comisión + intereses y gastos del crédito asignados por peso − dividendos cobrados) ÷ acciones, más la comisión de venta de ' + fmtPct(cfg.comision, 1) + '. Si el precio de hoy está bajo el equilibrio, vender hoy no cubre lo que te costó esa acción con el préstamo.</p></div>';
+  h += '</tbody></table></div></details></div>';
   return h;
 }
+
+/* Animación de las barras de plata: se llenan en orden, como plata que entra (bolsillo → préstamo → dividendos),
+   con freno suave al final; las cifras cuentan a la par. Corre al aparecer y al tocar la tarjeta. */
+var PL_REPLAY = false;
+function plCnt(v, f) { return '<span class="plc" data-to="' + v + '" data-fmt="' + f + '">' + fmtValor(v, f) + '</span>'; }
+var PL_HECHO = {};
+function plMovOk() { return !!Element.prototype.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function plAnimar(b) {
+  if (!plMovOk()) return;
+  var segs = b.querySelectorAll('.pl-bar i'), cs = b.querySelectorAll('.plc'), t = 120, i;
+  for (i = 0; i < segs.length; i++) {
+    var w = +segs[i].getAttribute('data-plw'), d = Math.max(380, Math.min(1100, w * 13));
+    segs[i].style.width = w + '%';
+    segs[i].animate([{ width: '0%' }, { width: w + '%' }], { duration: d, delay: t, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' });
+    t += d * 0.82;
+  }
+  var tot = t + 200, t0 = null;
+  function paso(ts) {
+    if (t0 === null) t0 = ts;
+    var p = Math.max(0, Math.min(1, (ts - t0) / tot)), e = 1 - Math.pow(1 - p, 3);
+    for (var j = 0; j < cs.length; j++) cs[j].textContent = fmtValor(+cs[j].getAttribute('data-to') * e, cs[j].getAttribute('data-fmt'));
+    if (p < 1) requestAnimationFrame(paso);
+  }
+  if (cs.length) requestAnimationFrame(paso);
+}
+/* Cada barra se anima la primera vez que aparece en pantalla (y otra vez si eliges la tarjeta en "Más detalle"). */
+function plIniciar(root, forzar) {
+  var bs = root.querySelectorAll('[data-plb]'), i;
+  if (!bs.length || !plMovOk() || !window.IntersectionObserver) return;
+  if (forzar) PL_HECHO = {};
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); PL_HECHO[x.target.getAttribute('data-plb')] = 1; plAnimar(x.target); } });
+  }, { threshold: 0.45 });
+  for (i = 0; i < bs.length; i++) {
+    if (PL_HECHO[bs[i].getAttribute('data-plb')]) continue;
+    var sg = bs[i].querySelectorAll('.pl-bar i');
+    for (var j = 0; j < sg.length; j++) sg[j].style.width = '0%';
+    io.observe(bs[i]);
+  }
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-plb]');
+  if (b) plAnimar(b);
+});
 
 /* Límites de riesgo: Holgado < 70% del límite, Alerta 70–100%, Peligro > 100%. */
 function limites(k, m) {
@@ -4141,6 +4230,7 @@ function renderDash(k) {
   h += '</div>';
   var el = document.getElementById('dash');
   el.innerHTML = h;
+  plIniciar(el, PL_REPLAY); PL_REPLAY = false;
   if (S.animar !== false) { el.classList.remove('quieto'); animarPanel(el); }
   else { var sg = el.querySelectorAll('circle.seg[data-da]'); for (i = 0; i < sg.length; i++) sg[i].setAttribute('stroke-dasharray', sg[i].getAttribute('data-da')); el.classList.add('quieto'); }
   S.animar = false;
@@ -4888,7 +4978,7 @@ var NOTF = 'todo';
 var NOTF_OPC = [['todo', 'Todo'], ['cmf', 'Hechos esenciales'], ['prensa', 'Prensa'], ['merc', 'Mercurio'], ['reco', 'Recomendaciones']];
 document.addEventListener('toggle', function (ev) { if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-crpar')) S.crParAb = ev.target.open; }, true);
 document.addEventListener('change', function (ev) {
-  if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-dashver')) { var yd = window.scrollY; S.dashVer = ev.target.value; render(); window.scrollTo(0, yd); return; }
+  if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-dashver')) { var yd = window.scrollY; S.dashVer = ev.target.value; PL_REPLAY = true; render(); window.scrollTo(0, yd); return; }
   if (ev.target && ev.target.id === 'selTema') { ponerTema(ev.target.value); return; }
   if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-miper')) { var y0 = window.scrollY; S.miPer = ev.target.value; render(); window.scrollTo(0, y0); return; }
   if (!ev.target || ev.target.id !== 'notfSel') return;
