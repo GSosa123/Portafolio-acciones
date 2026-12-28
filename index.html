@@ -166,6 +166,9 @@ textarea.red{border-color:var(--dn)}
 .mi-pl+.mi-pl{padding-bottom:14px;border-bottom:1px solid var(--line)}
 .mi-2>div,.mi-3>div{text-align:center;min-width:0}.mi-2 span,.mi-3 span{display:block;font-size:12px;color:var(--mut);font-weight:700}
 .mi-2 b{display:block;font-size:20px;font-weight:900;margin-top:4px}.mi-2 small{display:block;font-size:10.5px;color:var(--mut2,var(--mut));margin-top:2px}
+.mi-lk{cursor:pointer;border-bottom:1px dotted var(--line2)}
+.mi-gh .seg{margin-top:0;flex:none;margin-left:auto}.mi-gh{flex-wrap:nowrap!important}
+.mi-gh .seg button{padding:4px 10px;min-height:28px;font-size:11.5px}
 .mi-pl{margin-top:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}.mi-pl .pl-bar{height:10px;margin-top:0}
 .mi-lg{display:flex;justify-content:space-between;gap:6px;margin-top:6px;font-size:11px;color:var(--mut);font-weight:700;white-space:nowrap}
 .mi-lg i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px;vertical-align:0}.mi-lg b{color:var(--tx);font-weight:800}
@@ -1912,15 +1915,53 @@ document.addEventListener('click', function (ev) {
   try { localStorage.setItem('cartera_oculto', OCULTO ? '1' : '0'); } catch (e) {}
   var y0 = window.scrollY; render(); window.scrollTo(0, y0);
 });
+/* Hojas de detalle al tocar Bolsillo, Préstamo o Dividendos. */
+function plTabla(cab, filas) {
+  return '<div class="tb"><table><thead><tr>' + cab.map(function (c, i) { return '<th' + (i ? ' class="num"' : '') + '>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    filas.map(function (f) { return '<tr>' + f.map(function (c, i) { return '<td' + (i ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+}
+function plCuotas() {
+  var cr = S.credito, tm = num(S.cfg.tasaMensual) / 100, q = num(cr.cuotaMensual), saldo = num(cr.montoOriginal), L = [], n;
+  if (!saldo || !q || !cr.primeraCuota) return L;
+  for (n = 0; n < num(cr.pagadas); n++) {
+    var it = Math.round(saldo * tm), am = Math.min(saldo, q - it);
+    saldo = Math.round(saldo - am); L.push({ f: sumarMeses(cr.primeraCuota, n), cap: Math.round(am), int: it, saldo: saldo });
+  }
+  return L;
+}
+function plDetalle(k, E) {
+  var cr = S.credito, cu = plCuotas(), amort = Math.max(0, Math.min(num(cr.capitalAmortizado), num(cr.montoOriginal))), compras = E.bols - amort;
+  /* Compras y ventas por mes (cartolas). El mes del crédito incluye la plata del préstamo. */
+  var mes = {}, ms = [];
+  (S.operaciones || []).forEach(function (o) { var m = String(o.f).slice(0, 7); if (!mes[m]) { mes[m] = { c: 0, v: 0 }; ms.push(m); } if (num(o.m) < 0) mes[m].c -= num(o.m); else mes[m].v += num(o.m); });
+  ms.sort();
+  var mCr = String(cr.cursado || '').slice(0, 7);
+  function nomMes(m) { return MESES_C[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4); }
+  var bol = '<p>De tu bolsillo salieron <b>' + clp(E.bols) + '</b>:</p>' +
+    plTabla(['Concepto', 'Monto'], [['Compras con tu plata', clp(compras)], ['Capital del crédito pagado en cuotas' + (cu.length ? ' (' + cu.length + ')' : ''), clp(amort)], ['<b>Total</b>', '<b>' + clp(E.bols) + '</b>']]) +
+    (num(cr.interesesPagados) ? '<p>Aparte pagaste ' + clp(num(cr.interesesPagados)) + ' de intereses: son costo del crédito, no compraron acciones.</p>' : '');
+  if (cu.length) bol += '<p style="margin-top:12px"><b>Cuotas pagadas</b></p>' + plTabla(['Fecha', 'Capital', 'Interés'], cu.slice().reverse().map(function (c) { return [fFecha(c.f), clp(c.cap), clp(c.int)]; }));
+  if (ms.length) bol += '<p style="margin-top:12px"><b>Compras y ventas por mes</b></p>' + plTabla(['Mes', 'Compras', 'Ventas'], ms.slice().reverse().map(function (m) { return [nomMes(m) + (m === mCr ? ' <small>con préstamo</small>' : ''), clp(mes[m].c), mes[m].v ? clp(mes[m].v) : '—']; })) +
+    '<p>Las compras se pagaron con tu plata, el préstamo y lo cobrado en dividendos y ventas.</p>';
+  var pre = num(cr.montoOriginal) ? plTabla(['Concepto', 'Monto'], [['Pediste', clp(num(cr.montoOriginal))], ['Capital ya pagado', clp(amort)], ['<b>Debes de capital</b>', '<b>' + clp(E.prest) + '</b>'], ['Intereses por pagar a hoy', clp(num(k.devengado))],
+      ['Cuotas', num(cr.pagadas) + ' de ' + num(cr.cuotas)], ['Cuota mensual', clp(num(k.cuota))], ['Vence', fFecha(cr.vencimiento)]])
+    : '<p>Ingresa tu crédito en Ajustes → Mi crédito.</p>';
+  var dv = (S.dividendos || []).slice().sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
+  var div = plTabla(['Concepto', 'Monto'], [['Dividendos cobrados', clp(num(k.div))], ['Ganancia de ventas cerradas', clpS(num(k.rot))], ['Quedó en caja', '− ' + clp(num(S.cfg.caja))], ['<b>Reinvertido</b>', '<b>' + clp(E.reinv) + '</b>']]) +
+    (dv.length ? '<p style="margin-top:12px"><b>Dividendos cobrados</b></p>' + plTabla(['Fecha', 'Acción', 'Monto'], dv.map(function (d) { return [fFecha(d.fecha), esc(d.ticker), clp(num(d.monto))]; })) : '');
+  function reg(t, h) { var id = 'n' + (++NOTA_N); NOTAS[id] = { t: t, h: h }; return id; }
+  return { bol: reg('Tu bolsillo', bol), pre: reg('Préstamo', pre), div: reg('Dividendos reinvertidos', div) };
+}
 /* Mini resumen dentro de "Mis inversiones": deuda vs patrimonio y de dónde salió lo invertido. */
 function clpM(n) { return OCULTO ? MASK : '$' + fmtDec(n / 1e6, 1) + ' M'; }
 function htmlMiPlata(k) {
   var E = estructuraPlata(k), cDeu = 'var(--warn)', cPat = 'var(--acc)', cRei = '#8db8f0';
-  function lg(c, t, v) { return '<span><i style="background:' + c + '"></i>' + t + ' <b class="num">' + v + '</b></span>'; }
+  function lg(c, t, v, nota) { return '<span' + (nota ? ' class="mi-lk" data-nota="' + nota + '"' : '') + '><i style="background:' + c + '"></i>' + t + ' <b class="num">' + v + '</b></span>'; }
+  var D = plDetalle(k, E);
   var h = '<div class="mi-pl" data-plb="mi-dp"><div class="pl-bar">' + plSeg(Math.max(0, E.pat), E.activos, cPat, 0) + plSeg(E.deuda, E.activos, cDeu, 1) + '</div>' +
     '<div class="mi-lg">' + lg(cPat, 'Patrimonio', plCnt(E.pPat, 'pct0') + ' · ' + clpM(E.pat)) + lg(cDeu, 'Deuda', plCnt(E.pDeuda, 'pct0') + ' · ' + clpM(E.deuda)) + '</div></div>';
   h += '<div class="mi-pl" data-plb="mi-fu"><div class="pl-bar">' + plSeg(E.bols, E.base, cPat, 0) + plSeg(E.prest, E.base, cDeu, 1) + plSeg(E.reinv, E.base, cRei, 2) + '</div>' +
-    '<div class="mi-lg">' + lg(cPat, 'Bolsillo', clpM(E.bols)) + lg(cDeu, 'Préstamo', clpM(E.prest)) + lg(cRei, 'Dividendos', clpM(E.reinv)) + '</div></div>';
+    '<div class="mi-lg">' + lg(cPat, 'Bolsillo', clpM(E.bols), D.bol) + lg(cDeu, 'Préstamo', clpM(E.prest), D.pre) + lg(cRei, 'Dividendos', clpM(E.reinv), D.div) + '</div></div>';
   return h;
 }
 function htmlMisInv(k) {
@@ -1943,7 +1984,7 @@ function htmlMisInv(k) {
     var R = retDesde(T, base), xs = T.fechas.slice(R.b), vs = T.idx.slice(R.b).map(function (v) { return (v / T.idx[R.b] - 1) * 100; });
     var real = S.miUF && ufEn(xs[0]) > 0;
     if (real) { var u0 = ufEn(xs[0]); vs = vs.map(function (v, j) { var u = ufEn(xs[j]); return u > 0 ? ((1 + v / 100) / (u / u0) - 1) * 100 : v; }); }
-    h += '<div class="mi-gh"><b>Rentabilidad</b><div class="tk-dd dd-mi"><span>' + tit + '</span><select data-miper aria-label="Período">' +
+    h += '<div class="mi-gh"><b>Rentabilidad</b>' + '<div class="seg" role="group" aria-label="Pesos o UF"><button type="button" data-miuf="0" class="' + (S.miUF ? '' : 'on') + '">Pesos</button><button type="button" data-miuf="1" class="' + (S.miUF ? 'on' : '') + '">UF</button></div>' + '<div class="tk-dd dd-mi"><span>' + tit + '</span><select data-miper aria-label="Período">' +
       [['mes', 'Este mes'], ['anio', 'Este año'], ['12m', 'Últimos 12 meses']].map(function (o) { return '<option value="' + o[0] + '"' + (per === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>' +
       svgRent(xs, vs);
     var rM = retDesde(T, hoy.slice(0, 8) + '01').r, rA = retDesde(T, y + '-01-01').r, r12 = retDesde(T, (+y - 1) + hoy.slice(4)).r;
@@ -1959,7 +2000,6 @@ function htmlMisInv(k) {
       var sub = 'TWR ' + pp(tw);
       if (real) { var ua = ufEn(fa), uz = ufEn(fin); if (ua > 0 && uz > 0) { var inf = (uz / ua - 1) * 100; r = ((1 + r / 100) / (1 + inf / 100) - 1) * 100; sub = 'UF ' + pp(inf); } }
       return '<div><span>' + t + '</span><b class="num ' + (r >= 0 ? 'up' : 'dn') + '">' + (r >= 0 ? '▲ ' : '▼ ') + fmtPct(Math.abs(r)) + '</b><small style="display:block;font-size:10.5px;color:var(--mut2);margin-top:2px">' + sub + '</small></div>'; }
-    h += '<div class="mi-uf"><div class="seg" role="group" aria-label="Pesos o UF"><button type="button" data-miuf="0" class="' + (S.miUF ? '' : 'on') + '">Pesos</button><button type="button" data-miuf="1" class="' + (S.miUF ? 'on' : '') + '">Real (UF)</button></div></div>';
     h += '<div class="mi-3">' + cel(MESES_L[mesN], iM ? iM.r : rM, rM, finMes(hoy.slice(0, 8) + '01')) + cel(y, iA ? iA.r : rA, rA, (+y - 1) + '-12-31') + cel('Últimos 12 meses', i12 ? i12.r : r12, r12, (+y - 1) + fin.slice(4)) + '</div>';
   }
   h += '<div style="margin-top:10px">' + htmlNota('Cómo se calcula', 'Cómo se calcula', '<p>Saldo = acciones + caja' + (num(S.cfg.fondo) > 0 ? ' + fondo mutuo ' + clp(num(S.cfg.fondo)) : '') + '. Ganado este año = precio + dividendos + ventas.</p><p>Cifra grande: rentabilidad sobre lo invertido (Dietz modificado). Es la ganancia en pesos (precio + dividendos + ventas, menos comisiones) dividida por la plata promedio que tuviste invertida en el período. Se compara con la cartola de Banchile.</p><p>Cifra chica (TWR): rentabilidad ponderada por tiempo. Le da el mismo peso a cada día, aunque hubiera poca plata invertida, como en enero de 2026, antes del crédito.</p><p>Puede diferir de Banchile porque Banchile no descuenta comisiones y también mide la caja.</p><p><b>Real (UF):</b> la rentabilidad se divide por lo que subió la UF en el mismo período: (1 + rentabilidad) ÷ (1 + variación UF) − 1. Así ves si le ganaste a la inflación. UF oficial del Banco Central (mindicador.cl).</p>' + (avisoHistTxt() ? '<p>' + avisoHistTxt() + '</p>' : '')) + '</div></div>';
@@ -2279,7 +2319,7 @@ function plIniciar(root, forzar) {
 }
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-plb]');
-  if (b) plAnimar(b);
+  if (b && !e.target.closest('[data-nota]')) plAnimar(b);
 });
 
 /* Límites de riesgo: Holgado < 70% del límite, Alerta 70–100%, Peligro > 100%. */
