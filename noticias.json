@@ -1,7 +1,67 @@
 {
- "actualizado": "2026-12-27 21:11",
- "usdclp": 1012.93,
+ "actualizado": "2026-12-29 00:11",
+ "usdclp": 1017.18,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "Diario Financiero",
+   "tipo": "Noticia",
+   "fecha": "2026-12-28",
+   "titulo": "Banco de Chile ficha en Deloitte a su nuevo director de riesgos - Diario Financiero",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNN2VHVWR4Y2RIc1JsTXNEeUdTUHBqZVN1bG1rSndmNmhUVl9FZXExRnZKYzEwNXoxTjFVMnBQMXN6N1V1UzFoTy1JeG9SUk0yTC1CYjJFS294ZFMyRHhSUGhGZWlzTzlYYTZMdXNFYk5GYmwyMXdlRk9KWlBDNXBtb2lvc1JTRmtKTmlMQUxzOEJnUy1QR2JTYzdsdVBqekV4dUx3UkFJbVFJYUdQSkN6Q3R3?oc=5",
+   "importante": false,
+   "id": "CHILE|Diario Financiero|bancodechilefichaendeloitteasunuevodirectorderiesgosdiariofinanciero"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Chócale",
+   "tipo": "Noticia",
+   "fecha": "2026-12-28",
+   "titulo": "Fotos | Apertura del primer Centro Pymes para Chile de Banco de Chile - Chócale",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPSjN5WEZPamZ0SUJJU0xLT0ZGX2FnelhZMXhGMXV5U3lpOERZUnhha1JTWll4Z2pKeU95eVREZHVreUtWREtCdjJ5NWVzc1ZIM19PU2ttQUJZOFZnOVFkWks4MWdhcHk0b0oyVEFMejc0ek1CanlHMGtUUEFvUWhaOGh2ODZVYkxtOWM5V2k2WW5CSE5tWlptWmwtMA?oc=5",
+   "importante": false,
+   "id": "CHILE|Chócale|fotosaperturadelprimercentropymesparachiledebancodechilechócale"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Racing5",
+   "tipo": "Noticia",
+   "fecha": "2026-12-28",
+   "titulo": "Benjamín Hites suma el respaldo de Banco de Chile para correr las 24 Horas de Nürburgring en la clase SP9 - Racing5",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZUJ4akc5UGNjX1dod1dXMks3eWF2Rll5dnJ4aW9VTUlvWDB4YmFmNGxLLU80cXU1TFctbDdNdTlqRWY3U043aVl4cEh1c0xSX2NoejlUQzRldmxJSjF4dm9kU3puVk5IbkpxZGJJMndTLUlJNmtzUzVuTFNoTW5WdkdzcjJ6ZGMtNjFpdXg5STEtSkNzNzVGZXNwV3NkS3dBSTFjczJ6MGRZVURZNkx2eWcwNll3ZzBMQ2UzX0F4bEtQT0xHaktUNw?oc=5",
+   "importante": false,
+   "id": "CHILE|Racing5|benjamínhitessumaelrespaldodebancodechileparacorrerlas24horasdenürburgringenlacl"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "G5noticias",
+   "tipo": "Noticia",
+   "fecha": "2026-12-28",
+   "titulo": "Banco de Chile anuncia su apoyo al piloto Benjamín Hites para enfrentar uno de los mayores desafíos del automovilismo mundial - G5noticias",
+   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNc2plU1NId2R4RVdEQzdmTlJ6RlAyZWFOOGw3NmNYTG9GY2JzTXFxamJRclJUMXJKMHpZWDRsSncyTjF1STZwdGdGYWZkQVVhOXY2VUlZUGpyOVdCZldRYW1lcy1HaGllLVU3cnZxdzhSV2VaNzR4VUtYaEt6N0FEWW9xc0pMOXJmR1ptRXRlTjNWaEdmaTcxcGZvd0M0RFlGQjNHWWFNU0lNVnJZZ3lzRlFUeF9ua1RIa3AtQ09icldmaVlrLTJNdGJiNzJYc1o0OWJBY1BweW1vYTJLTml2REV3Yzh3MWRzS3NRNzJuMkk?oc=5",
+   "importante": false,
+   "id": "CHILE|G5noticias|bancodechileanunciasuapoyoalpilotobenjamínhitesparaenfrentarunodelosmayoresdesaf"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "EntrepreNerd",
+   "tipo": "Noticia",
+   "fecha": "2026-12-28",
+   "titulo": "Programa de apoyo al emprendimiento de Colbún celebró 15 años con más de 900 graduados - EntrepreNerd",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQU09sQkdKNjRjY0prM251S2RQQV9YZDRvOUR1RUNtY3Z1ZG1PYmsza2RKa3NuUTNUS2FpamZTOEdwMzc1dnJudVQ4dno2UF9xaWdOenk1Qk9IbGxIWGp3VkxQb1gzVE42dG9aaEM0Y0MwVU9xMFJ0ZlUtTDMxUUVNUUVvTTZyT214aGJXX0ExVndhMVZDQzJNeDdmbTAxQWo5U0xaZXZRWHdTc2dhYktjYg?oc=5",
+   "importante": false,
+   "id": "COLBUN|EntrepreNerd|programadeapoyoalemprendimientodecolbúncelebró15añosconmásde900graduadosentrepre"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Revista Digital Minera REDIMIN",
+   "tipo": "Noticia",
+   "fecha": "2026-12-28",
+   "titulo": "Minera Centinela pactó con Colbún un suministro de hasta 912 GWh al año por 15 años - Revista Digital Minera REDIMIN",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQa0ROZHJXZThOUkc2bHNzQThPRGdwbDFyTmJFRXc2TGRnbDBTSG9EWVJ6QUZUME9xS1BUMGpDYkRRZ1l3S3pCY1ZBUmljSGJPOWhLVGpsR1dWQkR1Ny1WLUNEaHRmQkd4VzBwRXctRWY2eENJMHAweTdmWVR6a0ljMEw1RVhXaVVIbFhyMTFfcUluRVg5Y19TczFkcEh3anpQU3VvWDJ1d1FVUQ?oc=5",
+   "importante": false,
+   "id": "COLBUN|Revista Digital Minera REDIMIN|mineracentinelapactóconcolbúnunsuministrodehasta912gwhalañopor15añosrevistadigit"
+  },
   {
    "ticker": "LTM",
    "fuente": "Noticias24hrs.com.ve",
@@ -61,6 +121,16 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOT0NXc2hZNklWNUpPZ3Y1cEtJalY1NEZDUjcwZkVsa1dsVkYtSkRVMnBjSm5MUlJPM281U0U3ZV84ZDZsejR5QUlVOUhvUGlhMjZoNWM0M3ZGMmpRNnNkeGlmZ0lMRUhtaW1UOVYwT1ZDVjk2NFg4U0xRVWVVN3EwcTJ4STNPV2ZNd0xkRmJEcXlqalU3ZjM4UEJaeEJ6SGtKQkQ0MGFVRFNqaWhBRlRzeHZfaHY?oc=5",
    "importante": false,
    "id": "COLBUN|Diario El Heraldo · Linares Chile|presidioperpetuocalificadoarriesgaautorderoboconhomicidioencolbúndiarioelheraldo"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Marketing Directo",
+   "tipo": "Noticia",
+   "fecha": "2026-12-25",
+   "titulo": "Tapsa|Y&R gana el concurso de LATAM Airlines para crear su posicionamiento e imagen global - Marketing Directo",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQUXZReF9WRVYwNlB6dGY3RHR5SkdqTExkNWxxMXcwLXAwSUgwVFAxcEdxTUs1ODRFNnNjT0JXemZMQzNBWWptYjdCTWZLTmlaUHd1ajF5aDBWSldUSGkzeG1XVzJoZGdJUXBpQWwybjVEQzVqTmtrcXE3WnhNNE81UzRBamZzXzRYRjRaNEVoSlRFUTRVaWpvTWpOWXcwR1I4RUo0UGE5S2VoSm5lSzVKMmZ0U3MwZWF5VEVHbXBpOXlHVmRNOEMxcmJjQm9LRk5NUldhMEp5SEFBZHRHb3dEblZ2cm12N03SAewBQVVfeXFMUEVxZjY1NWFITXNWZFU2czNzTnQ4UzE3NHAyV3FKQ21CVXY3WDlsQXU1MW9DbzdTRW00NkU5dWkyNEV4WlBJZDZHT2xWeURmMnZDb0cxb3ZYXy1BNWxOM3RVQ0RxQnlSbm9JUjB2ZU9ETnBCYTktNDJEdmtiZEdROXZacTQtczQ5N003NzcwWEV1MlQzNTVkcnltd2xOUVN6R0lnejhtOUUyQlNpZmhmMG55VG16TzFxb1BMaFp5R2hSLWVMaE9rSkl5ZEYxS2U5dVRoc0dRWXB5aDJnZ1dwUHhCSXpXUWZubTBOaWE?oc=5",
+   "importante": false,
+   "id": "LTM|Marketing Directo|tapsayrganaelconcursodelatamairlinesparacrearsuposicionamientoeimagenglobalmarke"
   },
   {
    "ticker": "CHILE",
@@ -181,6 +251,16 @@
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbEtUbENnS2o1QWtNSVdFT3IxUlg2OURoTzY3WWdPZ2FLRUFWcVdJNXRQa3ZYVEppSS1UUE1KOTR0ZVdaY2lqZmZ5aXd3TmdVMERNMVFCUlUwajVhQVE3LWMycDduc1FxSFVBSmRWa2wxWFBnMDNuUHFZRlcwLXloRmRjNTc5VUM1R29BbkVEZXhlS2M3djE2NDhB?oc=5",
    "importante": false,
    "id": "LTM|Columna Digital|analistasrecomiendan24accionesparanavidadlatamairlinesmicrosoftybancosentrelasfa"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "El Universo",
+   "tipo": "Noticia",
+   "fecha": "2026-12-24",
+   "titulo": "CEO de Latam Airlines Group: “Tenemos la intención de seguir invirtiendo en Ecuador en la medida que encontremos oportunidades” - El Universo",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxONkVoTTNKT0VCTDROdDV4Ym5ibjFPYkV2Y1FaWkluT0cwM0hDRTFmaW9IeDlpWWNJazhVc29udkctY2tZUWxkSTlsMXRMLU1QaDJZR3JhYWJReW1hbW9sVTMxMHpSeXpsWU1yaHViQW1YbGx2bU9mU1VlVE1RY0RfUmZ0aXNvNlVFYUJsS204dzdqckd0Umt3Y0RsOFY0WVk0V1ZGSDBVUUtjdmpJU0ZzZ1JIOXlmMjBtbUJrZ2RXMVrSAdQBQVVfeXFMUGZVWU84RG5GRDJqRXJBVTFoNWw2S0tfN3c2dVN3bHVrZm9seWtlUUNRR0VKd25HUkx1a1FXb2dhWkZ2TDhHTUgzY2ctOHI1LVBBTVhfamZReC1ocEktZ3dfTE9YNnJVTEplR1F6dExqQzFfNlVldERGQTdxUFBnWk02N2ozd3dDaGdaRUVPOGFYMEdkTUkyTzE1bGJTcDFodTQtNWxOdjBnOUlGd2RSMktRM3FCVEtsS0xYd2Y4OXM1cFdoRC1Wa1EtbW5jbUhXRzFCRHQ?oc=5",
+   "importante": false,
+   "id": "LTM|El Universo|ceodelatamairlinesgrouptenemoslaintencióndeseguirinvirtiendoenecuadorenlamedidaq"
   },
   {
    "ticker": "CHILE",
