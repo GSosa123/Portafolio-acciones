@@ -1,6 +1,100 @@
 {
- "actualizado": "2026-12-29 03:19",
+ "actualizado": "2026-12-30 03:19",
  "items": [
+  {
+   "fecha": "2026-12-29",
+   "titulo": "Por qué Morgan Stanley ve a Juan Andrés Fontaine apoyando un alza de tasas en marzo",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/29/1075580/fontaine-alza-de-tasas-marzo.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "Morgan Stanley",
+   "postura": "Cambio de visión"
+  },
+  {
+   "fecha": "2026-12-29",
+   "titulo": "Las acciones favoritas de las AFP le ganan al IPSA en 2026 con una gran excepción",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/29/1075531/desempeno-acciones-compradas-vendidas-afp.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "",
+   "postura": "Cartera recomendada"
+  },
+  {
+   "fecha": "2026-12-29",
+   "titulo": "Citi inicia cobertura de Pampa Investments: por qué llama a comprar la acción",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/29/1075558/citi-inicia-cobertura-pampa-comprar.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": true,
+   "corredora": "Citi",
+   "postura": "Comprar / sube"
+  },
+  {
+   "fecha": "2026-12-29",
+   "titulo": "Las empresas en bolsa que podrían recomprar más acciones con MK4 y las que tienen poco espacio",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/29/1075553/acciones-mk4-recompra.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-29",
+   "titulo": "Si la IA se queda con todos los trabajos, ¿qué hará la gente todo el día?",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/29/1075570/ia-todos-los-trabajos-efectos.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-29",
+   "titulo": "Utilidades de la banca chilena se disparan a US$480 millones en noviembre",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/29/1075577/utilidades-banca-chilena-noviembre-2026.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-29",
+   "titulo": "Cuba aumenta las detenciones y el hostigamiento a opositores tras bombardeo de EE.UU.",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/29/1075578/cuba-detenciones-opositores-eeuu.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-29",
+   "titulo": "China subsidiará la compra de autos y pickups eléctricos en 2027 para impulsar ventas",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/29/1075574/china-autos-electricos-ventas.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-29",
+   "titulo": "EE.UU. amplía investigación sobre las manillas de las puertas de Tesla a 3,7 millones de autos",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/29/1075579/estados-unidos-tesla.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-29",
+   "titulo": "Megacentro posterga la salida de su gerente general, Claudio Chamorro",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/29/1075567/megacentro-gerente-general-salida.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-29",
+   "titulo": "Cómo Starbucks intenta resolver su problema de las tardes",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/29/1075573/starbucks-negocio-crisis-cafeteria.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
   {
    "fecha": "2026-12-28",
    "titulo": "Plansee no logra el control de Molymet en OPA: compró solo un 0,62% de la propiedad",
@@ -135,6 +229,14 @@
    "fecha": "2026-12-28",
    "titulo": "Ya no son las Siete Magníficas: Wall Street apuesta por los hiperescaladores de IA en 2027",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/28/1075494/siete-magnificos-wall-street.aspx",
+   "tickers": [],
+   "mia": false,
+   "recomendacion": false
+  },
+  {
+   "fecha": "2026-12-28",
+   "titulo": "Fondo que creó Sartor para invertir en un proyecto de lujo en Miami busca un nuevo aumento de capital",
+   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/28/1075532/fondo-edificio-miami-aumento-capital.aspx",
    "tickers": [],
    "mia": false,
    "recomendacion": false
@@ -1574,114 +1676,6 @@
    "fecha": "2026-12-14",
    "titulo": "Por qué el salto del IPSA dice más de la liquidez de la bolsa que del valor de las acciones",
    "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/14/1075109/por-que-salto-el-ipsa.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-14",
-   "titulo": "Plansee mejora OPA por Molymet",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/14/1075106/plansee-mejora-opa-por-molymet.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-14",
-   "titulo": "Los bonos del Tesoro suben mientras se diluyen las alzas de las acciones y del petróleo en EE.UU.",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/14/1075103/bonos-tesoro-petroleo.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-14",
-   "titulo": "La producción petrolera de Venezuela alcanza su máximo en varios años, según Rodríguez",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/14/1075105/produccion-petroleo-venezuela.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-14",
-   "titulo": "Atención SQM: Scotiabank cree que Zimbabue postergaría su prohibición de exportación de litio",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/14/1075097/zimbabue-postergaria-prohibicion-de-litio.aspx",
-   "tickers": [
-    "SQM-B"
-   ],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-14",
-   "titulo": "Las acciones más baratas y más caras del IPSA al mirar sus utilidades esperadas para 2027",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/14/1075111/acciones-caras-baratas-pronosticos-2027.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-14",
-   "titulo": "MK4: así podrá intervenir la CMF a las AGF con problemas patrimoniales tras el enredo del caso Sartor",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/14/1075114/mk4-fondos-cmf-intervencion-liquidacion.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-11",
-   "titulo": "El desplome del petróleo dispara a LATAM Airlines y JP Morgan le pone precio al alivio",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/11/1075060/viento-a-favor-en-latamairlines.aspx",
-   "tickers": [
-    "LTM"
-   ],
-   "mia": true,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-11",
-   "titulo": "Lo que espera el mercado de cara al día del inversionista de LATAM Airlines",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/11/1075072/expectativa-mercado-dia-inversionista-latamairlines.aspx",
-   "tickers": [
-    "LTM"
-   ],
-   "mia": true,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-11",
-   "titulo": "Jefferies recorta en 25% el precio objetivo de SQM",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/11/1075043/jefferies-recorta-precio-objetivo-sqm.aspx",
-   "tickers": [
-    "SQM-B"
-   ],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "Jefferies",
-   "postura": "Vender / baja"
-  },
-  {
-   "fecha": "2026-12-11",
-   "titulo": "Renta 4 ajusta sus precios objetivo para la banca y ve en Santander el mayor potencial",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/11/1075062/precio-objetivo-renta4-bancos.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": true,
-   "corredora": "Renta4",
-   "postura": "Cambio de visión"
-  },
-  {
-   "fecha": "2026-12-11",
-   "titulo": "Más de 100 especialistas prevén un dólar en torno a $1.000 por más semanas",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/11/1075032/dolar-a-mil.aspx",
-   "tickers": [],
-   "mia": false,
-   "recomendacion": false
-  },
-  {
-   "fecha": "2026-12-11",
-   "titulo": "Hipotecarios a 40 años y ayuda al pie: las medidas que faltan para impulsar el acceso a la vivienda",
-   "url": "https://www.elmercurio.com/Inversiones/Noticias/Analisis/2026/12/11/1075033/creditos-hipotecarios-viviendas.aspx",
    "tickers": [],
    "mia": false,
    "recomendacion": false
