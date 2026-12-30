@@ -1,7 +1,50 @@
 {
- "actualizado": "2026-12-29 00:11",
- "usdclp": 1017.18,
+ "actualizado": "2026-12-29 22:31",
+ "usdclp": 1025.55,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "CMF",
+   "tipo": "Hecho esencial",
+   "fecha": "2026-12-29",
+   "titulo": "Otros",
+   "url": "https://gsosa123.github.io/Portafolio-acciones/hechos/CHILE_2026-12-29_6a4bcccb.pdf",
+   "importante": true,
+   "id": "CHILE|CMF|otros",
+   "url_cmf": "https://www.cmfchile.cl/sitio/aplic/serdoc/ver_sgd.php?s567=a54137cbf8e36d12dfef892c18093e10VFdwQmVVNXFSWGxOUkdkNFRVUmpOVTFSUFQwPQ==&secuencia=-1&t=1798594201",
+   "archivo": "CHILE_2026-12-29_6a4bcccb.pdf",
+   "resumen": "Se llevaron a cabo dos colocaciones, en el mercado local, de bonos senior, desmaterializados y al portador emitidos por Banco de Chile"
+  },
+  {
+   "ticker": "ANDINA-B",
+   "fuente": "MDZ Online",
+   "tipo": "Noticia",
+   "fecha": "2026-12-29",
+   "titulo": "Coca-Cola Andina Argentina impulsa el primer circuito comercial de PET recuperado en la historia de Ushuaia - MDZ Online",
+   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNZksxSExIa0VXUzNCQWVjWklyUDhLX1ZqQW9RZTQ3U2lPUzhtUE5LcFpnNXlNaUViOUxkaHg4c25Eb0cxS01uZkNTWWVJeXc4ZTFnYUdDUFpBaXNfdU10X1pmREg1R3J1Qzc0eTNnYXM2RWhDTEdyUUI2WVpJUVNrd3JSUmJXeTliaDZhbGo3eWwtR1VqcExDT0o0T3RLRmpTTGtyMUZ4TjNMQzdUVVl3YXpmYXVkQlpOQTdURERDY1Q0TTcyaVZqS2Z2TmhYc09xaGpTM3otOW9qNjJjM3JMbXpFMmVvb2RVVllydlFkR0J1NTVW?oc=5",
+   "importante": false,
+   "id": "ANDINA-B|MDZ Online|cocacolaandinaargentinaimpulsaelprimercircuitocomercialdepetrecuperadoenlahistor"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Portal Minero",
+   "tipo": "Noticia",
+   "fecha": "2026-12-29",
+   "titulo": "Tour de la Energía 2026 de Colbún cierra con más de 200 visitantes en central Los Quilos - Portal Minero",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWjE4LWZBYmpXUHUycmFqNy0zbkpUelNnZWtzdFc3RmJpMEhSYlNuZkZUSTdQSUxKeDBmZnhZOHRRblprT3Z5Qlg1ckFVdVU2SlV3TDAwMVBIUUs0U3Z3TmtIVnZ0cWo4VGJiT0pRSDZMbUx6aFg4eWx1ZlhZN1Z4OUwwOXNOZ2VXQkNmVm55OGZrQzJOQXJpcG90QmxBN2V3TW5TV3VlRjJMRm50VXR0LU9EWGxFeVRE?oc=5",
+   "importante": false,
+   "id": "COLBUN|Portal Minero|tourdelaenergía2026decolbúncierraconmásde200visitantesencentrallosquilosportalmi"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Pulzo",
+   "tipo": "Noticia",
+   "fecha": "2026-12-29",
+   "titulo": "LATAM Airlines implementa tecnología para optimizar consumo de combustible y reducir emisiones en su flota - Pulzo",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQU2l3N3k3d09zeW45ODFwN0Zya0tzYU5YdzdTMEozYzFQRFYzaTZLaENHWWt6NEh6YlNSUXlwTVdfR2VDR2ozeHoyOHoxVlNhQjhRVnFfeGFaZnlNZHlwb2ZjWU5jMlNxcU5FalpkMUdwYmpnTXp3ZW5QSmplUDdCME5pSmxDOFMzNWxPZ18zbldNREI3bVZYR2ZTaUJBVkl5aHp3endFeXpMVEhCdnhGYVB4Z0Y2MGFKU0Q2czFrdWtPTDUydHdIcGszdWNicGxJOVZKLUZrSVFfa3RaYXJoeGVYQkPSAeoBQVVfeXFMUG1kYncxSHdZb3I0ckY3OHFHdl8xQURGU0lIcVN1U1k5bm1YZ24zODN5blJhRVJVT09SZUxicDhlVEVaZ1VfZDIxZ2l5UWxLRHBtNFd2aUVxaXVNLURmUXA2Mkdxcm1ON2g0amRDUF94NWFjSGZMUFRiRGVlUDNPc1JYV3hXQnJRV0ZwTlpIcVJEaFBodHlBY0p6clRjb3pVWUQzM1EyWHg2emhkbXFQNndqMHF0YmhiWi1TMnk2MjBHdk92d2xLTDZ2Vkt1a3ZKSU1wbVFIdk9DSEhaQ3N0SEF2RmZRb2FTRkNn?oc=5",
+   "importante": false,
+   "id": "LTM|Pulzo|latamairlinesimplementatecnologíaparaoptimizarconsumodecombustibleyreduciremisio"
+  },
   {
    "ticker": "CHILE",
    "fuente": "Diario Financiero",
@@ -61,6 +104,16 @@
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQa0ROZHJXZThOUkc2bHNzQThPRGdwbDFyTmJFRXc2TGRnbDBTSG9EWVJ6QUZUME9xS1BUMGpDYkRRZ1l3S3pCY1ZBUmljSGJPOWhLVGpsR1dWQkR1Ny1WLUNEaHRmQkd4VzBwRXctRWY2eENJMHAweTdmWVR6a0ljMEw1RVhXaVVIbFhyMTFfcUluRVg5Y19TczFkcEh3anpQU3VvWDJ1d1FVUQ?oc=5",
    "importante": false,
    "id": "COLBUN|Revista Digital Minera REDIMIN|mineracentinelapactóconcolbúnunsuministrodehasta912gwhalañopor15añosrevistadigit"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "Energía Estratégica",
+   "tipo": "Noticia",
+   "fecha": "2026-12-28",
+   "titulo": "778 MW: Colbún approves US$850 million investment for Latin America's largest wind power project - Energía Estratégica",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPWVFtZVRSU29JdWY2MmtiZjJqZGdNdjZLUnpXRTBUekN5WGhuaGRQZEptNFFaVXV5emFkZE96MGhvQmYwWENHQU81MGtvM0RpNnNhZms1ZE9YaGxqMUxLaUZ0OHVJVUhORENndFJMOFhqQTBmazNuQm1wTGw3ZkNZYjhIS3ZEZ0tHUndTWFhSS01MeWVjMEZEcW9ORF9qQ3o0cWFNTTJZRkk3dGpuMUItY1hkZHdEV0xORjM0WDFydkdhMnVvQ21odkxSWVljc0g1elp3bjl6VkNjazlBUnJGZkRiVzRWREgyQl9oWA?oc=5",
+   "importante": false,
+   "id": "COLBUN|Energía Estratégica|778mwcolbúnapprovesus850millioninvestmentforlatinamericaslargestwindpowerproject"
   },
   {
    "ticker": "LTM",
@@ -331,6 +384,26 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSEY5Yzh5MEJHOWNsMnFRX25GM0VsMzZxOWtnQi1qcFQtTndsOFYwS3IxM3h2TWp1STBwdThCZEVFa0Y1eGwyY1NGOHc3dmx5cTZuZUJLbVJiMXVnQjF3ZnJNc3RIQWlENGVJQkdmNkJlUENLeVczMkIzMkk2ZU43VldFZ2J2aThkVDFGRnlwUExHUXVxZzlId3ZYQkVqNWNUNUhteGdBbw?oc=5",
    "importante": false,
    "id": "COLBUN|Diario El Heraldo · Linares Chile|inicianconstruccióndenuevainfraestructuradeportivaencolbúndiarioelheraldolinares"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "BNamericas",
+   "tipo": "Noticia",
+   "fecha": "2026-12-23",
+   "titulo": "Chilena Colbún cierra 2026 con su cuarta concesión renovable del año en Perú - BNamericas",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNM2lwTDRNaGNhV21ZdC14aUN4S3RHV3A0MDM2WG9QZTZxZUNXbnZXUGNQOS1Ra190WVZ1RlIyQnFuSDkyMkVPWlhWUy1UN0Z2T0YwT1J2OXY3dXoxNTc2dE9NQkJrT1VqNHhaaGkxZ3hxbVlyNUJHbVJuX3owc2F5SmxBRjVUUHNVdFdiZnIxb0VlMmVSZ0hSRk0xRmRac2NxRm56Q2NRdGN1NjVRbkRfWTc3T2ljZw?oc=5",
+   "importante": false,
+   "id": "COLBUN|BNamericas|chilenacolbúncierra2026consucuartaconcesiónrenovabledelañoenperúbnamericas"
+  },
+  {
+   "ticker": "COLBUN",
+   "fuente": "www.subdere.cl",
+   "tipo": "Noticia",
+   "fecha": "2026-12-23",
+   "titulo": "Plan Chile Despega comienza a concretar sus primeras obras en el Maule: inician construcción de nueva infraestructura deportiva en Colbún - www.subdere.cl",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMVZWclVkU1FPRzFGQzgtMFB2bTJzT2l1Ny1iLVpSbGlfZzhWSm4xUndtTmlZME9ILXBiS2dxckdCN2ZNMi1kRWxJbUpDeHgtZ3NxRkpybnAtYlFrWkVwbndvZ1NHcGh0RHEtT3FIbVJ3UEFqMXR1WmpLZ29faHVqXzkxNk03bTIyMUhrUU1pbWJqWm8tMV9PNzZfREtRaUVIRXNwOWtNVG5kTmpHTnFwaDF6aEQ?oc=5",
+   "importante": false,
+   "id": "COLBUN|www.subdere.cl|planchiledespegacomienzaaconcretarsusprimerasobrasenelmauleinicianconstrucciónde"
   },
   {
    "ticker": "CHILE",
