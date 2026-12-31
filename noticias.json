@@ -1,7 +1,87 @@
 {
- "actualizado": "2026-12-29 22:31",
- "usdclp": 1025.55,
+ "actualizado": "2026-12-30 22:16",
+ "usdclp": 1022.55,
  "items": [
+  {
+   "ticker": "CHILE",
+   "fuente": "Diario Estrategia",
+   "tipo": "Noticia",
+   "fecha": "2026-12-30",
+   "titulo": "Banco de Chile realizó dos colocaciones de bonos senior en el mercado local - Diario Estrategia",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeDI4RHBCS0ZBbEtyamJ1NkFTRlJLVkNwdk0wanlSQWxMakd4a2xLUEpjYVBWbm1oNGNrUlVQX1k4ZmNpT0lTR0pOSHBycHZuenRoV0NmNEtBdzJ1RS1QVTVTMWdVcWtwOWdSbWVYdk54RjR0YzZ5Sjl4SFV2aTgtZEFxN2ZEVmdwaEtIc3BYaV8yaTRMVnZ4QWlNb09jakFTUWg1NjdSYllIVW5jeG1lc2x6UVBXRndwa0FZTg?oc=5",
+   "importante": true,
+   "id": "CHILE|Diario Estrategia|bancodechilerealizódoscolocacionesdebonosseniorenelmercadolocaldiarioestrategia"
+  },
+  {
+   "ticker": "ANDINA-B",
+   "fuente": "El Diario del Fin del Mundo",
+   "tipo": "Noticia",
+   "fecha": "2026-12-30",
+   "titulo": "Coca-Cola Andina Argentina impulsa el primer circuito comercial de PET recuperado en la historia de Ushuaia - El Diario del Fin del Mundo",
+   "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPUkFFUUVCb3FvZW9NMTdKN09KbUIwVWwyWDNsSkVXN2lSOWl4TXRQS1hfNG1SUkdOdDd2OU50RmhCbjNPOTR1c0pJd2dLcWpzUkdUdVkyWFJjQlhnN2Q5SDlneXFNU3VIV01JaUZWNHd6d2E4TGwzV2d5TXBsZTdUdkNlcVlzUjNKWWJ0azFRMVZOVEVPcHhVZ3NCZWhVWU55aGZ5akxMalZXR3BzemlJbEhmVnJBZklMUkVER3RocFR2cUVwVzlBN1dsdDFZTTViTGpTTmM4RUtDcEVyc0hrdElOaHFqQ3ZyalE4cTNPdFNPVklzVmNFZE5kbHNJNmQybEo0?oc=5",
+   "importante": false,
+   "id": "ANDINA-B|El Diario del Fin del Mundo|cocacolaandinaargentinaimpulsaelprimercircuitocomercialdepetrecuperadoenlahistor"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-30",
+   "titulo": "LATAM Airlines recibe su duodécimo Embraer E195-E2 y completa las entregas previstas para 2026 - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxPa21mY3E0RjRZUC16RXZ5b3pYekpENHdJaTlfTXpjOHpTTko5ZjU3OVJFdmZmWUpvNHhRd1pBWEdSeW9SbF9mYmNIQS1faGtjaEJhWWdZVlNIWFV5ZjhWQi1mY2Jyb0l3cUR6V20zOFFFZktidUUwUk50aHFmMVpXTDBvMjljSlFrdG5PRl9KbXEwVmp2RFM2Z0Y0N3o3NDVzQzFDOWU3bG5hVFV6YlMyMy1nWFFsSW5iUmotWDFjVnBfcTVUQ0cxX09lYVFtaXpiSEFvaHpQV29XeWM1dEdmQVRJeWxQNEh6SXB3c0F3RkE4NFRSVHprQ1J5elBidDJDWjdMaWVwSEw4ZjIxblZudnpqeG9vdG9aM3NMWmxkYnJpRjg2NElWemV3ZS1FNzk2NHk4?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesrecibesuduodécimoembraere195e2ycompletalasentregasprevistaspara2026"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-30",
+   "titulo": "LATAM Airlines deja de volar entre Rosario y Lima - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOUkdnNERJZkVEMVVmVUFRc1MzVThhZEpvc2JhSHAzQnJtTE5JS3ZPQk5DbWdNWUQ4MW9kQjRuV2NxYURvdmNsc1J2Qkx0bk5PUUdubWNCNV85aWVLXzBwdFppdkRJOHd4c1BZNlJEMW14dzJVS0xLdU0yRXJNMzVkRlRoand1TWFnMlQySFI5Z2YxSHhvMmh2RFJYeDlwZmEtVnBfdEtjTUl6cDB4cTloVFdUWG5mU3p1cHhoNEhOdjZwWk51dE1CSzEwM2NHc0hBNmE1SFdYT25FQVAtMzZDaFB5MFh4U28tNm0tVG02TmVlRkF1a3VrbVgzSQ?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesdejadevolarentrerosarioylimaaviacionline"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Portafolio.co",
+   "tipo": "Noticia",
+   "fecha": "2026-12-30",
+   "titulo": "Latam Airlines: 15 años conectando a Colombia con más de 856.837 vuelos - Portafolio.co",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUlppaWNWMUplTmVmbVplekl4SkplMTlGTW0weFExUkhiNllIN3hZTnZOWExoWFFqQ0JRM296cEJmejFBbmY3ZUY5aUg1TlpndFY5VnhiOEZ2c2o3RHV4SE16UVZBcGR1MmNUYTcweHh6SUF6UU5yWTNjaXM0LUVUdFdvWjhjNVVfd3NGekxOLUhad2J0TUZfOHNkcUxTbU93RGxwLWZtdVc3Y1QtWHpaM1laU2dLd1Y50gG-AUFVX3lxTFBBaUpKWW53UDg1UUNQS3pEcDFfNFFNY09YY0tqMHU0V1pKeUFfYjdONElQYy05Wk8yTFJZalNWVmtydjlMNFlURW05dDFkOTA3VVpIOVBsSFY3MjZVSTd0dkp3UmthblM0Q3l2blUzUTk2dlBqdGQtNUpTaGdhZ25aYTh4eHRaNFRMVnh2R0hmTVRsZVVpby1DelVVd0thQkNTeUVJWFZUUDhScmt5R1lwc0pGR0txS1ktMGRTQlE?oc=5",
+   "importante": false,
+   "id": "LTM|Portafolio.co|latamairlines15añosconectandoacolombiaconmásde856837vuelosportafolioco"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2026-12-30",
+   "titulo": "LATAM Airlines ends flights between Rosario and Lima - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOVjQyUE1mRDFsS0g5TmtsS2hSVHJhUDdGdWp1Qjl6Tndod2RMTmExenBhTXdUNl80djFlSDNvQnhuaDNlRlBHa2d5V0pONWZ0R1N3cDVtNUhVbU5oOWppRmp4bXZkbl9GeG0tdVJrMVNNeUtLRDA0S09WRzJuZXpYN0VwTUV2bllzN3lEQjJpRFc4Yi05ZWU4cGxnazAxX0hmbmlKSVEyQV9fNUZTR2NQenR1Rkk2RllxQlFRc1FKZHJVMk1vU0U2X0RMNEQzVnRPOVhub1RHNWVOZ20tMjJfZkQ5anZUMnVaY2ZmT2J0d0JRYVEzOEtiVnJVUjk4QTF1dXZB?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesendsflightsbetweenrosarioandlimaaviacionline"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Portafolio.co",
+   "tipo": "Noticia",
+   "fecha": "2026-12-30",
+   "titulo": "Latam aclara el desenlace del incidente con una pasajera que se negó a bajar del avión por viajar con su mascota - Portafolio.co",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNdnJlUFBSZldBeEQ4VklYUTJyUjI5aVl6cVNXZ3lFWmpDbmdOOWlBdXhUZnV2ZnJmMTlvOUpMUGVYN05ENTFOMm5jd0RBeFdHdFV1RWhiczJ6RjBKUmdyeFk3dEVRZnF6N3lyY05fbEdFeXk1UmNycGZtY0ZuYUEwOFlVVzhHUEQwRThPTVRmLTBjQUU2ZTBOSjJqbk5IUmE5YWNtbk5jMFVuWDl0ZFJJYjF5TVcyU0ZkM1BXU3JJU2dNbm41eFJkcWgtektJUlpJVmZPTGZ0OVhPQzZyOHp6WkNyYVhqVzVCVmFUNURUeC0zQ2M0X1ZsMtIB_gFBVV95cUxOaHZBYTFrZ0x1eHJMcjBacnp2UHA5ZmxQSnRXZzZuRVZndVpzWVIwZGZiVzhBUkkwZ3N3NHhFel9yMGNkQzVFSW1SOHBsVVFCckJYcFlUX3I1elVYUFVhMWczRlRQOG4zZjRIRzMzdy1kYzJHWXpDTEVFNHltNlItQVgyV1dwVmZmTlJkbmhfeWM5ZnFYVGxaR3loNTJWSmw4QkZhaUc1eWtfc2dWdTh6eTJkTjhRSHZHamNDZkZMd0RDSjhtUW1KeWFKb2ZQNnhzd2ZPT0dXVmpCYjZuOFR1YlBaeUFfSGluU2MzdmNvTVJXSXRGb01WUTg1ekswdw?oc=5",
+   "importante": false,
+   "id": "LTM|Portafolio.co|latamaclaraeldesenlacedelincidenteconunapasajeraquesenegóabajardelaviónporviajar"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Gestión",
+   "tipo": "Noticia",
+   "fecha": "2026-12-30",
+   "titulo": "Latam suspenderá ruta Lima-Rosario: ¿cuántos destinos al exterior ha retirado desde Perú? - Gestión",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQUHpVSVVmTG9IUW1tVjRFdmY1TjFfS2p5ZC0taVVwbGVfYUs3TUJkeWZsdTAzbmE4aHB6enFOcm4wMlVIV0xoNkdvV1ZLSGhBX2t1WUUxM2RaSnlhMkd5eFQ1RkF5cV9nZXRvVkRFTXNvekdELWJjbVY2ZTNjZnFkLWtscC0yWHE3SE1yQWZ0VUV4RXpSaUo1N1lYZ3dCVDZCTDhCeUZ4eUtZYktEX1E?oc=5",
+   "importante": false,
+   "id": "LTM|Gestión|latamsuspenderárutalimarosariocuántosdestinosalexteriorharetiradodesdeperúgestió"
+  },
   {
    "ticker": "CHILE",
    "fuente": "CMF",
