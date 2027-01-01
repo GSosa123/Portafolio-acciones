@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T17:30:07Z",
+ "actualizado": "2027-01-01T18:52:10Z",
  "oficial": {
   "dolar": {
    "valor": 1021.95,
@@ -493,26 +493,10 @@
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 49217.6,
+   "valor": 49018.13,
    "ant": 49322.438,
-   "ts": 1798824438,
+   "ts": 1798829358,
    "c": [
-    49515.308594,
-    49581.511719,
-    49548.320312,
-    49570.519531,
-    49556.398438,
-    49515.46875,
-    49511.160156,
-    49453.429688,
-    49454.660156,
-    49471.0,
-    49454.199219,
-    49418.179688,
-    49403.160156,
-    49438.429688,
-    49447.710938,
-    49418.828125,
     49383.519531,
     49370.628906,
     49349.710938,
@@ -575,8 +559,24 @@
     49306.238281,
     49229.609375,
     49207.820312,
-    49226.179688,
-    49217.601562
+    49230.808594,
+    49203.089844,
+    49210.769531,
+    49211.691406,
+    49195.808594,
+    49112.03125,
+    49145.789062,
+    49120.378906,
+    49120.910156,
+    49025.691406,
+    48980.378906,
+    48990.558594,
+    49056.328125,
+    49031.140625,
+    49012.011719,
+    48996.988281,
+    49011.621094,
+    49018.128906
    ],
    "simbolo": "BTC-USD"
   },
@@ -3751,10 +3751,10 @@
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcGtZS1NrazRJOTJONkVLMG1xUkd4clRfWk1WdUhzNUhfTkpVUmIyWGRaTlh6b3ZHWC1lWjZNOU9nOTNzbXR1VXNNVkZlQlpYcS0ydDZvOW5jWXlfTEE0OGI0VXJlMTcyR28xcWZkOGFnUUppNVZOOFExaW5zV1F0em9uVXZBNnN3VnlLMzhFVmowT0ZfUWNjMzBEWlozcHFSQ2NzaHh6Q27SAagBQVVfeXFMTnpQTVN4N1EyRnNVUXFybkVzR1RvejgzcnVwNDhkcFEyc0FzTXQxdDk1NkprdXF0eTMxNUFRaDZXcmJhOGZqUy0zVFBhdnVpd3VEZEh1ODdRZ3Rfc3VYamZjelpxUWFLTTZGU255cEdzdHB3a0VHc01odW8wXzh5ZS1JeXExR2c2RHl4OXNFcDZ3Q2lPSE9kMHVndDV4dHhuVjVScVJ4YTVl?oc=5"
   },
   {
-   "titulo": "Irán informa de dos superpetroleros incendiados en Ormuz tras el impacto de minas navales - Diario Siglo XXI",
-   "fuente": "Diario Siglo XXI",
+   "titulo": "Irán informa de dos superpetroleros incendiados en Ormuz tras el impacto de minas navales - Infobae",
+   "fuente": "Infobae",
    "fecha": "2027-01-01",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPakV0NnFocVhRTkthaHNLRGVCSEkzVUFLeWhMTGlDTkxZY1BCZEg5dDZKYldiQW5keXg5Uk53NnNOOWE0NU1xTzVEaXp2LVFGUTFLa3JTMnN6QU41a2lFcGo1emNhV3djLWR4UDJpZTZWakphS1AxYVFBNk41X0NESE9yc3k1a3ZrLUNVX3VaS0VnYmpYQ3lKS3VwY1BmemdmckhRclo4Sl9aWjAybnFZbFZSWTFZeFROMnphUGtMVmptMG9zdjFDemxUYw?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZkg2MTdxSTBhdkFpa3V2dG1JaHBrMTRkdkVVYWNJNzZqNWhmTjJsRzM5UjlTTGxCcmZZT0V1eUQ3SW43b2NCb0FJWkxDRE1PNUhELVBsTWdUYUM3Y01kLXJGTGR2UkZSRWh0S1g2Znh1RzdJdm5JTDZCQ3lSSjBSeldlbU5UUnFoaHBiRDhzeTdKazVnUW5KdGNNNlRFTENfYkFDbkgyQnBIbXFxVTUxTkczRjdEMW1VcXljT015RUVWMmQ3TF9xclhHSzB4LXpYY3BoRGpTVFh3QdIB9AFBVV95cUxPeGZNSVAtNk5VT2dHcEx3MGR3eUFNN094dExhUzF0eml1Qng1ejVvRDVlaDA5anBZVWx0YzVMQ0lOR29JWFBBS1ZCcXp1WWctNEFUUzNubmswN3ZwVFRXT0xVaFRsMF9EcFlDOURfZURVMVphV1dYeEtDSU1pc1NiY1VwUFEwQTdOd01ubFpjX2x1T0g1SWRFV3VFcEtQaG1zS3poTHdEZ3VleG91ZWJWcl9JWTlrX2FMeUlPeHFZMHN1ODhpR0E1dWhYSnl3YjdSQW9OM1NfTm1Pal9UUldSZEFpT1hmS3ozX0d5T3B2SzBlV0tG?oc=5"
   },
   {
    "titulo": "Precios del petróleo se dispararon más de un 40 % en 2026, impulsados por la guerra en Medio Oriente - Diario El Salvador",
