@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T00:20:58Z",
+ "actualizado": "2027-01-01T07:00:13Z",
  "oficial": {
   "dolar": {
    "valor": 1021.95,
@@ -170,13 +170,12 @@
    }
   },
   "uf": {
-   "valor": 41678.5,
-   "fecha": "2026-12-31",
-   "ant": 41670.46,
-   "fechaAnt": "2026-12-30",
+   "valor": 41686.55,
+   "fecha": "2027-01-01",
+   "ant": 41678.5,
+   "fechaAnt": "2026-12-31",
    "fuente": "Banco Central de Chile (vía mindicador.cl)",
    "t": [
-    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
@@ -206,10 +205,10 @@
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
    ],
    "c": [
-    41446.78,
     41453.67,
     41460.56,
     41467.45,
@@ -239,28 +238,28 @@
     41654.38,
     41662.42,
     41670.46,
-    41678.5
+    41678.5,
+    41686.55
    ],
    "contraste": {
     "fuente": "findic.cl",
-    "valor": 41678.5,
+    "valor": 41686.55,
     "difPct": 0.0,
     "serie": {
      "n": 31,
      "maxDifPct": 0.0,
-     "desde": "2026-12-01",
-     "hasta": "2026-12-31"
+     "desde": "2026-12-02",
+     "hasta": "2027-01-01"
     }
    }
   },
   "utm": {
-   "valor": 72802.0,
-   "fecha": "2026-12-01",
-   "ant": 72440.0,
-   "fechaAnt": "2026-11-01",
+   "valor": 73239.0,
+   "fecha": "2027-01-01",
+   "ant": 72802.0,
+   "fechaAnt": "2026-12-01",
    "fuente": "Banco Central de Chile (vía mindicador.cl)",
    "t": [
-    "2024-06-01",
     "2024-07-01",
     "2024-08-01",
     "2024-09-01",
@@ -290,10 +289,10 @@
     "2026-09-01",
     "2026-10-01",
     "2026-11-01",
-    "2026-12-01"
+    "2026-12-01",
+    "2027-01-01"
    ],
    "c": [
-    65770.0,
     65967.0,
     65901.0,
     66362.0,
@@ -323,17 +322,18 @@
     71721.0,
     72151.0,
     72440.0,
-    72802.0
+    72802.0,
+    73239.0
    ],
    "contraste": {
     "fuente": "findic.cl",
-    "valor": 72802.0,
+    "valor": 73239.0,
     "difPct": 0.0,
     "serie": {
      "n": 31,
      "maxDifPct": 0.0,
-     "desde": "2024-06-01",
-     "hasta": "2026-12-01"
+     "desde": "2024-07-01",
+     "hasta": "2027-01-01"
     }
    }
   },
@@ -466,15 +466,90 @@
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 49356.67,
+   "valor": 49329.42,
    "ant": 49322.438,
-   "ts": 1798762686,
+   "ts": 1798786656,
    "c": [
-    49329.988281,
-    49358.890625,
-    49368.789062,
-    49368.261719,
-    49356.671875
+    49392.511719,
+    49398.179688,
+    49333.699219,
+    49166.089844,
+    49158.828125,
+    49192.820312,
+    49183.871094,
+    49179.960938,
+    49194.410156,
+    49192.738281,
+    49120.78125,
+    49153.96875,
+    49118.578125,
+    49166.929688,
+    49126.171875,
+    49058.351562,
+    49153.371094,
+    49133.25,
+    49113.390625,
+    49212.53125,
+    49155.839844,
+    49171.289062,
+    49183.210938,
+    49228.871094,
+    49158.351562,
+    49167.101562,
+    49216.910156,
+    49217.429688,
+    49250.21875,
+    49251.730469,
+    49263.519531,
+    49283.71875,
+    49314.21875,
+    49263.269531,
+    49256.988281,
+    49252.980469,
+    49249.691406,
+    49211.621094,
+    49211.53125,
+    49217.730469,
+    49200.171875,
+    49153.550781,
+    49153.058594,
+    49135.621094,
+    49155.96875,
+    49156.570312,
+    49176.761719,
+    49167.191406,
+    49160.75,
+    49122.121094,
+    49088.609375,
+    49075.0,
+    49081.449219,
+    49081.789062,
+    49068.078125,
+    49052.101562,
+    49093.039062,
+    49118.761719,
+    49084.511719,
+    49066.078125,
+    49082.039062,
+    49101.871094,
+    49097.480469,
+    49064.621094,
+    49089.511719,
+    49099.378906,
+    49092.128906,
+    49154.761719,
+    49106.820312,
+    49118.421875,
+    49176.75,
+    49205.828125,
+    49272.191406,
+    49362.328125,
+    49335.890625,
+    49313.699219,
+    49327.871094,
+    49325.921875,
+    49303.75,
+    49329.421875
    ],
    "simbolo": "BTC-USD"
   },
@@ -866,7 +941,16 @@
    "2026-12-28",
    "2026-12-29",
    "2026-12-30",
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01",
+   "2027-01-02",
+   "2027-01-03",
+   "2027-01-04",
+   "2027-01-05",
+   "2027-01-06",
+   "2027-01-07",
+   "2027-01-08",
+   "2027-01-09"
   ],
   "c": [
    39731.79,
@@ -1233,7 +1317,16 @@
    41654.38,
    41662.42,
    41670.46,
-   41678.5
+   41678.5,
+   41686.55,
+   41694.59,
+   41702.64,
+   41710.69,
+   41718.74,
+   41726.79,
+   41734.84,
+   41742.9,
+   41750.95
   ]
  },
  "hist": {
@@ -1666,10 +1759,10 @@
  },
  "macro": {
   "ipc": {
-   "valor": 0.5,
-   "fecha": "2026-10-01",
-   "ant": 0.4,
-   "fechaAnt": "2026-09-01",
+   "valor": 0.6,
+   "fecha": "2026-11-01",
+   "ant": 0.5,
+   "fechaAnt": "2026-10-01",
    "t": [
     "2023-06-01",
     "2023-07-01",
@@ -1711,7 +1804,8 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01"
    ],
    "c": [
     -0.2,
@@ -1754,18 +1848,25 @@
     0.1,
     0.6,
     0.4,
-    0.5
+    0.5,
+    0.6
    ],
    "fuente": "INE (meses recientes calculados desde la UF oficial) (vía mindicador.cl)",
    "anual": {
-    "mes": "2026-10-01",
-    "compuesto": 4.69
+    "mes": "2026-11-01",
+    "compuesto": 5.0,
+    "valor": 4.8,
+    "fuente": "INE (informado en prensa)",
+    "titular": "IPC subió 0,6% en noviembre impulsado por transporte y vivienda: inflación a 12 meses llegó a 4,8% - The Clinic",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPQUZGSTAyMUVMc1pNRHJkQnZFR0JLWHdsZGRSbWZ3UTFSa2JySzA2SEl1dHF1TWdldUM2ZlZfRnZwUHBLRFMyWlRwVGxEZ2p4Zi1Yc2tmTGZjTVRFQ21YVHduOVRmb1p0Sm5vUnRQUHNRTnJlS2lob3k2eEt3Q24xUXhta045dExuMHlIMHdPUk1lQV9pNkowaTNHQS1YQWhWWkZWaDdUOTFBUXhmMll4bXNJc092WUF0Q1FRUThHdmpaSE1DR0hRbklR?oc=5",
+    "medio": "The Clinic",
+    "nTitulares": 1
    },
    "contraste": {
     "fuente": "findic.cl",
-    "n": 10,
+    "n": 11,
     "maxDifPts": 0.0,
-    "hasta": "2026-10"
+    "hasta": "2026-11"
    },
    "contrasteUF": {
     "n": 13,
@@ -1989,7 +2090,6 @@
  "histMer": {
   "cobre": {
    "t": [
-    "2026-06-30",
     "2026-07-01",
     "2026-07-02",
     "2026-07-06",
@@ -2120,7 +2220,6 @@
     "2026-12-31"
    ],
    "c": [
-    6.1925,
     6.1235,
     6.1145,
     6.178,
@@ -2248,7 +2347,7 @@
     5.395,
     5.378,
     5.4325,
-    6.026
+    5.9815
    ],
    "simbolo": "HG=F",
    "contraste": {
@@ -2261,7 +2360,6 @@
   },
   "brent": {
    "t": [
-    "2026-06-30",
     "2026-07-01",
     "2026-07-02",
     "2026-07-06",
@@ -2392,7 +2490,6 @@
     "2026-12-31"
    ],
    "c": [
-    72.92,
     71.57,
     71.8,
     71.99,
@@ -2520,7 +2617,7 @@
     90.15,
     89.37,
     87.03,
-    90.26
+    90.33
    ],
    "simbolo": "BZ=F",
    "contraste": {
@@ -2531,7 +2628,6 @@
   },
   "wti": {
    "t": [
-    "2026-06-30",
     "2026-07-01",
     "2026-07-02",
     "2026-07-06",
@@ -2662,7 +2758,6 @@
     "2026-12-31"
    ],
    "c": [
-    69.5,
     68.58,
     68.69,
     68.55,
@@ -2790,7 +2885,7 @@
     79.89,
     78.93,
     76.36,
-    80.64
+    80.87
    ],
    "simbolo": "CL=F",
    "contraste": {
@@ -2801,7 +2896,6 @@
   },
   "diesel": {
    "t": [
-    "2026-06-30",
     "2026-07-01",
     "2026-07-02",
     "2026-07-06",
@@ -2932,7 +3026,6 @@
     "2026-12-31"
    ],
    "c": [
-    3.3168,
     3.2179,
     3.1822,
     3.2984,
@@ -3060,7 +3153,7 @@
     3.1516,
     3.0788,
     2.9876,
-    3.1444
+    3.1286
    ],
    "simbolo": "HO=F",
    "contraste": {
@@ -3352,7 +3445,6 @@
   },
   "ipsa": {
    "t": [
-    "2026-06-24",
     "2026-06-25",
     "2026-06-26",
     "2026-06-30",
@@ -3481,10 +3573,10 @@
     "2026-12-24",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
    ],
    "c": [
-    10675.08,
     10706.25,
     10762.98,
     10839.8,
@@ -3613,6 +3705,7 @@
     10540.01,
     10533.16,
     10526.95,
+    10596.39,
     10596.39
    ],
    "fuente": "findic.cl (cierre Bolsa de Santiago)",
@@ -3624,6 +3717,12 @@
   }
  },
  "ormuz": [
+  {
+   "titulo": "Precios del petróleo se dispararon más de un 40 % en 2026, impulsados por la guerra en Medio Oriente - Diario El Salvador",
+   "fuente": "Diario El Salvador",
+   "fecha": "2027-01-01",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNQmVEUFNnSDRqN0tDaW0yLTB3XzYxNC1JbkxET2NkM0VhQy1LZlV5MWdWdkVBaXdSSVBtMVQ0T2ZlaThoV0Q3c0phUkNGSnpyZWZMZEdtMzBIbnEyTFRCLW0ydTVlV0pwak12MTRNTjItQkFkanQ4NU92R3Y5bnRzZnpPZ2FQUjkzQTROWUd4b2NGamVoR2w4anpzeW5yS0gyUU5vNlJOR3pVRXl5STZNRlpvSm9rNXZmOEZSQWN2Y1AydGFrS1VsRlZ5Qzh2YW1iVUtaWWRkR3pqQQ?oc=5"
+  },
   {
    "titulo": "Aumenta el número de buques que impactan minas navales en el estrecho de Ormuz - DW.com",
    "fuente": "DW.com",
@@ -3637,28 +3736,22 @@
    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE0xTExWall1eGhXQjJfc241ZDBmQzU5UDlhQTR3aVVlRWNDWm0zR0hKVmJCNU11SEN3Q18w?oc=5"
   },
   {
-   "titulo": "Irán afirma que siete petroleros chocaron con minas navales en el Estrecho de Ormuz - investingLive",
-   "fuente": "investingLive",
-   "fecha": "2026-12-31",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOXQ3cnR5dGtoVEhUNlc5Mm9SQjkzeTlHcjllTkhwNXJfa0dnUmE4cGZGcHhuSnZfMjBwMUN2eWFZaTBYY2NXVHJuUHJCRTBRWTJGZUFOWXdpX3JtR0dVZ3FmR1pyejZZUHJTSUg3Y2tPaGppYTVyUHdrWjVLRG5Wcjg5ZlVKc0FwQi1RZ0w1T0hSclptcmtIdmZWMWdVX2hCMEpYamZwWUlXUDJyb3JuQUNJdExlbk9xS2o2UVhFY25FY0lWWVRlUA?oc=5"
-  },
-  {
    "titulo": "El petróleo se dispara más de un 5% tras conocerse ataques con minas contra petroleros en Irán y la posibilidad de nuevos bombardeos de Trump - CEO Economy",
    "fuente": "CEO Economy",
    "fecha": "2026-12-31",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMlBKMEZlYzZ6eDhkclRBRnMzSW54RkpZSFFPemswM2hTQXhfREJhemtwYkxUWHo5M1k3NE53cnZwbjZVc2RyU0NjX1JjajRRSEJDWXIzenpYSmRBdkp4S1FUS0E4bDZuOVVneENCcDV0QkNsTkgxQUxEUHVRQ1ota2QzOTAzZlIzWFd6TFRJQlZMbDliZkY3VnBUbjFRekNrenlIRTNlTQ?oc=5"
   },
   {
+   "titulo": "Irán afirma que siete petroleros chocaron con minas navales en el Estrecho de Ormuz - investingLive",
+   "fuente": "investingLive",
+   "fecha": "2026-12-31",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOXQ3cnR5dGtoVEhUNlc5Mm9SQjkzeTlHcjllTkhwNXJfa0dnUmE4cGZGcHhuSnZfMjBwMUN2eWFZaTBYY2NXVHJuUHJCRTBRWTJGZUFOWXdpX3JtR0dVZ3FmR1pyejZZUHJTSUg3Y2tPaGppYTVyUHdrWjVLRG5Wcjg5ZlVKc0FwQi1RZ0w1T0hSclptcmtIdmZWMWdVX2hCMEpYamZwWUlXUDJyb3JuQUNJdExlbk9xS2o2UVhFY25FY0lWWVRlUA?oc=5"
+  },
+  {
    "titulo": "Qué podemos esperar del conflicto del estrecho de Ormuz en 2027… y de los precios de los hidrocarburos - Expansión",
    "fuente": "Expansión",
    "fecha": "2026-12-31",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRFZRcjliT3JKZVRrU0UzR25OOEJ1WkdNMzNzY0NHY09ycjZmcjEwaWVJUVZrcjJ1WUhyTWJtZmV5SWEyRVdUVC1XRUNwMkd5Mm44YlVvS1NiZC1EVWw5NlNkU0xITW9oRDdkWVJTaTRpRkI4SG1vU0phZnJocE5MeTdLdGdTaXFUNkNYUnQzbF8xSFAtczBDa1VCdGdsa0djX2UxUlRjNHVIR044OXfSAa4BQVVfeXFMTzRNYWJDUkw5WFlYSDZPVG0xalNHZE9oTlJKWXVFbzc1WmJBdW1nMWs3VVVhZk5BV0tMQ21DSHlwN2FYTGV0d1VTa3NuUDJIYWJaQVB1b1NfOVNLMU9jMElzVVRhRzFlVjJWZFRMbDBwUnNqWW9aY2htWUpXTWI0WnphdGR4RFNqM1hzcWNlY3BPYllSS3RDLXRtSF85Wmw0elQxWE16ZnV1enItQjVn?oc=5"
-  },
-  {
-   "titulo": "Irán afirma que siete petroleros se incendiaron tras impactar contra minas navales en el estrecho de Ormuz - FXStreet",
-   "fuente": "FXStreet",
-   "fecha": "2026-12-31",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNSDJTOGhUOS03TTZZcXprUUJLTk93VmhxYnNXMm0wTWVab1p1T21UaWdLT194Q0g3MGF0RmdrQ3pvRzNJLUx1NGhvaFpwTWRJbDRscmtLNVBiQ3VvU0RVMHhLakh0WWZRNm9lcXZORUhCemtqeXpETW5aMHItMDJaYl8zdFZOY05YQW12MFJ5MTE5MEFQRjVwN2lYR3hxNjQ0Q1J1M1ZQUnVRTWdubHhNRTFtOURrd1VBNlVGdkZDRXNfZ19fVnc2TzVES0dDLXRXSVdDOUpNdjNPWEdnbDVhc1VR?oc=5"
   }
  ]
 }
