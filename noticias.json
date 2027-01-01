@@ -1,7 +1,27 @@
 {
- "actualizado": "2026-12-30 22:16",
+ "actualizado": "2026-12-31 22:35",
  "usdclp": 1022.55,
  "items": [
+  {
+   "ticker": "COLBUN",
+   "fuente": "Revista Electricidad",
+   "tipo": "Noticia",
+   "fecha": "2026-12-31",
+   "titulo": "Colbún abre nuevas vacantes laborales y de prácticas profesionales - Revista Electricidad",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPWjZwZXJYQUNQOFd4eHh0TVB1eEhqLUs1VHFCSElxaWJzSm9lbzMwWTR2bVNqT0lnOWhOSHd5dVpnMEt1YVBhUmFFN2YxdUN6cVhEbEdLdjgwcWhibEt3ZzM1ZnVTWGx4MERWTWhWQzB0VFkyekpIU2RQQjFQNGRYalVrYWxtLWRsSnZEX1RGazV6UE5KTmxJ?oc=5",
+   "importante": false,
+   "id": "COLBUN|Revista Electricidad|colbúnabrenuevasvacanteslaboralesydeprácticasprofesionalesrevistaelectricidad"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Caracol Radio",
+   "tipo": "Noticia",
+   "fecha": "2026-12-31",
+   "titulo": "Aviadores denuncian prácticas “antisindicales” en aerolínea LATAM: compañía respondió - Caracol Radio",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPb1AtWHBoenRTYXN1X0J3RHVTcnhXZkZtUXVmZGg0ODVnSUlZdmpWMVlkeFFKVVRYaFllRGNyU29ndzJ3VnBFV0xBZUk0T2N0ZXJzZzlpbUZPUXh6OE9uNV9JTDI0QnMteUhsRTBJdWpCY2NxOFhYa1o5U21nb3R0V2JPbVRZU1IyN2NyLUNidHlndVpNbVdCU2FCNnZVMmQ3Vko5SlNYQzZ6RmFvcnBnUzRRY3ZXaHRQazFQd1IwM2R2bEV1bnJIS3J3SdIB3wFBVV95cUxNd0hrLU5xLTFkYVROTFYyOV9qWGpQRHdLMGYtS2M0NGtkZnJJdmxkVVY3bFBhaW9jNVRaMjRRZVRpekhQNFBBZVF6MEhRMWdsUkVVMkpaN1g4UzVtQ0NuVFdoVXI5RHh0V3dwYlNXUnJNaTlCSlFrbmxUd1JNRUJQcHUyRXBRNUxXek44a3lUSXQ5dTFBLXotSWxTSEM3eE1RU2d3aEdNRmRiQ3haNUlyUkRHMXhHd2ZNbFpRVmZuT1lWVEg1eGVOenA1TUZWTVpHVXJmLU5wcGNub0JjZnU4?oc=5",
+   "importante": false,
+   "id": "LTM|Caracol Radio|aviadoresdenuncianprácticasantisindicalesenaerolínealatamcompañíarespondiócaraco"
+  },
   {
    "ticker": "CHILE",
    "fuente": "Diario Estrategia",
@@ -83,6 +103,26 @@
    "id": "LTM|Gestión|latamsuspenderárutalimarosariocuántosdestinosalexteriorharetiradodesdeperúgestió"
   },
   {
+   "ticker": "LTM",
+   "fuente": "LATAM Airlines",
+   "tipo": "Noticia",
+   "fecha": "2026-12-30",
+   "titulo": "LATAM Airlines Perú informa que dejará de operar la ruta Lima–Rosario - LATAM Airlines",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMVo0UEdwMGUySVE1RnZId2VvNDRjcHpzb1RuRm9GWGNUSTdpU2ZnaHkzR1BROXVsSEpVdVhzMWtSOGtEM0xsQWxwNDU4LWI5OVRuZldyOHp4VGtzZ2xnQU0tVXdwYThhelFJR2p0aDVvOFlqdHAxTHJmaFl6cXRWTDVXWmZldkVuWXY4eTBUWGd3NUUzaF9LLVg1Ni1Lb3M2UzFSQ0FTVy05ZTZXXzh4NlNJS2FxVFdvM1FZ?oc=5",
+   "importante": false,
+   "id": "LTM|LATAM Airlines|latamairlinesperúinformaquedejarádeoperarlarutalimarosariolatamairlines"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Perú 21",
+   "tipo": "Noticia",
+   "fecha": "2026-12-30",
+   "titulo": "El Niño: Estas son las flexibilidades que ofrece Latam Airlines Perú tras emergencia en el norte del país - Perú 21",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWFVkYnJFQkhfSDJ1TDFReFd4Q0VVUDQwQ2JiRFpENUZVYmtBeHBkNXJKMzFJa2ZOenYtVDdKVEVlWG00Sk0xRlBjYVRoVUEwZ3V1c1ZsTG5VSG5jTDFITkd0WmQ1V1Z3Z1BudTlhNTkwUTZ2WU5JVUJPSExVWEtOWTFLNXVDanc2QTNtM2lPX183RVg3cmlRbFVyQlJ2SWxxcnFhX3ZKMk9GdXlWUFJIcUs0QU45anNPbUVJMlZSc0JhZC1zSm9F?oc=5",
+   "importante": false,
+   "id": "LTM|Perú 21|elniñoestassonlasflexibilidadesqueofrecelatamairlinesperútrasemergenciaenelnorte"
+  },
+  {
    "ticker": "CHILE",
    "fuente": "CMF",
    "tipo": "Hecho esencial",
@@ -124,6 +164,16 @@
    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQU2l3N3k3d09zeW45ODFwN0Zya0tzYU5YdzdTMEozYzFQRFYzaTZLaENHWWt6NEh6YlNSUXlwTVdfR2VDR2ozeHoyOHoxVlNhQjhRVnFfeGFaZnlNZHlwb2ZjWU5jMlNxcU5FalpkMUdwYmpnTXp3ZW5QSmplUDdCME5pSmxDOFMzNWxPZ18zbldNREI3bVZYR2ZTaUJBVkl5aHp3endFeXpMVEhCdnhGYVB4Z0Y2MGFKU0Q2czFrdWtPTDUydHdIcGszdWNicGxJOVZKLUZrSVFfa3RaYXJoeGVYQkPSAeoBQVVfeXFMUG1kYncxSHdZb3I0ckY3OHFHdl8xQURGU0lIcVN1U1k5bm1YZ24zODN5blJhRVJVT09SZUxicDhlVEVaZ1VfZDIxZ2l5UWxLRHBtNFd2aUVxaXVNLURmUXA2Mkdxcm1ON2g0amRDUF94NWFjSGZMUFRiRGVlUDNPc1JYV3hXQnJRV0ZwTlpIcVJEaFBodHlBY0p6clRjb3pVWUQzM1EyWHg2emhkbXFQNndqMHF0YmhiWi1TMnk2MjBHdk92d2xLTDZ2Vkt1a3ZKSU1wbVFIdk9DSEhaQ3N0SEF2RmZRb2FTRkNn?oc=5",
    "importante": false,
    "id": "LTM|Pulzo|latamairlinesimplementatecnologíaparaoptimizarconsumodecombustibleyreduciremisio"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "Chócale",
+   "tipo": "Noticia",
+   "fecha": "2026-12-29",
+   "titulo": "Banco de Chile anuncia su apoyo al piloto Benjamín Hites para enfrentar uno de los mayores desafíos del automovilismo mundial - Chócale",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQY19xcE1VQ01zTno5ZUg5WEh5Sks5amNZVlEtZjd1TmpTSkRHdUY1RXlkZDN6UkozLURsZ1NUNjMtcnJQVG9sVEpDdDVBUTRxOU5heTU3Z1NwMWZCUUJJQXMyNDd6TkZLckxtVTdfQ0t4MkM4WlhzRWZOakxNOEpxT1hFem15cWJMQjZUVTNmVmdwRk9FSmU3eHRERG9uUjNDVlZlbUFUQ1VBSlQwWGxjWVJtS0lGTUk5bFVzV0dRQnYxTEN0TC1BQ1d1anZMMXc3UGppZmMxQ3lqVkJMS3pjMmNrUEp3c09U?oc=5",
+   "importante": false,
+   "id": "CHILE|Chócale|bancodechileanunciasuapoyoalpilotobenjamínhitesparaenfrentarunodelosmayoresdesaf"
   },
   {
    "ticker": "CHILE",
@@ -197,6 +247,26 @@
   },
   {
    "ticker": "LTM",
+   "fuente": "CoinCodex",
+   "tipo": "Noticia",
+   "fecha": "2026-12-28",
+   "titulo": "Predicción del Precio de LATAM Airlines Group S.A.: Acciones LTM 2026–2030 - CoinCodex",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBXcG5BX2U1UWVXOFluX19GS3VuVnJqNGh0TTJiUFkzUm5zS2xlbmNoRTNRTnpIT1AtOGFuQlVLNS1NMllVZExIT0tYSkx3ZDQyVnRLdUZfU1pWaElfQWRZWUxB?oc=5",
+   "importante": false,
+   "id": "LTM|CoinCodex|prediccióndelpreciodelatamairlinesgroupsaaccionesltm20262030coincodex"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "InfoNegocios Uruguay",
+   "tipo": "Noticia",
+   "fecha": "2026-12-28",
+   "titulo": "LATAM Airlines pone a la venta su ruta directa entre Asunción y Montevideo - InfoNegocios Uruguay",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVTQ1WDFIWDlseS1RZzJQQ3k2SEZ0aFA3MzZCWjJlUUh3VkpXMm9Yal8ybmEyZldmbFYyMEs1MDBSTUdkQnhnWEpHTmFhNXVBTTRNd3kwUmNsUkNpMnhsODY3cnp6YkhDUDVkbFp2b3p1cUxsNWxwaVRhdy1sMk9VbmNkMENhSXU4TU5lbVpjWWJQeE1qYW5NbmRobHV2TjNFTzNqd2YwTEZ2LUIt0gGwAUFVX3lxTE1lQldhbTFKX0hQNklhNjA2NS1TRjZVMGZ6NF96LVJXTlQ5QXhLbTZyQzRGLTVoX05UVjU1WnVUX1dRV3JINENJRXdxR2NMMWNQbUEwYlhzUW5nRXZRSTZZX2F4ejRodmpVMG1OX1FONE1iMVVPc1BLWUVVMnlWZFFhUnF0RzFfMmNPX1hQQTZhQURIQk81cEFFaFRnelRsamJZNWZjbEZEd2dhbU95SW54?oc=5",
+   "importante": false,
+   "id": "LTM|InfoNegocios Uruguay|latamairlinesponealaventasurutadirectaentreasunciónymontevideoinfonegociosurugua"
+  },
+  {
+   "ticker": "LTM",
    "fuente": "Noticias24hrs.com.ve",
    "tipo": "Noticia",
    "fecha": "2026-12-27",
@@ -244,6 +314,16 @@
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObFhvTDNSN0RBeW5WWExlRGlpcmsxUE5LNjNhWmJ5dllnNHk0dWpOQWdjNi0xcEVsbkhTOUJ3MXVxdjRjM0gxaENkTFpTd0ZqRWw3cmNESVJVZF9VMjFmTTNXYnB5OHFyODhXdTM2cG5SRXI5SmxMbmlvU09QUFB5R0FRbVc0Z0ZLWi1HY3pn?oc=5",
    "importante": false,
    "id": "COLBUN|cedarnews.net|sismodemagnitud40cercadecolbúnchilecedarnewsnet"
+  },
+  {
+   "ticker": "CHILE",
+   "fuente": "G5noticias",
+   "tipo": "Noticia",
+   "fecha": "2026-12-26",
+   "titulo": "“Tú puedes ser el protagonista”: Banco de Chile anuncia a los 30 finalistas del 11° Concurso Nacional Desafío Emprendedor, que este año entregará más de $200millones en premios - G5noticias",
+   "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxQM0hqa3hqdG8zamR5WmJGMncxNjZCOUFURXFHMVhrZ1hRX1NtTW15M0VObkFDaTZMM0ZBdURIaXZhYUk4SEdVZEt1N084S1RlMDU3R1EtSG1GUWNlcnpvajJZYk9MY0xqLWlrUkUxMTlORDliYV9aT2dWM1FaZFFGckJQdEFjMm8yYUw2d1QtUHdfUXMzenBGZEFmdzdLQVY4Yk8zU3FFb19IcHJhZVFLUjRNQzE5WlN1cVl0WGpWcFNUX205dHpuNVBIcjdsUGNLdThEX2RNb1FqWVdSYngwWk5BSGdfZDAtTDc0aldJYlNwQk5FLXNSelRrWkk2MmVWWjVsOUxqVXJLV2JjSDlRVE53Smc5aTQwTXh5U0Z1TExudnlZRldjSTI1VXc?oc=5",
+   "importante": false,
+   "id": "CHILE|G5noticias|túpuedesserelprotagonistabancodechileanunciaalos30finalistasdel11concursonaciona"
   },
   {
    "ticker": "COLBUN",
@@ -2488,19 +2568,6 @@
    "importante": true,
    "resumen": "Colocó bonos Serie FT por UF 400.000 a una tasa de 2,88%",
    "id": "CHILE|Bolsa|hes_2026090576303.pdf"
-  },
-  {
-   "ticker": "CHILE",
-   "fuente": "Bolsa",
-   "tipo": "Hecho esencial",
-   "fecha": "2026-09-01",
-   "titulo": "CMF Resolución Exenta 8941 de 21 agosto 2026 – Aplica a Banco de Chile la sanción de multa, a beneficio fiscal, ascendente a 238,14 Unidades de Fomento por infracción a lo dispuesto en el artículo 28 de la Ley N°14.908.",
-   "generico": false,
-   "url": "https://cibe.bolsadesantiago.com/Documentos/Noticias/Avisos%20Generales/RESOLUCION%20EXENTA%208941%20CHILE%20MULTA%20CMF-01092026.pdf",
-   "doc": "RESOLUCION%20EXENTA%208941%20CHILE%20MULTA%20CMF-01092026.pdf",
-   "importante": true,
-   "resumen": "Multa de la CMF de 238,14 UF (Res. Exenta 8941) por infringir el art. 28 de la Ley 14.908",
-   "id": "CHILE|Bolsa|RESOLUCION%20EXENTA%208941%20CHILE%20MULTA%20CMF-01092026.pdf"
   }
  ],
  "errores": []
