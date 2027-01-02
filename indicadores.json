@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-02T00:38:49Z",
+ "actualizado": "2027-01-02T06:24:20Z",
  "oficial": {
   "dolar": {
    "valor": 1021.95,
@@ -170,13 +170,12 @@
    }
   },
   "uf": {
-   "valor": 41686.55,
-   "fecha": "2027-01-01",
-   "ant": 41678.5,
-   "fechaAnt": "2026-12-31",
+   "valor": 41694.59,
+   "fecha": "2027-01-02",
+   "ant": 41686.55,
+   "fechaAnt": "2027-01-01",
    "fuente": "Banco Central de Chile (vía mindicador.cl)",
    "t": [
-    "2026-12-02",
     "2026-12-03",
     "2026-12-04",
     "2026-12-05",
@@ -206,10 +205,10 @@
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
    ],
    "c": [
-    41453.67,
     41460.56,
     41467.45,
     41474.35,
@@ -239,17 +238,18 @@
     41662.42,
     41670.46,
     41678.5,
-    41686.55
+    41686.55,
+    41694.59
    ],
    "contraste": {
     "fuente": "findic.cl",
-    "valor": 41686.55,
+    "valor": 41694.59,
     "difPct": 0.0,
     "serie": {
      "n": 31,
      "maxDifPct": 0.0,
-     "desde": "2026-12-02",
-     "hasta": "2027-01-01"
+     "desde": "2026-12-03",
+     "hasta": "2027-01-02"
     }
    }
   },
@@ -517,9 +517,9 @@
    "simbolo": "HG=F"
   },
   "bitcoin": {
-   "valor": 46618.12,
+   "valor": 46901.03,
    "ant": 47337.44,
-   "ts": 1798850166,
+   "ts": 1798870902,
    "c": [
     47233.878906,
     47133.589844,
@@ -528,8 +528,77 @@
     46556.359375,
     46629.339844,
     46690.160156,
-    46629.609375,
-    46618.121094
+    46601.050781,
+    46634.070312,
+    46846.941406,
+    46744.140625,
+    46766.839844,
+    46875.269531,
+    46952.289062,
+    46932.808594,
+    46890.878906,
+    46930.070312,
+    47077.410156,
+    47118.421875,
+    47200.75,
+    47167.5,
+    47151.269531,
+    47098.988281,
+    47144.351562,
+    47184.460938,
+    47270.519531,
+    47185.75,
+    47232.628906,
+    47275.550781,
+    47199.550781,
+    47248.421875,
+    47232.949219,
+    47236.898438,
+    47230.421875,
+    47193.710938,
+    47161.660156,
+    47090.351562,
+    47266.640625,
+    47161.828125,
+    47187.949219,
+    47169.03125,
+    47244.519531,
+    47227.871094,
+    47280.871094,
+    47282.78125,
+    47259.660156,
+    47242.039062,
+    47235.871094,
+    47157.160156,
+    47127.46875,
+    47085.308594,
+    47064.988281,
+    47095.480469,
+    47120.148438,
+    47049.988281,
+    47008.679688,
+    46973.558594,
+    46968.519531,
+    46965.03125,
+    46931.53125,
+    46944.429688,
+    46950.800781,
+    46989.171875,
+    46980.871094,
+    46912.578125,
+    46795.539062,
+    46781.21875,
+    46761.898438,
+    46798.011719,
+    46718.589844,
+    46933.511719,
+    46811.371094,
+    46817.75,
+    46816.339844,
+    46959.519531,
+    46887.019531,
+    46876.140625,
+    46901.03125
    ],
    "simbolo": "BTC-USD"
   },
@@ -3698,10 +3767,10 @@
  },
  "ormuz": [
   {
-   "titulo": "Aumenta el número de buques que impactan minas navales en el estrecho de Ormuz - DW.com",
-   "fuente": "DW.com",
+   "titulo": "Ormuz vuelve a marcar el precio del petróleo - Espiral 21",
+   "fuente": "Espiral 21",
    "fecha": "2027-01-01",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcGtZS1NrazRJOTJONkVLMG1xUkd4clRfWk1WdUhzNUhfTkpVUmIyWGRaTlh6b3ZHWC1lWjZNOU9nOTNzbXR1VXNNVkZlQlpYcS0ydDZvOW5jWXlfTEE0OGI0VXJlMTcyR28xcWZkOGFnUUppNVZOOFExaW5zV1F0em9uVXZBNnN3VnlLMzhFVmowT0ZfUWNjMzBEWlozcHFSQ2NzaHh6Q27SAagBQVVfeXFMTnpQTVN4N1EyRnNVUXFybkVzR1RvejgzcnVwNDhkcFEyc0FzTXQxdDk1NkprdXF0eTMxNUFRaDZXcmJhOGZqUy0zVFBhdnVpd3VEZEh1ODdRZ3Rfc3VYamZjelpxUWFLTTZGU255cEdzdHB3a0VHc01odW8wXzh5ZS1JeXExR2c2RHl4OXNFcDZ3Q2lPSE9kMHVndDV4dHhuVjVScVJ4YTVl?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9Ia2xZVnRDM0Q3NmJocWJPc05QdGRRdURBUzRsZ2FEZGMtcktlUlpyZWk4SlYtSHFLaTR5UHdzVXJGMjZBWDU2d2Q5NlVmS1AyWEdmbHZmOFNkUUVYWTVtRFRJYW5SVi14VU9BVXRmV0lRYk5RX0E?oc=5"
   },
   {
    "titulo": "Irán informa de dos superpetroleros incendiados en Ormuz tras el impacto de minas navales - Heraldo de Aragón",
@@ -3728,10 +3797,10 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOc0wxNENUS0NkX0tlaFdvNTNCS2haeWZPYTl2dVVfeDNZSHRmT2d6T0tZQUFPeURzR1RlMmxINF9ONTZOSEgxZXhZaU9WbGFsdnlVVlhZRlBsYVFaTXJULTV6bzVTWDNDQS1acWVGMjd1R2loQkVUd29Kcjk5UDA4R0RtNnduUGMxRTlGTWRscEVnUTBJaUl5WmZObWh4cXcxTmhtUTlxRTVvQnB3bGZMLWRnMVp0VFE?oc=5"
   },
   {
-   "titulo": "Irán afirma que siete petroleros chocaron con minas navales en el Estrecho de Ormuz - investingLive",
-   "fuente": "investingLive",
+   "titulo": "Aumenta el número de buques que impactan minas navales en el estrecho de Ormuz - DW.com",
+   "fuente": "DW.com",
    "fecha": "2026-12-31",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOXQ3cnR5dGtoVEhUNlc5Mm9SQjkzeTlHcjllTkhwNXJfa0dnUmE4cGZGcHhuSnZfMjBwMUN2eWFZaTBYY2NXVHJuUHJCRTBRWTJGZUFOWXdpX3JtR0dVZ3FmR1pyejZZUHJTSUg3Y2tPaGppYTVyUHdrWjVLRG5Wcjg5ZlVKc0FwQi1RZ0w1T0hSclptcmtIdmZWMWdVX2hCMEpYamZwWUlXUDJyb3JuQUNJdExlbk9xS2o2UVhFY25FY0lWWVRlUA?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcGtZS1NrazRJOTJONkVLMG1xUkd4clRfWk1WdUhzNUhfTkpVUmIyWGRaTlh6b3ZHWC1lWjZNOU9nOTNzbXR1VXNNVkZlQlpYcS0ydDZvOW5jWXlfTEE0OGI0VXJlMTcyR28xcWZkOGFnUUppNVZOOFExaW5zV1F0em9uVXZBNnN3VnlLMzhFVmowT0ZfUWNjMzBEWlozcHFSQ2NzaHh6Q27SAagBQVVfeXFMTnpQTVN4N1EyRnNVUXFybkVzR1RvejgzcnVwNDhkcFEyc0FzTXQxdDk1NkprdXF0eTMxNUFRaDZXcmJhOGZqUy0zVFBhdnVpd3VEZEh1ODdRZ3Rfc3VYamZjelpxUWFLTTZGU255cEdzdHB3a0VHc01odW8wXzh5ZS1JeXExR2c2RHl4OXNFcDZ3Q2lPSE9kMHVndDV4dHhuVjVScVJ4YTVl?oc=5"
   }
  ]
 }
