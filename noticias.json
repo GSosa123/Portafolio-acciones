@@ -1,7 +1,47 @@
 {
- "actualizado": "2026-12-31 22:35",
+ "actualizado": "2027-01-01 22:31",
  "usdclp": 1022.55,
  "items": [
+  {
+   "ticker": "COLBUN",
+   "fuente": "musicaynoticias.cl",
+   "tipo": "Noticia",
+   "fecha": "2027-01-01",
+   "titulo": "Hombre de 36 años fallece tras ser atropellado en ruta de Colbún - musicaynoticias.cl",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQbG41cDJ0UTBrakpLel9abHYzS2c2NlRsUHMzVzZQd2VqdGFvdmtVLWU3aGZrOU5ZemxZaVM5eTU0cTd2U0w4TEEyTGF3all3YWIzb3hVaG40VXRBV3otMHowaERtMVYwMzFJZmgyNGRWZi1GeFdiR1loQUxNN1k4UWMxN0Y4OEZ6ai1kTm85VndVWUZzNlRxbFA0XzRzR3o3eHpqS1hwT1UyRjVyRmFTSUxwaUlUZWZjTThfelBXOHNTdFVTcTZwSGdMUWQxb3AzQUtN?oc=5",
+   "importante": false,
+   "id": "COLBUN|musicaynoticias.cl|hombrede36añosfallecetrasseratropelladoenrutadecolbúnmusicaynoticiascl"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Yahoo",
+   "tipo": "Noticia",
+   "fecha": "2027-01-01",
+   "titulo": "Holdings y propiedad de personas con información privilegiada de LATAM AIRLINES GROUP SA (LTMCO.CL) - Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9HMklRZ2o3MHVIMTBOa3hKYXlDOUtNRGNfNUdnVEhYTGdJXy1odlQ4aU54UmQzYnVYeHdFRjkyVzFaNENqWDdobmZvVVh6ZEpyVzk4dkdJVlJ1UDlMNFJWMk5VREtWOWxUWFZR?oc=5",
+   "importante": false,
+   "id": "LTM|Yahoo|holdingsypropiedaddepersonasconinformaciónprivilegiadadelatamairlinesgroupsaltmc"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "MiGFlug",
+   "tipo": "Noticia",
+   "fecha": "2027-01-01",
+   "titulo": "LATAM completa 12 entregas de Embraer E195-E2 en 71 días - MiGFlug",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQeTVfUVA0NDl5UXkwVzVvVXlILVo4OEIzOE02YXNMb29RbVY4Ukx2RGVCWGNxbVdiTWZIbllrRldvRWl4TUJ2ZEtzOVRfRVJrX2pCaDl1TWR4NWg4VWNHSVJ3ajluS1BReU5TRlJuaHNBVTBYT29XRW9JeFZZMlR2dmRBc1ZMZw?oc=5",
+   "importante": false,
+   "id": "LTM|MiGFlug|latamcompleta12entregasdeembraere195e2en71díasmigflug"
+  },
+  {
+   "ticker": "LTM",
+   "fuente": "Aviacionline",
+   "tipo": "Noticia",
+   "fecha": "2027-01-01",
+   "titulo": "LATAM Airlines une Piura y Tumbes con vuelos gratuitos para afectados por las lluvias en Perú - Aviacionline",
+   "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQMXh4bkRpSjFMdWdidTJBcUxnRHNOU2RNVUxRTU5VTWp5YlNHRkthS0NxeGI1Y1dZX3d3ZzR2MEpTZ045alY3MFBVbUljQXQzRm5xSVV0OG9veGVIOHVrX2dqNzk3WEtHQ2gxUjFOd3QyUlJwNlZYSThPcUoyQ2dtYXpLQlBObFdjN1g3MDdjYkxRUFYtRFhYa2NaUnJtbUdRWEMwdV90dDgtOGJrdWJ0aXpOa2ZXRVhMSWZIV1dsbTYyYmE0Y0E2YzF0QTN0NXZ6LWJYNU84NFhFSjRhT2FnZ0tSRGQ1YVczUm5INC13dVd2bFZpczVoQ1I1LUFwTGdPck9xZ2pWT3REX3ZudWtXZHJrWHFlU1BRZ1FNeGhob1kyWWI5ZDVFc2NCdmJmczA?oc=5",
+   "importante": false,
+   "id": "LTM|Aviacionline|latamairlinesunepiuraytumbesconvuelosgratuitosparaafectadosporlaslluviasenperúav"
+  },
   {
    "ticker": "COLBUN",
    "fuente": "Revista Electricidad",
